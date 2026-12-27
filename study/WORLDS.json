@@ -1,0 +1,22 @@
+{
+  "purpose": "Virtual controlled challenges only. Coefficients are stress settings, not field observations.",
+  "schema": ["grip","power","rolling_resistance","command_delay_s","start_shift_m","ramp_lip_delta_m","stop_edge_delta_m"],
+  "arms": ["upstream", "direct", "learned"],
+  "resource_caps": {"loaded_proposals":6, "official_trajectories":18, "prior_trajectories":192, "experiments":2, "extra_measurements":1, "units":2.20},
+  "prior_seed": 21803,
+  "test_seed": 86537,
+  "worlds": {
+    "clean": [0.85,1.0,0.025,0.025,0.0,0.0,0.0],
+    "worn": [0.64,0.94,0.034,0.06,0.002,0.0,0.0],
+    "low_voltage": [0.92,0.83,0.030,0.07,0.003,0.0,0.0],
+    "late_brake": [0.92,1.07,0.018,0.13,-0.006,0.0,0.0],
+    "lip": [0.79,0.98,0.030,0.03,0.004,0.003,0.0],
+    "short_landing": [0.95,1.06,0.024,0.08,-0.001,0.0,-0.065],
+    "drag": [0.87,0.96,0.078,0.045,0.0,0.001,0.0],
+    "dirty": [0.70,1.05,0.043,0.02,0.0,0.0,0.0],
+    "nose_contact": [0.78,0.95,0.026,0.09,0.009,0.005,0.0],
+    "full_charge": [0.86,1.14,0.025,0.05,-0.003,0.0,0.0],
+    "slow_arrival": [0.80,0.88,0.035,0.03,0.005,0.001,0.0],
+    "flat_pack": [0.76,0.72,0.05,0.09,0.004,0.0,0.0]
+  }
+}

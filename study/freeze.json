@@ -1,0 +1,19 @@
+{
+  "files": {
+    "evaluate.py": "b20bc416db05b06a0ba8a4086367300721a03dd93a31946e21d7e07f7012f3a6",
+    "evidence.py": "5a89c2a9e6fbc329322d2c5ce07fd84efd689d15b6247ac88914f1b83f8fae4a",
+    "policy.py": "d6da27804c66e789b4c14008060b1a5631e12684aa0e6a3e99486b9e95ca0641",
+    "videos.py": "e53cca1bcbbeca1e926ce6446086c946fedcd422351206d9a615eb6f315e8df1",
+    "vision.py": "0141690ede545a35833cac5ea893e61a5ef395be1984db904bed4ca4541080eb"
+  },
+  "inputs": {
+    "ANALYSIS_PLAN.md": "7e8ae9e65210c5d24cf49ad53a48aa9c7245e8eb73cf754910d1308fd5548073",
+    "CONTACT.md": "b1179a68ceac2dbe938b9c7a8c069c8ff4cf17d3ee0bf8c8e00ad6d9cd845a51",
+    "PROTOCOL.md": "b25325cc1da051384f090ac9abd9bfa5a958094e6e959ed88e5d6e7621759e9b",
+    "development.json": "a24d93350fc8520a43d572ba052f3951473c0a8ac17cc27dcbb2a6a359eaef8c",
+    "model.json": "61b1cab71cbc04915c38401ca440dac67cdabbe730a7722baaab260352e5be94",
+    "motion-development.json": "3a571c1251c22fa2636e09ac83dbe75ac2cf52b8346be3874bb6bcfd5fc36f57",
+    "split.json": "0917c3a293ca8274f87a7607e13f00f05c0edea79e7b4a8667ae85fe439eda06"
+  },
+  "reference_results": "a900c42ef9422bc67857b400b3589d091b27b39bbd274bb4b1d0c443987856e7"
+}
