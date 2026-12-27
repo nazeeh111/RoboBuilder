@@ -1,0 +1,11 @@
+{
+  "bench": "ramp",
+  "level": 1,
+  "inventory": "upstream",
+  "objective": "robust",
+  "max_parts": 40,
+  "max_mass_g": 400,
+  "seed": 117,
+  "budget": 24,
+  "scenarios": 12
+}

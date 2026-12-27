@@ -1,18 +1,52 @@
-"""Run the official judge and retain compact, design-bound verdicts."""
-import hashlib
-import importlib.metadata
-import json
+"""Manual, network-free after installation. Linux and a pinned MuJoCo installation."""
 from pathlib import Path
-from robobuilder.simulate import verdict
+import json
+import os
+import sys
 
-out = Path("out/physics")
-out.mkdir(parents=True, exist_ok=True)
-for name in ("pair", "twin", "comet", "chain"):
-    path = Path(f"examples/{name}.json")
-    result = verdict(str(path), "ramp", 1, out_root=str(out / name))
-    result.update(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
-                  mujoco=importlib.metadata.version("mujoco"), course="ramp_L1")
-    (out / f"{name}.json").write_text(json.dumps(result, indent=2) + "\n")
-    print(name, result, flush=True)
-    if not result["passed"]:
-        raise SystemExit(f"{name} did not pass")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from forge.design import Build, draft
+from forge.evidence import REF, records
+from forge.io import save
+from forge.judge import official
+from forge.search import propose
+
+
+def cases(which, folder):
+    if which == "baseline":
+        for name in ("pair", "twin", "comet", "chain"):
+            yield name, Path(f"examples/{name}.json"), "ramp", 1, None
+    elif which == "rope":
+        key = "rope-l1-sonnet"
+        case = records()[key]
+        yield key, REF / case["path"], case["bench"], case["level"], key
+    elif which == "shortlist":
+        for phase in (2, 1, 0):
+            for width in (96, 112):
+                if width == 96 and phase == 0:
+                    continue
+                build = Build("pair", width, "8:24")
+                prog, gap = propose(build, build.compile(), {"bench": "ramp", "level": 1}, phase)
+                name = f"{build.key}-p{phase}"
+                path = draft(build, prog, gap, folder / "inputs" / (name+".json"))
+                yield name, path, "ramp", 1, None
+    else:
+        raise ValueError(which)
+
+
+def main():
+    which = os.getenv("RB_SUITE", "baseline")
+    folder = Path("out/physics")
+    folder.mkdir(parents=True, exist_ok=True)
+    verdicts = []
+    for name, path, bench, level, historical in cases(which, folder):
+        result = official(path, bench, level, historical=historical)
+        save(folder / f"{name}.json", result)
+        print("RB_REPORT " + json.dumps({"id": name, **result}, separators=(",", ":")), flush=True)
+        verdicts.append(result["passed"])
+    if not verdicts or (not any(verdicts) if which == "shortlist" else not all(verdicts)):
+        raise SystemExit("No verified pass or baseline drift")
+
+
+if __name__ == "__main__":
+    main()

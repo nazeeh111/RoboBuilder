@@ -1,0 +1,10 @@
+{
+  "design_sha256": "9aab2b6e1e2d1b5e3725636beb5fb0c34d9c11fb08d6fe07e69f88ccdc2910cd",
+  "factor": 0.73,
+  "parameter": "effective wheel speed factor",
+  "reach_s": 2.422,
+  "scope": "Two L motors with 8:24 gearing. Numerical alignment only.",
+  "simulations": 46,
+  "source": "ramp-l1-opus nominal MuJoCo",
+  "target_s": 2.41
+}
