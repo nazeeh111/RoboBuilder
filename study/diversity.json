@@ -1,0 +1,12 @@
+[
+  {"width":96,"gear":"8:24","events":[[0,7],[2.49,"brake"]]},
+  {"width":112,"gear":"8:24","events":[[0,7],[2.51,"brake"]]},
+  {"width":96,"gear":"8:24","events":[[0,6],[3.05,"brake"]]},
+  {"width":112,"gear":"8:24","events":[[0,6],[3.15,"brake"]]},
+  {"width":96,"gear":"8:24","events":[[0,7],[2.24,3],[3.03,"brake"]]},
+  {"width":112,"gear":"8:24","events":[[0,7],[2.30,3],[3.16,"brake"]]},
+  {"width":96,"gear":"12:20","events":[[0,7],[1.82,"brake"]]},
+  {"width":112,"gear":"12:20","events":[[0,7],[1.95,"brake"]]},
+  {"width":96,"gear":"12:20","events":[[0,6],[2.21,"brake"]]},
+  {"width":112,"gear":"12:20","events":[[0,7],[1.42,4],[2.18,"brake"]]}
+]

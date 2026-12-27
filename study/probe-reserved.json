@@ -1,0 +1,103 @@
+{
+  "revision": "0acfca6a3498b10784fda41f75781cb20e519a4a",
+  "run": 52186761556,
+  "job": 161376832117,
+  "cases": [
+    {
+      "id": "bridge-l1-astra",
+      "design_sha256": "5f6ede1f9b7a581e55faa8d220caf848ff8e47a61c335997ab90902b1de6df13",
+      "probe_sha256": "d876ceee526c26e6ea53ea8993ea2e4d804ba737af1f56865dc1f813df72fac6",
+      "role": "plain_only",
+      "nominal": {
+        "crossed": true,
+        "time_s": 2.67,
+        "max_progress": 1.098,
+        "failure": null,
+        "error": null,
+        "diverged": false,
+        "_wall_s": 64
+      },
+      "probe": {
+        "crossed": true,
+        "time_s": 2.66,
+        "max_progress": 1.103,
+        "failure": null,
+        "error": null,
+        "diverged": false,
+        "_wall_s": 62.8
+      }
+    },
+    {
+      "id": "bumps-l1-astra",
+      "design_sha256": "fb6971560dc2d1cb6b8183ec3868512500d1d6fd20a0f5dc9facddf26ce019ab",
+      "probe_sha256": "d876ceee526c26e6ea53ea8993ea2e4d804ba737af1f56865dc1f813df72fac6",
+      "role": "plain_only",
+      "nominal": {
+        "crossed": true,
+        "time_s": 2.38,
+        "max_progress": 3.423,
+        "failure": null,
+        "error": null,
+        "diverged": false,
+        "_wall_s": 74.3
+      },
+      "probe": {
+        "crossed": true,
+        "time_s": 2.3,
+        "max_progress": 3.464,
+        "failure": null,
+        "error": null,
+        "diverged": false,
+        "_wall_s": 75.1
+      }
+    },
+    {
+      "id": "steps-l1-sonnet",
+      "design_sha256": "d4885d6bec9a730f1cb631a805ba1aac7fd0910ad4239b1b46671412ecdfc856",
+      "probe_sha256": "d876ceee526c26e6ea53ea8993ea2e4d804ba737af1f56865dc1f813df72fac6",
+      "role": "plain_only",
+      "nominal": {
+        "crossed": true,
+        "time_s": 3.68,
+        "max_progress": 1.405,
+        "failure": null,
+        "error": null,
+        "diverged": false,
+        "_wall_s": 62.8
+      },
+      "probe": {
+        "crossed": false,
+        "time_s": 5.509,
+        "max_progress": 0.502,
+        "failure": "stuck",
+        "error": null,
+        "diverged": false,
+        "_wall_s": 73.5
+      }
+    },
+    {
+      "id": "seesaw-l1-sol",
+      "design_sha256": "b491d56946a7c35ceb605ca891d92dae2e34ac4da9d1572be23596cba432b854",
+      "probe_sha256": "d876ceee526c26e6ea53ea8993ea2e4d804ba737af1f56865dc1f813df72fac6",
+      "role": "plain_only",
+      "nominal": {
+        "crossed": true,
+        "time_s": 4.429,
+        "max_progress": 1.232,
+        "failure": null,
+        "error": null,
+        "diverged": false,
+        "_wall_s": 97.5
+      },
+      "probe": {
+        "crossed": true,
+        "time_s": 4.39,
+        "max_progress": 1.244,
+        "failure": null,
+        "error": null,
+        "diverged": false,
+        "_wall_s": 97.9
+      }
+    }
+  ]
+}

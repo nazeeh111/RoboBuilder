@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from forge.design import Build, draft
 from forge.evidence import REF, records
-from forge.io import save
+from forge.io import STUDY, read, save
 from forge.judge import official
 from forge.search import propose
 
@@ -16,6 +16,13 @@ def cases(which, folder):
     if which == "baseline":
         for name in ("pair", "twin", "comet", "chain"):
             yield name, Path(f"examples/{name}.json"), "ramp", 1, None
+    elif which == "diversity":
+        for idx, spec in enumerate(read(STUDY / "diversity.json")):
+            build = Build("pair", spec["width"], spec["gear"])
+            prog = [dict(t=t, motor="all", level=l) for t, l in spec["events"]]
+            name = f"{build.key}-d{idx}"
+            path = draft(build, prog, 25, folder / "inputs" / (name+".json"))
+            yield name, path, "ramp", 1, None
     elif which == "rope":
         key = "rope-l1-sonnet"
         case = records()[key]
@@ -44,7 +51,7 @@ def main():
         save(folder / f"{name}.json", result)
         print("RB_REPORT " + json.dumps({"id": name, **result}, separators=(",", ":")), flush=True)
         verdicts.append(result["passed"])
-    if not verdicts or (not any(verdicts) if which == "shortlist" else not all(verdicts)):
+    if not verdicts or (not any(verdicts) if which in ("shortlist", "diversity") else not all(verdicts)):
         raise SystemExit("No verified pass or baseline drift")
 
 

@@ -1,0 +1,5789 @@
+{
+  "allocated": {
+    "experiments": 2,
+    "extra_measurements": 1,
+    "loaded_proposals": 6,
+    "official_trajectories": 18,
+    "prior_trajectories": 192,
+    "units": 2.2
+  },
+  "by_obstacle": {
+    "direct": {
+      "clean": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "dirty": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "drag": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "flat_pack": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "full_charge": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "late_brake": {
+        "cost_per_success": 2.6666666666666665,
+        "cost_per_task": 1.6,
+        "episodes": 5,
+        "experiments": 8,
+        "experiments_per_success": 2.6666666666666665,
+        "failed_builds": 5,
+        "false_pass_rate": 0.625,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 3,
+        "task_success": 0.6,
+        "total_cost": 8.0,
+        "waste_per_task": 1.0
+      },
+      "lip": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "low_voltage": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "nose_contact": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "short_landing": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "slow_arrival": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "worn": {
+        "cost_per_success": 9.0,
+        "cost_per_task": 1.8,
+        "episodes": 5,
+        "experiments": 9,
+        "experiments_per_success": 9.0,
+        "failed_builds": 8,
+        "false_pass_rate": 0.8888888888888888,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 1,
+        "task_success": 0.2,
+        "total_cost": 9.0,
+        "waste_per_task": 1.6
+      }
+    },
+    "learned": {
+      "clean": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "dirty": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "drag": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "flat_pack": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "full_charge": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "late_brake": {
+        "cost_per_success": 5.0,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": 5.0,
+        "failed_builds": 8,
+        "false_pass_rate": 0.8,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 2,
+        "task_success": 0.4,
+        "total_cost": 10.0,
+        "waste_per_task": 1.6
+      },
+      "lip": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "low_voltage": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "nose_contact": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "short_landing": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "slow_arrival": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "worn": {
+        "cost_per_success": 9.0,
+        "cost_per_task": 1.8,
+        "episodes": 5,
+        "experiments": 9,
+        "experiments_per_success": 9.0,
+        "failed_builds": 8,
+        "false_pass_rate": 0.8888888888888888,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 1,
+        "task_success": 0.2,
+        "total_cost": 9.0,
+        "waste_per_task": 1.6
+      }
+    },
+    "upstream": {
+      "clean": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "dirty": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "drag": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "flat_pack": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "full_charge": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "late_brake": {
+        "cost_per_success": 2.0,
+        "cost_per_task": 1.6,
+        "episodes": 5,
+        "experiments": 8,
+        "experiments_per_success": 2.0,
+        "failed_builds": 4,
+        "false_pass_rate": 0.5,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 4,
+        "task_success": 0.8,
+        "total_cost": 8.0,
+        "waste_per_task": 0.8
+      },
+      "lip": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "low_voltage": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "nose_contact": {
+        "cost_per_success": 1.0,
+        "cost_per_task": 1.0,
+        "episodes": 5,
+        "experiments": 5,
+        "experiments_per_success": 1.0,
+        "failed_builds": 0,
+        "false_pass_rate": 0.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 5,
+        "task_success": 1.0,
+        "total_cost": 5.0,
+        "waste_per_task": 0.0
+      },
+      "short_landing": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "slow_arrival": {
+        "cost_per_success": null,
+        "cost_per_task": 2.0,
+        "episodes": 5,
+        "experiments": 10,
+        "experiments_per_success": null,
+        "failed_builds": 10,
+        "false_pass_rate": 1.0,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 0,
+        "task_success": 0.0,
+        "total_cost": 10.0,
+        "waste_per_task": 2.0
+      },
+      "worn": {
+        "cost_per_success": 9.0,
+        "cost_per_task": 1.8,
+        "episodes": 5,
+        "experiments": 9,
+        "experiments_per_success": 9.0,
+        "failed_builds": 8,
+        "false_pass_rate": 0.8888888888888888,
+        "requests": 0,
+        "requests_per_task": 0.0,
+        "successes": 1,
+        "task_success": 0.2,
+        "total_cost": 9.0,
+        "waste_per_task": 1.6
+      }
+    }
+  },
+  "candidate_hashes": {
+    "pair-112-8x24-p0": "80f2c7e05338fd18700e548afda1e2339e8b6052762129b632b57590841b367b",
+    "pair-112-8x24-p1": "3f5ccc58fe0fbdd5762f3da72d2d33c819c4ef0f2d6b4dea573a0f3fc4473b01",
+    "pair-112-8x24-p2": "6d2fe7f01601d12c51900af9df169b63ef689a2b208baadc5b9b55a1e4c81f59",
+    "pair-96-8x24-p0": "9aab2b6e1e2d1b5e3725636beb5fb0c34d9c11fb08d6fe07e69f88ccdc2910cd",
+    "pair-96-8x24-p1": "99c4168cfa156f7b63e9566548e525d082fa08c875611a22a8ce9f80fe49f1d5",
+    "pair-96-8x24-p2": "7cde668d20407027d30ba54290a14acf723dc2f912e9908ff51fbea48b1d0fe9"
+  },
+  "episodes": [
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "clean",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "worn",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "worn",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "worn",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "worn",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "worn",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p2",
+          "strong": "pair-112-8x24-p2",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.385621351977525,
+        "estimated_pass": 0.008657079366186015,
+        "posterior_choice": "pair-112-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.0019254538590310257
+      },
+      "arm": "learned",
+      "bench": "worn",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "worn",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "worn",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.562878082906307,
+        "estimated_pass": 0.04181634271670036,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.01584462795185418
+      },
+      "arm": "learned",
+      "bench": "worn",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "worn",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "worn",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.385621351977525,
+        "estimated_pass": 0.008657079366186015,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.0019254538590310257
+      },
+      "arm": "learned",
+      "bench": "worn",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "worn",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "worn",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-96-8x24-p2",
+          "strong": "pair-96-8x24-p2",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.385621351977525,
+        "estimated_pass": 0.008657079366186015,
+        "posterior_choice": "pair-96-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.0019254538590310257
+      },
+      "arm": "learned",
+      "bench": "worn",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p2",
+          "strong": "pair-112-8x24-p2",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.562878082906307,
+        "estimated_pass": 0.04181634271670036,
+        "posterior_choice": "pair-112-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.01584462795185418
+      },
+      "arm": "learned",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p2",
+          "strong": "pair-112-8x24-p2",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.562878082906307,
+        "estimated_pass": 0.04181634271670036,
+        "posterior_choice": "pair-112-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.01584462795185418
+      },
+      "arm": "learned",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.562878082906307,
+        "estimated_pass": 0.04181634271670036,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.01584462795185418
+      },
+      "arm": "learned",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.562878082906307,
+        "estimated_pass": 0.04181634271670036,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.01584462795185418
+      },
+      "arm": "learned",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-96-8x24-p2",
+          "strong": "pair-96-8x24-p2",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.562878082906307,
+        "estimated_pass": 0.04181634271670036,
+        "posterior_choice": "pair-96-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.01584462795185418
+      },
+      "arm": "learned",
+      "bench": "low_voltage",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "late_brake",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 1
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "late_brake",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p2"
+      ],
+      "waste": 1
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p2",
+          "strong": "pair-112-8x24-p2",
+          "weak": "pair-112-8x24-p2"
+        },
+        "effective_worlds": 2.248779051034932,
+        "estimated_pass": 0.7913090253201118,
+        "posterior_choice": "pair-112-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "late_brake",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "late_brake",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 1
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "late_brake",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p2",
+          "strong": "pair-112-8x24-p2",
+          "weak": "pair-112-8x24-p2"
+        },
+        "effective_worlds": 2.248779051034932,
+        "estimated_pass": 0.7913090253201118,
+        "posterior_choice": "pair-112-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "late_brake",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "late_brake",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "late_brake",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p0"
+        },
+        "effective_worlds": 2.248779051034932,
+        "estimated_pass": 0.7913090253201118,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "late_brake",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "late_brake",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "late_brake",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p0"
+        },
+        "effective_worlds": 2.248779051034932,
+        "estimated_pass": 0.7913090253201118,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "late_brake",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 1
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "late_brake",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "late_brake",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-96-8x24-p2",
+          "strong": "pair-96-8x24-p2",
+          "weak": "pair-96-8x24-p2"
+        },
+        "effective_worlds": 2.248779051034932,
+        "estimated_pass": 0.7913090253201118,
+        "posterior_choice": "pair-96-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "late_brake",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2"
+      ],
+      "waste": 1
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "lip",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p2",
+          "strong": "pair-112-8x24-p2",
+          "weak": "pair-112-8x24-p2"
+        },
+        "effective_worlds": 2.248779051034932,
+        "estimated_pass": 0.7913090253201118,
+        "posterior_choice": "pair-112-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p2",
+          "strong": "pair-112-8x24-p2",
+          "weak": "pair-112-8x24-p2"
+        },
+        "effective_worlds": 2.248779051034932,
+        "estimated_pass": 0.7913090253201118,
+        "posterior_choice": "pair-112-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p0"
+        },
+        "effective_worlds": 2.248779051034932,
+        "estimated_pass": 0.7913090253201118,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p0"
+        },
+        "effective_worlds": 2.248779051034932,
+        "estimated_pass": 0.7913090253201118,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-96-8x24-p2",
+          "strong": "pair-96-8x24-p2",
+          "weak": "pair-96-8x24-p2"
+        },
+        "effective_worlds": 2.248779051034932,
+        "estimated_pass": 0.7913090253201118,
+        "posterior_choice": "pair-96-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "short_landing",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "drag",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "dirty",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-112-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p0"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "direct",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p2"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "learned",
+      "bench": "nose_contact",
+      "cost": 1.0,
+      "experiments": 1,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": true,
+      "tries": [
+        "pair-96-8x24-p1"
+      ],
+      "waste": 0
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p2",
+          "strong": "pair-112-8x24-p2",
+          "weak": "pair-112-8x24-p2"
+        },
+        "effective_worlds": 2.3422707855505798,
+        "estimated_pass": 0.7754521939894943,
+        "posterior_choice": "pair-112-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": -3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p2",
+          "strong": "pair-112-8x24-p2",
+          "weak": "pair-112-8x24-p2"
+        },
+        "effective_worlds": 2.3422707855505798,
+        "estimated_pass": 0.7754521939894943,
+        "posterior_choice": "pair-112-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": -3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p0"
+        },
+        "effective_worlds": 2.3422707855505798,
+        "estimated_pass": 0.7754521939894943,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": -3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p0"
+        },
+        "effective_worlds": 2.3422707855505798,
+        "estimated_pass": 0.7754521939894943,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": -3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-96-8x24-p2",
+          "strong": "pair-96-8x24-p2",
+          "weak": "pair-96-8x24-p2"
+        },
+        "effective_worlds": 2.3422707855505798,
+        "estimated_pass": 0.7754521939894943,
+        "posterior_choice": "pair-96-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": -3.3306690738754696e-16
+      },
+      "arm": "learned",
+      "bench": "full_charge",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p2",
+          "strong": "pair-112-8x24-p2",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.781183581219744,
+        "estimated_pass": 0.06195621673734267,
+        "posterior_choice": "pair-112-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.02407856223352675
+      },
+      "arm": "learned",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p2",
+          "strong": "pair-112-8x24-p2",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.781183581219744,
+        "estimated_pass": 0.06195621673734267,
+        "posterior_choice": "pair-112-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.02407856223352675
+      },
+      "arm": "learned",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.781183581219744,
+        "estimated_pass": 0.06195621673734267,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.02407856223352675
+      },
+      "arm": "learned",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.781183581219744,
+        "estimated_pass": 0.06195621673734267,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.02407856223352675
+      },
+      "arm": "learned",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-96-8x24-p2",
+          "strong": "pair-96-8x24-p2",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.781183581219744,
+        "estimated_pass": 0.06195621673734267,
+        "posterior_choice": "pair-96-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.02407856223352675
+      },
+      "arm": "learned",
+      "bench": "slow_arrival",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p2",
+          "strong": "pair-112-8x24-p2",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 3.4717936809307117,
+        "estimated_pass": 0.0577725641075864,
+        "posterior_choice": "pair-112-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.01952305123159849
+      },
+      "arm": "learned",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 117,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p2",
+          "strong": "pair-112-8x24-p2",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.849644097213682,
+        "estimated_pass": 0.0765023134020289,
+        "posterior_choice": "pair-112-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.027028216055269783
+      },
+      "arm": "learned",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 283,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-112-8x24-p0",
+        "pair-96-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.849644097213682,
+        "estimated_pass": 0.0765023134020289,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.027028216055269783
+      },
+      "arm": "learned",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p2",
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p1"
+      ],
+      "requests": 0,
+      "seed": 419,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-112-8x24-p0",
+          "strong": "pair-112-8x24-p0",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.849644097213682,
+        "estimated_pass": 0.0765023134020289,
+        "posterior_choice": "pair-112-8x24-p0",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.027028216055269783
+      },
+      "arm": "learned",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p0",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p2"
+      ],
+      "requests": 0,
+      "seed": 631,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [],
+      "advice": {},
+      "arm": "upstream",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "revise"
+      ],
+      "advice": {},
+      "arm": "direct",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p2",
+        "pair-112-8x24-p0"
+      ],
+      "waste": 2
+    },
+    {
+      "actions": [
+        "correct"
+      ],
+      "advice": {
+        "action": "correct",
+        "choices_after_assay": {
+          "normal": "pair-96-8x24-p2",
+          "strong": "pair-96-8x24-p2",
+          "weak": "pair-112-8x24-p1"
+        },
+        "effective_worlds": 4.849644097213682,
+        "estimated_pass": 0.0765023134020289,
+        "posterior_choice": "pair-96-8x24-p2",
+        "prior_choice": "pair-112-8x24-p1",
+        "value_of_assay": 0.027028216055269783
+      },
+      "arm": "learned",
+      "bench": "flat_pack",
+      "cost": 2.0,
+      "experiments": 2,
+      "level": 1,
+      "menu": [
+        "pair-96-8x24-p2",
+        "pair-96-8x24-p1",
+        "pair-112-8x24-p2",
+        "pair-112-8x24-p1",
+        "pair-96-8x24-p0",
+        "pair-112-8x24-p0"
+      ],
+      "requests": 0,
+      "seed": 809,
+      "success": false,
+      "tries": [
+        "pair-96-8x24-p1",
+        "pair-96-8x24-p2"
+      ],
+      "waste": 2
+    }
+  ],
+  "inputs": "2aed2e06966d48214e11f8f6e0d5fbe3b99b50f9a3b751b5d38d4c4be13142e1",
+  "intervals": {
+    "direct/cost_per_success": {
+      "defined": 4096,
+      "hi": 7.642857142857143,
+      "lo": 1.6666666666666667,
+      "total": 4096
+    },
+    "direct/cost_per_task": {
+      "defined": 4096,
+      "hi": 1.7833333333333337,
+      "lo": 1.2666666666666666,
+      "total": 4096
+    },
+    "direct/experiments_per_success": {
+      "defined": 4096,
+      "hi": 7.642857142857143,
+      "lo": 1.6666666666666667,
+      "total": 4096
+    },
+    "direct/false_pass_rate": {
+      "defined": 4096,
+      "hi": 0.8691588785046729,
+      "lo": 0.4,
+      "total": 4096
+    },
+    "direct/requests_per_task": {
+      "defined": 4096,
+      "hi": 0.0,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "direct/task_success": {
+      "defined": 4096,
+      "hi": 0.75,
+      "lo": 0.23333333333333334,
+      "total": 4096
+    },
+    "direct/waste_per_task": {
+      "defined": 4096,
+      "hi": 1.55,
+      "lo": 0.5,
+      "total": 4096
+    },
+    "learned/cost_per_success": {
+      "defined": 4096,
+      "hi": 8.384615384615385,
+      "lo": 1.7727272727272727,
+      "total": 4096
+    },
+    "learned/cost_per_task": {
+      "defined": 4096,
+      "hi": 1.8270833333333334,
+      "lo": 1.3,
+      "total": 4096
+    },
+    "learned/experiments_per_success": {
+      "defined": 4096,
+      "hi": 8.384615384615385,
+      "lo": 1.7727272727272727,
+      "total": 4096
+    },
+    "learned/false_pass_rate": {
+      "defined": 4096,
+      "hi": 0.8807339449541285,
+      "lo": 0.4358974358974359,
+      "total": 4096
+    },
+    "learned/requests_per_task": {
+      "defined": 4096,
+      "hi": 0.0,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "learned/task_success": {
+      "defined": 4096,
+      "hi": 0.7333333333333333,
+      "lo": 0.21666666666666667,
+      "total": 4096
+    },
+    "learned/waste_per_task": {
+      "defined": 4096,
+      "hi": 1.6,
+      "lo": 0.5666666666666667,
+      "total": 4096
+    },
+    "learned_minus_direct/cost_per_success": {
+      "defined": 4096,
+      "hi": 1.0406698564593304,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "learned_minus_direct/cost_per_task": {
+      "defined": 4096,
+      "hi": 0.10000000000000009,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "learned_minus_direct/experiments_per_success": {
+      "defined": 4096,
+      "hi": 1.0406698564593304,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "learned_minus_direct/false_pass_rate": {
+      "defined": 4096,
+      "hi": 0.05895439377085654,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "learned_minus_direct/requests_per_task": {
+      "defined": 4096,
+      "hi": 0.0,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "learned_minus_direct/task_success": {
+      "defined": 4096,
+      "hi": 0.0,
+      "lo": -0.050000000000000044,
+      "total": 4096
+    },
+    "learned_minus_direct/waste_per_task": {
+      "defined": 4096,
+      "hi": 0.15000000000000013,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "learned_minus_upstream/cost_per_success": {
+      "defined": 4096,
+      "hi": 1.7062937062937067,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "learned_minus_upstream/cost_per_task": {
+      "defined": 4096,
+      "hi": 0.10000000000000009,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "learned_minus_upstream/experiments_per_success": {
+      "defined": 4096,
+      "hi": 1.7062937062937067,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "learned_minus_upstream/false_pass_rate": {
+      "defined": 4096,
+      "hi": 0.09343715239154615,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "learned_minus_upstream/requests_per_task": {
+      "defined": 4096,
+      "hi": 0.0,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "learned_minus_upstream/task_success": {
+      "defined": 4096,
+      "hi": 0.0,
+      "lo": -0.10000000000000003,
+      "total": 4096
+    },
+    "learned_minus_upstream/waste_per_task": {
+      "defined": 4096,
+      "hi": 0.20000000000000007,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "upstream/cost_per_success": {
+      "defined": 4096,
+      "hi": 7.216666666666667,
+      "lo": 1.6666666666666667,
+      "total": 4096
+    },
+    "upstream/cost_per_task": {
+      "defined": 4096,
+      "hi": 1.7833333333333337,
+      "lo": 1.2666666666666666,
+      "total": 4096
+    },
+    "upstream/experiments_per_success": {
+      "defined": 4096,
+      "hi": 7.216666666666667,
+      "lo": 1.6666666666666667,
+      "total": 4096
+    },
+    "upstream/false_pass_rate": {
+      "defined": 4096,
+      "hi": 0.8614207322301295,
+      "lo": 0.4,
+      "total": 4096
+    },
+    "upstream/requests_per_task": {
+      "defined": 4096,
+      "hi": 0.0,
+      "lo": 0.0,
+      "total": 4096
+    },
+    "upstream/task_success": {
+      "defined": 4096,
+      "hi": 0.7666666666666667,
+      "lo": 0.25,
+      "total": 4096
+    },
+    "upstream/waste_per_task": {
+      "defined": 4096,
+      "hi": 1.5333333333333334,
+      "lo": 0.5,
+      "total": 4096
+    }
+  },
+  "oracle_digest": "2f5cb17b650ae8d7a5786264e430d6cb09384483b781e139191d44a9159e04e6",
+  "scope": "simulated alternate physics only",
+  "summary": {
+    "direct": {
+      "cost_per_success": 3.1724137931034484,
+      "cost_per_task": 1.5333333333333334,
+      "episodes": 60,
+      "experiments": 92,
+      "experiments_per_success": 3.1724137931034484,
+      "failed_builds": 63,
+      "false_pass_rate": 0.6847826086956522,
+      "requests": 0,
+      "requests_per_task": 0.0,
+      "successes": 29,
+      "task_success": 0.48333333333333334,
+      "total_cost": 92.0,
+      "waste_per_task": 1.05
+    },
+    "learned": {
+      "cost_per_success": 3.357142857142857,
+      "cost_per_task": 1.5666666666666667,
+      "episodes": 60,
+      "experiments": 94,
+      "experiments_per_success": 3.357142857142857,
+      "failed_builds": 66,
+      "false_pass_rate": 0.7021276595744681,
+      "requests": 0,
+      "requests_per_task": 0.0,
+      "successes": 28,
+      "task_success": 0.4666666666666667,
+      "total_cost": 94.0,
+      "waste_per_task": 1.1
+    },
+    "upstream": {
+      "cost_per_success": 3.066666666666667,
+      "cost_per_task": 1.5333333333333334,
+      "episodes": 60,
+      "experiments": 92,
+      "experiments_per_success": 3.066666666666667,
+      "failed_builds": 62,
+      "false_pass_rate": 0.6739130434782609,
+      "requests": 0,
+      "requests_per_task": 0.0,
+      "successes": 30,
+      "task_success": 0.5,
+      "total_cost": 92.0,
+      "waste_per_task": 1.0333333333333334
+    }
+  },
+  "unique_virtual_runs": 552
+}

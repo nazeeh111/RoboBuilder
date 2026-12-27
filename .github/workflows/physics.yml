@@ -6,7 +6,7 @@ on:
         description: "Physics test cases"
         type: choice
         default: baseline
-        options: [baseline, shortlist, rope, development, reserved]
+        options: [baseline, shortlist, diversity, rope, development, reserved]
 permissions:
   contents: read
 jobs:
