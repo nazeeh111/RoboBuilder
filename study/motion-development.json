@@ -1,0 +1,1215 @@
+{
+  "observations": {
+    "gap-l1-astra": {
+      "active_fraction_delta": 0.1463,
+      "pair": "eb4d8a0734d5f26c0ffda3ed3742b3d8d89b3f5fa46de280f7c3ae6ec29fce38",
+      "real": {
+        "active_fraction": 0.7037,
+        "duration_proxy_s": 3.5,
+        "flags": [],
+        "frames": 28,
+        "motion_span": 0.5449,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.5574,
+        "duration_proxy_s": 7.75,
+        "flags": [],
+        "frames": 62,
+        "motion_span": 0.2316,
+        "sample_hz": 8
+      },
+      "span_delta": 0.3133
+    },
+    "gap-l1-opus": {
+      "active_fraction_delta": 0.2219,
+      "pair": "97b3f87aa42cb0b512a5fc4bc5630fd2dc7f3e38f06e150024d1a7f75a5642db",
+      "real": {
+        "active_fraction": 0.8,
+        "duration_proxy_s": 4.5,
+        "flags": [],
+        "frames": 36,
+        "motion_span": 0.5553,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.5781,
+        "duration_proxy_s": 8.125,
+        "flags": [],
+        "frames": 65,
+        "motion_span": 0.2781,
+        "sample_hz": 8
+      },
+      "span_delta": 0.2772
+    },
+    "gap-l1-sol": {
+      "active_fraction_delta": 0.1014,
+      "pair": "61b475f615c14a31a2fe809aa3460486091ab400b80d4eaa1718a97040f276d5",
+      "real": {
+        "active_fraction": 0.7143,
+        "duration_proxy_s": 3.625,
+        "flags": [],
+        "frames": 29,
+        "motion_span": 0.7143,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.6129,
+        "duration_proxy_s": 7.875,
+        "flags": [],
+        "frames": 63,
+        "motion_span": 0.1916,
+        "sample_hz": 8
+      },
+      "span_delta": 0.5227
+    },
+    "gap-l1-sonnet": {
+      "active_fraction_delta": 0.0393,
+      "pair": "08184c5cd6d7c4486df8f3b00696fa37bb7d01113ac78860b7c29ba3162152ad",
+      "real": {
+        "active_fraction": 0.6522,
+        "duration_proxy_s": 3.0,
+        "flags": [],
+        "frames": 24,
+        "motion_span": 0.6414,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.6129,
+        "duration_proxy_s": 7.875,
+        "flags": [],
+        "frames": 63,
+        "motion_span": 0.2639,
+        "sample_hz": 8
+      },
+      "span_delta": 0.3775
+    },
+    "gap-l2-astra": {
+      "active_fraction_delta": 0.1602,
+      "pair": "e3fecf69cd6daa74044808f410ff2b4b127021dbedf4f20ac6897640ca9fae8c",
+      "real": {
+        "active_fraction": 0.8269,
+        "duration_proxy_s": 6.625,
+        "flags": [],
+        "frames": 53,
+        "motion_span": 0.6098,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.6667,
+        "duration_proxy_s": 10.25,
+        "flags": [],
+        "frames": 82,
+        "motion_span": 0.3779,
+        "sample_hz": 8
+      },
+      "span_delta": 0.2319
+    },
+    "gap-l2-opus": {
+      "active_fraction_delta": 0.1757,
+      "pair": "8647bf16e78684463b4e94cbb6ef2c6d97bec5b860ff066774b28ca89c217bd4",
+      "real": {
+        "active_fraction": 0.8462,
+        "duration_proxy_s": 6.625,
+        "flags": [],
+        "frames": 53,
+        "motion_span": 0.578,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.6705,
+        "duration_proxy_s": 11.125,
+        "flags": [],
+        "frames": 89,
+        "motion_span": 0.4367,
+        "sample_hz": 8
+      },
+      "span_delta": 0.1413
+    },
+    "gap-l2-sol": {
+      "active_fraction_delta": -0.1207,
+      "pair": "c7b3f2608cb70dec17554303fb583a13d557fd43431cd333762574260fce0769",
+      "real": {
+        "active_fraction": 0.8793,
+        "duration_proxy_s": 7.375,
+        "flags": [],
+        "frames": 59,
+        "motion_span": 0.5629,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 1.0,
+        "duration_proxy_s": 8.625,
+        "flags": [],
+        "frames": 69,
+        "motion_span": 0.4246,
+        "sample_hz": 8
+      },
+      "span_delta": 0.1383
+    },
+    "gap-l2-sonnet": {
+      "active_fraction_delta": -0.375,
+      "pair": "4fb004e4f52db9f120e231eafb0bfb2a743b69204055a57975a93c02d998c741",
+      "real": {
+        "active_fraction": 0.625,
+        "duration_proxy_s": 3.125,
+        "flags": [],
+        "frames": 25,
+        "motion_span": 0.4946,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 1.0,
+        "duration_proxy_s": 4.25,
+        "flags": [],
+        "frames": 34,
+        "motion_span": 0.3358,
+        "sample_hz": 8
+      },
+      "span_delta": 0.1588
+    },
+    "gapdrop-l1-astra": {
+      "active_fraction_delta": 0.0119,
+      "pair": "e75857216545e66afe3f4d147dba3344ff8f45ba0b0c25e9904f33b131060e60",
+      "real": {
+        "active_fraction": 0.6786,
+        "duration_proxy_s": 3.625,
+        "flags": [],
+        "frames": 29,
+        "motion_span": 0.5391,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.6667,
+        "duration_proxy_s": 9.5,
+        "flags": [],
+        "frames": 76,
+        "motion_span": 0.2245,
+        "sample_hz": 8
+      },
+      "span_delta": 0.3146
+    },
+    "gapdrop-l1-opus": {
+      "active_fraction_delta": 0.119,
+      "pair": "8ad683e956a389a9ac5bd97ac845880eaa99327ac71c401ded8d357dfb456903",
+      "real": {
+        "active_fraction": 0.8333,
+        "duration_proxy_s": 6.875,
+        "flags": [],
+        "frames": 55,
+        "motion_span": 0.4123,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.7143,
+        "duration_proxy_s": 12.375,
+        "flags": [],
+        "frames": 99,
+        "motion_span": 0.3156,
+        "sample_hz": 8
+      },
+      "span_delta": 0.0967
+    },
+    "gapdrop-l1-sol": {
+      "active_fraction_delta": 0.0707,
+      "pair": "daaf5ddcd0eab74446ccd614b2a9247f3647b0dcabd7de8ab01b7b2f1fdb48af",
+      "real": {
+        "active_fraction": 0.6957,
+        "duration_proxy_s": 3.0,
+        "flags": [],
+        "frames": 24,
+        "motion_span": 0.5865,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.625,
+        "duration_proxy_s": 7.125,
+        "flags": [],
+        "frames": 57,
+        "motion_span": 0.1685,
+        "sample_hz": 8
+      },
+      "span_delta": 0.418
+    },
+    "gapdrop-l1-sonnet": {
+      "active_fraction_delta": -0.1576,
+      "pair": "923981e43d100e3380443d5becd1029bb80ec9f5ff983c9dd566dfd2bb0f39df",
+      "real": {
+        "active_fraction": 0.5143,
+        "duration_proxy_s": 4.5,
+        "flags": [],
+        "frames": 36,
+        "motion_span": 0.5951,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.6719,
+        "duration_proxy_s": 8.125,
+        "flags": [],
+        "frames": 65,
+        "motion_span": 0.1561,
+        "sample_hz": 8
+      },
+      "span_delta": 0.439
+    },
+    "gapdrop-l2-astra": {
+      "active_fraction_delta": 0.0663,
+      "pair": "f803829228c3b7a91b2129ff823802fe44900d3c422efca80e4abacd9e5f8441",
+      "real": {
+        "active_fraction": 0.7714,
+        "duration_proxy_s": 4.5,
+        "flags": [],
+        "frames": 36,
+        "motion_span": 0.5994,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.7051,
+        "duration_proxy_s": 9.875,
+        "flags": [],
+        "frames": 79,
+        "motion_span": 0.2024,
+        "sample_hz": 8
+      },
+      "span_delta": 0.397
+    },
+    "gapdrop-l2-opus": {
+      "active_fraction_delta": 0.1014,
+      "pair": "6550c896e1693104789817a8d539a96bc6c881c4c51d1f315dd8f6212be895c7",
+      "real": {
+        "active_fraction": 0.7576,
+        "duration_proxy_s": 4.25,
+        "flags": [],
+        "frames": 34,
+        "motion_span": 0.5857,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.6562,
+        "duration_proxy_s": 8.125,
+        "flags": [],
+        "frames": 65,
+        "motion_span": 0.2821,
+        "sample_hz": 8
+      },
+      "span_delta": 0.3036
+    },
+    "gapdrop-l2-sol": {
+      "active_fraction_delta": -0.0707,
+      "pair": "3b7cec0432afa906f808b2f6964991575acafb148fe966a3bcfde663d3448cda",
+      "real": {
+        "active_fraction": 0.619,
+        "duration_proxy_s": 2.75,
+        "flags": [],
+        "frames": 22,
+        "motion_span": 0.4723,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.6897,
+        "duration_proxy_s": 7.375,
+        "flags": [],
+        "frames": 59,
+        "motion_span": 0.1303,
+        "sample_hz": 8
+      },
+      "span_delta": 0.342
+    },
+    "gapdrop-l2-sonnet": {
+      "active_fraction_delta": -0.2251,
+      "pair": "5a63a524efd5a9cd27e37244769377103d6ddcb8fbdf6eeef756709d0be90094",
+      "real": {
+        "active_fraction": 0.4615,
+        "duration_proxy_s": 5.0,
+        "flags": [],
+        "frames": 40,
+        "motion_span": 0.6018,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.6866,
+        "duration_proxy_s": 8.5,
+        "flags": [],
+        "frames": 68,
+        "motion_span": 0.2712,
+        "sample_hz": 8
+      },
+      "span_delta": 0.3306
+    },
+    "gapdrop-l3-astra": {
+      "active_fraction_delta": -0.0582,
+      "pair": "6aa9c3fbf2bcfddeb5507e7bd72b144606d20db025a09d25b92e191c64173043",
+      "real": {
+        "active_fraction": 0.6818,
+        "duration_proxy_s": 2.875,
+        "flags": [],
+        "frames": 23,
+        "motion_span": 0.5962,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.74,
+        "duration_proxy_s": 6.375,
+        "flags": [],
+        "frames": 51,
+        "motion_span": 0.1139,
+        "sample_hz": 8
+      },
+      "span_delta": 0.4823
+    },
+    "gapdrop-l3-sol": {
+      "active_fraction_delta": -0.125,
+      "pair": "628c2a9f002f365a92e87212b430e0cd946fdc7a09555abdfaf63e17b69ea747",
+      "real": {
+        "active_fraction": 0.625,
+        "duration_proxy_s": 2.125,
+        "flags": [],
+        "frames": 17,
+        "motion_span": 0.2146,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.75,
+        "duration_proxy_s": 6.625,
+        "flags": [],
+        "frames": 53,
+        "motion_span": 0.1396,
+        "sample_hz": 8
+      },
+      "span_delta": 0.075
+    },
+    "ramp-l1-astra": {
+      "active_fraction_delta": 0.1604,
+      "crest": {
+        "crest_px": 94,
+        "first_motion_frame_interval": [
+          2,
+          3
+        ],
+        "rear_cross_frame_interval": [
+          29,
+          30
+        ],
+        "screen_s": [
+          3.125,
+          3.5
+        ]
+      },
+      "pair": "70032e4edec144a4b8ff4a55ad302749ed4228988d77cd79aaf6d7cbf0dfba01",
+      "real": {
+        "active_fraction": 0.8222,
+        "duration_proxy_s": 5.75,
+        "flags": [],
+        "frames": 46,
+        "motion_span": 0.5833,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.6618,
+        "duration_proxy_s": 8.625,
+        "flags": [],
+        "frames": 69,
+        "motion_span": 0.2749,
+        "sample_hz": 8
+      },
+      "span_delta": 0.3084
+    },
+    "ramp-l1-opus": {
+      "active_fraction_delta": 0.1175,
+      "crest": {
+        "crest_px": 85,
+        "first_motion_frame_interval": [
+          2,
+          3
+        ],
+        "rear_cross_frame_interval": [
+          16,
+          17
+        ],
+        "screen_s": [
+          1.625,
+          1.875
+        ]
+      },
+      "pair": "085a4f3de82b5eedf14a86d11e7f70d03d2119722ae040b58cc30063e285bf33",
+      "real": {
+        "active_fraction": 0.7143,
+        "duration_proxy_s": 4.5,
+        "flags": [],
+        "frames": 36,
+        "motion_span": 0.7745,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.5968,
+        "duration_proxy_s": 7.875,
+        "flags": [],
+        "frames": 63,
+        "motion_span": 0.234,
+        "sample_hz": 8
+      },
+      "span_delta": 0.5405
+    },
+    "ramp-l1-sol": {
+      "active_fraction_delta": 0.0761,
+      "crest": {
+        "crest_px": 89,
+        "first_motion_frame_interval": [
+          2,
+          3
+        ],
+        "rear_cross_frame_interval": [
+          20,
+          21
+        ],
+        "screen_s": [
+          2.125,
+          2.5
+        ]
+      },
+      "pair": "c2540666d99b5a83e2a49921e0e221d7dadcd390a6dc1ec4a9e47cd820c2ab54",
+      "real": {
+        "active_fraction": 0.7381,
+        "duration_proxy_s": 5.375,
+        "flags": [],
+        "frames": 43,
+        "motion_span": 0.713,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.662,
+        "duration_proxy_s": 9.0,
+        "flags": [],
+        "frames": 72,
+        "motion_span": 0.1335,
+        "sample_hz": 8
+      },
+      "span_delta": 0.5795
+    },
+    "ramp-l1-sonnet": {
+      "active_fraction_delta": -0.0785,
+      "crest": {
+        "crest_px": 87,
+        "first_motion_frame_interval": [
+          2,
+          3
+        ],
+        "rear_cross_frame_interval": [
+          17,
+          18
+        ],
+        "screen_s": [
+          1.75,
+          2.0
+        ]
+      },
+      "pair": "0570ecd4a0c699a268373779e175e691c507ee31c0a776bccf06c352e4aa039d",
+      "real": {
+        "active_fraction": 0.5833,
+        "duration_proxy_s": 4.625,
+        "flags": [],
+        "frames": 37,
+        "motion_span": 0.7348,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.6618,
+        "duration_proxy_s": 8.625,
+        "flags": [],
+        "frames": 69,
+        "motion_span": 0.3615,
+        "sample_hz": 8
+      },
+      "span_delta": 0.3733
+    },
+    "rope-l1-astra": {
+      "active_fraction_delta": 0.0977,
+      "pair": "20d8e184fb72c43cec8d68ff0982279f7a30d90941bc8e13e4785714397a716d",
+      "real": {
+        "active_fraction": 0.9342,
+        "duration_proxy_s": 9.625,
+        "flags": [],
+        "frames": 77,
+        "motion_span": 0.0646,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.8365,
+        "duration_proxy_s": 13.125,
+        "flags": [],
+        "frames": 105,
+        "motion_span": 0.1948,
+        "sample_hz": 8
+      },
+      "span_delta": -0.1302
+    },
+    "rope-l1-opus": {
+      "active_fraction_delta": 0.0492,
+      "pair": "f88406135ffef6f7b7e85eb3979214c339694640cea391b0e3a070037a666f53",
+      "real": {
+        "active_fraction": 0.8364,
+        "duration_proxy_s": 7.0,
+        "flags": [],
+        "frames": 56,
+        "motion_span": 0.6971,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.7872,
+        "duration_proxy_s": 11.875,
+        "flags": [],
+        "frames": 95,
+        "motion_span": 0.3303,
+        "sample_hz": 8
+      },
+      "span_delta": 0.3668
+    },
+    "rope-l1-sol": {
+      "active_fraction_delta": -0.0222,
+      "pair": "781195833ba71a23fb6e3dcbd5d9d402e5bad55bef0c57e1c3150499652d80fc",
+      "real": {
+        "active_fraction": 0.8482,
+        "duration_proxy_s": 14.125,
+        "flags": [],
+        "frames": 113,
+        "motion_span": 0.0189,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.8704,
+        "duration_proxy_s": 13.625,
+        "flags": [],
+        "frames": 109,
+        "motion_span": 0.3849,
+        "sample_hz": 8
+      },
+      "span_delta": -0.366
+    },
+    "rope-l1-sonnet": {
+      "active_fraction_delta": -0.5182,
+      "historical_redesign": {
+        "design_sha256": null,
+        "retest": {
+          "active_fraction_delta": -0.0508,
+          "real": {
+            "active_fraction": 0.8182,
+            "duration_proxy_s": 5.625,
+            "flags": [],
+            "frames": 45,
+            "motion_curve": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0237,
+              0.0398,
+              0.0418,
+              0.0235,
+              0.024,
+              0.0286,
+              0.0369,
+              0.0255,
+              0.0307,
+              0.0277,
+              0.0289,
+              0.024,
+              0.0262,
+              0.0275,
+              0.0269,
+              0.0224,
+              0.0258,
+              0.0237,
+              0.0247,
+              0.0215,
+              0.0274,
+              0.0275,
+              0.0238,
+              0.001,
+              0.0194,
+              0.0209,
+              0.0224,
+              0.0062,
+              0.0143,
+              0.0266,
+              0.0324,
+              0.0325,
+              0.0357,
+              0.0251,
+              0.018,
+              0.009,
+              0.0034,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "motion_span": 0.6682,
+            "sample_hz": 8
+          },
+          "scope": "Screen-space cues only. No metric registration between cameras.",
+          "sim": {
+            "active_fraction": 0.869,
+            "duration_proxy_s": 10.625,
+            "flags": [],
+            "frames": 85,
+            "motion_curve": [
+              0.031,
+              0.0431,
+              0.0588,
+              0.0575,
+              0.0408,
+              0.0775,
+              0.0767,
+              0.059,
+              0.0662,
+              0.0656,
+              0.097,
+              0.0859,
+              0.1029,
+              0.0959,
+              0.0865,
+              0.0737,
+              0.0766,
+              0.05,
+              0.0411,
+              0.0299,
+              0.0465,
+              0.0578,
+              0.0602,
+              0.0422,
+              0.0493,
+              0.0486,
+              0.046,
+              0.0318,
+              0.0398,
+              0.0322,
+              0.0222,
+              0.0127,
+              0.0199,
+              0.018,
+              0.022,
+              0.0137,
+              0.0051,
+              0.0308,
+              0.0331,
+              0.0127,
+              0.0136,
+              0.016,
+              0.0302,
+              0.0231,
+              0.0348,
+              0.0475,
+              0.0608,
+              0.0478,
+              0.0594,
+              0.0585,
+              0.057,
+              0.0421,
+              0.0305,
+              0.012,
+              0.0112,
+              0.0084,
+              0.0143,
+              0.015,
+              0.0156,
+              0.0116,
+              0.0177,
+              0.022,
+              0.0236,
+              0.0186,
+              0.0296,
+              0.0312,
+              0.0318,
+              0.0185,
+              0.0245,
+              0.0183,
+              0.012,
+              0.0049,
+              0.0035,
+              0.0013,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "motion_span": 0.3074,
+            "sample_hz": 8
+          },
+          "span_delta": 0.3608
+        },
+        "retest_crossed": true,
+        "same_failure_mean_abs_luma": 0.4333,
+        "sha256": {
+          "rope-l1-sonnet-fail.mp4": "29dda86704a3ae96afbe765c8162fd1fbef99fe113dc0ca257fe7aeadf21f7a6",
+          "rope-l1-sonnet-loop.mp4": "b86573703100133528fbf064011a8adf53d7ed6bb1ebb2d5d07ad2bb8734e6ec",
+          "rope-l1-sonnet-real.mp4": "dbfd0af5c9a169c7bc18d51c090ec846552606f44652e465f54d0134e67dff4e"
+        },
+        "source": "gallery loop, independently built by the authors"
+      },
+      "pair": "9cd1293f9ce518b34605d90857db6bb40248e9c08457e52cb656cb3dca8e841f",
+      "real": {
+        "active_fraction": 0.2545,
+        "duration_proxy_s": 7.0,
+        "flags": [],
+        "frames": 56,
+        "motion_curve": [
+          0.0016,
+          0.0102,
+          0.0142,
+          0.0026,
+          0.0013,
+          0.0013,
+          0.0015,
+          0.0019,
+          0.0013,
+          0.0006,
+          0.0002,
+          0.0007,
+          0.0014,
+          0.0024,
+          0.0018,
+          0.0016,
+          0.0048,
+          0.0067,
+          0.0153,
+          0.003,
+          0.0019,
+          0.0012,
+          0.0002,
+          0.0011,
+          0.0017,
+          0.0007,
+          0.0013,
+          0.0006,
+          0.0006,
+          0.0008,
+          0.0003,
+          0.0006,
+          0.0008,
+          0.0011,
+          0.0026,
+          0.0027,
+          0.0013,
+          0.0014,
+          0.0016,
+          0.0019,
+          0.0021,
+          0.0007,
+          0.0005,
+          0.0015,
+          0.0017,
+          0.0009,
+          0.003,
+          0.0026,
+          0.003,
+          0.0008,
+          0.0004,
+          0.0003,
+          0.0003,
+          0.0,
+          0.0
+        ],
+        "motion_span": 0.0588,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.7727,
+        "duration_proxy_s": 11.125,
+        "flags": [],
+        "frames": 89,
+        "motion_curve": [
+          0.0272,
+          0.0376,
+          0.0469,
+          0.0442,
+          0.0154,
+          0.0588,
+          0.0568,
+          0.0438,
+          0.0494,
+          0.0421,
+          0.0475,
+          0.0348,
+          0.0749,
+          0.0699,
+          0.0785,
+          0.0564,
+          0.0773,
+          0.0783,
+          0.0741,
+          0.0602,
+          0.0682,
+          0.0425,
+          0.0273,
+          0.0201,
+          0.0285,
+          0.0263,
+          0.0309,
+          0.0251,
+          0.0324,
+          0.0299,
+          0.0307,
+          0.0254,
+          0.0397,
+          0.037,
+          0.0338,
+          0.0256,
+          0.0293,
+          0.0486,
+          0.0587,
+          0.0335,
+          0.0525,
+          0.0321,
+          0.01,
+          0.0051,
+          0.01,
+          0.0169,
+          0.0283,
+          0.0179,
+          0.0264,
+          0.0331,
+          0.0335,
+          0.0297,
+          0.038,
+          0.0382,
+          0.0369,
+          0.0288,
+          0.0436,
+          0.0474,
+          0.0386,
+          0.0201,
+          0.0221,
+          0.0268,
+          0.0012,
+          0.0208,
+          0.0199,
+          0.0161,
+          0.0105,
+          0.004,
+          0.003,
+          0.0016,
+          0.0,
+          0.0001,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motion_span": 0.3502,
+        "sample_hz": 8
+      },
+      "span_delta": -0.2914
+    },
+    "rope-l2-astra": {
+      "active_fraction_delta": 0.1445,
+      "pair": "41575d9ad77c614a3703c14369126b3818c950b553d205863386be6f44a19de7",
+      "real": {
+        "active_fraction": 0.9764,
+        "duration_proxy_s": 16.0,
+        "flags": [],
+        "frames": 128,
+        "motion_span": 0.4954,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.8319,
+        "duration_proxy_s": 14.25,
+        "flags": [],
+        "frames": 114,
+        "motion_span": 0.2223,
+        "sample_hz": 8
+      },
+      "span_delta": 0.2731
+    },
+    "rope-l2-opus": {
+      "active_fraction_delta": -0.6569,
+      "pair": "aca42f4f9a0a50e3c043626555f777bbb3a39b0114142e259ddc70e2b049f6b2",
+      "real": {
+        "active_fraction": 0.2362,
+        "duration_proxy_s": 16.0,
+        "flags": [],
+        "frames": 128,
+        "motion_span": 0.1815,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.8931,
+        "duration_proxy_s": 16.5,
+        "flags": [],
+        "frames": 132,
+        "motion_span": 0.4294,
+        "sample_hz": 8
+      },
+      "span_delta": -0.2479
+    },
+    "rope-l2-sol": {
+      "active_fraction_delta": 0.0182,
+      "pair": "ae0cc23b0d8b0fda8635be0c9c4ef0bd14dff0414e7e9a9fba899addc7e1dc6d",
+      "real": {
+        "active_fraction": 0.7874,
+        "duration_proxy_s": 16.0,
+        "flags": [],
+        "frames": 128,
+        "motion_span": 0.2391,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.7692,
+        "duration_proxy_s": 13.125,
+        "flags": [],
+        "frames": 105,
+        "motion_span": 0.2046,
+        "sample_hz": 8
+      },
+      "span_delta": 0.0345
+    },
+    "uturn-l1-astra": {
+      "active_fraction_delta": 0.0,
+      "pair": "7b896ec1599be9c284cd3c2f0d409497621f6d067bb2cb46db3cd9b86349c1c0",
+      "real": {
+        "active_fraction": 1.0,
+        "duration_proxy_s": 0.5,
+        "flags": [
+          "sparse motion"
+        ],
+        "frames": 4,
+        "motion_span": null,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 1.0,
+        "duration_proxy_s": 3.125,
+        "flags": [],
+        "frames": 25,
+        "motion_span": 0.1634,
+        "sample_hz": 8
+      },
+      "span_delta": null
+    },
+    "uturn-l1-opus": {
+      "active_fraction_delta": -0.0225,
+      "pair": "1dafb034c7b3f8179d246de5bf8d5c0fe3c4b0fbf8e48719b5b1d6d847a2387d",
+      "real": {
+        "active_fraction": 0.9775,
+        "duration_proxy_s": 11.25,
+        "flags": [],
+        "frames": 90,
+        "motion_span": 0.3426,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 1.0,
+        "duration_proxy_s": 9.875,
+        "flags": [],
+        "frames": 79,
+        "motion_span": 0.2522,
+        "sample_hz": 8
+      },
+      "span_delta": 0.0904
+    },
+    "uturn-l1-sol": {
+      "active_fraction_delta": -0.08,
+      "pair": "5943478992b65c6947b7359840eda86d50ef4ebd172ab06cc0fc8970e760b03b",
+      "real": {
+        "active_fraction": 0.92,
+        "duration_proxy_s": 3.25,
+        "flags": [],
+        "frames": 26,
+        "motion_span": 0.2077,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 1.0,
+        "duration_proxy_s": 6.375,
+        "flags": [],
+        "frames": 51,
+        "motion_span": 0.1935,
+        "sample_hz": 8
+      },
+      "span_delta": 0.0142
+    },
+    "uturn-l2-astra": {
+      "active_fraction_delta": -0.168,
+      "pair": "3d3eee54e08ba8289f8237e892ee122ad494d8b82d94fd7702d43f49a6b1d28c",
+      "real": {
+        "active_fraction": 0.832,
+        "duration_proxy_s": 15.75,
+        "flags": [],
+        "frames": 126,
+        "motion_span": 0.2933,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 1.0,
+        "duration_proxy_s": 15.25,
+        "flags": [],
+        "frames": 122,
+        "motion_span": 0.3312,
+        "sample_hz": 8
+      },
+      "span_delta": -0.0379
+    },
+    "uturn-l2-sol": {
+      "active_fraction_delta": -0.0875,
+      "pair": "62ff49577434c0cab9ce25a8c726ec7fe5f5a7be654e5d6920eaf2bb4710efa2",
+      "real": {
+        "active_fraction": 0.9125,
+        "duration_proxy_s": 10.125,
+        "flags": [],
+        "frames": 81,
+        "motion_span": 0.4987,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 1.0,
+        "duration_proxy_s": 10.75,
+        "flags": [],
+        "frames": 86,
+        "motion_span": 0.3343,
+        "sample_hz": 8
+      },
+      "span_delta": 0.1644
+    },
+    "wall-l1-astra": {
+      "active_fraction_delta": -0.0392,
+      "pair": "c07f27517a13d967904b8a299fe6c5143e34c0892aa2115393cece1586661bf1",
+      "real": {
+        "active_fraction": 0.7805,
+        "duration_proxy_s": 5.25,
+        "flags": [],
+        "frames": 42,
+        "motion_span": 0.3743,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.8197,
+        "duration_proxy_s": 7.75,
+        "flags": [],
+        "frames": 62,
+        "motion_span": 0.3384,
+        "sample_hz": 8
+      },
+      "span_delta": 0.0359
+    },
+    "wall-l1-sol": {
+      "active_fraction_delta": 0.1486,
+      "pair": "c9bbed2c339f1d1f33409a9fbf5d2466fee6b855c116e8183db3ce64c076e6f5",
+      "real": {
+        "active_fraction": 0.7879,
+        "duration_proxy_s": 4.25,
+        "flags": [],
+        "frames": 34,
+        "motion_span": 0.1225,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.6393,
+        "duration_proxy_s": 7.75,
+        "flags": [],
+        "frames": 62,
+        "motion_span": 0.0952,
+        "sample_hz": 8
+      },
+      "span_delta": 0.0273
+    },
+    "wall-l1-sonnet": {
+      "active_fraction_delta": -0.0441,
+      "pair": "8d7c110c510d08a0947e58869281e1c835340ed173df65e362138febb1b9f92b",
+      "real": {
+        "active_fraction": 0.7097,
+        "duration_proxy_s": 4.0,
+        "flags": [],
+        "frames": 32,
+        "motion_span": 0.6879,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.7538,
+        "duration_proxy_s": 8.25,
+        "flags": [],
+        "frames": 66,
+        "motion_span": 0.2194,
+        "sample_hz": 8
+      },
+      "span_delta": 0.4685
+    },
+    "wall-l2-opus": {
+      "active_fraction_delta": -0.4151,
+      "pair": "44c1f31364c46073fbd865186c96e0a66fa81b998872ac83e8bda821b14bdc25",
+      "real": {
+        "active_fraction": 0.5,
+        "duration_proxy_s": 2.375,
+        "flags": [],
+        "frames": 19,
+        "motion_span": 0.0566,
+        "sample_hz": 8
+      },
+      "scope": "Screen-space cues only. No metric registration between cameras.",
+      "sim": {
+        "active_fraction": 0.9151,
+        "duration_proxy_s": 13.375,
+        "flags": [],
+        "frames": 107,
+        "motion_span": 0.0608,
+        "sample_hz": 8
+      },
+      "span_delta": -0.0042
+    }
+  },
+  "site": "ce606cd11281edab7dc90966fa21b02cc3a639a4",
+  "subset": "development"
+}

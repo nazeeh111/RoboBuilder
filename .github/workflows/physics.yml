@@ -6,13 +6,13 @@ on:
         description: "Physics test cases"
         type: choice
         default: baseline
-        options: [baseline, shortlist, rope]
+        options: [baseline, shortlist, rope, development, reserved]
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 50
     env:
       OPENBLAS_NUM_THREADS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -26,7 +26,13 @@ jobs:
       - run: python checks/pin.py
       - run: python -m pip install -e '.[test]'
       - run: python -m pytest tests/test_basic.py -k 'not printed_part'
-      - run: python checks/physics.py
+      - if: inputs.suite == 'development' || inputs.suite == 'reserved'
+        run: python checks/contact_probe.py "$RB_SUITE"
+        env:
+          RB_SUITE: ${{ inputs.suite }}
+          CSIM_WALL_S: '320'
+      - if: inputs.suite != 'development' && inputs.suite != 'reserved'
+        run: python checks/physics.py
         env:
           RB_SUITE: ${{ inputs.suite }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

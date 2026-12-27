@@ -1,0 +1,56 @@
+{
+  "sha": "73c36235e628e12bd69530e2142d63df1d0a44b7",
+  "run": 52181263210,
+  "job": 161359069317,
+  "verdict": {
+    "id": "rope-l1-sonnet",
+    "passed": true,
+    "validate": {
+      "ok": true,
+      "errors": [],
+      "stats": {
+        "n_parts": 180,
+        "mass_g": 460.11,
+        "length_mm": 132.94,
+        "width_mm": 128,
+        "height_mm": 131.2,
+        "ground_clearance_mm": 3.34,
+        "wheel_radius_mm": 12,
+        "expected_speed_m_s": 0.2011,
+        "drive": "FWD",
+        "n_motors": 1
+      }
+    },
+    "review_critical": [],
+    "plain": {
+      "passed": true,
+      "failure": null,
+      "max_progress": 1.326,
+      "time_s": 5.639,
+      "error": null
+    },
+    "nudges": [
+      {
+        "nudge": "offset_1mm",
+        "passed": true,
+        "failure": null,
+        "max_progress": 1.253,
+        "time_s": 6.019,
+        "error": null
+      },
+      {
+        "nudge": "commands_50ms_late",
+        "passed": true,
+        "failure": null,
+        "max_progress": 1.335,
+        "time_s": 5.639,
+        "error": null
+      }
+    ],
+    "sha256": "b23d76e59e92bebc479e35e8889555bc789e5936ba5fec80103ad18bf350b5c4",
+    "mujoco": "3.12.0",
+    "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+    "course": "rope_L1",
+    "historical": "rope-l1-sonnet"
+  }
+}
