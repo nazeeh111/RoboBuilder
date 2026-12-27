@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "upstream": "5d8ebfc07a7e99ed870d1777f53cd2ef59fec84a",
+  "development": ["ramp", "gap", "rope", "gap_drop", "wall", "u_turn"],
+  "reserved": ["bridge", "bumps", "steps", "seesaw"],
+  "levels": [1,2,3],
+  "seeds": [117, 283, 419, 631, 809],
+  "exclusions": ["all_in_one", "all", "calibration"],
+  "unit": "Entire obstacle, all levels, agents, designs, tries, videos, redesigns and retests"
+}

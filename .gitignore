@@ -1,0 +1,12 @@
+.venv/
+.cache/
+.stackplus-review/
+work/
+out/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
