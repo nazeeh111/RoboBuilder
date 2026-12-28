@@ -1,0 +1,368 @@
+{
+  "additional": "229235c5aa1041539cc63f3155f5c3889d5b08833a9d832908360206241b7b99",
+  "against_coarser": {
+    "direct": {
+      "chassis_difference": 0,
+      "episodes": 60,
+      "same_attempts": 57,
+      "solves_gained": 0,
+      "solves_lost": 0
+    },
+    "guard": {
+      "chassis_difference": 0,
+      "episodes": 60,
+      "same_attempts": 58,
+      "solves_gained": 0,
+      "solves_lost": 0
+    },
+    "guard_no_assay": {
+      "chassis_difference": -1,
+      "episodes": 60,
+      "same_attempts": 57,
+      "solves_gained": 0,
+      "solves_lost": 0
+    },
+    "learned": {
+      "chassis_difference": 0,
+      "episodes": 60,
+      "same_attempts": 58,
+      "solves_gained": 0,
+      "solves_lost": 0
+    },
+    "upstream": {
+      "chassis_difference": 0,
+      "episodes": 60,
+      "same_attempts": 59,
+      "solves_gained": 0,
+      "solves_lost": 0
+    }
+  },
+  "against_planar": {
+    "direct": {
+      "chassis_difference": 5,
+      "episodes": 60,
+      "same_attempts": 52,
+      "solves_gained": 2,
+      "solves_lost": 7
+    },
+    "guard": {
+      "chassis_difference": 2,
+      "episodes": 60,
+      "same_attempts": 55,
+      "solves_gained": 4,
+      "solves_lost": 7
+    },
+    "guard_no_assay": {
+      "chassis_difference": 2,
+      "episodes": 60,
+      "same_attempts": 51,
+      "solves_gained": 4,
+      "solves_lost": 6
+    },
+    "learned": {
+      "chassis_difference": 2,
+      "episodes": 60,
+      "same_attempts": 50,
+      "solves_gained": 4,
+      "solves_lost": 6
+    },
+    "upstream": {
+      "chassis_difference": 4,
+      "episodes": 60,
+      "same_attempts": 54,
+      "solves_gained": 2,
+      "solves_lost": 6
+    }
+  },
+  "by_cell": {
+    "0": {
+      "fail_to_fail": 60
+    },
+    "1": {
+      "pass_to_pass": 60
+    },
+    "10": {
+      "fail_to_fail": 60
+    },
+    "11": {
+      "pass_to_pass": 60
+    },
+    "2": {
+      "fail_to_fail": 29,
+      "pass_to_fail": 17,
+      "pass_to_pass": 14
+    },
+    "3": {
+      "fail_to_fail": 60
+    },
+    "4": {
+      "fail_to_fail": 58,
+      "pass_to_fail": 2
+    },
+    "5": {
+      "pass_to_pass": 60
+    },
+    "6": {
+      "fail_to_pass": 4,
+      "pass_to_fail": 17,
+      "pass_to_pass": 39
+    },
+    "7": {
+      "fail_to_fail": 47,
+      "fail_to_pass": 4,
+      "pass_to_pass": 9
+    },
+    "8": {
+      "fail_to_fail": 60
+    },
+    "9": {
+      "fail_to_fail": 56,
+      "fail_to_pass": 4
+    }
+  },
+  "by_program": {
+    "pair-112-8x24-d1": {
+      "fail_to_fail": 36,
+      "fail_to_pass": 2,
+      "pass_to_fail": 1,
+      "pass_to_pass": 21
+    },
+    "pair-112-8x24-d3": {
+      "fail_to_fail": 34,
+      "fail_to_pass": 3,
+      "pass_to_fail": 1,
+      "pass_to_pass": 22
+    },
+    "pair-112-8x24-d5": {
+      "fail_to_fail": 34,
+      "fail_to_pass": 1,
+      "pass_to_fail": 1,
+      "pass_to_pass": 24
+    },
+    "pair-112-8x24-p0": {
+      "fail_to_fail": 39,
+      "pass_to_fail": 1,
+      "pass_to_pass": 20
+    },
+    "pair-112-8x24-p1": {
+      "fail_to_fail": 35,
+      "pass_to_fail": 2,
+      "pass_to_pass": 23
+    },
+    "pair-112-8x24-p2": {
+      "fail_to_fail": 40,
+      "pass_to_pass": 20
+    },
+    "pair-96-8x24-d0": {
+      "fail_to_fail": 32,
+      "fail_to_pass": 5,
+      "pass_to_fail": 3,
+      "pass_to_pass": 20
+    },
+    "pair-96-8x24-d2": {
+      "fail_to_fail": 35,
+      "pass_to_fail": 6,
+      "pass_to_pass": 19
+    },
+    "pair-96-8x24-d4": {
+      "fail_to_fail": 35,
+      "pass_to_fail": 8,
+      "pass_to_pass": 17
+    },
+    "pair-96-8x24-p0": {
+      "fail_to_fail": 38,
+      "fail_to_pass": 1,
+      "pass_to_fail": 3,
+      "pass_to_pass": 18
+    },
+    "pair-96-8x24-p1": {
+      "fail_to_fail": 35,
+      "pass_to_fail": 7,
+      "pass_to_pass": 18
+    },
+    "pair-96-8x24-p2": {
+      "fail_to_fail": 37,
+      "pass_to_fail": 3,
+      "pass_to_pass": 20
+    }
+  },
+  "half_step_against_previous": {
+    "by_cell": {
+      "0": {
+        "fail_to_fail": 60
+      },
+      "1": {
+        "pass_to_pass": 60
+      },
+      "10": {
+        "fail_to_fail": 60
+      },
+      "11": {
+        "pass_to_pass": 60
+      },
+      "2": {
+        "fail_to_fail": 46,
+        "pass_to_pass": 14
+      },
+      "3": {
+        "fail_to_fail": 60
+      },
+      "4": {
+        "fail_to_fail": 60
+      },
+      "5": {
+        "pass_to_pass": 60
+      },
+      "6": {
+        "fail_to_fail": 14,
+        "fail_to_pass": 10,
+        "pass_to_fail": 3,
+        "pass_to_pass": 33
+      },
+      "7": {
+        "fail_to_fail": 46,
+        "pass_to_fail": 1,
+        "pass_to_pass": 13
+      },
+      "8": {
+        "fail_to_fail": 60
+      },
+      "9": {
+        "fail_to_fail": 56,
+        "pass_to_pass": 4
+      }
+    },
+    "by_program": {
+      "pair-112-8x24-d1": {
+        "fail_to_fail": 37,
+        "fail_to_pass": 2,
+        "pass_to_pass": 21
+      },
+      "pair-112-8x24-d3": {
+        "fail_to_fail": 35,
+        "fail_to_pass": 1,
+        "pass_to_pass": 24
+      },
+      "pair-112-8x24-d5": {
+        "fail_to_fail": 35,
+        "fail_to_pass": 1,
+        "pass_to_pass": 24
+      },
+      "pair-112-8x24-p0": {
+        "fail_to_fail": 39,
+        "pass_to_fail": 1,
+        "pass_to_pass": 20
+      },
+      "pair-112-8x24-p1": {
+        "fail_to_fail": 37,
+        "fail_to_pass": 1,
+        "pass_to_pass": 22
+      },
+      "pair-112-8x24-p2": {
+        "fail_to_fail": 40,
+        "fail_to_pass": 2,
+        "pass_to_pass": 18
+      },
+      "pair-96-8x24-d0": {
+        "fail_to_fail": 34,
+        "pass_to_fail": 1,
+        "pass_to_pass": 25
+      },
+      "pair-96-8x24-d2": {
+        "fail_to_fail": 41,
+        "fail_to_pass": 2,
+        "pass_to_pass": 17
+      },
+      "pair-96-8x24-d4": {
+        "fail_to_fail": 42,
+        "pass_to_fail": 1,
+        "pass_to_pass": 17
+      },
+      "pair-96-8x24-p0": {
+        "fail_to_fail": 41,
+        "pass_to_pass": 19
+      },
+      "pair-96-8x24-p1": {
+        "fail_to_fail": 41,
+        "pass_to_fail": 1,
+        "pass_to_pass": 18
+      },
+      "pair-96-8x24-p2": {
+        "fail_to_fail": 40,
+        "fail_to_pass": 1,
+        "pass_to_pass": 19
+      }
+    },
+    "intervals": {
+      "changed_share": {
+        "defined": 4096,
+        "hi": 0.05694444444444444,
+        "lo": 0.0,
+        "total": 4096
+      },
+      "spatial_minus_planar": {
+        "defined": 4096,
+        "hi": 0.029166666666666667,
+        "lo": -0.004166666666666667,
+        "total": 4096
+      }
+    },
+    "pairs": {
+      "fail_to_fail": 462,
+      "fail_to_pass": 10,
+      "pass_to_fail": 4,
+      "pass_to_pass": 244
+    },
+    "peak_lateral_mm": 38.1,
+    "peak_roll_deg": 5.25,
+    "reasons": {
+      "overrun": 103,
+      "pass": 254,
+      "stall": 363
+    },
+    "refinement": {
+      "checks": 144,
+      "cue_switches": 3,
+      "pass_switches": 0,
+      "timing_switches": 15
+    },
+    "switches": []
+  },
+  "intervals": {
+    "changed_share": {
+      "defined": 4096,
+      "hi": 0.14027777777777778,
+      "lo": 0.011111111111111112,
+      "total": 4096
+    },
+    "spatial_minus_planar": {
+      "defined": 4096,
+      "hi": 0.014756944444444444,
+      "lo": -0.09670138888888889,
+      "total": 4096
+    }
+  },
+  "pairs": {
+    "fail_to_fail": 430,
+    "fail_to_pass": 12,
+    "pass_to_fail": 36,
+    "pass_to_pass": 242
+  },
+  "peak_lateral_mm": 38.1,
+  "peak_roll_deg": 5.25,
+  "reasons": {
+    "overrun": 103,
+    "pass": 254,
+    "stall": 363
+  },
+  "refinement": {
+    "checks": 144,
+    "cue_switches": 3,
+    "pass_switches": 0,
+    "timing_switches": 15
+  },
+  "repeat_switches": 0,
+  "reused_spatial_replies": "70c0cf12865944f992d7a825ab764de275614caa96e20b219495cfef7413ebf9",
+  "shared_bank": "3430f1a4e564ac813356773c2773fa8e82cf5fdf36625e3683341f2eb4f42be3",
+  "switches": []
+}
