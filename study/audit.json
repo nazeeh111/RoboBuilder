@@ -1,0 +1,505 @@
+{
+  "active": {
+    "direct": {
+      "episodes": 80,
+      "experiments": 134,
+      "failed_builds": 96,
+      "new_chassis": 114,
+      "requests": 0,
+      "successes": 38,
+      "total_cost": 118.00000000000006,
+      "wasted_chassis": 76
+    },
+    "learned": {
+      "episodes": 80,
+      "experiments": 117,
+      "failed_builds": 79,
+      "new_chassis": 97,
+      "requests": 24,
+      "successes": 38,
+      "total_cost": 103.40000000000003,
+      "wasted_chassis": 59
+    },
+    "no_assay": {
+      "episodes": 80,
+      "experiments": 119,
+      "failed_builds": 81,
+      "new_chassis": 99,
+      "requests": 0,
+      "successes": 38,
+      "total_cost": 103.00000000000004,
+      "wasted_chassis": 61
+    },
+    "no_update": {
+      "episodes": 80,
+      "experiments": 134,
+      "failed_builds": 105,
+      "new_chassis": 80,
+      "requests": 0,
+      "successes": 29,
+      "total_cost": 90.80000000000007,
+      "wasted_chassis": 51
+    },
+    "upstream": {
+      "episodes": 80,
+      "experiments": 134,
+      "failed_builds": 103,
+      "new_chassis": 103,
+      "requests": 0,
+      "successes": 31,
+      "total_cost": 109.20000000000005,
+      "wasted_chassis": 72
+    }
+  },
+  "archive": {
+    "direct": {
+      "episodes": 50,
+      "experiments": 70,
+      "failed_builds": 31,
+      "requests": 0,
+      "successes": 39,
+      "total_cost": 104.1
+    },
+    "learned": {
+      "episodes": 50,
+      "experiments": 65,
+      "failed_builds": 20,
+      "requests": 0,
+      "successes": 45,
+      "total_cost": 91.70000000000005
+    },
+    "upstream": {
+      "episodes": 50,
+      "experiments": 70,
+      "failed_builds": 30,
+      "requests": 0,
+      "successes": 40,
+      "total_cost": 104.71000000000001
+    }
+  },
+  "contact": {
+    "development": {
+      "cases": [
+        {
+          "id": "ramp-l1-opus",
+          "lower_grip": true,
+          "nominal": true,
+          "observed": true
+        },
+        {
+          "id": "ramp-l1-sonnet",
+          "lower_grip": false,
+          "nominal": true,
+          "observed": true
+        },
+        {
+          "id": "rope-l1-sonnet",
+          "lower_grip": true,
+          "nominal": true,
+          "observed": false
+        },
+        {
+          "id": "wall-l1-sol",
+          "lower_grip": true,
+          "nominal": true,
+          "observed": false
+        }
+      ],
+      "lower_grip_errors": 3,
+      "nominal_errors": 2
+    },
+    "promote": false,
+    "reserved": {
+      "cases": [
+        {
+          "id": "bridge-l1-astra",
+          "lower_grip": true,
+          "nominal": true,
+          "observed": false
+        },
+        {
+          "id": "bumps-l1-astra",
+          "lower_grip": true,
+          "nominal": true,
+          "observed": true
+        },
+        {
+          "id": "steps-l1-sonnet",
+          "lower_grip": false,
+          "nominal": true,
+          "observed": true
+        },
+        {
+          "id": "seesaw-l1-sol",
+          "lower_grip": true,
+          "nominal": true,
+          "observed": true
+        }
+      ],
+      "lower_grip_errors": 2,
+      "nominal_errors": 1
+    }
+  },
+  "order": {
+    "all_order_means": {
+      "direct": {
+        "cost_per_task": 1.931375,
+        "requests_per_task": 0.0,
+        "task_success": 0.85,
+        "waste_per_task": 0.45
+      },
+      "learned": {
+        "cost_per_task": 1.834,
+        "requests_per_task": 0.0,
+        "task_success": 0.9,
+        "waste_per_task": 0.4
+      },
+      "upstream": {
+        "cost_per_task": 1.9487083333333333,
+        "requests_per_task": 0.0,
+        "task_success": 0.85,
+        "waste_per_task": 0.45
+      }
+    },
+    "drop_one_obstacle": {
+      "bridge": {
+        "direct": {
+          "cost_per_task": 1.9492857142857143,
+          "requests_per_task": 0.0,
+          "task_success": 0.8214285714285714,
+          "waste_per_task": 0.42857142857142855
+        },
+        "learned": {
+          "cost_per_task": 1.7157142857142855,
+          "requests_per_task": 0.0,
+          "task_success": 0.8571428571428571,
+          "waste_per_task": 0.2857142857142857
+        },
+        "upstream": {
+          "cost_per_task": 1.9522619047619048,
+          "requests_per_task": 0.0,
+          "task_success": 0.8333333333333334,
+          "waste_per_task": 0.4166666666666667
+        }
+      },
+      "bumps": {
+        "direct": {
+          "cost_per_task": 1.8755357142857143,
+          "requests_per_task": 0.0,
+          "task_success": 0.9285714285714286,
+          "waste_per_task": 0.42857142857142855
+        },
+        "learned": {
+          "cost_per_task": 1.8807142857142858,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.42857142857142855
+        },
+        "upstream": {
+          "cost_per_task": 1.900297619047619,
+          "requests_per_task": 0.0,
+          "task_success": 0.9285714285714286,
+          "waste_per_task": 0.42857142857142855
+        }
+      },
+      "seesaw": {
+        "direct": {
+          "cost_per_task": 2.021875,
+          "requests_per_task": 0.0,
+          "task_success": 0.8125,
+          "waste_per_task": 0.53125
+        },
+        "learned": {
+          "cost_per_task": 1.954375,
+          "requests_per_task": 0.0,
+          "task_success": 0.875,
+          "waste_per_task": 0.5
+        },
+        "upstream": {
+          "cost_per_task": 2.0425,
+          "requests_per_task": 0.0,
+          "task_success": 0.8125,
+          "waste_per_task": 0.53125
+        }
+      },
+      "steps": {
+        "direct": {
+          "cost_per_task": 1.8740625,
+          "requests_per_task": 0.0,
+          "task_success": 0.84375,
+          "waste_per_task": 0.40625
+        },
+        "learned": {
+          "cost_per_task": 1.77625,
+          "requests_per_task": 0.0,
+          "task_success": 0.875,
+          "waste_per_task": 0.375
+        },
+        "upstream": {
+          "cost_per_task": 1.8941666666666666,
+          "requests_per_task": 0.0,
+          "task_success": 0.8333333333333334,
+          "waste_per_task": 0.41666666666666663
+        }
+      }
+    },
+    "task_balanced": {
+      "bridge_L1": {
+        "direct": {
+          "cost_per_task": 1.4525,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.25
+        },
+        "learned": {
+          "cost_per_task": 2.305,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 1.0
+        },
+        "upstream": {
+          "cost_per_task": 1.4500000000000002,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.25
+        }
+      },
+      "bridge_L2": {
+        "direct": {
+          "cost_per_task": 1.95375,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.5
+        },
+        "learned": {
+          "cost_per_task": 1.18,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.0
+        },
+        "upstream": {
+          "cost_per_task": 2.044583333333333,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 0.8333333333333334,
+          "waste_per_task": 0.6666666666666666
+        }
+      },
+      "bridge_L3": {
+        "direct": {
+          "cost_per_task": 2.2625,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 0.75,
+          "waste_per_task": 0.75
+        },
+        "learned": {
+          "cost_per_task": 2.845,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 1.0
+        },
+        "upstream": {
+          "cost_per_task": 2.3266666666666667,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 0.8333333333333334,
+          "waste_per_task": 0.6666666666666666
+        }
+      },
+      "bumps_L1": {
+        "direct": {
+          "cost_per_task": 1.3075,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.0
+        },
+        "learned": {
+          "cost_per_task": 1.185,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.0
+        },
+        "upstream": {
+          "cost_per_task": 1.3075,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.0
+        }
+      },
+      "bumps_L2": {
+        "direct": {
+          "cost_per_task": 2.5774999999999997,
+          "episodes": 2,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.5
+        },
+        "learned": {
+          "cost_per_task": 1.69,
+          "episodes": 2,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.0
+        },
+        "upstream": {
+          "cost_per_task": 2.5774999999999997,
+          "episodes": 2,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.5
+        }
+      },
+      "bumps_L3": {
+        "direct": {
+          "cost_per_task": 2.3,
+          "episodes": 1,
+          "requests_per_task": 0.0,
+          "task_success": 0.0,
+          "waste_per_task": 1.0
+        },
+        "learned": {
+          "cost_per_task": 2.3,
+          "episodes": 1,
+          "requests_per_task": 0.0,
+          "task_success": 0.0,
+          "waste_per_task": 1.0
+        },
+        "upstream": {
+          "cost_per_task": 2.3,
+          "episodes": 1,
+          "requests_per_task": 0.0,
+          "task_success": 0.0,
+          "waste_per_task": 1.0
+        }
+      },
+      "seesaw_L1": {
+        "direct": {
+          "cost_per_task": 1.5987500000000001,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.25
+        },
+        "learned": {
+          "cost_per_task": 1.27,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.0
+        },
+        "upstream": {
+          "cost_per_task": 1.6070833333333334,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.25
+        }
+      },
+      "seesaw_L2": {
+        "direct": {
+          "cost_per_task": 1.54,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.0
+        },
+        "learned": {
+          "cost_per_task": 1.4349999999999998,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.0
+        },
+        "upstream": {
+          "cost_per_task": 1.54,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.0
+        }
+      },
+      "steps_L1": {
+        "direct": {
+          "cost_per_task": 2.06875,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 0.75,
+          "waste_per_task": 0.75
+        },
+        "learned": {
+          "cost_per_task": 1.2,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.0
+        },
+        "upstream": {
+          "cost_per_task": 2.0812500000000003,
+          "episodes": 24,
+          "requests_per_task": 0.0,
+          "task_success": 0.8333333333333334,
+          "waste_per_task": 0.6666666666666666
+        }
+      },
+      "steps_L2": {
+        "direct": {
+          "cost_per_task": 2.2525,
+          "episodes": 2,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.5
+        },
+        "learned": {
+          "cost_per_task": 2.9299999999999997,
+          "episodes": 2,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 1.0
+        },
+        "upstream": {
+          "cost_per_task": 2.2525,
+          "episodes": 2,
+          "requests_per_task": 0.0,
+          "task_success": 1.0,
+          "waste_per_task": 0.5
+        }
+      }
+    }
+  },
+  "virtual": {
+    "direct": {
+      "episodes": 60,
+      "experiments": 92,
+      "failed_builds": 63,
+      "requests": 0,
+      "successes": 29,
+      "total_cost": 92.0
+    },
+    "learned": {
+      "episodes": 60,
+      "experiments": 94,
+      "failed_builds": 66,
+      "requests": 0,
+      "successes": 28,
+      "total_cost": 94.0
+    },
+    "upstream": {
+      "episodes": 60,
+      "experiments": 92,
+      "failed_builds": 62,
+      "requests": 0,
+      "successes": 30,
+      "total_cost": 92.0
+    }
+  }
+}
