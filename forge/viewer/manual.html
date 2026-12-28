@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:">
+<title>RoboBuilder · Assembly manual</title>
+<style>
+@font-face{font-family:"IBM Plex Sans";src:url(data:font/ttf;base64,@SANS@);font-weight:100 700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(data:font/ttf;base64,@MONO@);font-weight:400;font-display:swap}
+@manual.css@
+</style>
+<!-- @LICENSE@ -->
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 44 28" width="39" height="26" aria-hidden="true"><path d="M7 10V4h14l6 6h10M9 17h26" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="10" cy="17" r="7" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="34" cy="17" r="7" fill="none" stroke="currentColor" stroke-width="4"/></svg>RoboBuilder</div>
+  <div id="scope"></div>
+  <button id="print" class="flat">Print guide</button>
+</header>
+<div id="app">
+  <aside>
+    <p id="stepLabel">Build sequence</p>
+    <nav id="rail" aria-label="Build sequence"></nav>
+    <label class="mobile">Step <select id="selectStep" aria-label="Build step"></select></label>
+    <div id="railNote">Dry build first<br>Keep the battery off during assembly</div>
+  </aside>
+  <main>
+    <section class="sheetTitle">
+      <h1 id="robot"></h1>
+      <span id="status">Bench trial pending</span>
+    </section>
+    <nav class="tabs" aria-label="Manual sections">
+      <button data-page="assembly">Assembly</button>
+      <button data-page="parts">Inventory</button>
+      <button data-page="wiring">Motor program</button>
+      <button data-page="verification">Checks</button>
+    </nav>
+    <div class="workspace">
+      <section class="model">
+        <div class="canvasarea">
+          <canvas tabindex="0" id="model" aria-label="Assembly model. Drag or use arrow keys to rotate. Select a part for its coordinates."></canvas>
+          <div class="lenses" aria-label="Viewing direction">
+            <button data-pose="iso" title="Reset the view">3D</button><button data-pose="side">Side</button><button data-pose="top">Top</button><button data-pose="front">Front</button>
+          </div>
+          <div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+          <div id="caption">Drag to rotate</div>
+        </div>
+        <div id="detail" aria-live="polite"></div>
+      </section>
+      <section id="instructions" aria-live="polite"></section>
+    </div>
+    <div id="bottom"></div>
+    <footer><span id="hash"></span><span>RoboBuilder geometry · Ghadi Nehme et al.</span></footer>
+  </main>
+</div>
+<div id="printable"></div>
+<noscript>Open ASSEMBLY.md for the full guide without JavaScript.</noscript>
+<script type="application/json" id="build">@BUILD@</script>
+<script>
+@render.js@
+@manual.js@
+</script>
+</body>
+</html>

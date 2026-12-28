@@ -23,3 +23,12 @@ Govind Srinivasan and Faez Ahmed (2026), [paper](https://arxiv.org/abs/2611.2385
   independently for local re-analysis. Credit the authors when reusing results.
 
 This project has no affiliation with or endorsement from the upstream authors.
+
+The offline assembly viewer embeds unmodified IBM Plex Sans (variable) and
+IBM Plex Mono (regular) from Google Fonts. Copyright © 2017 IBM Corp. with
+Reserved Font Name Plex. Both are distributed with their [SIL Open Font
+License](forge/viewer/fonts/OFL.txt). Source blobs in google/fonts are
+30f837e8b02e8ecddce6cbebc425b1f422392515 and
+0c9770d5183ba60dc4350d3e011b782a320761ae respectively.
+The geometry shown by the viewer is derived from the bundled RoboBuilder
+visual meshes. The teal instructional colours are added by this extension.

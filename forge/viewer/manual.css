@@ -1,0 +1,120 @@
+:root{--ground:#f3f7f8;--well:#f4f6f8;--line:#e1e6e8;--rule:#edf0f1;--active:#e4eaec;--muted:#515d61;--ink:#13191c;--accent:#13667a;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);font:14px/1.5 "IBM Plex Sans",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+button,select{font:inherit;line-height:1.15;background:#fff;color:inherit;border:1px solid #c7d0d3;border-radius:6px;cursor:pointer;min-height:34px;padding:8px 12px}
+button:hover{background:var(--well);border-color:var(--muted)}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[disabled]{color:#778185;cursor:default;opacity:.55}
+.primary{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:500}
+.primary:hover{background:var(--accent);border-color:var(--accent)}
+.flat{padding:4px 8px;border-color:transparent;background:transparent}
+header,.sheetTitle,.brand,.tabs,footer,#detail,.row,.actions,.summary{display:flex;align-items:center}
+header{height:48px;padding:0 16px 0 20px;gap:20px}
+.brand{font-size:17px;font-weight:600;gap:8px;width:188px}
+.brand svg{color:var(--accent)}
+#scope{font-size:13px;color:var(--muted);flex:1}
+#app{display:grid;grid-template-columns:228px minmax(0,1fr);padding:0 8px 8px 0;min-height:calc(100vh - 48px)}
+aside{padding:12px 12px 20px;display:flex;flex-direction:column}
+#stepLabel,#railNote{margin:8px;color:var(--muted);font-size:13px}
+#railNote{margin-top:auto;padding-top:28px}
+#rail button{width:100%;background:none;text-align:left;border:0;display:flex;align-items:center;padding:8px;min-height:44px;gap:12px}
+#rail button:hover{background:#eaeeef}
+#rail button[aria-current=true]{font-weight:600;background:var(--active)}
+#rail .index{display:inline-block;min-width:22px;color:var(--muted);font:12px var(--mono)}
+main{background:white;border:1px solid var(--line);border-radius:16px;padding:16px 24px 20px;min-width:0}
+.sheetTitle{gap:16px;justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1{font-size:24px;font-weight:600}
+h2{font-weight:600;font-size:21px;line-height:1.25;margin:8px 0 16px}
+h3{font-size:15px;font-weight:600;margin:20px 0 8px}
+#status{color:#80490b;font-size:13px}
+.tabs{gap:24px;border-bottom:1px solid var(--line);margin:4px 0 20px}
+.tabs button{font-weight:500;background:none;white-space:nowrap;border:none;border-bottom:2px solid transparent;border-radius:0;padding:8px 0 12px;color:var(--muted);font-size:14px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,29%);gap:24px}
+.canvasarea{position:relative;background:var(--well);border-radius:8px;overflow:hidden;height:clamp(350px,53vh,630px)}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#caption{position:absolute;bottom:16px;right:16px;font-size:12px;color:var(--muted);pointer-events:none}
+.lenses,.zoom{display:flex;position:absolute;top:12px;left:12px}
+.lenses button,.zoom button{border-color:#d3dadd;font-size:13px;min-height:32px;margin-left:-1px;padding:6px 10px;border-radius:0}
+.lenses button:first-child,.zoom button:first-child{border-radius:6px 0 0 6px}
+.lenses button:last-child,.zoom button:last-child{border-radius:0 6px 6px 0}
+.lenses button[aria-pressed=true],.zoom button:hover{color:var(--accent);background:#e4f1f4}
+.zoom{left:auto;right:12px}
+.zoom button{font-size:18px;min-width:34px}
+#detail{min-height:52px;gap:8px;flex-wrap:wrap;justify-content:space-between;color:var(--muted);font-size:13px;padding:8px 0}
+#instructions{display:flex;flex-direction:column;min-width:0}
+#instructions p{font-size:15px;line-height:1.55;margin-bottom:12px}
+#instructions .sub,.sub{font-size:13px;color:var(--muted);margin:0}
+#instructions h3{margin-top:12px}
+#instructions .notice{color:#80490b}
+.actions{margin-top:auto;gap:8px;padding:16px 0 0}
+.actions button{flex-grow:1;min-height:40px}
+.row{border-bottom:1px solid var(--rule);gap:16px;min-height:38px;justify-content:space-between;padding:6px 0}
+.row span:first-child{color:var(--muted)}
+.summary{align-items:flex-start}
+.summary>div{flex:1;min-width:0}
+.summary b{display:block;font-size:22px;line-height:1.6;font-weight:500}
+.summary small{font-size:13px;color:var(--muted)}
+#bottom{border-top:1px solid var(--line);padding:16px 0 0}
+#bottom h3{margin:0 0 8px}
+code{font:12px var(--mono);overflow-wrap:anywhere}
+table{width:100%;border-spacing:0;text-align:right;line-height:1.45}
+th,td{padding:8px;border-bottom:1px solid var(--rule)}
+th{color:var(--muted);font-weight:500;font-size:13px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+.left{text-align:left}
+.scroll{overflow-x:auto}
+tr.current td{background:#e6f2f4}
+td button{color:var(--accent);border:0;padding:4px 0;background:none;min-height:28px;text-align:left}
+tfoot td{font-weight:600}
+.timeline{width:100%;display:block;max-height:220px}
+footer{justify-content:space-between;margin-top:24px;gap:12px;color:var(--muted);font-size:12px}
+#hash{font:12px var(--mono)}
+#instructions small{font-size:13px}
+.mobile,#printable{display:none}
+@media(max-width:1120px){
+ #app{grid-template-columns:192px minmax(0,1fr)}
+ .brand{width:144px}
+ .workspace{grid-template-columns:minmax(0,1fr) 260px;gap:16px}
+ main{padding:16px}
+ #rail button{font-size:13px;gap:4px}
+ .summary b{font-size:18px}
+}
+@media(max-width:925px){
+ #app{display:block;padding:0 8px 8px}
+ aside{padding:4px 8px 12px;display:block}
+ #rail,#railNote,#stepLabel{display:none}
+ #scope{display:none}
+ header{justify-content:space-between}
+ .mobile{display:flex;align-items:center;gap:12px}
+ select{flex:1}
+ .canvasarea{height:380px}
+}
+@media(max-width:700px){
+ header{padding:0 16px}.brand{width:auto}
+ aside{padding:4px 16px 12px}
+ #app{padding:0}
+ main{border-radius:0;border-width:1px 0 0;min-height:calc(100vh - 96px)}
+ .workspace{display:block}
+ .canvasarea{height:clamp(260px,41vh,400px)}
+ #instructions{padding:4px 0 20px}
+ .tabs{gap:18px;overflow-x:auto;margin:4px 0 12px}
+ .tabs button{font-size:13px}
+ .lenses button{padding:6px 8px}
+ h1{font-size:20px}
+ .summary{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ #status{font-size:12px}
+ footer{align-items:baseline;flex-direction:column}
+ th,td{font-size:13px;padding:6px}
+ #detail{min-height:44px}
+}
+@media print{
+ header,#app{display:none}
+ body{background:white;font-size:11pt}
+ #printable{display:block}
+ #printable section,tr{break-inside:avoid}
+ #printable h2{margin:18px 0 6px}
+}

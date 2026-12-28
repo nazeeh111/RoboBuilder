@@ -1,0 +1,4755 @@
+{
+  "controls": {
+    "pair-112-8x24-d1": "d526c8cd1fa27ad7ef735629e5eed1fda8647a268f28177626a6c489ecd0a8d0",
+    "pair-112-8x24-d3": "bc2f5b7aeb3b850a4f655a2c7457bc7080a5aa1f5633a42ed3fdb1f90210485c",
+    "pair-112-8x24-d5": "2cb8608a36b90d7d115483d66c5ab88a82e71e690a7807d9d7bcf3353a71164b",
+    "pair-112-8x24-p0": "80f2c7e05338fd18700e548afda1e2339e8b6052762129b632b57590841b367b",
+    "pair-112-8x24-p1": "3f5ccc58fe0fbdd5762f3da72d2d33c819c4ef0f2d6b4dea573a0f3fc4473b01",
+    "pair-112-8x24-p2": "6d2fe7f01601d12c51900af9df169b63ef689a2b208baadc5b9b55a1e4c81f59",
+    "pair-96-8x24-d0": "1da71faf124d01f3e4bdcae5bd64a9888b39913e38507293d9cdb8b7e5e3dd75",
+    "pair-96-8x24-d2": "69d0fa9433c80480d33d5840bb6016047dcc85a215641514a7f1f526216da2d6",
+    "pair-96-8x24-d4": "f97332b3dfeb1e12da8de463a437b26e8d1961fa761c7c54e83ffb27a35e5ad3",
+    "pair-96-8x24-p0": "9aab2b6e1e2d1b5e3725636beb5fb0c34d9c11fb08d6fe07e69f88ccdc2910cd",
+    "pair-96-8x24-p1": "99c4168cfa156f7b63e9566548e525d082fa08c875611a22a8ce9f80fe49f1d5",
+    "pair-96-8x24-p2": "7cde668d20407027d30ba54290a14acf723dc2f912e9908ff51fbea48b1d0fe9"
+  },
+  "prior": {
+    "0": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "1": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      }
+    },
+    "10": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      }
+    },
+    "11": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "12": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "13": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 80,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      }
+    },
+    "14": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "15": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      }
+    },
+    "16": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "17": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 17,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 16,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      }
+    },
+    "18": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "19": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "2": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "20": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 17,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 16,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      }
+    },
+    "21": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 17,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 17,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      }
+    },
+    "22": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 15,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      }
+    },
+    "23": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "24": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "25": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "26": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "27": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "28": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "29": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 16,
+        "assay": "normal",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 16,
+        "assay": "normal",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "blocked",
+        "passed": false
+      }
+    },
+    "3": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "30": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 16,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 16,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "31": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 16,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 16,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "32": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "33": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "34": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "35": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "36": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "37": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "38": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "39": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "4": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 16,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 16,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "blocked",
+        "passed": false
+      }
+    },
+    "40": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "41": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "42": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "43": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "44": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "45": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "46": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "47": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "48": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "49": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "5": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "50": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "51": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "52": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "53": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "54": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "55": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "56": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "57": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "58": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 15,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 13,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 80,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 13,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      }
+    },
+    "59": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 80,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 80,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 80,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 80,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 80,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 80,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 80,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 80,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 80,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 80,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 80,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 80,
+        "assay": "strong",
+        "camera": "blocked",
+        "passed": false
+      }
+    },
+    "6": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "60": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "61": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 11,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "62": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "pass",
+        "passed": true
+      }
+    },
+    "63": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "7": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 11,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 10,
+        "assay": "strong",
+        "camera": "long",
+        "passed": false
+      }
+    },
+    "8": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 16,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 15,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 13,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 14,
+        "assay": "weak",
+        "camera": "short",
+        "passed": false
+      }
+    },
+    "9": {
+      "pair-112-8x24-d1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-d3": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-d5": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-112-8x24-p1": {
+        "approach_frame": 13,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-112-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "short",
+        "passed": false
+      },
+      "pair-96-8x24-d2": {
+        "approach_frame": 14,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-d4": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p0": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p1": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      },
+      "pair-96-8x24-p2": {
+        "approach_frame": 12,
+        "assay": "normal",
+        "camera": "pass",
+        "passed": true
+      }
+    }
+  },
+  "source_sha256": "72571ca8650e71567be630bf5a26cfedb6820e8b732494de1121ae8afc68bc1f"
+}
