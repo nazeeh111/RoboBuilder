@@ -33,6 +33,13 @@ def parser():
         if label != "screen":
             p.add_argument("--rerun", action="store_true", help="rerun the official judge on Linux")
             p.add_argument("--zip", type=Path, help="new ZIP file outside the output folder")
+    from .lab import CASES
+
+    p = sub.add_parser("lab", help="test a full synthetic camera, measurement and redesign loop")
+    p.add_argument("--variant", choices=("auto", "original", "ridge96", "ridge112"), default="auto")
+    p.add_argument("--scene", choices=sorted(CASES), default="overrun")
+    p.add_argument("--task", type=Path, help="original ramp level one task with stock limits")
+    p.add_argument("--out", type=Path, required=True)
     p = sub.add_parser("catalog", help="review the published designs against a new parts bin")
     p.add_argument("task", type=Path)
     p.add_argument("--out", type=Path, required=True)
@@ -79,6 +86,22 @@ def parser():
 
 
 def handle(a):
+    if a.command == "lab":
+        from .lab import run
+
+        result = run(a.out, a.scene, a.variant, a.task)
+        print(result["scope"])
+        for event in result["stages"]:
+            print(
+                event["variant"],
+                "upstream pass",
+                event["official_time_s"],
+                "s, synthetic",
+                event["projection"]["reason"],
+            )
+        print("Actions", [event["action"] for event in result["decisions"]])
+        print("Proxy cost", result["proxy_cost"], a.out / "index.html")
+        return
     if a.command == "catalog":
         from .catalog import rollout
 

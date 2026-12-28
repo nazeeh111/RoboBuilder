@@ -54,6 +54,8 @@ def propose(ledger, first, observation, allowed, *, guard, reading=None):
         "predictions": rows,
         "status": "experimental, never promoted automatically",
     }
+    if observation.get("synthetic"):
+        model.update(synthetic=True, status="virtual lab only, ineligible for physical scoring")
     return {"fingerprint": digest(model), "model": model}
 
 
@@ -62,6 +64,7 @@ def score(frozen, fingerprint, trial, variant):
     model = frozen["model"]
     require(fingerprint == frozen["fingerprint"] == digest(model), "forecast fingerprint changed")
     require(model["schema"] == 1, "unsupported forecast schema")
+    require(not model.get("synthetic"), "synthetic lab forecasts cannot score field trials")
     require(
         trial["result"] in ("pass", "fail")
         and trial["new_capture"] is True

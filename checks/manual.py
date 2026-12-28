@@ -63,6 +63,17 @@ TESTS = {
         click('[data-page="verification"]')
         ok(el('#bottom').textContent.includes('short of pitch path'),'tight loops')
         """,
+    "overrun/index.html": """
+        ok(el('#title').textContent.includes('Change the motor timing'),'lab decision')
+        ok(document.querySelectorAll('video').length===2,'both camera clips')
+        ok([...document.querySelectorAll('video')].every(v=>v.readyState>=1),'local video metadata')
+        ok(el('#stats').textContent.includes('Physical trials0'),'lab status')
+        ok(el('#posterior').querySelectorAll('tbody tr').length===4,'weighted forecast')
+        click('#finish')
+        ok(el('#time').textContent!=='0.000 s','lab timeline')
+        click('#reset')
+        ok(el('#time').textContent==='0.000 s','lab reset')
+        """,
     "evidence.html": """
         ok(el('#headline').textContent.includes('12 of 35'),'cohort')
         ok(el('#case').options.length===73,'pairs')
@@ -123,6 +134,9 @@ def inspect_file(src, tests, browser):
     )
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "manual.html"
+        if src.name == "index.html":
+            for clip in src.parent.glob("*-SIM.mp4"):
+                shutil.copyfile(clip, path.parent / clip.name)
         path.write_text(html.replace("</body>", check + "</body>"))
         for width in (390, 900, 1440):
             p = subprocess.run(

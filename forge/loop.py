@@ -78,6 +78,14 @@ def _identity(package, video):
         h not in known,
         "a previously published clip cannot be used as a new trial",
     )
+    from .lab import MARK
+
+    with Path(video).open("rb") as f:
+        # The lab fixture carries an explicit origin statement in the MP4 header
+        # or trailer. Hash checks below cover the published datasets separately.
+        start = f.read(65536)
+        f.seek(max(0, Path(video).stat().st_size - 65536))
+        require(MARK.encode() not in start + f.read(), "synthetic lab video is not a field observation")
     return {
         "trial_id": "",
         "new_capture": False,
@@ -219,6 +227,80 @@ def guarded_action(controls, bank, first, event):
     }
 
 
+def workspace(meta, task, folder):
+    """Build the allowed proposals under exactly the package stock and fabrication limits."""
+    require(
+        (task["bench"], task["level"]) == ("ramp", 1) and meta["task"] == "ramp_L1",
+        "the active bank is only valid on ramp level one",
+    )
+    require(meta["stock_sha256"] == digest(task["inventory"]), "inventory changed since packaging")
+    current = meta["variant"]
+    allowed, bank = feasible(task, folder, current)
+    require(
+        current in allowed and allowed[current]["sha256"] == meta["design_sha256"],
+        "out-of-bank build or incompatible constraints",
+    )
+    return current, {k: v["sha256"] for k, v in allowed.items()}, bank
+
+
+def feasible(task, folder, current=None):
+    """Filter the exact programs for which we have both contact and official checks."""
+    require((task["bench"], task["level"]) == ("ramp", 1), "the bank is limited to ramp level one")
+    bank = read(STUDY / "decision-bank.json")
+    require(bank["source_sha256"] == sha(ROOT / "native/terrain.cpp"), "stale projection bank")
+    excluded = set(task["exclude"])
+    allowed = {}
+    for key, h in bank["controls"].items():
+        if key != current and excluded.intersection((key, chassis(key), h)):
+            continue
+        _, p = named_spec(key, folder / "work" / key)
+        require(sha(p) == h, "action catalogue drift")
+        check = inspect(p, task)
+        if check["ok"]:
+            verdict = exact_verdict(p, task)
+            require(
+                verdict["passed"] and verdict["verification"]["origin"] == "recorded",
+                "library program lacks a matching official check",
+            )
+            allowed[key] = {
+                "sha256": h,
+                "mass_g": check["stats"]["mass_g"],
+                "nominal_s": verdict["plain"]["time_s"],
+                "stress_passes": sum(row[key]["passed"] for row in bank["prior"].values()),
+            }
+    return allowed, bank
+
+
+def materialize(result, task, folder, *, destination="next", stress=None):
+    """Withhold a numerically unstable follow-up, and require a clean official verdict."""
+    if "variant" in result:
+        key = result["variant"]
+        build, p = named_spec(key, folder / "work" / key)
+        verdict = exact_verdict(p, task)
+        m = projected(p, build)
+        d = read(p)
+        step = verify_convergence(
+            {
+                "model": m,
+                "course": terrain("ramp", 1, m, d.get("start_gap_mm")),
+                "program": d["motor_program"],
+            }
+        )
+        if step["stable"]:
+            result["package"] = bundle(
+                p,
+                task,
+                build,
+                folder / destination,
+                key=key,
+                verdict=verdict,
+                convergence=step,
+                stress=stress,
+            )
+        else:
+            result.update(action="measure", request="The numerical step test disagrees. Withhold this build.")
+
+
 def feedback(package, video, event, task, folder, *, calibration=None, guard=False):
     """Process a new, explicitly adjudicated trial without touching the historical experiment."""
     package, folder = Path(package), Path(folder)
@@ -264,18 +346,7 @@ def feedback(package, video, event, task, folder, *, calibration=None, guard=Fal
             "the crest and the safe end of the board. Adjudicate and record the failure cue.",
         )
     else:
-        bank = read(STUDY / "decision-bank.json")
-        require(bank["source_sha256"] == sha(ROOT / "native/terrain.cpp"), "stale projection bank")
-        ids = bank["controls"]
-        current = meta["variant"]
-        require(current in ids and ids[current] == meta["design_sha256"], "out-of-bank build or program")
-        allowed = {}
-        for key in ids:
-            _, p = named_spec(key, folder / "work" / key)
-            require(sha(p) == ids[key], "action catalogue drift")
-            if (key == current or key not in task["exclude"]) and inspect(p, task)["ok"]:
-                allowed[key] = ids[key]
-        require(current in allowed, "current robot conflicts with fabrication limits")
+        current, allowed, bank = workspace(meta, task, folder)
         advice = (
             guarded_action(allowed, bank["prior"], current, event)
             if guard
@@ -299,26 +370,6 @@ def feedback(package, video, event, task, folder, *, calibration=None, guard=Fal
         result["decision_basis"] = (
             "Synthetic prior, conditional on operator-supplied observations. Prospective only."
         )
-        if "variant" in result:
-            key = result["variant"]
-            build, p = named_spec(key, folder / "work" / key)
-            verdict = exact_verdict(p, task)
-            m = projected(p, build)
-            d = read(p)
-            step = verify_convergence(
-                {
-                    "model": m,
-                    "course": terrain("ramp", 1, m, d.get("start_gap_mm")),
-                    "program": d["motor_program"],
-                }
-            )
-            if step["stable"]:
-                result["package"] = bundle(
-                    p, task, build, folder / "next", key=key, verdict=verdict, convergence=step
-                )
-            else:
-                result.update(
-                    action="measure", request="The numerical step test disagrees. Withhold this build."
-                )
+        materialize(result, task, folder)
     save(folder / "decision.json", result)
     return result
