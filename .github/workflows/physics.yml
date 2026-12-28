@@ -6,7 +6,7 @@ on:
         description: "Physics test cases"
         type: choice
         default: baseline
-        options: [print, release, baseline, shortlist, diversity, rope, development, reserved]
+        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index]
 permissions:
   contents: read
 jobs:
@@ -24,8 +24,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: python checks/pin.py
-      - run: python -m pip install -e '.[test]'
-      - run: python -m pytest tests/test_basic.py -k 'not printed_part'
+      - if: inputs.suite == 'index'
+        run: |
+          python -m pip install --only-binary=:all: pyarrow==22.0.0
+          python checks/trial_index.py
+      - if: inputs.suite != 'index'
+        run: python -m pip install -e '.[test]'
+      - if: inputs.suite != 'index'
+        run: python -m pytest tests/test_basic.py -k 'not printed_part'
       - if: inputs.suite == 'development' || inputs.suite == 'reserved'
         run: python checks/contact_probe.py "$RB_SUITE"
         env:
@@ -47,12 +53,12 @@ jobs:
           if test -f study/rescue/report.json; then python checks/rescue.py; fi
           node checks/render.cjs out/release/Ridge96/viewer.html out/projections
           python checks/manual.py
-      - if: inputs.suite != 'print' && inputs.suite != 'release' && inputs.suite != 'development' && inputs.suite != 'reserved'
+      - if: contains(fromJSON('["baseline","shortlist","diversity","rope"]'), inputs.suite)
         run: python checks/physics.py
         env:
           RB_SUITE: ${{ inputs.suite }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: always() && inputs.suite != 'index'
         with:
           name: verdict
           path: out/physics/*.json
