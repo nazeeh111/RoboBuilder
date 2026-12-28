@@ -4,6 +4,7 @@ No dataset scripts, Hugging Face account, media, filesystem-wide cache or
 trust_remote_code. Only immutable dataset files are read after resolving
 the revision. No individual outcome is read by the schema inspection.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -64,8 +65,10 @@ def index(revision):
 
 def open_table(folder, revision, row):
     dest = folder / row["path"]
-    raw = dest.read_bytes() if dest.exists() else get(
-        f"{HOST}/datasets/{NAME}/resolve/{revision}/{row['path']}", row["size"]
+    raw = (
+        dest.read_bytes()
+        if dest.exists()
+        else get(f"{HOST}/datasets/{NAME}/resolve/{revision}/{row['path']}", row["size"])
     )
     require(len(raw) == row["size"] and raw[:4] == raw[-4:] == b"PAR1", "incomplete parquet table")
     h = hashlib.sha256(raw).hexdigest()
@@ -82,8 +85,9 @@ def open_table(folder, revision, row):
     import pyarrow.parquet as pq
 
     table = pq.ParquetFile(io.BytesIO(raw))
-    row.update(sha256=h, rows=table.metadata.num_rows,
-               columns={f.name: str(f.type) for f in table.schema_arrow})
+    row.update(
+        sha256=h, rows=table.metadata.num_rows, columns={f.name: str(f.type) for f in table.schema_arrow}
+    )
     return table
 
 
@@ -106,8 +110,11 @@ def prepare(folder):
 def describe(tables):
     for name, table in tables.items():
         rows = table.read().to_pylist()
-        counts = {col: sorted(Counter(str(r[col]) for r in rows).items())
-                  for col in ("used_in", "task", "agent", "verdict") if col in rows[0]}
+        counts = {
+            col: sorted(Counter(str(r[col]) for r in rows).items())
+            for col in ("used_in", "task", "agent", "verdict")
+            if col in rows[0]
+        }
         print("TABLE_COUNTS", name, json.dumps(counts), flush=True)
         for cohort in counts["used_in"]:
             view = [row for row in rows if str(row["used_in"]) == cohort[0]]
@@ -115,8 +122,17 @@ def describe(tables):
             example = {k: str(v)[:115] for k, v in r.items() if k not in ("failure", "note", "verdict")}
             print("KEY_EXAMPLE", name, json.dumps(example), flush=True)
             if name == "real_videos":
-                print("COVERAGE", cohort[0], json.dumps({key: len({r[key] for r in view if r[key]})
-                      for key in ("video", "video_id", "design", "paired_sim_id")}), flush=True)
+                print(
+                    "COVERAGE",
+                    cohort[0],
+                    json.dumps(
+                        {
+                            key: len({r[key] for r in view if r[key]})
+                            for key in ("video", "video_id", "design", "paired_sim_id")
+                        }
+                    ),
+                    flush=True,
+                )
 
 
 if __name__ == "__main__":

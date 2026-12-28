@@ -48,11 +48,13 @@ def content_ids(folder, videos):
 
 
 def program(folder, path):
-    require(re.fullmatch(r"(?:runs|loop)/[a-zA-Z0-9._/-]+\.json", path) and ".." not in Path(path).parts,
-            "unexpected design path")
+    require(
+        re.fullmatch(r"(?:runs|loop)/[a-zA-Z0-9._/-]+\.json", path) and ".." not in Path(path).parts,
+        "unexpected design path",
+    )
     local = folder / path
     if not local.exists():
-        time.sleep(.3)
+        time.sleep(0.3)
         raw = get(f"{HOST}/datasets/{NAME}/resolve/{REV}/{path}", 2 * 1024 * 1024)
         local.parent.mkdir(exist_ok=True, parents=True)
         with local.open("xb") as f:
@@ -60,8 +62,10 @@ def program(folder, path):
     design = read(local)
     require(isinstance(design, dict) and "parts" in design and "connections" in design, "design schema")
     return {
-        "design_sha256": sha(local), "canonical_sha256": digest(design),
-        "morphology": morphology(design), "commands": digest(design.get("motor_program")),
+        "design_sha256": sha(local),
+        "canonical_sha256": digest(design),
+        "morphology": morphology(design),
+        "commands": digest(design.get("motor_program")),
         "physical": digest({k: v for k, v in design.items() if k not in ("description", "name")}),
         "hardware": digest({k: design.get(k, []) for k in ("parts", "connections", "gear_meshes", "chains")}),
         "loops": len(design.get("chains", [])),
@@ -88,8 +92,24 @@ def project(folder):
             print("QUARANTINE", path, len(matches), flush=True)
             continue
         row = matches[0]
-        detail = {k: row[k] for k in ("used_in", "task", "agent", "level", "obstacle", "sim_id",
-                  "original_sim_id", "crossed", "cross_time_s", "n_pieces", "mass_g", "real_pass", "sims_used")}
+        detail = {
+            k: row[k]
+            for k in (
+                "used_in",
+                "task",
+                "agent",
+                "level",
+                "obstacle",
+                "sim_id",
+                "original_sim_id",
+                "crossed",
+                "cross_time_s",
+                "n_pieces",
+                "mass_g",
+                "real_pass",
+                "sims_used",
+            )
+        }
         detail["print_count"] = len(row["printed_parts"] or [])
         detail.update(program(folder, path))
         valid[path] = detail
@@ -100,14 +120,29 @@ def project(folder):
         row = {"use": v["used_in"], "clip": hashes.get(v["video"])}
         if v["used_in"] in COHORTS:
             path = v["design"]
-            row.update(id=v["video_id"], recorded_try=v["try"], path=path, sim=v["paired_sim_id"],
-                       label=label, video=v["video"])
-            row["identity"] = bool(path in valid and all(
-                v[k] == valid[path][k] for k in ("agent", "obstacle", "level", "used_in")))
+            row.update(
+                id=v["video_id"],
+                recorded_try=v["try"],
+                path=path,
+                sim=v["paired_sim_id"],
+                label=label,
+                video=v["video"],
+            )
+            row["identity"] = bool(
+                path in valid
+                and all(v[k] == valid[path][k] for k in ("agent", "obstacle", "level", "used_in"))
+            )
         trials.append(row)
     result = {"source": digest(meta), "designs": valid, "trials": trials}
-    print("COHORTS", dict(Counter(r["use"] for r in trials)), len(valid), "design files",
-          len(set(hashes.values())), "distinct video files", flush=True)
+    print(
+        "COHORTS",
+        dict(Counter(r["use"] for r in trials)),
+        len(valid),
+        "design files",
+        len(set(hashes.values())),
+        "distinct video files",
+        flush=True,
+    )
     return result
 
 

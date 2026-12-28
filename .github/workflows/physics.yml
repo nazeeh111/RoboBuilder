@@ -7,6 +7,10 @@ on:
         type: choice
         default: baseline
         options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes]
+      take:
+        description: "Optional trial ID for a single file retry in the takes suite"
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
@@ -38,7 +42,10 @@ jobs:
           RB_SUITE: ${{ inputs.suite }}
           CSIM_WALL_S: '320'
       - if: inputs.suite == 'takes'
-        run: python checks/native_video.py --rerun
+        run: |
+          if test -n "$RB_TAKE"; then python checks/native_video.py; else python checks/native_video.py --rerun; fi
+        env:
+          RB_TAKE: ${{ inputs.take }}
       - if: inputs.suite == 'print'
         run: python checks/printed.py
       - if: inputs.suite == 'release'
