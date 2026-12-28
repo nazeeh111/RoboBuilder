@@ -6,7 +6,7 @@ on:
         description: "Physics test cases"
         type: choice
         default: baseline
-        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest, retrieval, replicate, spatial-smoke, spatial, refined, short-deck, reference, fine]
+        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest, retrieval, replicate, spatial-smoke, spatial, refined, short-deck, reference, fine, redesign]
       take:
         description: "Optional trial ID for a single file retry in the takes suite"
         required: false
@@ -45,6 +45,8 @@ jobs:
         env:
           RB_SUITE: ${{ inputs.suite }}
           CSIM_WALL_S: '320'
+      - if: inputs.suite == 'redesign'
+        run: python checks/redesign_media.py
       - if: inputs.suite == 'retest'
         run: python checks/rope_source.py
       - if: inputs.suite == 'replicate'
