@@ -10,6 +10,17 @@ from forge.report import create
 from forge.loop import replay
 from forge.package import named, archive, verify, motor_test
 from forge.evaluate import evaluate
+from forge.trials import assess, source, observations
+from checks.matched import run as matched
+
+
+def json_round(x):
+    """Allow last-bit arithmetic differences in probability and interval calculations."""
+    if isinstance(x, dict):
+        return {str(k): json_round(v) for k, v in x.items()}
+    if isinstance(x, (tuple, list)):
+        return [json_round(v) for v in x]
+    return round(x, 10) if isinstance(x, float) else x
 
 
 def main():
@@ -22,10 +33,24 @@ def main():
     print("RB_REPORT " + json.dumps({"id": "release", **judge}, separators=(",", ":")), flush=True)
     archive(kit, base / "Ridge96.zip")
     res = replay(base / "gallery")
+    pair = res["published_trials"]
+    require(
+        [sum(t["crossed"] for t in pair[k]["trials"]) for k in ("original", "redesign")] == [0, 3],
+        "physical retest lineage drift",
+    )
     print(res["case"], res["media"], res["diagnosis"]["action"], flush=True)
     actual = evaluate()
     expected = read(STUDY / "comparison.json")
     require(actual["menu"]["summary"] == expected["menu"]["summary"], "comparison drift")
+    attempt_report = assess(source(), observations())
+    require(
+        json_round(attempt_report) == json_round(read(STUDY / "trials/report.json")),
+        "try-zero analysis drift",
+    )
+    require(
+        json_round(matched()) == json_round(read(STUDY / "trials/matched.json")),
+        "matched first proposal drift",
+    )
     named("star8", base / "Star8", base / "print-inputs")
     print(motor_test(base / "Star8"))
     create(base / "evidence.html")

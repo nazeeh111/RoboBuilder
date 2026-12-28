@@ -1,0 +1,3597 @@
+{
+  "all": {
+    "by_task": {
+      "bridge_L1": {
+        "common_first": {
+          "cost": 1.735,
+          "failures": 0.75,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 0.75
+        },
+        "direct": {
+          "cost": 1.7375,
+          "failures": 0.75,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 0.75
+        },
+        "learned": {
+          "cost": 2.305,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.735,
+          "failures": 0.75,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 0.75
+        },
+        "rank_only": {
+          "cost": 2.305,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 1.74,
+          "failures": 0.6666666666666666,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.3333333333333333,
+          "success": 0.8333333333333334
+        }
+      },
+      "bridge_L2": {
+        "common_first": {
+          "cost": 1.95375,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.95375,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "learned": {
+          "cost": 1.18,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.95375,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.18,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 2.0445833333333336,
+          "failures": 0.6666666666666666,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.3333333333333333,
+          "success": 0.8333333333333334
+        }
+      },
+      "bumps_L1": {
+        "common_first": {
+          "cost": 1.65625,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.65625,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "learned": {
+          "cost": 2.58,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.59625,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 2.34,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 1.6445833333333333,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        }
+      },
+      "bumps_L2": {
+        "common_first": {
+          "cost": 2.5774999999999997,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "direct": {
+          "cost": 2.5774999999999997,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "learned": {
+          "cost": 1.69,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 2.5774999999999997,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.69,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 2.5774999999999997,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        }
+      },
+      "seesaw_L1": {
+        "common_first": {
+          "cost": 1.5987500000000001,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.5987500000000001,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "learned": {
+          "cost": 1.27,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.5987500000000001,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.27,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 1.6070833333333334,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        }
+      },
+      "seesaw_L2": {
+        "common_first": {
+          "cost": 1.54,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.54,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "learned": {
+          "cost": 1.435,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.54,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.435,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 1.54,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        }
+      },
+      "steps_L1": {
+        "common_first": {
+          "cost": 1.79,
+          "failures": 0.75,
+          "first_success": 0.25,
+          "requests": 0.5,
+          "rescued": 0.25,
+          "success": 0.5
+        },
+        "direct": {
+          "cost": 2.36875,
+          "failures": 1,
+          "first_success": 0.25,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 0.75
+        },
+        "learned": {
+          "cost": 1.2,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 2.29,
+          "failures": 0.75,
+          "first_success": 0.25,
+          "requests": 0,
+          "rescued": 0.75,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.2,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 2.416666666666667,
+          "failures": 1.25,
+          "first_success": 0.25,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 0.5
+        }
+      },
+      "steps_L2": {
+        "common_first": {
+          "cost": 2.2525,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "direct": {
+          "cost": 2.2525,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "learned": {
+          "cost": 2.9299999999999997,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 2.2525,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 2.9299999999999997,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 2.2525,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        }
+      }
+    },
+    "changed_second_vs": {
+      "direct": [
+        "bridge-l1-astra",
+        "steps-l1-opus",
+        "steps-l1-sol"
+      ],
+      "prior_only": [
+        "bumps-l1-astra",
+        "steps-l1-opus",
+        "steps-l1-sol"
+      ],
+      "upstream": [
+        "bridge-l1-astra",
+        "bridge-l1-sonnet",
+        "bridge-l2-astra",
+        "bridge-l2-sonnet",
+        "bumps-l1-astra",
+        "seesaw-l1-sonnet",
+        "steps-l1-astra",
+        "steps-l1-opus",
+        "steps-l1-sol"
+      ]
+    },
+    "first_failures_with_alternative": [
+      "bridge-l1-astra",
+      "bridge-l1-sonnet",
+      "bridge-l2-astra",
+      "bridge-l2-sonnet",
+      "bumps-l1-astra",
+      "bumps-l2-opus",
+      "seesaw-l1-sonnet",
+      "steps-l1-astra",
+      "steps-l1-opus",
+      "steps-l1-sol",
+      "steps-l2-sol"
+    ],
+    "means": {
+      "common_first": {
+        "cost": 1.88796875,
+        "failures": 0.4375,
+        "first_success": 0.59375,
+        "requests": 0.0625,
+        "rescued": 0.3125,
+        "success": 0.90625
+      },
+      "direct": {
+        "cost": 1.960625,
+        "failures": 0.46875,
+        "first_success": 0.59375,
+        "requests": 0,
+        "rescued": 0.34375,
+        "success": 0.9375
+      },
+      "learned": {
+        "cost": 1.82375,
+        "failures": 0.375,
+        "first_success": 0.625,
+        "requests": 0,
+        "rescued": 0.375,
+        "success": 1
+      },
+      "prior_only": {
+        "cost": 1.94296875,
+        "failures": 0.4375,
+        "first_success": 0.59375,
+        "requests": 0,
+        "rescued": 0.375,
+        "success": 0.96875
+      },
+      "rank_only": {
+        "cost": 1.79375,
+        "failures": 0.375,
+        "first_success": 0.625,
+        "requests": 0,
+        "rescued": 0.375,
+        "success": 1
+      },
+      "upstream": {
+        "cost": 1.9778645833333335,
+        "failures": 0.5104166666666666,
+        "first_success": 0.59375,
+        "requests": 0,
+        "rescued": 0.3020833333333333,
+        "success": 0.8958333333333334
+      }
+    },
+    "paired_intervals": {
+      "common_first_minus_direct/cost": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.21703124999999995,
+        "total": 256
+      },
+      "common_first_minus_direct/failures": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.09375,
+        "total": 256
+      },
+      "common_first_minus_direct/success": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.09375,
+        "total": 256
+      },
+      "common_first_minus_prior_only/cost": {
+        "defined": 256,
+        "hi": 0.02250000000000002,
+        "lo": -0.1875,
+        "total": 256
+      },
+      "common_first_minus_prior_only/failures": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": 0.0,
+        "total": 256
+      },
+      "common_first_minus_prior_only/success": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.1875,
+        "total": 256
+      },
+      "learned_minus_direct/cost": {
+        "defined": 256,
+        "hi": -0.04062499999999988,
+        "lo": -0.23125000000000007,
+        "total": 256
+      },
+      "learned_minus_direct/failures": {
+        "defined": 256,
+        "hi": 0.0625,
+        "lo": -0.21875,
+        "total": 256
+      },
+      "learned_minus_direct/success": {
+        "defined": 256,
+        "hi": 0.125,
+        "lo": 0.0,
+        "total": 256
+      },
+      "learned_minus_rank_only/cost": {
+        "defined": 256,
+        "hi": 0.09000000000000008,
+        "lo": 0.0,
+        "total": 256
+      },
+      "learned_minus_rank_only/failures": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": 0.0,
+        "total": 256
+      },
+      "learned_minus_rank_only/success": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": 0.0,
+        "total": 256
+      }
+    },
+    "recoveries": {
+      "bridge-l1-astra": [
+        {
+          "common_first": [
+            "bridge-l1-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l1-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l1-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l1-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l1-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l1-sol",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l1-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l1-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l1-sonnet",
+            "order",
+            0
+          ]
+        }
+      ],
+      "bridge-l1-sonnet": [
+        {
+          "common_first": [
+            "bridge-l1-astra",
+            "revise",
+            0
+          ],
+          "direct": [
+            "bridge-l1-astra",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "bridge-l1-astra",
+            "prior",
+            0
+          ],
+          "upstream": [
+            "bridge-l1-astra",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l1-astra",
+            "revise",
+            0
+          ],
+          "direct": [
+            "bridge-l1-astra",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "bridge-l1-astra",
+            "prior",
+            0
+          ],
+          "upstream": [
+            "bridge-l1-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l1-astra",
+            "revise",
+            0
+          ],
+          "direct": [
+            "bridge-l1-astra",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "bridge-l1-astra",
+            "prior",
+            0
+          ],
+          "upstream": [
+            "bridge-l1-sol",
+            "order",
+            1
+          ]
+        }
+      ],
+      "bridge-l2-astra": [
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-sol",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-sonnet",
+            "order",
+            0
+          ]
+        }
+      ],
+      "bridge-l2-sonnet": [
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-astra",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-sol",
+            "order",
+            1
+          ]
+        }
+      ],
+      "bumps-l1-astra": [
+        {
+          "common_first": [
+            "bumps-l1-sol",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bumps-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bumps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bumps-l1-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bumps-l1-sol",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bumps-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bumps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bumps-l1-sol",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bumps-l1-sol",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bumps-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bumps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bumps-l1-sonnet",
+            "order",
+            1
+          ]
+        }
+      ],
+      "bumps-l2-opus": [
+        {
+          "common_first": [
+            "bumps-l2-astra",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bumps-l2-astra",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bumps-l2-astra",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bumps-l2-astra",
+            "order",
+            1
+          ]
+        }
+      ],
+      "seesaw-l1-sonnet": [
+        {
+          "common_first": [
+            "seesaw-l1-sol",
+            "revise",
+            1
+          ],
+          "direct": [
+            "seesaw-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "seesaw-l1-sol",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "seesaw-l1-astra",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "seesaw-l1-sol",
+            "revise",
+            1
+          ],
+          "direct": [
+            "seesaw-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "seesaw-l1-sol",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "seesaw-l1-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "seesaw-l1-sol",
+            "revise",
+            1
+          ],
+          "direct": [
+            "seesaw-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "seesaw-l1-sol",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "seesaw-l1-sol",
+            "order",
+            1
+          ]
+        }
+      ],
+      "steps-l1-astra": [
+        {
+          "common_first": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-opus",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-sol",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-sonnet",
+            "order",
+            1
+          ]
+        }
+      ],
+      "steps-l1-opus": [
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-astra",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-sol",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-sonnet",
+            "order",
+            1
+          ]
+        }
+      ],
+      "steps-l1-sol": [
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-opus",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-astra",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-opus",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-opus",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-opus",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-sonnet",
+            "order",
+            1
+          ]
+        }
+      ],
+      "steps-l2-sol": [
+        {
+          "common_first": [
+            "steps-l2-astra",
+            "revise",
+            1
+          ],
+          "direct": [
+            "steps-l2-astra",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l2-astra",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l2-astra",
+            "order",
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "gallery": {
+    "by_task": {
+      "bridge_L1": {
+        "common_first": {
+          "cost": 1.4500000000000002,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.4525000000000001,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "learned": {
+          "cost": 2.305,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.4500000000000002,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 2.305,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 1.4500000000000002,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        }
+      },
+      "bridge_L2": {
+        "common_first": {
+          "cost": 1.95375,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.95375,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "learned": {
+          "cost": 1.18,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.95375,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.18,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 2.0445833333333336,
+          "failures": 0.6666666666666666,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.3333333333333333,
+          "success": 0.8333333333333334
+        }
+      },
+      "bridge_L3": {
+        "common_first": {
+          "cost": 1.98,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0.25,
+          "rescued": 0.25,
+          "success": 0.75
+        },
+        "direct": {
+          "cost": 2.2625,
+          "failures": 0.75,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 0.75
+        },
+        "learned": {
+          "cost": 2.845,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 2.3275,
+          "failures": 1,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0.5
+        },
+        "rank_only": {
+          "cost": 3.105,
+          "failures": 2,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "upstream": {
+          "cost": 2.3266666666666667,
+          "failures": 0.6666666666666666,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.3333333333333333,
+          "success": 0.8333333333333334
+        }
+      },
+      "bumps_L1": {
+        "common_first": {
+          "cost": 1.3075,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.3075,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "learned": {
+          "cost": 1.185,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.3075,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.185,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 1.3075,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        }
+      },
+      "bumps_L2": {
+        "common_first": {
+          "cost": 2.5774999999999997,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "direct": {
+          "cost": 2.5774999999999997,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "learned": {
+          "cost": 1.69,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 2.5774999999999997,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.69,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 2.5774999999999997,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        }
+      },
+      "bumps_L3": {
+        "common_first": {
+          "cost": 2.3,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "direct": {
+          "cost": 2.3,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "learned": {
+          "cost": 2.3,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "prior_only": {
+          "cost": 2.3,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "rank_only": {
+          "cost": 2.3,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "upstream": {
+          "cost": 2.3,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        }
+      },
+      "seesaw_L1": {
+        "common_first": {
+          "cost": 1.5987500000000001,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.5987500000000001,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "learned": {
+          "cost": 1.27,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.5987500000000001,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.27,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 1.6070833333333334,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        }
+      },
+      "seesaw_L2": {
+        "common_first": {
+          "cost": 1.54,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.54,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "learned": {
+          "cost": 1.435,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.54,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.435,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 1.54,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        }
+      },
+      "steps_L1": {
+        "common_first": {
+          "cost": 1.49,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0.5,
+          "rescued": 0,
+          "success": 0.5
+        },
+        "direct": {
+          "cost": 2.06875,
+          "failures": 0.75,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 0.75
+        },
+        "learned": {
+          "cost": 1.2,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.99,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.2,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 2.0812500000000003,
+          "failures": 0.6666666666666666,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.3333333333333333,
+          "success": 0.8333333333333334
+        }
+      },
+      "steps_L2": {
+        "common_first": {
+          "cost": 2.2525,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "direct": {
+          "cost": 2.2525,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "learned": {
+          "cost": 2.9299999999999997,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 2.2525,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 2.9299999999999997,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 2.2525,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        }
+      }
+    },
+    "changed_second_vs": {
+      "direct": [
+        "bridge-l1-astra",
+        "bridge-l3-sol",
+        "steps-l1-opus",
+        "steps-l1-sol"
+      ],
+      "prior_only": [
+        "bridge-l3-sol",
+        "bridge-l3-sonnet",
+        "steps-l1-opus",
+        "steps-l1-sol"
+      ],
+      "upstream": [
+        "bridge-l1-astra",
+        "bridge-l2-astra",
+        "bridge-l2-sonnet",
+        "bridge-l3-sol",
+        "bridge-l3-sonnet",
+        "seesaw-l1-sonnet",
+        "steps-l1-opus",
+        "steps-l1-sol"
+      ]
+    },
+    "first_failures_with_alternative": [
+      "bridge-l1-astra",
+      "bridge-l2-astra",
+      "bridge-l2-sonnet",
+      "bridge-l3-sol",
+      "bridge-l3-sonnet",
+      "bumps-l2-opus",
+      "seesaw-l1-sonnet",
+      "steps-l1-opus",
+      "steps-l1-sol",
+      "steps-l2-sol"
+    ],
+    "means": {
+      "common_first": {
+        "cost": 1.845,
+        "failures": 0.4,
+        "first_success": 0.6,
+        "requests": 0.075,
+        "rescued": 0.225,
+        "success": 0.825
+      },
+      "direct": {
+        "cost": 1.931375,
+        "failures": 0.45,
+        "first_success": 0.6,
+        "requests": 0,
+        "rescued": 0.25,
+        "success": 0.85
+      },
+      "learned": {
+        "cost": 1.834,
+        "failures": 0.4,
+        "first_success": 0.6,
+        "requests": 0,
+        "rescued": 0.3,
+        "success": 0.9
+      },
+      "prior_only": {
+        "cost": 1.92975,
+        "failures": 0.45,
+        "first_success": 0.6,
+        "requests": 0,
+        "rescued": 0.25,
+        "success": 0.85
+      },
+      "rank_only": {
+        "cost": 1.8599999999999999,
+        "failures": 0.5,
+        "first_success": 0.6,
+        "requests": 0,
+        "rescued": 0.2,
+        "success": 0.8
+      },
+      "upstream": {
+        "cost": 1.9487083333333333,
+        "failures": 0.45,
+        "first_success": 0.6,
+        "requests": 0,
+        "rescued": 0.25,
+        "success": 0.85
+      }
+    },
+    "paired_intervals": {
+      "common_first_minus_direct/cost": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.21703125000000006,
+        "total": 256
+      },
+      "common_first_minus_direct/failures": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.1,
+        "total": 256
+      },
+      "common_first_minus_direct/success": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.08333333333333333,
+        "total": 256
+      },
+      "common_first_minus_prior_only/cost": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.1875,
+        "total": 256
+      },
+      "common_first_minus_prior_only/failures": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.13636363636363635,
+        "total": 256
+      },
+      "common_first_minus_prior_only/success": {
+        "defined": 256,
+        "hi": 0.0625,
+        "lo": -0.16666666666666666,
+        "total": 256
+      },
+      "learned_minus_direct/cost": {
+        "defined": 256,
+        "hi": 0.14090909090909087,
+        "lo": -0.29284090909090904,
+        "total": 256
+      },
+      "learned_minus_direct/failures": {
+        "defined": 256,
+        "hi": 0.11363636363636362,
+        "lo": -0.1590909090909091,
+        "total": 256
+      },
+      "learned_minus_direct/success": {
+        "defined": 256,
+        "hi": 0.1,
+        "lo": 0.0,
+        "total": 256
+      },
+      "learned_minus_rank_only/cost": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.07090909090909085,
+        "total": 256
+      },
+      "learned_minus_rank_only/failures": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.2727272727272727,
+        "total": 256
+      },
+      "learned_minus_rank_only/success": {
+        "defined": 256,
+        "hi": 0.2727272727272727,
+        "lo": 0.0,
+        "total": 256
+      }
+    },
+    "recoveries": {
+      "bridge-l1-astra": [
+        {
+          "common_first": [
+            "bridge-l1-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l1-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l1-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l1-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l1-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l1-sol",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l1-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l1-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l1-sonnet",
+            "order",
+            1
+          ]
+        }
+      ],
+      "bridge-l2-astra": [
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-sol",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-sonnet",
+            "order",
+            0
+          ]
+        }
+      ],
+      "bridge-l2-sonnet": [
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-astra",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-sol",
+            "order",
+            1
+          ]
+        }
+      ],
+      "bridge-l3-sol": [
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "bridge-l3-sonnet",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "bridge-l3-sonnet",
+            "prior",
+            0
+          ],
+          "upstream": [
+            "bridge-l3-astra",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "bridge-l3-sonnet",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "bridge-l3-sonnet",
+            "prior",
+            0
+          ],
+          "upstream": [
+            "bridge-l3-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "bridge-l3-sonnet",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "bridge-l3-sonnet",
+            "prior",
+            0
+          ],
+          "upstream": [
+            "bridge-l3-sonnet",
+            "order",
+            0
+          ]
+        }
+      ],
+      "bridge-l3-sonnet": [
+        {
+          "common_first": [
+            "bridge-l3-astra",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l3-astra",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l3-sol",
+            "prior",
+            0
+          ],
+          "upstream": [
+            "bridge-l3-astra",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l3-astra",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l3-astra",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l3-sol",
+            "prior",
+            0
+          ],
+          "upstream": [
+            "bridge-l3-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l3-astra",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l3-astra",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l3-sol",
+            "prior",
+            0
+          ],
+          "upstream": [
+            "bridge-l3-sol",
+            "order",
+            0
+          ]
+        }
+      ],
+      "bumps-l2-opus": [
+        {
+          "common_first": [
+            "bumps-l2-astra",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bumps-l2-astra",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bumps-l2-astra",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bumps-l2-astra",
+            "order",
+            1
+          ]
+        }
+      ],
+      "bumps-l3-astra": [
+        {
+          "common_first": [
+            null,
+            "finish",
+            0
+          ],
+          "direct": [
+            null,
+            "finish",
+            0
+          ],
+          "prior_only": [
+            null,
+            "finish",
+            0
+          ],
+          "upstream": [
+            null,
+            "finish",
+            0
+          ]
+        }
+      ],
+      "seesaw-l1-sonnet": [
+        {
+          "common_first": [
+            "seesaw-l1-sol",
+            "revise",
+            1
+          ],
+          "direct": [
+            "seesaw-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "seesaw-l1-sol",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "seesaw-l1-astra",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "seesaw-l1-sol",
+            "revise",
+            1
+          ],
+          "direct": [
+            "seesaw-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "seesaw-l1-sol",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "seesaw-l1-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "seesaw-l1-sol",
+            "revise",
+            1
+          ],
+          "direct": [
+            "seesaw-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "seesaw-l1-sol",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "seesaw-l1-sol",
+            "order",
+            1
+          ]
+        }
+      ],
+      "steps-l1-opus": [
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-astra",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-sol",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-sonnet",
+            "order",
+            1
+          ]
+        }
+      ],
+      "steps-l1-sol": [
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-opus",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-astra",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-opus",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-opus",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-opus",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-sonnet",
+            "order",
+            1
+          ]
+        }
+      ],
+      "steps-l2-sol": [
+        {
+          "common_first": [
+            "steps-l2-astra",
+            "revise",
+            1
+          ],
+          "direct": [
+            "steps-l2-astra",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l2-astra",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l2-astra",
+            "order",
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "strict": {
+    "by_task": {
+      "bridge_L1": {
+        "common_first": {
+          "cost": 1.5483333333333333,
+          "failures": 0.3333333333333333,
+          "first_success": 0.6666666666666666,
+          "requests": 0,
+          "rescued": 0.3333333333333333,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.5516666666666667,
+          "failures": 0.3333333333333333,
+          "first_success": 0.6666666666666666,
+          "requests": 0,
+          "rescued": 0.3333333333333333,
+          "success": 1
+        },
+        "learned": {
+          "cost": 2.305,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.5483333333333333,
+          "failures": 0.3333333333333333,
+          "first_success": 0.6666666666666666,
+          "requests": 0,
+          "rescued": 0.3333333333333333,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 2.305,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 1.55,
+          "failures": 0.3333333333333333,
+          "first_success": 0.6666666666666666,
+          "requests": 0,
+          "rescued": 0.3333333333333333,
+          "success": 1
+        }
+      },
+      "bridge_L2": {
+        "common_first": {
+          "cost": 1.95375,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.95375,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "learned": {
+          "cost": 1.18,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.95375,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.18,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 2.0445833333333336,
+          "failures": 0.6666666666666666,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.3333333333333333,
+          "success": 0.8333333333333334
+        }
+      },
+      "bumps_L1": {
+        "common_first": {
+          "cost": 1.65625,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.65625,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "learned": {
+          "cost": 2.58,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.59625,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 2.34,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 1,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 1.6445833333333333,
+          "failures": 0.25,
+          "first_success": 0.75,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 1
+        }
+      },
+      "bumps_L2": {
+        "common_first": {
+          "cost": 1.775,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "direct": {
+          "cost": 1.775,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "learned": {
+          "cost": 1.775,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "prior_only": {
+          "cost": 1.775,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "rank_only": {
+          "cost": 1.775,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "upstream": {
+          "cost": 1.775,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        }
+      },
+      "seesaw_L1": {
+        "common_first": {
+          "cost": 1.9425,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.9425,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "learned": {
+          "cost": 1.335,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.9425,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.335,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 1.9425,
+          "failures": 0.5,
+          "first_success": 0.5,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 1
+        }
+      },
+      "seesaw_L2": {
+        "common_first": {
+          "cost": 1.5633333333333335,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "direct": {
+          "cost": 1.5633333333333335,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "learned": {
+          "cost": 1.435,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 1.5633333333333335,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.435,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 1.5633333333333335,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        }
+      },
+      "steps_L1": {
+        "common_first": {
+          "cost": 1.79,
+          "failures": 0.75,
+          "first_success": 0.25,
+          "requests": 0.5,
+          "rescued": 0.25,
+          "success": 0.5
+        },
+        "direct": {
+          "cost": 2.36875,
+          "failures": 1,
+          "first_success": 0.25,
+          "requests": 0,
+          "rescued": 0.5,
+          "success": 0.75
+        },
+        "learned": {
+          "cost": 1.2,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "prior_only": {
+          "cost": 2.29,
+          "failures": 0.75,
+          "first_success": 0.25,
+          "requests": 0,
+          "rescued": 0.75,
+          "success": 1
+        },
+        "rank_only": {
+          "cost": 1.2,
+          "failures": 0,
+          "first_success": 1,
+          "requests": 0,
+          "rescued": 0,
+          "success": 1
+        },
+        "upstream": {
+          "cost": 2.416666666666667,
+          "failures": 1.25,
+          "first_success": 0.25,
+          "requests": 0,
+          "rescued": 0.25,
+          "success": 0.5
+        }
+      },
+      "steps_L2": {
+        "common_first": {
+          "cost": 1.585,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "direct": {
+          "cost": 1.585,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "learned": {
+          "cost": 1.585,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "prior_only": {
+          "cost": 1.585,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "rank_only": {
+          "cost": 1.585,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        },
+        "upstream": {
+          "cost": 1.585,
+          "failures": 1,
+          "first_success": 0,
+          "requests": 0,
+          "rescued": 0,
+          "success": 0
+        }
+      }
+    },
+    "changed_second_vs": {
+      "direct": [
+        "bridge-l1-astra",
+        "steps-l1-opus",
+        "steps-l1-sol"
+      ],
+      "prior_only": [
+        "bumps-l1-astra",
+        "steps-l1-opus",
+        "steps-l1-sol"
+      ],
+      "upstream": [
+        "bridge-l1-astra",
+        "bridge-l2-astra",
+        "bridge-l2-sonnet",
+        "bumps-l1-astra",
+        "steps-l1-astra",
+        "steps-l1-opus",
+        "steps-l1-sol"
+      ]
+    },
+    "first_failures_with_alternative": [
+      "bridge-l1-astra",
+      "bridge-l2-astra",
+      "bridge-l2-sonnet",
+      "bumps-l1-astra",
+      "seesaw-l1-sonnet",
+      "steps-l1-astra",
+      "steps-l1-opus",
+      "steps-l1-sol"
+    ],
+    "means": {
+      "common_first": {
+        "cost": 1.7267708333333334,
+        "failures": 0.5416666666666666,
+        "first_success": 0.4583333333333333,
+        "requests": 0.0625,
+        "rescued": 0.22916666666666666,
+        "success": 0.6875
+      },
+      "direct": {
+        "cost": 1.79953125,
+        "failures": 0.5729166666666666,
+        "first_success": 0.4583333333333333,
+        "requests": 0,
+        "rescued": 0.2604166666666667,
+        "success": 0.71875
+      },
+      "learned": {
+        "cost": 1.674375,
+        "failures": 0.5,
+        "first_success": 0.5,
+        "requests": 0,
+        "rescued": 0.25,
+        "success": 0.75
+      },
+      "prior_only": {
+        "cost": 1.7817708333333333,
+        "failures": 0.5416666666666666,
+        "first_success": 0.4583333333333333,
+        "requests": 0,
+        "rescued": 0.2916666666666667,
+        "success": 0.75
+      },
+      "rank_only": {
+        "cost": 1.644375,
+        "failures": 0.5,
+        "first_success": 0.5,
+        "requests": 0,
+        "rescued": 0.25,
+        "success": 0.75
+      },
+      "upstream": {
+        "cost": 1.8152083333333333,
+        "failures": 0.625,
+        "first_success": 0.4583333333333333,
+        "requests": 0,
+        "rescued": 0.20833333333333331,
+        "success": 0.6666666666666666
+      }
+    },
+    "paired_intervals": {
+      "common_first_minus_direct/cost": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.21703124999999995,
+        "total": 256
+      },
+      "common_first_minus_direct/failures": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.09375,
+        "total": 256
+      },
+      "common_first_minus_direct/success": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.09375,
+        "total": 256
+      },
+      "common_first_minus_prior_only/cost": {
+        "defined": 256,
+        "hi": 0.02250000000000002,
+        "lo": -0.1875,
+        "total": 256
+      },
+      "common_first_minus_prior_only/failures": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": 0.0,
+        "total": 256
+      },
+      "common_first_minus_prior_only/success": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": -0.1875,
+        "total": 256
+      },
+      "learned_minus_direct/cost": {
+        "defined": 256,
+        "hi": 0.25442708333333336,
+        "lo": -0.4761458333333334,
+        "total": 256
+      },
+      "learned_minus_direct/failures": {
+        "defined": 256,
+        "hi": 0.22916666666666669,
+        "lo": -0.375,
+        "total": 256
+      },
+      "learned_minus_direct/success": {
+        "defined": 256,
+        "hi": 0.09375,
+        "lo": 0.0,
+        "total": 256
+      },
+      "learned_minus_rank_only/cost": {
+        "defined": 256,
+        "hi": 0.09000000000000008,
+        "lo": 0.0,
+        "total": 256
+      },
+      "learned_minus_rank_only/failures": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": 0.0,
+        "total": 256
+      },
+      "learned_minus_rank_only/success": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": 0.0,
+        "total": 256
+      }
+    },
+    "recoveries": {
+      "bridge-l1-astra": [
+        {
+          "common_first": [
+            "bridge-l1-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l1-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l1-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l1-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l1-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l1-sol",
+            "order",
+            1
+          ]
+        }
+      ],
+      "bridge-l2-astra": [
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-sol",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-sonnet",
+            "order",
+            0
+          ]
+        }
+      ],
+      "bridge-l2-sonnet": [
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-astra",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bridge-l2-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bridge-l2-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bridge-l2-sol",
+            "order",
+            1
+          ]
+        }
+      ],
+      "bumps-l1-astra": [
+        {
+          "common_first": [
+            "bumps-l1-sol",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bumps-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bumps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bumps-l1-opus",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bumps-l1-sol",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bumps-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bumps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bumps-l1-sol",
+            "order",
+            1
+          ]
+        },
+        {
+          "common_first": [
+            "bumps-l1-sol",
+            "revise",
+            1
+          ],
+          "direct": [
+            "bumps-l1-sol",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "bumps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "bumps-l1-sonnet",
+            "order",
+            1
+          ]
+        }
+      ],
+      "bumps-l2-opus": [
+        {
+          "common_first": [
+            null,
+            "finish",
+            0
+          ],
+          "direct": [
+            null,
+            "finish",
+            0
+          ],
+          "prior_only": [
+            null,
+            "finish",
+            0
+          ],
+          "upstream": [
+            null,
+            "finish",
+            0
+          ]
+        }
+      ],
+      "seesaw-l1-sonnet": [
+        {
+          "common_first": [
+            "seesaw-l1-opus",
+            "revise",
+            1
+          ],
+          "direct": [
+            "seesaw-l1-opus",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "seesaw-l1-opus",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "seesaw-l1-opus",
+            "order",
+            1
+          ]
+        }
+      ],
+      "steps-l1-astra": [
+        {
+          "common_first": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-opus",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-sol",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-sonnet",
+            "order",
+            1
+          ]
+        }
+      ],
+      "steps-l1-opus": [
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-astra",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-sol",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-sonnet",
+            "revise",
+            1
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-sonnet",
+            "order",
+            1
+          ]
+        }
+      ],
+      "steps-l1-sol": [
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-opus",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-astra",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-opus",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-opus",
+            "order",
+            0
+          ]
+        },
+        {
+          "common_first": [
+            null,
+            "measure",
+            0
+          ],
+          "direct": [
+            "steps-l1-opus",
+            "revise",
+            0
+          ],
+          "prior_only": [
+            "steps-l1-sonnet",
+            "prior",
+            1
+          ],
+          "upstream": [
+            "steps-l1-sonnet",
+            "order",
+            1
+          ]
+        }
+      ],
+      "steps-l2-opus": [
+        {
+          "common_first": [
+            null,
+            "finish",
+            0
+          ],
+          "direct": [
+            null,
+            "finish",
+            0
+          ],
+          "prior_only": [
+            null,
+            "finish",
+            0
+          ],
+          "upstream": [
+            null,
+            "finish",
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

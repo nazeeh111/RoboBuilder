@@ -124,6 +124,25 @@ def main():
     if args.rerun:
         rejudge(args.out, index)
     require(all("real" in row for row in actual.values()), "incomplete original videos")
+    from forge.trials import observations
+    from forge.policy import cue
+
+    stored = observations()
+    require(set(actual) == ({args.only} if args.only else set(stored)), "unexpected set of takes")
+    for k, v in actual.items():
+        a, b = stored[k], v
+        for key in ("clip", "build", "size"):
+            require(a[key] == b[key], f"drift in {key} on {k}")
+        require(cue(a) == cue(b), "changed camera classification")
+        # Same decoder tolerances as the gallery's real-camera channel.
+        x, y = a["real"], b["real"]
+        require(abs(x["frames"] - y["frames"]) <= 1, "changed frame count")
+        for f in ("active_fraction", "motion_span"):
+            require(
+                x[f] == y[f] or (None not in (x[f], y[f]) and abs(x[f] - y[f]) < 0.03),
+                "changed video measurements",
+            )
+    print("Verified recorded clips and decision inputs", len(actual))
 
 
 if __name__ == "__main__":

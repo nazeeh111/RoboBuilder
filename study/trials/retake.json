@@ -1,0 +1,56 @@
+{
+  "job": 161628740329,
+  "revision": "3679a12e6ccc14126fa5580196b250c8e1762046",
+  "run": 52265297754,
+  "verdict": {
+    "course": "rope_L1",
+    "historical": null,
+    "id": "retake",
+    "mujoco": "3.12.0",
+    "nudges": [
+      {
+        "error": null,
+        "failure": null,
+        "max_progress": 1.826,
+        "nudge": "offset_1mm",
+        "passed": true,
+        "time_s": 4.679
+      },
+      {
+        "error": null,
+        "failure": null,
+        "max_progress": 1.826,
+        "nudge": "commands_50ms_late",
+        "passed": true,
+        "time_s": 5.099
+      }
+    ],
+    "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+    "passed": true,
+    "plain": {
+      "error": null,
+      "failure": null,
+      "max_progress": 1.826,
+      "passed": true,
+      "time_s": 5.099
+    },
+    "review_critical": [],
+    "sha256": "51f9dc50310ff09c44211eb7206c0e66af91afdfaaf0f3d045b683b97532b525",
+    "validate": {
+      "errors": [],
+      "ok": true,
+      "stats": {
+        "drive": "FWD",
+        "expected_speed_m_s": 0.3619,
+        "ground_clearance_mm": 6.4,
+        "height_mm": 140.16,
+        "length_mm": 157.6,
+        "mass_g": 539.12,
+        "n_motors": 1,
+        "n_parts": 176,
+        "wheel_radius_mm": 21.6,
+        "width_mm": 159.6
+      }
+    }
+  }
+}

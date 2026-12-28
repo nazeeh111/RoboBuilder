@@ -18,6 +18,8 @@ from .vision import frames, signals
 
 
 def replay(site=None):
+    from .trials import rope_lineage
+
     rows, _ = dataset("development")
     case = next(r for r in rows if r["id"] == ROPE)
     clip = load_signals("development", rows)[ROPE]
@@ -58,16 +60,22 @@ def replay(site=None):
         "current_eligibility": {"chain_loops": case["chains"], "limit": 2, "eligible": case["chains"] <= 2},
         "alternatives_passing_current_static_checks": bases,
         "independent_historical_retest": clip["historical_redesign"],
+        "published_trials": rope_lineage(),
         "transfer": "The filmed redesign has its own retest. It supplies no label for any proposed edit.",
     }
 
 
-def trial_contract(package, video):
+def _identity(package, video):
+    from .trials import source
+
     m = verify(package)
     archive = read(STUDY / "media.json")
     require(archive["source"] == SITE, "unrecognized archive")
+    h = sha(video)
+    known = {r["sha256"] for r in archive["media"]}
+    known.update(r["clip"] for r in source()["trials"] if r["clip"])
     require(
-        sha(video) not in {r["sha256"] for r in archive["media"]},
+        h not in known,
         "a previously published clip cannot be used as a new trial",
     )
     return {
@@ -76,7 +84,7 @@ def trial_contract(package, video):
         "grip": None,
         "design_sha256": m["design_sha256"],
         "course_sha256": sha(Path(package) / "course.json"),
-        "clip_sha256": sha(video),
+        "clip_sha256": h,
         "result": "unknown",
         "camera": None,
         "approach_frame": None,
@@ -86,8 +94,14 @@ def trial_contract(package, video):
     }
 
 
+def trial_contract(package, video):
+    record = _identity(package, video)
+    frames(video)  # A placeholder file cannot be registered as a new physical observation.
+    return record
+
+
 def _check_trial(package, video, event):
-    expected = trial_contract(package, video)
+    expected = _identity(package, video)
     require(set(event) == set(expected), "unexpected trial fields")
     for k in ("design_sha256", "course_sha256", "clip_sha256"):
         require(event[k] == expected[k], f"{k} mismatch")
@@ -100,7 +114,14 @@ def _check_trial(package, video, event):
     demo = read(STUDY / "motion-development.json")["observations"][ROPE]["historical_redesign"]
     require(event["clip_sha256"] not in demo["sha256"].values(), "historical retest cannot label a new build")
     require(isinstance(event["trial_id"], str) and event["trial_id"].strip(), "missing trial identity")
+    require(event["trial_id"] == event["trial_id"].strip(), "whitespace in trial identity")
     require(event["result"] in ("unknown", "pass", "fail"), "unknown outcome")
+    require(event["camera"] in (None, "tip", "blocked", "long", "short"), "unknown camera cue")
+    t = event["approach_frame"]
+    require(t is None or (type(t) is int and 0 <= t <= 80), "invalid approach frame")
+    for name in ("motor_scale", "grip"):
+        value = event[name]
+        require(value is None or (type(value) in (float, int) and 0 < value < 3), f"invalid {name}")
     require(
         type(event["new_capture"]) is bool
         and type(event["fixed_camera"]) is bool
@@ -110,6 +131,7 @@ def _check_trial(package, video, event):
     if event["result"] != "unknown":
         require(event["new_capture"] is True, "a new physical capture must be attested")
         require(event["operator_reviewed"] is True, "an observed outcome requires human adjudication")
+    return signals(frames(video))
 
 
 def next_action(controls, bank, name, observation, scale=None):
@@ -122,7 +144,11 @@ def next_action(controls, bank, name, observation, scale=None):
         "use 8 Hz from GO to the 200 mm marker, capped at 80",
     )
     if len(controls) < 2:
-        return {"action": "stop", "reason": "no other verified design fits this stock"}
+        return {
+            "action": "stop",
+            "reason": "no other verified design fits this stock",
+            "decision": {"support": 0},
+        }
     decision = advise(sorted(controls), bank, name, observation)
     candidate = decision["default"]
     if decision["observe"]:
@@ -196,7 +222,7 @@ def guarded_action(controls, bank, first, event):
 def feedback(package, video, event, task, folder, *, calibration=None, guard=False):
     """Process a new, explicitly adjudicated trial without touching the historical experiment."""
     package, folder = Path(package), Path(folder)
-    _check_trial(package, video, event)
+    signal = _check_trial(package, video, event)
     meta = read(package / "manifest.json")
     require(not folder.exists() or not any(folder.iterdir()), "feedback output must be empty")
     task = check_input(task)
@@ -205,7 +231,6 @@ def feedback(package, video, event, task, folder, *, calibration=None, guard=Fal
         "the active bank is only valid on ramp level one",
     )
     require(meta["stock_sha256"] == digest(task["inventory"]), "inventory changed since packaging")
-    signal = signals(frames(video))
     result = {
         "trial": dict(event),
         "signals": signal,
@@ -248,8 +273,9 @@ def feedback(package, video, event, task, folder, *, calibration=None, guard=Fal
         for key in ids:
             _, p = named_spec(key, folder / "work" / key)
             require(sha(p) == ids[key], "action catalogue drift")
-            if inspect(p, task)["ok"]:
+            if (key == current or key not in task["exclude"]) and inspect(p, task)["ok"]:
                 allowed[key] = ids[key]
+        require(current in allowed, "current robot conflicts with fabrication limits")
         advice = (
             guarded_action(allowed, bank["prior"], current, event)
             if guard

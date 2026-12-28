@@ -11,10 +11,19 @@ from .package import PLANS, archive, design_task, motor_test, named, verify
 
 
 def parser():
-    cmd = argparse.ArgumentParser(prog="python -m forge")
+    cmd = argparse.ArgumentParser(
+        prog="python -m forge",
+        description="Design a robot, check the original simulator and compare predictions with filmed trials.",
+        epilog="Start with 'build --out out/Ridge96' or 'replay'. These commands do not operate hardware.",
+    )
     sub = cmd.add_subparsers(required=True, dest="command")
-    for label in ("build", "design", "screen"):
-        p = sub.add_parser(label)
+    tasks = {
+        "build": "rebuild a named package from its design and course",
+        "design": "compile a task and inventory into a simulation-verified package",
+        "screen": "search hardware and commands using the C++ stress model",
+    }
+    for label, purpose in tasks.items():
+        p = sub.add_parser(label, help=purpose, description=purpose)
         p.add_argument("--out", type=Path, required=True, help="new or empty destination")
         if label == "build":
             p.add_argument("--variant", choices=sorted(PLANS), default="ridge96")
@@ -24,31 +33,38 @@ def parser():
         if label != "screen":
             p.add_argument("--rerun", action="store_true", help="rerun the official judge on Linux")
             p.add_argument("--zip", type=Path, help="new ZIP file outside the output folder")
-    p = sub.add_parser("catalog")
+    p = sub.add_parser("catalog", help="review the published designs against a new parts bin")
     p.add_argument("task", type=Path)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--with-print", action="store_true", help="allow the inspected eight-spoke wheel")
     p.add_argument("--screen-only", action="store_true", help="stop at current-rule static review")
     p.add_argument("--rerun", action="store_true")
-    p = sub.add_parser("verify")
+    p = sub.add_parser("verify", help="verify a package and dry-run the IR commands")
     p.add_argument("package", type=Path)
-    p = sub.add_parser("replay")
+    p = sub.add_parser("replay", help="review a simulated rope crossing and its physical failure")
     p.add_argument("--gallery", type=Path, help="check out or use the pinned gallery and re-decode the clips")
     p.add_argument("--out", type=Path, default=Path("out/discrepancy.json"))
-    p = sub.add_parser("report")
+    p = sub.add_parser("report", help="create the offline evidence viewer and comparison ledger")
     p.add_argument("--out", type=Path, default=Path("out/evidence.html"))
     p.add_argument("--gallery", type=Path, help="optional pinned gallery checkout for local clip playback")
-    p = sub.add_parser("compare")
+    p = sub.add_parser(
+        "attempts", help="replay individual recorded trials and check overlap with early builds"
+    )
+    p.add_argument("--out", type=Path, default=Path("out/attempts.json"))
+    p = sub.add_parser("compare", help="reproduce the original reserved gallery comparison")
     p.add_argument("--out", type=Path, default=Path("out/comparison.json"))
-    p = sub.add_parser("score-forecast")
+    p = sub.add_parser("score-forecast", help="test a frozen correction on a different physical build")
     p.add_argument("forecast", type=Path)
     p.add_argument("package", type=Path)
     p.add_argument("video", type=Path)
     p.add_argument("record", type=Path)
     p.add_argument("--fingerprint", required=True)
     p.add_argument("--out", required=True, type=Path)
-    for name in ("trial", "feedback"):
-        p = sub.add_parser(name)
+    for name, note in (
+        ("trial", "bind a new recording to a verified package"),
+        ("feedback", "read a trial, update predictions and choose a next step"),
+    ):
+        p = sub.add_parser(name, help=note)
         p.add_argument("package", type=Path)
         p.add_argument("video", type=Path)
         p.add_argument("--out", type=Path, required=True)
@@ -110,13 +126,45 @@ def handle(a):
         print("Upstream pass", result["historical_simulation"]["time_s"], "seconds")
         print("Observed failure", result["physical"]["observation"])
         print("Next decision", result["diagnosis"]["action"])
-        print(
-            "Separate historical redesign crossed", result["independent_historical_retest"]["retest_crossed"]
-        )
+        for name in ("original", "redesign"):
+            case = result["published_trials"][name]
+            attempts = case["trials"]
+            print(
+                "Author",
+                name,
+                case["design_sha256"][:12],
+                sum(r["crossed"] is True for r in attempts),
+                "/",
+                len(attempts),
+                "recorded crossings",
+            )
     elif a.command == "report":
         from .report import create
 
         print(create(a.out, a.gallery))
+    elif a.command == "attempts":
+        from .trials import assess, source, observations
+
+        result = assess(source(), observations())
+        save(a.out, result)
+        for label, metrics in result["reserved"].items():
+            m = metrics["total"]
+            print(
+                label,
+                "try zero",
+                m["first_pass"],
+                "/",
+                m["first_known"],
+                "any crossing",
+                m["any_pass"],
+                "/",
+                m["builds"],
+                "all recorded tries",
+                m["all_pass"],
+                "/",
+                m["builds"],
+            )
+        print("Complete comparison", a.out)
     elif a.command == "compare":
         from .evaluate import evaluate
 
