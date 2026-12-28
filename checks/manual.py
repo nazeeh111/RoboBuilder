@@ -83,11 +83,15 @@ TESTS = {
         ok(el('#matched').textContent.includes('90.6%'),'common first')
         click('#failure')
         ok(el('#case').value!=='rope-l1-sonnet','next')
-        ok(el('#study').options.length>=6,'comparison selector')
+        ok(el('#study').options.length>=8,'comparison selector')
         for(const opt of el('#study').options) {
           select('#study',opt.value)
           ok(el('#trial').querySelectorAll('tbody tr').length>=3,'paired ledger')
           ok(el('#contrast').textContent.includes('interval'),'interval')
+          if(opt.text.includes('Qwen3 · real')){
+            ok(el('#trial').querySelectorAll('tbody tr').length===4,'real archive arms')
+            ok(el('#totals').textContent.includes('39 / 40'),'simple hint arm')
+          }
         }
         ok(!el('#contrast').textContent.includes('NaN'),'numeric')
         """,

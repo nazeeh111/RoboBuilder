@@ -28,6 +28,24 @@ For the two L-motor 8-to-24 drive, the effective wheel-speed multiplier 0.73 min
 
 The strongest stock package was selected from the broader screen. It passed 37 of 64 prior operating settings, the most of twelve programs that passed all original checks. The best 112 mm option passed 35. These are arbitrary stress ranges and cannot be read as field probabilities. The four integration steps are 2, 1, 0.5 and 0.25 ms. The last three must pass with a crossing-time range within 50 ms and stop-position range within 20 mm. Run `python -m forge build --variant ridge112 --out out/long` for the longer model.
 
+## Can the next part get into place?
+
+![The right-hand 24-tooth gear staged in front of the axle](figures/insertion.png)
+
+Both Ridge builds have a 29-piece installation screen. Pick a step, choose **Fit one piece** and drag the slider. The viewer hides later pieces and translates the selected solid on the actual approach axis. The endpoints in the assembly table are the seated origins. The direction is relative to the robot.
+
+The screen checks each path against installed pieces, reversing a straight insertion. It uses the pinned oriented-box continuous separating-axis test with 0.2 mm removed per face. The simulator excludes pairs that already intersect at the seat. The extension only permits such exceptions for listed mates, checking pin holes, wheel axle bearings and the two implicit shaft holes explicitly. The saved list in checks.json names each exempt pair. Reversing the gear and wheel order blocks insertion 2.15 mm from the seat on both Ridge frames.
+
+These are interference screens. They omit cables, insertion force, hand access, flex, real tooth phase and moulding tolerances. Verify all of those on an unpowered build. The library and printed reference sequences have no such sweep guarantee.
+
+## Rope cable car
+
+![Reference cable car with its chain paths](figures/rope.png)
+
+Run `python -m forge build --variant rope --out out/RopeRetest`. The [unchanged author program](../examples/rope-retest.json) has 110 placed pieces and 66 additional chain links. Both loop guides follow the original external tangent and wrap lengths. The diagram spaces link centres along that route. It does not resolve individual tooth contact or chain elasticity. Nominal lengths are 1.60 mm short on each chain, inside the model's 2 mm allowance. Never force a fit. The 13 assembly stages include the drum grooves, battery supports, left motor and right idlers. The electrical receiver uses battL. Keep battR isolated.
+
+All three individual records of the [authors’ redesign](../study/trials/README.md#rope-retest) show a crossing. The source command is forward on the M motor. Shaft orientation maps it to IR level −7. Its 16 s brake request follows a 5.099 s simulated crossing. Axial retention, battery support and safe stopping remain unresolved. The package enforces dry-only operation.
+
 ## Catalog mode
 
 `python -m forge catalog examples/wall.json --out out/wall-check` is a separate post-study tool. It reads the published Cross, Print, Light and Fast files, rejects known exact failed submissions and filters by stock, mass, piece count, printable support and receiver compatibility. It compiles relative motor events to actual firing times, adds a terminal brake when possible, and tries the source and ±6% time changes within budget. Print permission is restricted to the individually verified wheel and unchanged submission. The current-rule MuJoCo judge must accept the **resulting bytes**. This route is not a held-out benchmark. Do not use its test designs as training inputs.

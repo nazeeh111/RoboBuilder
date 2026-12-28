@@ -24,7 +24,7 @@ Copy the trial CSV outside the package. Leave all package files unchanged. Recor
 python -m forge trial out/Ridge96 work/try1.mp4 --out work/try1.json
 ```
 
-The command checks the manifest and creates an **unscored** record. It rejects exact matches to the 237 gallery files. A digest cannot detect a transcoded clip, fabrication error or incorrect human attestation. Never enter gallery footage as a new physical trial. Retain the original clip and command timestamps. An authorized operator fills in these fields.
+The command checks the manifest and creates an **unscored** record. It rejects exact matches to the 237 gallery files and the 395 distinct source recordings in the trial tables. It also requires a decodable MP4. A digest cannot detect a transcoded clip, fabrication error or incorrect human attestation. Never enter gallery footage as a new physical trial. Retain the original clip and command timestamps. An authorized operator fills in these fields.
 
 | Field | Meaning |
 |---|---|
@@ -77,6 +77,7 @@ The scorer checks the original fingerprint, regenerates its prediction, and reje
 
 1. Verify the Ridge 96 and 112 mechanical sequence, gearing, battery placement, receiver stack, axle retention and five-second stop on the measured board. Test the full schedule and both starting and timing perturbations.
 2. Print a Star 8 test part, establish as-built mass, stiffness, bore fit, support removal and spoke clearance, then address motor shaft retention and lead reach. Rejudge all modifications. The included reference is restricted to inspection and dry runs.
-3. Compare independent, newly built robots with the same coding model, materials, timing, operator limits and assigned budgets. Randomize trial order within course and use blinded video adjudication. Keep unsuccessful designs, early stops, retakes and countable chassis separate.
-4. Check the predictive update on later builds excluded from fitting, including failures that resemble both low grip and low power. Charge measurements and extra waiting. Measure true assembly hours, printing, parts consumed and intervention costs.
-5. Estimate outcomes across independent course setups and designs. Five trials on the same machine help quantify repeatability. They do not provide five independent designs.
+3. The two-loop rope retest is a historical dry reference. Verify the chain fit, drive retention, battery supports, line alignment, sag under load and stopping margin on a separately authorized, contained rig. The authors’ crossings do not verify this reproduction.
+4. Compare independent, newly built robots with the same coding model, materials, timing, operator limits and assigned budgets. Randomize trial order within course and use blinded video adjudication. Keep unsuccessful designs, early stops, retakes and countable chassis separate.
+5. Check the predictive update on later builds excluded from fitting, including failures that resemble both low grip and low power. Charge measurements and extra waiting. Measure true assembly hours, printing, parts consumed and intervention costs.
+6. Estimate outcomes across independent course setups and designs. Five trials on the same machine help quantify repeatability. They do not provide five independent designs.

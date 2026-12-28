@@ -2,13 +2,15 @@
 
 Design a brick robot for an obstacle, check every piece, simulate the motor program and generate an offline assembly manual. When a real run disagrees with simulation, the controller can propose a different machine, change its prediction and motor timing, or ask for a measurement.
 
-[Build Ridge 96](builds/Ridge96.zip) · [See the evidence](study/RESULTS.md) · [Reproduce the comparisons](docs/reproduce.md) · [Run a controlled trial](docs/field-guide.md)
+[Build Ridge 96](builds/Ridge96.zip) · [See the evidence](study/RESULTS.md) · [Individual attempts](study/trials/README.md) · [Reproduce the comparisons](docs/reproduce.md) · [Run a controlled trial](docs/field-guide.md)
 
 | Ridge 96 | Drive installation |
 |:---:|:---:|
 | ![Assembled four-wheel Ridge 96 with its battery and IR receiver](docs/figures/ridge96.png) | ![Exposed two-motor frame showing the highlighted axle gear pairs](docs/figures/drive.png) |
 
-**Physical transfer remains open.** In a matched local coding-model experiment, all three policies solved 15 of 50 virtual cases. The experimental controller made fewer failed attempts but left more unsuccessful chassis. On the reserved historical clips, 12 of 35 simulated passes failed physically. The released simulator stays unchanged.
+**No physical waste reduction has been demonstrated.** The four reserved obstacles have 35 matched gallery entries. Twelve simulated passes failed in the field. The authors also released individual recordings for 29 of these builds. Of those, 17 crossed on try zero and 20 crossed at least once.
+
+On the same first choices, the [Qwen3 historical replay](study/archive-coder/README.md) solved 36 of 40 cases with fitted feedback, 35 with direct feedback, 37 with the upstream control and 39 with a simpler score hint. Eight tasks are repeated across five order seeds. In a [separate virtual coding study](study/RESULTS.md#matched-local-coding-model), the active controller saved seven failed attempts but wasted 14 more chassis. No parameter change was promoted.
 
 ## Pick a build
 
@@ -16,11 +18,12 @@ Design a brick robot for an obstacle, check every piece, simulate the motor prog
 |---|---|---|---|
 | [Ridge 96](builds/Ridge96.zip) | 29 stock pieces, two L motors, 379.89 g. Recommended first ramp trial. | Ramp 1, 2.41 s | Modified motor program. Untested. |
 | [Ridge 112](builds/Ridge112.zip) | Longer wheelbase, 16-stud beams, 29 stock pieces | Ramp 1, 2.42 s | New layout and program. Untested. |
+| [Rope retest](builds/RopeRetest.zip) | 176 stock pieces including two chains. Exact author redesign. | Rope 1, 5.099 s | The authors recorded three crossings. This reproduction is dry only. |
 | [Star 8](builds/Star8.zip) | 57 stock pieces and four printed eight-spoke rotors, 739 g | Steps 3, 11.87 s | Historical design. Fit review required. Dry run only. |
 
-Times are plain runs. All three packages passed the original judge with the stock inventory, current assembly limits, 1 mm lateral offset and a 50 ms delay to commands after launch. These checks do not certify assembly access, electrical loading or safe stopping on a real board. An authorized operator with a controlled bench is required.
+Times are plain runs. All four packages passed the original judge with the stock inventory, current assembly limits, 1 mm lateral offset and a 50 ms delay to commands after launch. These checks do not certify assembly access, electrical loading or safe stopping on a real board. An authorized operator with a controlled bench is required.
 
-Unzip a package and open **viewer.html**. Rotate the actual part geometry, highlight new pieces, inspect positions, see the wiring and print the instructions. The archive also includes design and motor JSON, the pick list, assembly and test documents, scoped firmware, a dry-by-default player, evidence and file hashes. No browser server or model is needed.
+Unzip a package and open **viewer.html**. Rotate the actual part geometry, highlight new pieces, slide a Ridge part along its screened insertion path, inspect positions, see the wiring and print the instructions. The archive also includes design and motor JSON, the pick list, assembly and test documents, scoped firmware, a dry-by-default player, evidence and file hashes. No browser server or model is needed.
 
 ## Rebuild and replay
 
@@ -35,6 +38,7 @@ python -m forge build --out out/Ridge96 --zip out/Ridge96.zip
 python -m forge verify out/Ridge96
 python -m forge replay
 python -m forge compare
+python -m forge attempts
 python -m forge report
 ```
 
@@ -60,9 +64,17 @@ python -m forge replay --gallery out/gallery --out out/rope.json
 python -m forge report --gallery out/gallery --out out/evidence.html
 ```
 
-These commands use the authors' pinned public [gallery repository](https://github.com/ghadinehme/robobuilder.github.io/tree/ce606cd11281edab7dc90966fa21b02cc3a639a4) for local viewing. Footage is not distributed here. The Sonnet rope design crossed in 5.639 simulated seconds but remained at the starting edge in the physical clip. The original design has three chains and fails today's two-loop rule. A different robot crossed in the authors' retest. The replay keeps both identities separate.
+These commands use the authors' pinned public [gallery repository](https://github.com/ghadinehme/robobuilder.github.io/tree/ce606cd11281edab7dc90966fa21b02cc3a639a4) for local viewing. Footage is not distributed here. The Sonnet rope design crossed in 5.639 simulated seconds but remained at the starting edge in the physical clip. The original design has three chains and fails today's two-loop rule. The [authors’ redesigned robot](examples/rope-retest.json) changed both drive and commands. The original failed three recorded tries and the redesign crossed three. The gallery sample is separate from the six numbered recordings. [The trial audit](study/trials/README.md) checks the exact program, video hashes and possible upstream exposure.
 
 [The field guide](docs/field-guide.md) explains how to bind a new trial to its design, course and recording. A marker can supply timing. A human adjudicates the crossing. The policy can request better evidence or generate an untested follow-up for review. The trial commands never open a serial port.
+
+## Inspect the two drives
+
+| Insert the Ridge axle gear before the tyre | Authors’ rope redesign, two 33-link chains |
+|:---:|:---:|
+| ![Gear approaching along the axle](docs/figures/insertion.png) | ![Rope gantry with grey chain guides and visible drive gears](docs/figures/rope.png) |
+
+The rope design passed the current official simulator. Its brake is scheduled well after crossing and its motor shaft can slide. The guide explains the unresolved checks. Keep the reference unpowered. A physical stop is a separate endpoint.
 
 ## What was preserved
 

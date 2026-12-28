@@ -153,7 +153,7 @@ const d=JSON.parse($('evidence').textContent), p=d.prediction
 const pct=x=>(100*x).toFixed(1)+'%'
 const num=x=>x==null?'—':x.toFixed(2)
 const title=s=>s.replaceAll('_',' ').replace(/^./,s=>s.toUpperCase())
-const names={upstream:'Upstream order',direct:'Direct feedback',learned:'Active',guard:'Conditional retry',guard_no_assay:'Retry without assay',no_assay:'No measurement',no_update:'No update'}
+const names={prior_only:'Pre-build hint',upstream:'Upstream order',direct:'Direct feedback',learned:'Active',guard:'Conditional retry',guard_no_assay:'Retry without assay',no_assay:'No measurement',no_update:'No update'}
 const label=s=>names[s]||s
 const setOptions=(id,pairs)=>{$(id).replaceChildren(...pairs.map(([value,name])=>new Option(name,value)))}
 const table=(heading,rows)=>'<table><thead><tr>'+heading.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+
@@ -243,7 +243,7 @@ $('subset').onchange=showRepeats
 $('cohortChoice').onchange=showMatched
 showRepeats()
 showMatched()
-const order=['upstream','direct','learned','guard','guard_no_assay','no_assay','no_update']
+const order=['upstream','direct','learned','prior_only','guard','guard_no_assay','no_assay','no_update']
 setOptions('study',d.experiments.map((e,i)=>[String(i),e.title]))
 function showEpisode(){
   const rows=d.experiments[+$('study').value].pairs[$('episode').value]

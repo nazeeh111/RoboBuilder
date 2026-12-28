@@ -1,0 +1,1359 @@
+{
+  "all": {
+    "actions": {
+      "measure": 2,
+      "revise": 9
+    },
+    "cluster_intervals": {
+      "constant": {
+        "defined": 256,
+        "hi": 0.23395833333333335,
+        "lo": 0.05062499999999999,
+        "total": 256
+      },
+      "decision": {
+        "defined": 256,
+        "hi": 0.24369769839172778,
+        "lo": 0.04218637331629969,
+        "total": 256
+      },
+      "decision_minus_pre": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": 0.0,
+        "total": 256
+      },
+      "force_adjustment": {
+        "defined": 256,
+        "hi": 0.2556977398071077,
+        "lo": 0.02394556512531682,
+        "total": 256
+      },
+      "force_adjustment_minus_pre": {
+        "defined": 256,
+        "hi": 0.012000041415379869,
+        "lo": -0.01824080819098287,
+        "total": 256
+      },
+      "nominal": {
+        "defined": 256,
+        "hi": 0.3333333333333333,
+        "lo": 0.0,
+        "total": 256
+      },
+      "pre": {
+        "defined": 256,
+        "hi": 0.24369769839172778,
+        "lo": 0.04218637331629969,
+        "total": 256
+      }
+    },
+    "diagnoses": [
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bridge-l1-astra",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8229173163598257,
+            "force_adjustment": 0.8679338486700694,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8229173163598257,
+            "target": "bridge-l1-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.822661970918631,
+            "force_adjustment": 0.8677329818433369,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.822661970918631,
+            "target": "bridge-l1-sol"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8180605522514242,
+            "force_adjustment": 0.8641078489296669,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8180605522514242,
+            "target": "bridge-l1-sonnet"
+          }
+        ],
+        "obstacle": "bridge",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bridge_L1"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bridge-l1-sonnet",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8294117041566498,
+            "force_adjustment": 0.873032010924079,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8294117041566498,
+            "target": "bridge-l1-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8229173163598257,
+            "force_adjustment": 0.8679338486700694,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8229173163598257,
+            "target": "bridge-l1-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.822661970918631,
+            "force_adjustment": 0.8677329818433369,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.822661970918631,
+            "target": "bridge-l1-sol"
+          }
+        ],
+        "obstacle": "bridge",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bridge_L1"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bridge-l2-astra",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8149880461658771,
+            "force_adjustment": 0.8616814859232119,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8149880461658771,
+            "target": "bridge-l2-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.785124683582983,
+            "force_adjustment": 0.8378555616090696,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.785124683582983,
+            "target": "bridge-l2-sol"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8084251738511598,
+            "force_adjustment": 0.8564832792770062,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8084251738511598,
+            "target": "bridge-l2-sonnet"
+          }
+        ],
+        "obstacle": "bridge",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bridge_L2"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bridge-l2-sonnet",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.7756700193330659,
+            "force_adjustment": 0.8302193581988553,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.7756700193330659,
+            "target": "bridge-l2-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8149880461658771,
+            "force_adjustment": 0.8616814859232119,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8149880461658771,
+            "target": "bridge-l2-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.785124683582983,
+            "force_adjustment": 0.8378555616090696,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.785124683582983,
+            "target": "bridge-l2-sol"
+          }
+        ],
+        "obstacle": "bridge",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bridge_L2"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bumps-l1-astra",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8155222195649418,
+            "force_adjustment": 0.862103655050211,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8155222195649418,
+            "target": "bumps-l1-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8098282184762685,
+            "force_adjustment": 0.8575963571991014,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8098282184762685,
+            "target": "bumps-l1-sol"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8211158323226243,
+            "force_adjustment": 0.8665160387042569,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8211158323226243,
+            "target": "bumps-l1-sonnet"
+          }
+        ],
+        "obstacle": "bumps",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bumps_L1"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bumps-l2-opus",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.763490525455038,
+            "force_adjustment": 0.8203154336291797,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.763490525455038,
+            "target": "bumps-l2-astra"
+          }
+        ],
+        "obstacle": "bumps",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bumps_L2"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "seesaw-l1-sonnet",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8051329642069599,
+            "force_adjustment": 0.8538676601643237,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8051329642069599,
+            "target": "seesaw-l1-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8075440943707703,
+            "force_adjustment": 0.8557837966004961,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8075440943707703,
+            "target": "seesaw-l1-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8138338791831893,
+            "force_adjustment": 0.860768844985237,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8138338791831893,
+            "target": "seesaw-l1-sol"
+          }
+        ],
+        "obstacle": "seesaw",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "seesaw_L1"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "steps-l1-astra",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8080661860094145,
+            "force_adjustment": 0.8561983275826178,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8080661860094145,
+            "target": "steps-l1-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8004320617256002,
+            "force_adjustment": 0.8501235658496644,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8004320617256002,
+            "target": "steps-l1-sol"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8136690747843716,
+            "force_adjustment": 0.8606384750279406,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8136690747843716,
+            "target": "steps-l1-sonnet"
+          }
+        ],
+        "obstacle": "steps",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "steps_L1"
+      },
+      {
+        "cue": "stationary",
+        "decision": "measure",
+        "failed_build": "steps-l1-opus",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.7903489597799919,
+            "force_adjustment": 0.8253498743322383,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.7903489597799919,
+            "target": "steps-l1-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8004320617256002,
+            "force_adjustment": 0.8341029609419629,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8004320617256002,
+            "target": "steps-l1-sol"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8136690747843716,
+            "force_adjustment": 0.8455376137697108,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8136690747843716,
+            "target": "steps-l1-sonnet"
+          }
+        ],
+        "obstacle": "steps",
+        "shared_failure_proxy": 0.38888888888888884,
+        "task": "steps_L1"
+      },
+      {
+        "cue": "stationary",
+        "decision": "measure",
+        "failed_build": "steps-l1-sol",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.7903489597799919,
+            "force_adjustment": 0.8253498743322383,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.7903489597799919,
+            "target": "steps-l1-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8080661860094145,
+            "force_adjustment": 0.8407053937477276,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8080661860094145,
+            "target": "steps-l1-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8136690747843716,
+            "force_adjustment": 0.8455376137697108,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8136690747843716,
+            "target": "steps-l1-sonnet"
+          }
+        ],
+        "obstacle": "steps",
+        "shared_failure_proxy": 0.38888888888888884,
+        "task": "steps_L1"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "steps-l2-sol",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.7680601386807441,
+            "force_adjustment": 0.8240401639034226,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.7680601386807441,
+            "target": "steps-l2-astra"
+          }
+        ],
+        "obstacle": "steps",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "steps_L2"
+      }
+    ],
+    "failures": 11,
+    "groups": 4,
+    "no_independent_target": [],
+    "pairs": 29,
+    "per_task": {
+      "bridge_L1": {
+        "constant": 0.23395833333333335,
+        "decision": 0.2471268248248807,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.26312322191971793,
+        "force_adjustment_minus_pre": 0.015996397094837245,
+        "nominal": 0.3333333333333333,
+        "pre": 0.2471268248248807
+      },
+      "bridge_L2": {
+        "constant": 0.23395833333333335,
+        "decision": 0.23600281499035036,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.25227890848070916,
+        "force_adjustment_minus_pre": 0.0162760934903588,
+        "nominal": 0.3333333333333333,
+        "pre": 0.23600281499035036
+      },
+      "bumps_L1": {
+        "constant": 0.05062499999999999,
+        "decision": 0.03406563446926096,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.01903738911889352,
+        "force_adjustment_minus_pre": -0.015028245350367442,
+        "nominal": 0.0,
+        "pre": 0.03406563446926096
+      },
+      "bumps_L2": {
+        "constant": 0.05062499999999999,
+        "decision": 0.05593673154953401,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.03228654339186973,
+        "force_adjustment_minus_pre": -0.02365018815766428,
+        "nominal": 0.0,
+        "pre": 0.05593673154953401
+      },
+      "seesaw_L1": {
+        "constant": 0.05062499999999999,
+        "decision": 0.036556753930104095,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.020512762865187214,
+        "force_adjustment_minus_pre": -0.01604399106491688,
+        "nominal": 0.0,
+        "pre": 0.036556753930104095
+      },
+      "steps_L1": {
+        "constant": 0.4172916666666667,
+        "decision": 0.4378650544828845,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.4764269649088692,
+        "force_adjustment_minus_pre": 0.038561910425984725,
+        "nominal": 0.6666666666666666,
+        "pre": 0.4378650544828845
+      },
+      "steps_L2": {
+        "constant": 0.05062499999999999,
+        "decision": 0.05379609926879567,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.03096186391913438,
+        "force_adjustment_minus_pre": -0.022834235349661294,
+        "nominal": 0.0,
+        "pre": 0.05379609926879567
+      }
+    },
+    "task_balanced_brier": {
+      "constant": 0.15538690476190478,
+      "decision": 0.15733570193083005,
+      "decision_minus_pre": 0.0,
+      "force_adjustment": 0.1563753792291973,
+      "force_adjustment_minus_pre": -0.0009603227016327326,
+      "nominal": 0.19047619047619047,
+      "pre": 0.15733570193083005
+    },
+    "tasks": 7,
+    "unique_targets": 20
+  },
+  "gallery": {
+    "actions": {
+      "measure": 3,
+      "revise": 7
+    },
+    "cluster_intervals": {
+      "constant": {
+        "defined": 256,
+        "hi": 0.16062500000000002,
+        "lo": 0.05062499999999999,
+        "total": 256
+      },
+      "decision": {
+        "defined": 256,
+        "hi": 0.16095003472158323,
+        "lo": 0.046246742739819054,
+        "total": 256
+      },
+      "decision_minus_pre": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": 0.0,
+        "total": 256
+      },
+      "force_adjustment": {
+        "defined": 256,
+        "hi": 0.16194103098143434,
+        "lo": 0.026399653128528475,
+        "total": 256
+      },
+      "force_adjustment_minus_pre": {
+        "defined": 256,
+        "hi": 0.003677949578040604,
+        "lo": -0.01984708961129058,
+        "total": 256
+      },
+      "nominal": {
+        "defined": 256,
+        "hi": 0.19999999999999998,
+        "lo": 0.0,
+        "total": 256
+      },
+      "pre": {
+        "defined": 256,
+        "hi": 0.16095003472158323,
+        "lo": 0.046246742739819054,
+        "total": 256
+      }
+    },
+    "diagnoses": [
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bridge-l1-astra",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8229173163598257,
+            "force_adjustment": 0.8679338486700694,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8229173163598257,
+            "target": "bridge-l1-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.822661970918631,
+            "force_adjustment": 0.8677329818433369,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.822661970918631,
+            "target": "bridge-l1-sol"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8180605522514242,
+            "force_adjustment": 0.8641078489296669,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8180605522514242,
+            "target": "bridge-l1-sonnet"
+          }
+        ],
+        "obstacle": "bridge",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bridge_L1"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bridge-l2-astra",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8149880461658771,
+            "force_adjustment": 0.8616814859232119,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8149880461658771,
+            "target": "bridge-l2-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.785124683582983,
+            "force_adjustment": 0.8378555616090696,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.785124683582983,
+            "target": "bridge-l2-sol"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8084251738511598,
+            "force_adjustment": 0.8564832792770062,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8084251738511598,
+            "target": "bridge-l2-sonnet"
+          }
+        ],
+        "obstacle": "bridge",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bridge_L2"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bridge-l2-sonnet",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.7756700193330659,
+            "force_adjustment": 0.8302193581988553,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.7756700193330659,
+            "target": "bridge-l2-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8149880461658771,
+            "force_adjustment": 0.8616814859232119,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8149880461658771,
+            "target": "bridge-l2-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.785124683582983,
+            "force_adjustment": 0.8378555616090696,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.785124683582983,
+            "target": "bridge-l2-sol"
+          }
+        ],
+        "obstacle": "bridge",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bridge_L2"
+      },
+      {
+        "cue": "unclear",
+        "decision": "measure",
+        "failed_build": "bridge-l3-sol",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.7682204332412914,
+            "force_adjustment": 0.8402900883579015,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.7682204332412914,
+            "target": "bridge-l3-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.7695175011502905,
+            "force_adjustment": 0.8412671790621109,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.7695175011502905,
+            "target": "bridge-l3-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.7976178406904458,
+            "force_adjustment": 0.862186456772166,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.7976178406904458,
+            "target": "bridge-l3-sonnet"
+          }
+        ],
+        "obstacle": "bridge",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bridge_L3"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bridge-l3-sonnet",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.7682204332412914,
+            "force_adjustment": 0.8241706271611747,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.7682204332412914,
+            "target": "bridge-l3-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.7695175011502905,
+            "force_adjustment": 0.8252258235666384,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.7695175011502905,
+            "target": "bridge-l3-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.7726573712801624,
+            "force_adjustment": 0.8277766282389708,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.7726573712801624,
+            "target": "bridge-l3-sol"
+          }
+        ],
+        "obstacle": "bridge",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bridge_L3"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bumps-l2-opus",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.763490525455038,
+            "force_adjustment": 0.8203154336291797,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.763490525455038,
+            "target": "bumps-l2-astra"
+          }
+        ],
+        "obstacle": "bumps",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bumps_L2"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "seesaw-l1-sonnet",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8051329642069599,
+            "force_adjustment": 0.8538676601643237,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8051329642069599,
+            "target": "seesaw-l1-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8075440943707703,
+            "force_adjustment": 0.8557837966004961,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8075440943707703,
+            "target": "seesaw-l1-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8138338791831893,
+            "force_adjustment": 0.860768844985237,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8138338791831893,
+            "target": "seesaw-l1-sol"
+          }
+        ],
+        "obstacle": "seesaw",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "seesaw_L1"
+      },
+      {
+        "cue": "stationary",
+        "decision": "measure",
+        "failed_build": "steps-l1-opus",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.7903489597799919,
+            "force_adjustment": 0.8253498743322383,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.7903489597799919,
+            "target": "steps-l1-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8004320617256002,
+            "force_adjustment": 0.8341029609419629,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8004320617256002,
+            "target": "steps-l1-sol"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8136690747843716,
+            "force_adjustment": 0.8455376137697108,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8136690747843716,
+            "target": "steps-l1-sonnet"
+          }
+        ],
+        "obstacle": "steps",
+        "shared_failure_proxy": 0.38888888888888884,
+        "task": "steps_L1"
+      },
+      {
+        "cue": "stationary",
+        "decision": "measure",
+        "failed_build": "steps-l1-sol",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.7903489597799919,
+            "force_adjustment": 0.8253498743322383,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.7903489597799919,
+            "target": "steps-l1-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8080661860094145,
+            "force_adjustment": 0.8407053937477276,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8080661860094145,
+            "target": "steps-l1-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8136690747843716,
+            "force_adjustment": 0.8455376137697108,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8136690747843716,
+            "target": "steps-l1-sonnet"
+          }
+        ],
+        "obstacle": "steps",
+        "shared_failure_proxy": 0.38888888888888884,
+        "task": "steps_L1"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "steps-l2-sol",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.7680601386807441,
+            "force_adjustment": 0.8240401639034226,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.7680601386807441,
+            "target": "steps-l2-astra"
+          }
+        ],
+        "obstacle": "steps",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "steps_L2"
+      }
+    ],
+    "failures": 10,
+    "groups": 4,
+    "no_independent_target": [
+      "bumps-l3-astra"
+    ],
+    "pairs": 26,
+    "per_task": {
+      "bridge_L1": {
+        "constant": 0.05062499999999999,
+        "decision": 0.0319696720169091,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.017800903047225806,
+        "force_adjustment_minus_pre": -0.01416876896968329,
+        "nominal": 0.0,
+        "pre": 0.0319696720169091
+      },
+      "bridge_L2": {
+        "constant": 0.23395833333333335,
+        "decision": 0.23600281499035036,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.25227890848070916,
+        "force_adjustment_minus_pre": 0.0162760934903588,
+        "nominal": 0.3333333333333333,
+        "pre": 0.23600281499035036
+      },
+      "bridge_L3": {
+        "constant": 0.23395833333333335,
+        "decision": 0.24114692214449704,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.2567908296534171,
+        "force_adjustment_minus_pre": 0.015643907508920057,
+        "nominal": 0.3333333333333333,
+        "pre": 0.24114692214449704
+      },
+      "bumps_L2": {
+        "constant": 0.05062499999999999,
+        "decision": 0.05593673154953401,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.03228654339186973,
+        "force_adjustment_minus_pre": -0.02365018815766428,
+        "nominal": 0.0,
+        "pre": 0.05593673154953401
+      },
+      "seesaw_L1": {
+        "constant": 0.05062499999999999,
+        "decision": 0.036556753930104095,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.020512762865187214,
+        "force_adjustment_minus_pre": -0.01604399106491688,
+        "nominal": 0.0,
+        "pre": 0.036556753930104095
+      },
+      "steps_L1": {
+        "constant": 0.23395833333333335,
+        "decision": 0.241834665187364,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.2518726498066852,
+        "force_adjustment_minus_pre": 0.010037984619321233,
+        "nominal": 0.3333333333333333,
+        "pre": 0.241834665187364
+      },
+      "steps_L2": {
+        "constant": 0.05062499999999999,
+        "decision": 0.05379609926879567,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.03096186391913438,
+        "force_adjustment_minus_pre": -0.022834235349661294,
+        "nominal": 0.0,
+        "pre": 0.05379609926879567
+      }
+    },
+    "task_balanced_brier": {
+      "constant": 0.12919642857142857,
+      "decision": 0.1281776655839363,
+      "decision_minus_pre": 0.0,
+      "force_adjustment": 0.12321492302346124,
+      "force_adjustment_minus_pre": -0.0049627425604750934,
+      "nominal": 0.14285714285714285,
+      "pre": 0.1281776655839363
+    },
+    "tasks": 7,
+    "unique_targets": 20
+  },
+  "strict": {
+    "actions": {
+      "measure": 2,
+      "revise": 6
+    },
+    "cluster_intervals": {
+      "constant": {
+        "defined": 256,
+        "hi": 0.32562500000000005,
+        "lo": 0.05062499999999999,
+        "total": 256
+      },
+      "decision": {
+        "defined": 256,
+        "hi": 0.3369151994794786,
+        "lo": 0.035552455040413954,
+        "total": 256
+      },
+      "decision_minus_pre": {
+        "defined": 256,
+        "hi": 0.0,
+        "lo": 0.0,
+        "total": 256
+      },
+      "force_adjustment": {
+        "defined": 256,
+        "hi": 0.3620795709613753,
+        "lo": 0.019917851220930302,
+        "total": 256
+      },
+      "force_adjustment_minus_pre": {
+        "defined": 256,
+        "hi": 0.024861192247338577,
+        "lo": -0.01563460381948365,
+        "total": 256
+      },
+      "nominal": {
+        "defined": 256,
+        "hi": 0.5,
+        "lo": 0.0,
+        "total": 256
+      },
+      "pre": {
+        "defined": 256,
+        "hi": 0.3369151994794786,
+        "lo": 0.035552455040413954,
+        "total": 256
+      }
+    },
+    "diagnoses": [
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bridge-l1-astra",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8229173163598257,
+            "force_adjustment": 0.8679338486700694,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8229173163598257,
+            "target": "bridge-l1-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.822661970918631,
+            "force_adjustment": 0.8677329818433369,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.822661970918631,
+            "target": "bridge-l1-sol"
+          }
+        ],
+        "obstacle": "bridge",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bridge_L1"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bridge-l2-astra",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8149880461658771,
+            "force_adjustment": 0.8616814859232119,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8149880461658771,
+            "target": "bridge-l2-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.785124683582983,
+            "force_adjustment": 0.8378555616090696,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.785124683582983,
+            "target": "bridge-l2-sol"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8084251738511598,
+            "force_adjustment": 0.8564832792770062,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8084251738511598,
+            "target": "bridge-l2-sonnet"
+          }
+        ],
+        "obstacle": "bridge",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bridge_L2"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bridge-l2-sonnet",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.7756700193330659,
+            "force_adjustment": 0.8302193581988553,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.7756700193330659,
+            "target": "bridge-l2-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8149880461658771,
+            "force_adjustment": 0.8616814859232119,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8149880461658771,
+            "target": "bridge-l2-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.785124683582983,
+            "force_adjustment": 0.8378555616090696,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.785124683582983,
+            "target": "bridge-l2-sol"
+          }
+        ],
+        "obstacle": "bridge",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bridge_L2"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "bumps-l1-astra",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8155222195649418,
+            "force_adjustment": 0.862103655050211,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8155222195649418,
+            "target": "bumps-l1-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8098282184762685,
+            "force_adjustment": 0.8575963571991014,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8098282184762685,
+            "target": "bumps-l1-sol"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8211158323226243,
+            "force_adjustment": 0.8665160387042569,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8211158323226243,
+            "target": "bumps-l1-sonnet"
+          }
+        ],
+        "obstacle": "bumps",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "bumps_L1"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "seesaw-l1-sonnet",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8075440943707703,
+            "force_adjustment": 0.8557837966004961,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8075440943707703,
+            "target": "seesaw-l1-opus"
+          }
+        ],
+        "obstacle": "seesaw",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "seesaw_L1"
+      },
+      {
+        "cue": "travel",
+        "decision": "revise",
+        "failed_build": "steps-l1-astra",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.8080661860094145,
+            "force_adjustment": 0.8561983275826178,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8080661860094145,
+            "target": "steps-l1-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8004320617256002,
+            "force_adjustment": 0.8501235658496644,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8004320617256002,
+            "target": "steps-l1-sol"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8136690747843716,
+            "force_adjustment": 0.8606384750279406,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8136690747843716,
+            "target": "steps-l1-sonnet"
+          }
+        ],
+        "obstacle": "steps",
+        "shared_failure_proxy": 0.3333333333333333,
+        "task": "steps_L1"
+      },
+      {
+        "cue": "stationary",
+        "decision": "measure",
+        "failed_build": "steps-l1-opus",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.7903489597799919,
+            "force_adjustment": 0.8253498743322383,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.7903489597799919,
+            "target": "steps-l1-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8004320617256002,
+            "force_adjustment": 0.8341029609419629,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8004320617256002,
+            "target": "steps-l1-sol"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8136690747843716,
+            "force_adjustment": 0.8455376137697108,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8136690747843716,
+            "target": "steps-l1-sonnet"
+          }
+        ],
+        "obstacle": "steps",
+        "shared_failure_proxy": 0.38888888888888884,
+        "task": "steps_L1"
+      },
+      {
+        "cue": "stationary",
+        "decision": "measure",
+        "failed_build": "steps-l1-sol",
+        "forecasts": [
+          {
+            "constant": 0.775,
+            "decision": 0.7903489597799919,
+            "force_adjustment": 0.8253498743322383,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.7903489597799919,
+            "target": "steps-l1-astra"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8080661860094145,
+            "force_adjustment": 0.8407053937477276,
+            "nominal": 1.0,
+            "observed": false,
+            "pre": 0.8080661860094145,
+            "target": "steps-l1-opus"
+          },
+          {
+            "constant": 0.775,
+            "decision": 0.8136690747843716,
+            "force_adjustment": 0.8455376137697108,
+            "nominal": 1.0,
+            "observed": true,
+            "pre": 0.8136690747843716,
+            "target": "steps-l1-sonnet"
+          }
+        ],
+        "obstacle": "steps",
+        "shared_failure_proxy": 0.38888888888888884,
+        "task": "steps_L1"
+      }
+    ],
+    "failures": 8,
+    "groups": 4,
+    "no_independent_target": [
+      "bumps-l2-opus",
+      "steps-l2-opus"
+    ],
+    "pairs": 21,
+    "per_task": {
+      "bridge_L1": {
+        "constant": 0.05062499999999999,
+        "decision": 0.031403526701835265,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.017468016209577587,
+        "force_adjustment_minus_pre": -0.013935510492257677,
+        "nominal": 0.0,
+        "pre": 0.031403526701835265
+      },
+      "bridge_L2": {
+        "constant": 0.23395833333333335,
+        "decision": 0.23600281499035036,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.25227890848070916,
+        "force_adjustment_minus_pre": 0.0162760934903588,
+        "nominal": 0.3333333333333333,
+        "pre": 0.23600281499035036
+      },
+      "bumps_L1": {
+        "constant": 0.05062499999999999,
+        "decision": 0.03406563446926096,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.01903738911889352,
+        "force_adjustment_minus_pre": -0.015028245350367442,
+        "nominal": 0.0,
+        "pre": 0.03406563446926096
+      },
+      "seesaw_L1": {
+        "constant": 0.05062499999999999,
+        "decision": 0.037039275611566946,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.020798313322967086,
+        "force_adjustment_minus_pre": -0.01624096228859986,
+        "nominal": 0.0,
+        "pre": 0.037039275611566946
+      },
+      "steps_L1": {
+        "constant": 0.4172916666666667,
+        "decision": 0.4378650544828845,
+        "decision_minus_pre": 0.0,
+        "force_adjustment": 0.4764269649088692,
+        "force_adjustment_minus_pre": 0.038561910425984725,
+        "nominal": 0.6666666666666666,
+        "pre": 0.4378650544828845
+      }
+    },
+    "task_balanced_brier": {
+      "constant": 0.16062500000000002,
+      "decision": 0.1552752612511796,
+      "decision_minus_pre": 0.0,
+      "force_adjustment": 0.1572019184082033,
+      "force_adjustment_minus_pre": 0.001926657157023709,
+      "nominal": 0.19999999999999998,
+      "pre": 0.1552752612511796
+    },
+    "tasks": 5,
+    "unique_targets": 14
+  }
+}

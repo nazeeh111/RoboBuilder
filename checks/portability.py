@@ -33,6 +33,9 @@ def run(folder, live=False, export=False):
         oracle = read(STUDY / name / "oracle.json")
         if name == "coder":
             result = study(model, folder / name, oracle)
+            # An offline cache contains the second study as well. Match the
+            # number of distinct calls the first run had actually consumed.
+            result["unique_calls"] = len({h for e in result["episodes"] for h in e["model_calls"]})
         else:
             result = evaluate(oracle, model, folder / name)
         save(folder / (name + ".json"), result)

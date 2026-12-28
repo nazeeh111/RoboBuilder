@@ -24,6 +24,7 @@ For the recorded evidence and preverified builds on macOS, use the smaller insta
 python -m forge build --out out/Ridge96 --zip out/Ridge96.zip
 python -m forge build --variant ridge112 --out out/Ridge112
 python -m forge build --variant star8 --out out/Star8
+python -m forge build --variant rope --out out/RopeRetest
 python -m forge verify out/Ridge96
 python -m forge design examples/limited.json --out out/from-bin
 python -m forge screen examples/task.json --out out/search
@@ -57,6 +58,28 @@ The first replay uses the stored motion numbers and judge record. The second pin
 
 To run the same friction contrast, use `python checks/contact_probe.py development` and then `python checks/contact_probe.py reserved` in separate clean output trees. The input designs and contact coefficient changes are pinned in [the protocol](../study/CONTACT.md). Log variation in timing is expected.
 
+## Individual recordings
+
+The secondary analysis uses the authors' [public trial tables](../study/trials/CREDIT.md). The offline commands regenerate the attempt ledger, test equal starts, score forecasts on a different robot and reproduce the common-coder comparison. Results use only observations for the selected historical design and exact motor program.
+
+```sh
+python -m forge attempts
+python checks/matched.py
+python checks/crossbuild.py
+python checks/archive_coder.py
+```
+
+For a fresh download use a Linux checkout with the full dependencies. The first command below installs a table reader for the optional data audit. It does not execute dataset code. The second checks a pinned dataset revision, both Parquet files, video hashes from the file tree and identities of the complete referenced designs. The third checks the raw rope design. The fourth verifies and decodes approximately 1.39 GB of original footage and runs the official simulator on the retest. All raw downloads go under ignored output directories.
+
+```sh
+python -m pip install --only-binary=:all: pyarrow==22.0.0
+python checks/acquire_trials.py
+python checks/rope_source.py
+python checks/native_video.py --rerun
+```
+
+There are 29 held-out try-zero recordings and six development rope videos. The per-file size ceiling is 512 MiB. If a single download is interrupted, preserve the rest, inspect the partial output and rerun with the same directory. A single known ID can be checked with `--only benchmark/L2/bumps/gpt-6-astra/try_0`. The first full acquisition hit the old 128 MiB ceiling on this clip. We checked the one-file retry and reran the entire acquisition from scratch.
+
 ## Simulation and local model
 
 ```sh
@@ -64,9 +87,10 @@ python checks/virtual.py out/virtual
 python -m forge.active
 python checks/coder_replay.py
 python checks/results.py
+python checks/portability.py
 ```
 
-The first two commands regenerate the six-program and active trials from the native C++ solver. Platform floating-point differences can change threshold decisions, especially marginal stalls. Keep the observed result and investigate any drift. The last two commands reconstruct the recorded coding sessions without a model and independently recount experiment and chassis costs. Raw per-program results remain in [study/coder](../study/coder). The measured launch times in the model cache belong to the original runtime.
+The first two commands regenerate the six-program and active trials from the native C++ solver. Platform floating-point differences can change threshold decisions, especially marginal stalls. Keep the observed result and investigate any drift. The remaining commands reconstruct the recorded coding sessions without a model, independently recount experiment and chassis costs and replay the second CPU run. Raw per-program results remain in [study/coder](../study/coder). The measured launch times in the model cache belong to the original runtime.
 
 A fresh coding run requires an operator-supplied local Qwen3 0.6B GGUF with SHA-256 `7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa`. The original experiment used the locally installed Ollama qwen3:0.6b weights through [llama.cpp b13741](https://github.com/ggml-org/llama.cpp/releases/tag/b13741), with no server or network inference. Neither weights nor binaries are redistributed. Set `RB_GGUF` and `LLAMA_COMPLETION` to absolute file paths. Use a new, empty directory for an actual new run. An interrupted run can resume with the same directory. Only completed calls with matching prompt, model, grammar, seed and arguments are reused.
 
@@ -76,6 +100,8 @@ python -m forge.coder --out out/new-coder
 ```
 
 The first command generates virtual trials and local completions. The second replays them. New inference can differ with hardware and runtime, while stored responses make the ledger replay exact. The CPU runtime uses two threads. One timed-out local invocation during the conditional follow-up produced no complete program. Its process deadline was extended from 240 to 1200 seconds, leaving the token, model, seed, grammar and resource protocol unchanged. A timeout is not a successful trial.
+
+A fresh run of the [physical menu study](../study/archive-coder/README.md) uses the same local runtime variables with `python checks/archive_coder.py --live --out out/new-retrieval`. It generates only anonymous calls to whole archived designs. The Linux-only helper `python checks/model_runtime.py` can fetch the pinned public GGUF and Ubuntu CPU binary into `out/dependencies`, hash both, and run this comparison offline. Add `--replicate` to repeat the two virtual studies with an isolated cache. These two optional operations are also available as manual workflow inputs `retrieval` and `replicate`. No weights or executables are distributed. [Runtime source](https://github.com/ggml-org/llama.cpp/releases/tag/b13741) · [Ollama model](https://ollama.com/library/qwen3:0.6b)
 
 ## Verification artifacts
 

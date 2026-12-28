@@ -12,6 +12,7 @@ from forge.package import named, archive, verify, motor_test
 from forge.evaluate import evaluate
 from forge.trials import assess, source, observations
 from checks.matched import run as matched
+from checks.crossbuild import run as crossbuild
 
 
 def json_round(x):
@@ -50,6 +51,10 @@ def main():
     require(
         json_round(matched()) == json_round(read(STUDY / "trials/matched.json")),
         "matched first proposal drift",
+    )
+    require(
+        json_round(crossbuild()) == json_round(read(STUDY / "trials/crossbuild.json")),
+        "first-failure cross-build prediction drift",
     )
     named("star8", base / "Star8", base / "print-inputs")
     print(motor_test(base / "Star8"))

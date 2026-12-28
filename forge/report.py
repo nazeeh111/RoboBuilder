@@ -152,6 +152,22 @@ def payload(out, site):
                 "guard_minus_others",
             )
         )
+    coding = read(STUDY / "archive-coder/report.json")
+    for k, title in (("all", "Qwen3 · real try 0"), ("strict", "Qwen3 · strict try 0")):
+        tests.append(
+            _comparison(
+                coding[k],
+                title,
+                "Qwen3 selects a complete filmed program. Every arm starts from the same choice. "
+                "The second call can use measured camera motion. A pre-build hint uses the score before "
+                "any video update. An unanswered request costs the final slot. "
+                + (
+                    "Exact files with no early recording overlap."
+                    if k == "strict"
+                    else "All matched initial recordings."
+                ),
+            )
+        )
     filters = {}
     for k, subset in secondary["reserved"].items():
         filters[k] = {key: subset[key] for key in ("total", "intervals")}

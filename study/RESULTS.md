@@ -2,8 +2,9 @@
 
 **No reduction in real fabrication waste has been demonstrated.** The physical data are historical. Previously built robots can be reordered in a replay. We cannot observe the physical outcome of a different program or assembly without testing it.
 
-Three findings matter for the next build.
+The evidence suggests four priorities for the next build.
 
+* Count each take. In the reserved [trial tables](trials/README.md), 17 of 29 designs crossed on the initial attempt and 20 crossed at least once. Nine files from three of these designs also occur among the early builds.
 * A global grip reduction turned a real steps success into a predicted failure. It did not fix the bridge error. Keep the original physics.
 * The first matched coding-model trial saved seven failed attempts yet wasted **14 more chassis**. Count chassis, not only attempts.
 * A new measurement changed six decisions in the 80-case controller study. The controller without the measurement solved exactly as many tasks at slightly lower cost.
@@ -43,6 +44,12 @@ We ran the unchanged MuJoCo implementation with two parameter files. The contras
 
 The contrast failed the predeclared nomination rule. The four reserved checks were run regardless, as specified. Neither group establishes the cause of a particular failure. See [plan](CONTACT.md), [development run](probe-development.json), [reserved run](probe-reserved.json) and [paired identities](audit.json).
 
+## Does an error predict a failure on a different build?
+
+The [cross-build check](trials/crossbuild.json) uses first recordings, then evaluates the frozen shared-error correction on different hardware under the same task and rules. Eleven failed starts supplied 29 directed pairs involving 20 distinct targets on seven tasks. Each task gets equal weight, then each failed start, then each alternative. Frames and repeated targets are not treated as independent builds.
+
+The policy chose revision nine times and requested a measurement twice. It chose no simulator correction. Forcing the adjustment on every observation changed the mean squared forecast error by −0.0010, with an obstacle interval from −0.0182 to +0.0120. On identical files with no early overlap the change was +0.0019, interval −0.0156 to +0.0249. These exploratory contrasts do not support promotion or prove that the policy would detect a genuine simulator fault.
+
 ## Historical ordering
 
 Each episode starts with the same eligible menu in all arms. The control consumes the common shuffled order, with the unmodified upstream pass as its gate. Direct feedback uses a measured motion cue after a paid try. The fitted policy orders by pre-build probability and uses a shared-failure model after a miss. A requested measurement without evidence consumes the remaining slot. No alternative receives another robot's outcome. The menu study combines recorded submissions from different coding agents. It isolates the decision layer, not the model author.
@@ -59,9 +66,22 @@ The success difference versus direct feedback was 12 percentage points, with a 9
 
 **Order sensitivity.** After scoring, we enumerated every possible permutation within each menu. We averaged within task before averaging across tasks. Success was 85% for each baseline and 90% for the fitted order. Failed attempts per task were 0.45, 0.45 and 0.40. This sensitivity check is exploratory. Repeats do not create additional physical evidence. [All orders and leave-one-obstacle results](audit.json)
 
+## Matched coding model on historical trials
+
+In a [separate coding study](archive-coder/README.md), all policies executed the same Qwen3 call first. Each call selects one complete historical program. The paired trial-zero outcome and measured camera features are only available after choosing the exact design. Each selected robot had an original upstream pass. There are eight tasks and five shuffled orders. The result is a finite, retrospective retrieval comparison.
+
+| Arm | Solved | Failed tries / trials | Tries / success | Cost / success |
+|---|---:|---:|---:|---:|
+| Upstream control | 37 / 40 | 21 / 58 | 1.57 | 2.19 |
+| Direct video feedback | 35 / 40 | 23 / 58 | 1.66 | 2.31 |
+| Fitted controller | 36 / 40 | 19 / 55 | 1.53 | 2.12 |
+| Pre-build score hint | 39 / 40 | 19 / 58 | 1.49 | 2.04 |
+
+Against direct feedback the fitted controller changed success by +2.5 points, paired 95% interval −7.5 to +15. It requested three unavailable measurements. Excluding metadata-only matches and all builds with early duplicate footage gave 27, 26, 27 and 30 solves in table order. The simpler hint saved the same number of failed attempts as fitted feedback and solved more tasks. In the [all-orders comparison](trials/README.md#does-the-video-update-help-after-an-identical-start) the common-start fitted policy solved 90.6% against direct feedback at 93.8%. Letting it choose the initial design raised success to 100%, which pure ranking also achieved. Those figures reuse physical evidence and cannot establish new-build success.
+
 ## Matched local coding model
 
-The most direct test ran the same Qwen3 0.6B model offline in every arm. It generated executable robot programs in a finite language. Each program specifies rail length, gear pair, start gap and both motors' timed levels. There are 16 complete legal programs, of which 12 passed the independent three-run official judge. A failing proposal returns its real simulator reason to the model. The grammar never marks success in advance.
+The generative ramp study ran the same Qwen3 0.6B model offline in every arm. It generated executable robot programs in a finite language. Each program specifies rail length, gear pair, start gap and both motors' timed levels. There are 16 complete legal programs, of which 12 passed the independent three-run official judge. A failing proposal returns its real simulator reason to the model. The grammar never marks success in advance.
 
 After an accepted proposal, the independent planar engine produces a hidden virtual trial. The direct arm sees a failure class and positions extracted from a virtual 8 Hz view. The active arm also uses a bank of simulated operating conditions, possibly buys a speed observation and recommends a revision or reprogramming. The small text model receives camera measurements, not raw video tokens. It followed 28 of 30 recommendations. The controls have no knowledge of the next candidate's virtual result.
 
