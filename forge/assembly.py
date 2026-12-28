@@ -65,6 +65,10 @@ def sequence(design, family, report):
                     block,
                 )
             )
+    elif family == "rope":
+        from .rope import sequence as rope_sequence
+
+        rope_sequence(stage)
     elif family == "star":
         stage(
             "Laminate the lower rails",
@@ -161,7 +165,7 @@ def sequence(design, family, report):
         )
         stage(
             "Mesh the drive gears",
-            f"Slide one 16-stud axle through the end holes at each end. The axle centres are {spacing} mm apart. "
+            f"Slide one 16-stud axle from the left through each end pair. The axle centres are {spacing} mm apart. "
             "Centre both shafts at Y = −8 mm. Fit both wheel gears on the socket side, in line with the pinions.",
             "Gear centres are 16 mm apart. Mesh both pairs with slight backlash.",
             "axle_f axle_r gear_f gear_r",
@@ -246,7 +250,7 @@ def sequence(design, family, report):
         )
     else:
         raise ValueError("unsupported assembly sequence")
-    if family not in ("star", "catalog"):
+    if family not in ("star", "rope", "catalog"):
         stage(
             "Seat the battery",
             "With power off, place the AAA box on the deck at the listed yaw. "

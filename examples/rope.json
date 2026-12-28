@@ -1,0 +1,8 @@
+{
+  "bench": "rope",
+  "level": 1,
+  "inventory": "upstream",
+  "max_parts": 176,
+  "max_mass_g": 550,
+  "budget": 1
+}

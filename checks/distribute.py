@@ -1,4 +1,4 @@
-"""Generate or audit the three portable assemblies. Excludes research data and footage."""
+"""Generate or audit the portable assemblies. Excludes research data and footage."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from forge.io import ROOT, require, sha
 from forge.package import named, archive, verify, motor_test
 
-KITS = {"Ridge96": "ridge96", "Ridge112": "ridge112", "Star8": "star8"}
+KITS = {"Ridge96": "ridge96", "Ridge112": "ridge112", "Star8": "star8", "RopeRetest": "rope"}
 
 
 def inspect_zip(path):

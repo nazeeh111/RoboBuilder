@@ -11,6 +11,13 @@ TESTS = {
         ok(el('#robot').textContent==='Ridge 96','title')
         click('#start')
         ok(el('#instructions').textContent.includes('Set the motors'),'start')
+        click('[data-step="5"]')
+        select('#movingPart','2')
+        ok(!el('#fit').hidden&&el('#detail').textContent.includes('gear_f'),'gear sweep')
+        el('#seat').value='100'
+        el('#seat').dispatchEvent(new Event('input'))
+        ok(el('#distance').textContent==='Seated','end of insert')
+        click('[data-step="1"]')
         for(let i=1;i<9;i++)click('#next')
         ok(el('#instructions').textContent.includes('Install the receiver'),'assembly')
         click('#next')
@@ -40,6 +47,21 @@ TESTS = {
         ok(el('#instructions').textContent.includes('ballast'),'wiring')
         click('[data-page="verification"]')
         ok(el('#bottom').textContent.includes('axial play'),'retention')
+        """,
+    "RopeRetest/viewer.html": """
+        ok(el('#robot').textContent==='Rope retest','case')
+        ok(el('#status').textContent.includes('dry run only'),'do not drive')
+        click('[data-step="9"]')
+        ok(el('#instructions').textContent.includes('3711'),'66 links')
+        ok(el('#insertion').hidden,'no unsupported insertion sweep')
+        click('[data-page="parts"]')
+        click('button[data-solo="3711"]')
+        ok(el('#detail').textContent.includes('3711'),'chain pitch paths')
+        click('[data-page="wiring"]')
+        ok(el('#instructions').textContent.includes('battL'),'power')
+        ok(el('#bottom').textContent.includes('-7'),'signed output')
+        click('[data-page="verification"]')
+        ok(el('#bottom').textContent.includes('short of pitch path'),'tight loops')
         """,
     "evidence.html": """
         ok(el('#headline').textContent.includes('12 of 35'),'cohort')

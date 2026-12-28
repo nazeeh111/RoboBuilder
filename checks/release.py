@@ -53,6 +53,9 @@ def main():
     )
     named("star8", base / "Star8", base / "print-inputs")
     print(motor_test(base / "Star8"))
+    cable = named("rope", base / "RopeRetest", base / "rope-inputs")
+    require(cable["dry_only"] and cable["physical_pass"] is None, "unsafe retest status")
+    print(motor_test(base / "RopeRetest"))
     create(base / "evidence.html")
     print("Release accepted", flush=True)
 

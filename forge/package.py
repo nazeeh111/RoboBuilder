@@ -25,11 +25,19 @@ PLANS = {
     "ridge112": "pair-112-8x24-p2",
     "original": "pair-96-8x24-p0",
     "star8": "star8",
+    "rope": "rope-retest",
 }
 
 
 def named_spec(key, folder):
     Path(folder).mkdir(parents=True, exist_ok=True)
+    if key == PLANS["rope"]:
+        from .rope import DESIGN, verified_source
+
+        verified_source()
+        path = Path(folder) / "design.json"
+        shutil.copyfile(DESIGN, path)
+        return Build("rope", 112, "24:40"), path
     if key == "star8":
         from .printable import DESIGN, register
 
@@ -58,9 +66,10 @@ def exact_verdict(path, task, *, rerun=False):
     """Cache is keyed by entire file and course. Do not approve a neighboring program."""
     bench, level = task["bench"], task["level"]
     if not rerun:
-        for filename in ("baseline", "shortlist", "diversity-verdicts", "printed-verdict"):
+        for filename in ("baseline", "shortlist", "diversity-verdicts", "printed-verdict", "trials/retake"):
             frozen = read(STUDY / f"{filename}.json")
-            for name, v in frozen["verdicts"].items():
+            verdicts = frozen["verdicts"] if "verdicts" in frozen else {"rope-retest": frozen["verdict"]}
+            for name, v in verdicts.items():
                 if v["course"] != f"{bench}_L{level}" or v["sha256"] != sha(path):
                     continue
                 check_binding(v, path, bench, level)
@@ -151,6 +160,28 @@ def guide(meta, d, steps, report):
         "Inspect the actual battery box and use the cells specified for it.",
         "",
     ]
+    if "insertion" in report:
+        out += [
+            "## Insertion paths",
+            "",
+            report["insertion"]["scope"],
+            "",
+            "Use the part selector under the model. Drag towards Seated to follow the checked path. "
+            "Positions in the table are final. Approach from the indicated side of the robot.",
+            "",
+        ]
+    if meta["variant"] == PLANS["rope"]:
+        out += [
+            "## Historical reference",
+            "",
+            "The authors recorded three crossings with this design. This reproduction is dry only. "
+            "Two 33-link loops account for 66 of the 176 pieces. The direction flag on the M motor "
+            "is already mapped to negative IR. Never energize this unmodified reference.",
+            "",
+            "Read historical.json for the original and redesigned trial IDs and the simulated crossing times. "
+            "The receiver uses battL. Keep battR disconnected.",
+            "",
+        ]
     if report["warnings"]:
         out += ["## Review these fit warnings first", ""] + ["- " + w for w in report["warnings"]] + [""]
     for s in steps:
@@ -177,6 +208,10 @@ def guide(meta, d, steps, report):
                 )
                 + " |"
             ]
+        if "insertion" in report:
+            sources = [r for r in report["insertion"]["placements"] if r["step"] == s["number"]]
+            out += ["", "Bring the parts in one at a time in this order.", ""]
+            out += ["- " + r["part"] + " from " + r["from"] for r in sources]
         if s["joins"]:
             out += ["", "Connections at this step", ""]
             for j in s["joins"]:
@@ -200,7 +235,7 @@ def guide(meta, d, steps, report):
             out += [
                 f"- Close {c['links']} links of 3711 around the sprockets in this order — "
                 + " → ".join(c["gears"])
-                + ". The viewer omits the flexible links."
+                + ". The viewer shows schematic routing at the pitch line. Check tension and tooth engagement by hand."
             ]
         out += [""]
     out += [
@@ -247,6 +282,37 @@ def test_plan(meta, course, report):
             "Check the print fit and assembly by hand. Only the dry player is enabled for this version. "
             "Use the separate course-parts guide. Record any change as a new design requiring simulation."
         )
+    if meta["variant"] == PLANS["rope"]:
+        return f"""# Rope retest inspection plan
+
+**Dry inspection only. Leave power disconnected.** This package reproduces the
+authors' design, including its known warnings. Their filmed prototypes do
+not certify the assembly in front of you. See historical.json for identities.
+
+## Check the course
+
+{dimensions}. Use the included course-parts files and COURSE.md. Verify
+cord diameter, unloaded sag, anchor alignment, edge height and the deck
+gap. Record loaded deflection separately. Use a supporting tray under
+the complete span. Keep the robot supported while checking groove fit.
+Do not balance an unsecured assembly over a drop.
+
+## Check the machine
+
+1. Check all 110 rigid placements and two 33-link loops. Inspect the
+   actual fastener engagement against the warnings in ASSEMBLY.md.
+2. Check the 24-to-40 motor drive, both grooves, four idler meshes and
+   both chain paths through full revolutions by hand. Inspect the shaft
+   for loss of engagement and the outboard box supports for peel.
+3. Run only the dry player. The source requests braking at 16 seconds,
+   well after the simulated crossing at 5.099 seconds. Crossing is not
+   a contained stop. The player in this kit disables live execution.
+4. A future operator would need an approved, enclosed rig, independent
+   retention and power isolation, an inspected drive and battery mount,
+   a verified stop margin and a reviewed procedure before powered trials.
+   Any change requires a new design hash, simulation and fresh evidence.
+   Record each stop, fall, early intervention or failed transmission.
+"""
     if course["bench"] == "ramp":
         p = course["params"]
         top = next(s for s in course["shapes"] if s["name"] == "plateau")
@@ -331,6 +397,14 @@ def bundle(path, task, build, folder, *, key, verdict, stress=None, convergence=
     course = courses.task(task["bench"], task["level"])
     items = inventory(report, task)
     steps = sequence(d, build.family, report)
+    if build.family == "pair":
+        from .insertion import screen as insertion_screen
+
+        report["insertion"] = insertion_screen(target, steps)
+    if build.family == "rope":
+        from .rope import verified_source
+
+        save(folder / "historical.json", verified_source())
     controls = report["schedule"]
     has_print = build.family == "star"
     if has_print:
@@ -342,7 +416,9 @@ def bundle(path, task, build, folder, *, key, verdict, stress=None, convergence=
     course_files(task["bench"], task["level"], folder)
     report["receiver_power"] = ir_mapping(Design.load(str(target)))["receivers"]
     title = (
-        "Star 8"
+        "Rope retest"
+        if build.family == "rope"
+        else "Star 8"
         if has_print
         else task["bench"].replace("_", " ").title() + " reference"
         if build.family == "catalog"
@@ -361,7 +437,7 @@ def bundle(path, task, build, folder, *, key, verdict, stress=None, convergence=
         "stock_sha256": report["stock_digest"],
         "spec": build.key,
         "print_required": has_print,
-        "dry_only": bool(report["warnings"]) or has_print or build.family == "catalog",
+        "dry_only": bool(report["warnings"]) or has_print or build.family in ("catalog", "rope"),
     }
     if meta["dry_only"]:
         meta["state"] = "Simulation verified · fit review required · dry run only"
@@ -451,7 +527,31 @@ def verify(folder):
         manifest["task"] == c["id"] and manifest["stock_sha256"] == checks["mechanical"]["stock_digest"],
         "task or inventory mismatch",
     )
-    if checks["mechanical"]["warnings"] or manifest["print_required"]:
+    if manifest["spec"].startswith("pair-"):
+        from .insertion import screen as insertion_screen
+
+        steps = read(folder / "assembly.json")
+        require(steps == sequence(read(design), "pair", checks["mechanical"]), "wrong assembly sequence")
+        require(
+            checks["mechanical"].get("insertion") == insertion_screen(design, steps),
+            "missing or changed insertion checks",
+        )
+    if manifest["variant"] == PLANS["rope"]:
+        from .rope import verified_source
+
+        require(
+            "historical.json" in expected and read(folder / "historical.json") == verified_source(),
+            "retest records changed",
+        )
+        require(
+            manifest["dry_only"] is True and checks["mechanical"]["receiver_power"]["rx"]["box"] == "battL",
+            "rope reference must stay dry only",
+        )
+    if (
+        checks["mechanical"]["warnings"]
+        or manifest["print_required"]
+        or manifest["spec"].startswith("designs/")
+    ):
         require(manifest.get("dry_only") is True, "fit review required")
     if checks["judge"]["verification"]["origin"] == "recorded":
         require(checks["judge"] == exact_verdict(design, c), "recorded judge drift")
@@ -484,14 +584,14 @@ def named(which, folder, work, *, rerun=False, inventory_path=None):
     key = PLANS[which]
     work = Path(work)
     work.mkdir(exist_ok=True, parents=True)
-    task = read(ROOT / "examples" / ("stairs.json" if which == "star8" else "task.json"))
+    task = read(ROOT / "examples" / {"star8": "stairs.json", "rope": "rope.json"}.get(which, "task.json"))
     if inventory_path:
         task["inventory"] = read(inventory_path)
     task = check_input(task)
     build, path = named_spec(key, work)
     check = inspect(path, task)
     require(check["ok"], str(check["errors"]))
-    if which == "star8":
+    if which in ("star8", "rope"):
         verdict = exact_verdict(path, task, rerun=rerun)
         return bundle(path, task, build, folder, key=key, verdict=verdict)
     model = projected(path, build)

@@ -61,7 +61,15 @@ def html(meta, path, items, steps, report, verdict, stress, course, trajectory):
                 "spin": part.get("spin_deg", 0),
             }
         )
+    routes = []
+    if design.get("chains"):
+        from .routes import diagram
+
+        routes = diagram(Design.load(str(path)), models)
+        for route in routes:
+            geometry["chain/" + route["name"]] = route.pop("geometry")
     payload = {
+        "routes": routes,
         "trajectories": trajectory,
         "meta": meta,
         "inventory": items,

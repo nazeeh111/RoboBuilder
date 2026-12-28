@@ -1,6 +1,6 @@
 /* Software rasterization keeps this file usable offline without a GPU.
    Coordinates are millimetres. No network, texture downloads or WebGL extensions. */
-function assemblyCanvas(canvas, hardware, parts, onPick) {
+function assemblyCanvas(canvas, hardware, parts, onPick, routes=[]) {
   const unpack = (s, Type) => {
     const raw = atob(s), bytes = new Uint8Array(raw.length)
     for (let i=0; i<raw.length; i++) bytes[i] = raw.charCodeAt(i)
@@ -11,8 +11,13 @@ function assemblyCanvas(canvas, hardware, parts, onPick) {
     meshes[id] = {v:unpack(m.vertices,Int16Array), i:unpack(m.triangles,Uint16Array),
                   c:unpack(m.colors,Uint8Array)}
   }
-  const objects = parts.map((part,index) => {
-    const {R,xyz,id} = part, {v,i,c} = meshes[id]
+  const links = routes.map(r=>({
+    name:r.name, id:'3711', kind:'route', model:'chain/'+r.name, xyz:r.xyz,
+    R:[1,0,0,0,1,0,0,0,1], gears:r.gears, count:r.links, slack:r.slack_mm
+  }))
+  const instances=parts.concat(links)
+  const objects = instances.map((part,index) => {
+    const {R,xyz,id} = part, {v,i,c} = meshes[part.model||id]
     const p = new Float32Array(v.length)
     for (let k=0;k<v.length;k+=3) {
       for (let j=0;j<3;j++) {
@@ -24,7 +29,7 @@ function assemblyCanvas(canvas, hardware, parts, onPick) {
   })
   const ctx = canvas.getContext('2d',{alpha:false})
   let yaw=.56, pitch=.43, zoom=1, solo=null, visible=null, focus=new Set(), hit
-  let pending=false, dragging=null, cached=null
+  let pending=false, dragging=null, cached=null, insertion=null
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n))
   function draw() {
     pending=false
@@ -44,18 +49,27 @@ function assemblyCanvas(canvas, hardware, parts, onPick) {
     hit = new Uint16Array(w*h)
     const cs=Math.cos(yaw), sn=Math.sin(yaw), ct=Math.cos(pitch), st=Math.sin(pitch)
     let left=Infinity, right=-Infinity, bottom=Infinity, top=-Infinity
-    const view = objects.filter(o => (!visible||visible.has(o.part.name)) && (!solo||o.part.id===solo))
+    const view = objects.filter(({part}) => {
+      const present=part.kind==='route'?(!visible||part.gears.every(g=>visible.has(g))):(!visible||visible.has(part.name))
+      return present&&(!solo||part.id===solo)
+    })
     if (!view.length) return
-    for (const {p,projected:v} of view) {
+    for (const {p,projected:v,part} of view) {
+      const active=insertion&&part.name===insertion.part
+      const [dx,dy,dz]=active?insertion.offset_mm:[0,0,0]
+      const f=active?insertion.amount:0
+      const du=cs*dx+sn*dy, dv=-st*(-sn*dx+cs*dy)-ct*dz, dw=-ct*(-sn*dx+cs*dy)+st*dz
       for (let k=0;k<p.length;k+=3) {
         const x=p[k], y=p[k+1], a=p[k+2], u=cs*x+sn*y, b=-sn*x+cs*y
-        v[k]=u
-        v[k+1]= -st*b-ct*a
-        v[k+2]= -ct*b+st*a
-        left=Math.min(left,u)
-        right=Math.max(right,u)
-        bottom=Math.min(bottom,v[k+1])
-        top=Math.max(top,v[k+1])
+        const height = -st*b-ct*a
+        v[k]=u+f*du
+        v[k+1]=height+f*dv
+        v[k+2]= -ct*b+st*a+f*dw
+        // Keep the framing constant across the whole insertion.
+        left=Math.min(left,u,u+du)
+        right=Math.max(right,u,u+du)
+        bottom=Math.min(bottom,height,height+dv)
+        top=Math.max(top,height,height+dv)
       }
     }
     const s = zoom*Math.min(.86*w/Math.max(right-left,1),.79*h/Math.max(top-bottom,1))
@@ -164,7 +178,7 @@ function assemblyCanvas(canvas, hardware, parts, onPick) {
       const rect=canvas.getBoundingClientRect()
       const x=Math.floor((e.clientX-rect.left)*canvas.width/rect.width)
       const y=Math.floor((e.clientY-rect.top)*canvas.height/rect.height)
-      onPick(parts[hit[y*canvas.width+x]-1]||null)
+      onPick(instances[hit[y*canvas.width+x]-1]||null)
     }
     dragging=null
     scheduleDraw()
@@ -182,7 +196,10 @@ function assemblyCanvas(canvas, hardware, parts, onPick) {
   new ResizeObserver(scheduleDraw).observe(canvas)
   return {
     preset,
-    set:(all,marked,pid=null)=>{visible=all;focus=new Set(marked);solo=pid;zoom=1;scheduleDraw()},
+    set:(all,marked,pid=null,move=null)=>{
+      visible=all;focus=new Set(marked);solo=pid;insertion=move;zoom=1;scheduleDraw()
+    },
+    slide:f=>{if(insertion){insertion.amount=f;scheduleDraw()}},
     zoom:d=>{zoom=clamp(zoom*d,.55,3);scheduleDraw()},
     refresh:scheduleDraw
   }

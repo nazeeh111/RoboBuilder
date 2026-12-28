@@ -45,10 +45,25 @@ capture('overview')
 for(let i=1;i<=data.steps.length;i++){
  vm.runInContext('choose('+i+')',sandbox)
  if(!nodes.instructions.innerHTML.includes(data.steps[i-1].title))throw Error('missing step')
- if(i===5)capture('gears')
+ if(i===5){
+   capture('gears')
+   if(data.report.insertion){
+     const target=nodes.movingPart,slider=nodes.seat
+     slider.setAttribute=()=>{};target.value='2';target.onchange()
+     capture('open')
+     const from=Buffer.from(buffer.data)
+     slider.value=100;slider.setAttribute=()=>{};slider.oninput()
+     if(from.equals(Buffer.from(buffer.data))||nodes.distance.textContent!=='Seated')throw Error('no insertion motion')
+     capture('seated')
+   }
+ }
 }
 for(const page of ['parts','wiring','verification']){
  vm.runInContext('page="'+page+'";render()',sandbox)
  if(!nodes.bottom.innerHTML||!nodes.instructions.innerHTML)throw Error('empty tab '+page)
+}
+if(data.routes?.length){
+ vm.runInContext("page='parts';isolated='3711';refreshParts()",sandbox)
+ capture('links')
 }
 console.log('Software canvas:',frames,'frames,',data.steps.length,'steps, all detail sections')

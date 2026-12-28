@@ -47,6 +47,13 @@
           <div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
           <div id="caption">Drag to rotate</div>
         </div>
+        <div id="insertion" hidden>
+          <label for="movingPart">Fit one piece</label><select id="movingPart"></select>
+          <div id="fit" hidden>
+            <label for="seat">Start</label><input id="seat" type="range" aria-label="Seat this part" min="0" max="100" value="0">
+            <output for="seat" id="distance"></output>
+          </div>
+        </div>
         <div id="detail" aria-live="polite"></div>
       </section>
       <section id="instructions" aria-live="polite"></section>

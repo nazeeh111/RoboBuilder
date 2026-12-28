@@ -42,7 +42,7 @@ jobs:
           RB_SUITE: ${{ inputs.suite }}
           CSIM_WALL_S: '320'
       - if: inputs.suite == 'retest'
-        run: python checks/rope_source.py --export
+        run: python checks/rope_source.py
       - if: inputs.suite == 'takes'
         run: |
           if test -n "$RB_TAKE"; then python checks/native_video.py; else python checks/native_video.py --rerun; fi
@@ -63,6 +63,7 @@ jobs:
           if test -f builds/SHA256SUMS; then python checks/distribute.py --check; fi
           if test -f study/rescue/report.json; then python checks/rescue.py; fi
           node checks/render.cjs out/release/Ridge96/viewer.html out/projections
+          node checks/render.cjs out/release/RopeRetest/viewer.html out/rope-projections
           python checks/manual.py
       - if: contains(fromJSON('["baseline","shortlist","diversity","rope"]'), inputs.suite)
         run: python checks/physics.py

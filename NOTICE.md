@@ -17,6 +17,14 @@ Govind Srinivasan and Faez Ahmed (2026), [paper](https://arxiv.org/abs/2611.2385
   designs, build specifications and results in this project are adaptations
   with changed geometry, programs, selection, measurements or formatting
   as recorded in their provenance. These adaptations use CC BY 4.0.
+* [DeCoDELab / RoboBuilder](https://huggingface.co/datasets/DeCoDELab/RoboBuilder/tree/55b80cf4a125ba760c37f1a4894f7ce37fb64ce1)
+  by Ghadi Nehme, Dahyun Nam, Akshay Govind Srinivasan and Faez Ahmed
+  provides the trial records and the Sonnet rope L1 hardware-loop redesign.
+  The design in examples/rope-retest.json and the RopeRetest package is
+  unchanged from loop/sonnet-5.5/rope_L1/redesign_design.json. Derived
+  trial indices, motion measurements, assembly sequences and diagrams are
+  adaptations. The data and these adaptations are under CC BY 4.0.
+  See LICENSE-DATA and https://creativecommons.org/licenses/by/4.0/.
 * [Project gallery](https://github.com/ghadinehme/robobuilder.github.io/tree/ce606cd11281edab7dc90966fa21b02cc3a639a4)
   by the same authors provides the observed outcome facts and paired video
   sources. The gallery code, footage and frames are not included. Fetch these

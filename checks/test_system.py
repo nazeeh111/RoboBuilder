@@ -136,16 +136,19 @@ class System(unittest.TestCase):
             steps = sequence(d, name, report)
             self.assertEqual(len(d["connections"]), sum(len(s["joins"]) for s in steps))
             self.assertEqual(len(d["parts"]), sum(len(s["parts"]) for s in steps))
+
     def test_recorded_verdicts(self):
         for name, key in PLANS.items():
             with self.subTest(name=name), patch("forge.package.official") as live:
-                task = read(ROOT / "examples/stairs.json") if name == "star8" else self.task
+                task = read(
+                    ROOT / "examples" / {"star8": "stairs.json", "rope": "rope.json"}.get(name, "task.json")
+                )
                 _, p = named_spec(key, self.root / key)
                 verified = exact_verdict(p, task)
                 live.assert_not_called()
                 self.assertTrue(verified["passed"])
                 self.assertEqual(verified["verification"]["origin"], "recorded")
-                other = self.task if name == "star8" else read(ROOT / "examples/stairs.json")
+                other = self.task if name in ("star8", "rope") else read(ROOT / "examples/stairs.json")
                 with self.assertRaisesRegex(ValueError, "course"):
                     check_binding(verified, p, other["bench"], other["level"])
                 live.side_effect = RuntimeError("uncached course")

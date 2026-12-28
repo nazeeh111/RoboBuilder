@@ -127,3 +127,10 @@ footer{justify-content:space-between;margin-top:24px;gap:12px;color:var(--muted)
 .scrub{display:flex;align-items:center;gap:8px;margin:12px 0}
 #time{min-width:0;flex:1;accent-color:var(--accent)}
 #readout{line-height:1.8}
+
+.model{min-width:0}
+#insertion{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 16px;padding-top:12px;color:var(--muted)}
+#movingPart{min-width:0;width:100%;color:var(--ink)}
+#fit{display:flex;align-items:center;gap:12px;grid-column:1/-1;font-size:13px}
+#seat{min-width:0;flex:1;accent-color:var(--accent)}
+#distance{min-width:8em;text-align:right}
