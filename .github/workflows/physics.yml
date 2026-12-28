@@ -6,7 +6,7 @@ on:
         description: "Physics test cases"
         type: choice
         default: baseline
-        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest, retrieval, replicate, spatial-smoke, spatial, refined, short-deck, reference, fine, redesign, drift, unstable]
+        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest, retrieval, replicate, spatial-smoke, spatial, refined, short-deck, reference, fine, redesign, drift, unstable, harness]
       take:
         description: "Optional trial ID for a single file retry in the takes suite"
         required: false
@@ -16,7 +16,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ (inputs.suite == 'reference' || inputs.suite == 'drift') && 180 || 50 }}
+    timeout-minutes: ${{ (inputs.suite == 'reference' || inputs.suite == 'drift' || inputs.suite == 'harness') && 180 || 50 }}
     env:
       OPENBLAS_NUM_THREADS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -36,6 +36,18 @@ jobs:
         run: python -m pip install -e '.[test]'
       - if: inputs.suite != 'index'
         run: python -m pytest tests/test_basic.py -k 'not printed_part'
+      - if: inputs.suite == 'harness'
+        run: xvfb-run -a python checks/harness.py
+        env:
+          MUJOCO_GL: glfw
+          LIBGL_ALWAYS_SOFTWARE: '1'
+      - if: inputs.suite == 'harness'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: simulated-cameras
+          path: out/harness/generated/
+          if-no-files-found: error
+          retention-days: 7
       - if: inputs.suite == 'drift'
         run: python checks/reference_drift.py
       - if: inputs.suite == 'reference'
