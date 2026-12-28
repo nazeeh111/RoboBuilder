@@ -183,10 +183,10 @@ def episode(arm, slate, seed, coder, model, motion, truth):
     }
 
 
-def compare(label, actor):
+def compare(label, actor, *, omit=()):
     model = load_model()
     visible, camera, truth = cases(label, "try_zero")
-    tasks, excluded = menus(visible)
+    tasks, excluded = menus([r for r in visible if r['id'] not in omit])
     require(len(tasks) == 8, "missing task")
     episodes = []
     for task, menu in sorted(tasks.items()):
