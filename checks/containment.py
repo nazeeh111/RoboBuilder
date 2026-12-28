@@ -98,28 +98,36 @@ def accepted(row):
     )
 
 
-def simulate_one(args):
-    """Same perturbations as robobuilder.sim.run, with a longer observation period."""
-    from robobuilder.core import obstacles
+def rig(path, expected, settings, *, setback=0.0):
+    """Same perturbations as robobuilder.sim.run, plus optional approach-only translation."""
     from robobuilder.sim.csim import CrossSim, Params
     from robobuilder.sim.run import load_params
 
-    key, scene, path, expected = args
     prm, src = load_params()
     require(
         sha(path) == expected and sha(src) == sha(ROOT / "robobuilder/sim/params/learned.json"),
         "program or parameter drift",
     )
-    power, delay, lateral = STEPS[scene]
+    power, delay, lateral = settings
     if power != 1:
         for k in ("m_stall_nm", "l_stall_nm", "m_no_load_rad_s", "servo_torque_nm", "servo_w0_rad_s"):
             prm[k] = float(prm.get(k, getattr(Params(), k))) * power
     prm["program_late_s"] = float(prm.get("program_late_s", 0.0)) + delay
     sim = CrossSim(str(path), "ramp", 1, prm)
-    if lateral:
-        sim.world = {k: (pos + np.array([0.0, lateral, 0.0]), q) for k, (pos, q) in sim.world.items()}
+    if lateral or setback:
+        sim.world = {k: (pos + np.array([-setback, lateral, 0.0]), q) for k, (pos, q) in sim.world.items()}
         sim._build()
     sim.record = []
+    return sim
+
+
+def simulate_one(args):
+    """Continue after official goal credit to measure actual stop margins."""
+    from robobuilder.core import obstacles
+
+    key, scene, path, expected, *override = args
+    require(len(override) <= 1, "one fixed scenario per run")
+    sim = rig(path, expected, override[0] if override else STEPS[scene])
     result = sim.run(t_max=10.0, stop_on_result=False, fps=RATE)
     require(not result["diverged"] and result["t_end"] >= 9.999, "missing full trajectory")
     require(obstacles.F_RAMP_PLATEAU_L == 0.352 and obstacles.F_HALF == 0.152, "unsupported plateau")
