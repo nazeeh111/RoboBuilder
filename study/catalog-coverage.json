@@ -1,0 +1,380 @@
+{
+  "bridge_L1": {
+    "checked": [
+      {
+        "parts": 24,
+        "sha256": "3c9bab0ade563fe80dede1f896797c78c2b51b741196551cbbbdf2d37fd9bef7",
+        "source": "designs/gpt-6.1-sol/bridge_L1/fast.json",
+        "stages": 5,
+        "warnings": 5
+      }
+    ],
+    "current_static": "designs/gpt-6.1-sol/bridge_L1/fast.json",
+    "inventory_candidates": 6,
+    "released": 12
+  },
+  "bridge_L2": {
+    "checked": [
+      {
+        "parts": 25,
+        "sha256": "a30982e636e1b7f834c0bc5f3e14a2a23cbf4e1b9f67abb17c87da91ce83b539",
+        "source": "designs/sonnet-5.5/bridge_L2/light.json",
+        "stages": 5,
+        "warnings": 2
+      }
+    ],
+    "current_static": "designs/sonnet-5.5/bridge_L2/light.json",
+    "inventory_candidates": 5,
+    "released": 11
+  },
+  "bridge_L3": {
+    "checked": [
+      {
+        "parts": 23,
+        "sha256": "67a8a46d3a21763be63dbee7eae4945a8b6a3fdd0e8a4d4a87bfc86c033193c9",
+        "source": "designs/sonnet-5.5/bridge_L3/fast.json",
+        "stages": 5,
+        "warnings": 1
+      }
+    ],
+    "current_static": "designs/sonnet-5.5/bridge_L3/fast.json",
+    "inventory_candidates": 4,
+    "released": 10
+  },
+  "bumps_L1": {
+    "checked": [
+      {
+        "parts": 31,
+        "sha256": "1c38b170d23c7d6542b6be65b78e3c7c2679a061681d2aacdcc5acccf972aa60",
+        "source": "designs/gpt-6.1-sol/bumps_L1/fast.json",
+        "stages": 7,
+        "warnings": 0
+      }
+    ],
+    "current_static": "designs/gpt-6.1-sol/bumps_L1/fast.json",
+    "inventory_candidates": 8,
+    "released": 9
+  },
+  "bumps_L2": {
+    "checked": [
+      {
+        "parts": 61,
+        "sha256": "713f345d6aa9b700789b94233a4e979a593d1f32be7407ca58a7a8295bbbfb12",
+        "source": "designs/sonnet-5.5/bumps_L2/light.json",
+        "stages": 13,
+        "warnings": 12
+      }
+    ],
+    "current_static": "designs/sonnet-5.5/bumps_L2/light.json",
+    "inventory_candidates": 3,
+    "released": 4
+  },
+  "bumps_L3": {
+    "checked": [
+      {
+        "parts": 127,
+        "sha256": "7c4b2d50511f03889bbe854aee0ed15ef5186eb73ae16f2111bf3cd7a3a7d55e",
+        "source": "designs/sonnet-5.5/bumps_L3/light.json",
+        "stages": 9,
+        "warnings": 1
+      }
+    ],
+    "current_static": "designs/sonnet-5.5/bumps_L3/light.json",
+    "inventory_candidates": 4,
+    "released": 7
+  },
+  "gap_L1": {
+    "checked": [
+      {
+        "parts": 45,
+        "sha256": "db5296a1ebb247fae49298588ec2d61b645b03084bb773c2212a2795df11f4a0",
+        "source": "designs/gpt-6.1-sol/gap_L1/light.json",
+        "stages": 9,
+        "warnings": 7
+      }
+    ],
+    "current_static": "designs/gpt-6.1-sol/gap_L1/light.json",
+    "inventory_candidates": 9,
+    "released": 12
+  },
+  "gap_L2": {
+    "checked": [
+      {
+        "parts": 92,
+        "sha256": "860e947b001c7fbd980694d54d8e76b1bf29cf4024b92f2a8f5be61f35474f81",
+        "source": "designs/opus-5.5/gap_L2/light.json",
+        "stages": 14,
+        "warnings": 27
+      }
+    ],
+    "current_static": "designs/opus-5.5/gap_L2/light.json",
+    "inventory_candidates": 6,
+    "released": 9
+  },
+  "gap_L3": {
+    "checked": [],
+    "current_static": null,
+    "inventory_candidates": 0,
+    "released": 1
+  },
+  "gap_drop_L1": {
+    "checked": [
+      {
+        "parts": 73,
+        "sha256": "aecebac7dcc055193b369ab909a2d21f19fa6d32ce560d2cdcd4f2e3ef3e9248",
+        "source": "designs/gpt-6-astra/gap_drop_L1/cross.json",
+        "stages": 15,
+        "warnings": 2
+      }
+    ],
+    "current_static": "designs/gpt-6-astra/gap_drop_L1/cross.json",
+    "inventory_candidates": 5,
+    "released": 10
+  },
+  "gap_drop_L2": {
+    "checked": [
+      {
+        "parts": 31,
+        "sha256": "4b4212add3b8814be2726b892f670a9f928ee778ea37c613ef98f19880e64ede",
+        "source": "designs/gpt-6-astra/gap_drop_L2/light.json",
+        "stages": 6,
+        "warnings": 1
+      }
+    ],
+    "current_static": "designs/gpt-6-astra/gap_drop_L2/light.json",
+    "inventory_candidates": 9,
+    "released": 11
+  },
+  "gap_drop_L3": {
+    "checked": [
+      {
+        "parts": 127,
+        "sha256": "bfb89be00aa4fa74edd932774d288fa81d8aa66c4ee4652e1efd33df66761803",
+        "source": "designs/gpt-6-astra/gap_drop_L3/cross.json",
+        "stages": 26,
+        "warnings": 16
+      }
+    ],
+    "current_static": "designs/gpt-6-astra/gap_drop_L3/cross.json",
+    "inventory_candidates": 2,
+    "released": 4
+  },
+  "ramp_L1": {
+    "checked": [
+      {
+        "parts": 20,
+        "sha256": "1027ddfe30ed7eda072109f28f4dc173cb4d44a7bf57ce6865b5f5d0d1933551",
+        "source": "designs/sonnet-5.5/ramp_L1/cross.json",
+        "stages": 4,
+        "warnings": 2
+      }
+    ],
+    "current_static": "designs/sonnet-5.5/ramp_L1/cross.json",
+    "inventory_candidates": 10,
+    "released": 11
+  },
+  "ramp_L2": {
+    "checked": [],
+    "current_static": null,
+    "inventory_candidates": 0,
+    "released": 1
+  },
+  "ramp_L3": {
+    "checked": [],
+    "current_static": null,
+    "inventory_candidates": 0,
+    "released": 4
+  },
+  "rope_L1": {
+    "checked": [
+      {
+        "errors": [
+          "unreachable event in source"
+        ],
+        "source": "designs/opus-5.5/rope_L1/light.json"
+      },
+      {
+        "parts": 114,
+        "sha256": "f860bbc16cbe661e970b31ca5013201167464352578807a32683844696a111b6",
+        "source": "designs/opus-5.5/rope_L1/fast.json",
+        "stages": 23,
+        "warnings": 13
+      }
+    ],
+    "current_static": "designs/opus-5.5/rope_L1/fast.json",
+    "inventory_candidates": 3,
+    "released": 6
+  },
+  "rope_L2": {
+    "checked": [
+      {
+        "parts": 171,
+        "sha256": "50a9923fbfb38498ba68d77d1f55dc14c9bb0c220d82384d390989440477b944",
+        "source": "designs/sonnet-5.5/rope_L2/fast.json",
+        "stages": 21,
+        "warnings": 24
+      }
+    ],
+    "current_static": "designs/sonnet-5.5/rope_L2/fast.json",
+    "inventory_candidates": 2,
+    "released": 5
+  },
+  "rope_L3": {
+    "checked": [],
+    "current_static": null,
+    "inventory_candidates": 0,
+    "released": 1
+  },
+  "seesaw_L1": {
+    "checked": [
+      {
+        "parts": 57,
+        "sha256": "a65520c3d7e61eab72b110f2498111ceb8f713d451ddb5f1c849d4de73dd090e",
+        "source": "designs/sonnet-5.5/seesaw_L1/light.json",
+        "stages": 5,
+        "warnings": 10
+      }
+    ],
+    "current_static": "designs/sonnet-5.5/seesaw_L1/light.json",
+    "inventory_candidates": 6,
+    "released": 8
+  },
+  "seesaw_L2": {
+    "checked": [
+      {
+        "parts": 69,
+        "sha256": "115109eb8b67b17c203188e9162124edf0e9ae26621d866206225faf616ed5e1",
+        "source": "designs/opus-5.5/seesaw_L2/fast.json",
+        "stages": 14,
+        "warnings": 17
+      }
+    ],
+    "current_static": "designs/opus-5.5/seesaw_L2/fast.json",
+    "inventory_candidates": 8,
+    "released": 8
+  },
+  "seesaw_L3": {
+    "checked": [],
+    "current_static": null,
+    "inventory_candidates": 0,
+    "released": 1
+  },
+  "steps_L1": {
+    "checked": [
+      {
+        "parts": 40,
+        "sha256": "d4885d6bec9a730f1cb631a805ba1aac7fd0910ad4239b1b46671412ecdfc856",
+        "source": "designs/sonnet-5.5/steps_L1/cross.json",
+        "stages": 8,
+        "warnings": 10
+      }
+    ],
+    "current_static": "designs/sonnet-5.5/steps_L1/cross.json",
+    "inventory_candidates": 4,
+    "released": 7
+  },
+  "steps_L2": {
+    "checked": [
+      {
+        "parts": 66,
+        "sha256": "9430a92526eefa254830565654ac45dfc776ff671abd041a4bc10e9f7a849074",
+        "source": "designs/gpt-6.1-sol/steps_L2/fast.json",
+        "stages": 14,
+        "warnings": 8
+      }
+    ],
+    "current_static": "designs/gpt-6.1-sol/steps_L2/fast.json",
+    "inventory_candidates": 3,
+    "released": 5
+  },
+  "steps_L3": {
+    "checked": [
+      {
+        "parts": 61,
+        "sha256": "3511852695162e01143c82c0bfaa75734c77b83eea43733ec06de0bd54c8ac0e",
+        "source": "designs/sonnet-5.5/steps_L3/print.json",
+        "stages": 10,
+        "warnings": 12
+      }
+    ],
+    "current_static": "designs/sonnet-5.5/steps_L3/print.json",
+    "inventory_candidates": 4,
+    "released": 4
+  },
+  "u_turn_L1": {
+    "checked": [
+      {
+        "parts": 9,
+        "sha256": "8453d87cc6bdb39d682d83dd387089835ad3360392cbcd6d2820b5dcc43d1417",
+        "source": "designs/sonnet-5.5/u_turn_L1/light.json",
+        "stages": 2,
+        "warnings": 3
+      }
+    ],
+    "current_static": "designs/sonnet-5.5/u_turn_L1/light.json",
+    "inventory_candidates": 7,
+    "released": 9
+  },
+  "u_turn_L2": {
+    "checked": [
+      {
+        "parts": 39,
+        "sha256": "2d504c4e46b6e6714e639047eab231bfdb226dd17bcd721ad2c8aeb6412842e2",
+        "source": "designs/opus-5.5/u_turn_L2/fast.json",
+        "stages": 8,
+        "warnings": 3
+      }
+    ],
+    "current_static": "designs/opus-5.5/u_turn_L2/fast.json",
+    "inventory_candidates": 10,
+    "released": 10
+  },
+  "u_turn_L3": {
+    "checked": [
+      {
+        "parts": 26,
+        "sha256": "6a4b515900c6c1e8d9217cb3c92ad3022fa7fe16e3b87826acce0040f45a42bf",
+        "source": "designs/gpt-6.1-sol/u_turn_L3/light.json",
+        "stages": 6,
+        "warnings": 2
+      }
+    ],
+    "current_static": "designs/gpt-6.1-sol/u_turn_L3/light.json",
+    "inventory_candidates": 4,
+    "released": 4
+  },
+  "wall_L1": {
+    "checked": [
+      {
+        "parts": 25,
+        "sha256": "c7efabe312c7f695cc5d8ba9e91679d8857c93c0500ac176cf50fe65f165fb54",
+        "source": "designs/sonnet-5.5/wall_L1/cross.json",
+        "stages": 5,
+        "warnings": 6
+      }
+    ],
+    "current_static": "designs/sonnet-5.5/wall_L1/cross.json",
+    "inventory_candidates": 6,
+    "released": 7
+  },
+  "wall_L2": {
+    "checked": [
+      {
+        "parts": 191,
+        "sha256": "21221bd88c037a6cded79e0169527d5e7b5d50bb1a89f709bf299724f1ac194d",
+        "source": "designs/opus-5.5/wall_L2/fast.json",
+        "stages": 39,
+        "warnings": 22
+      }
+    ],
+    "current_static": "designs/opus-5.5/wall_L2/fast.json",
+    "inventory_candidates": 1,
+    "released": 5
+  },
+  "wall_L3": {
+    "checked": [],
+    "current_static": null,
+    "inventory_candidates": 0,
+    "released": 1
+  }
+}
