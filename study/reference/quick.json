@@ -1,0 +1,123 @@
+{
+  "run": 52338276042,
+  "job": 161874649277,
+  "commit": "e892116",
+  "platform": "ubuntu-24.04",
+  "python": "3.12.16",
+  "suite": "python tests/selftest.py --quick --workers 1 --out out/selftest",
+  "smoke": 7,
+  "verdicts": [
+    {
+      "id": "ramp-l1-opus",
+      "task": "ramp_L1",
+      "agent": "opus-5.5",
+      "phase": "cross",
+      "reproduced": true,
+      "mass_g": 379.89,
+      "mass_ref": 379.89,
+      "time_s": 2.41,
+      "time_ref": 2.41
+    },
+    {
+      "id": "gap-l1-opus",
+      "task": "gap_L1",
+      "agent": "opus-5.5",
+      "phase": "cross",
+      "reproduced": true,
+      "mass_g": 468.03,
+      "mass_ref": 468.03,
+      "time_s": 2.57,
+      "time_ref": 2.57
+    },
+    {
+      "id": "bridge-l1-opus",
+      "task": "bridge_L1",
+      "agent": "opus-5.5",
+      "phase": "cross",
+      "reproduced": true,
+      "mass_g": 332.01,
+      "mass_ref": 332.01,
+      "time_s": 4.16,
+      "time_ref": 4.16
+    },
+    {
+      "id": "rope-l1-opus",
+      "task": "rope_L1",
+      "agent": "opus-5.5",
+      "phase": "cross",
+      "reproduced": true,
+      "mass_g": 529.67,
+      "mass_ref": 529.67,
+      "time_s": 6.419,
+      "time_ref": 6.409
+    },
+    {
+      "id": "steps-l1-opus",
+      "task": "steps_L1",
+      "agent": "opus-5.5",
+      "phase": "cross",
+      "reproduced": true,
+      "mass_g": 342.23,
+      "mass_ref": 342.23,
+      "time_s": 3.44,
+      "time_ref": 3.44
+    },
+    {
+      "id": "bumps-l1-opus",
+      "task": "bumps_L1",
+      "agent": "opus-5.5",
+      "phase": "cross",
+      "reproduced": false,
+      "reason": "fails the plain run (broke (stud joint released: strip_r/r1R_r))",
+      "mass_g": 488.56,
+      "mass_ref": 488.56,
+      "time_s": 1.579,
+      "time_ref": 3.23
+    },
+    {
+      "id": "seesaw-l1-opus",
+      "task": "seesaw_L1",
+      "agent": "opus-5.5",
+      "phase": "cross",
+      "reproduced": true,
+      "mass_g": 280,
+      "mass_ref": 280,
+      "time_s": 3.97,
+      "time_ref": 3.95
+    },
+    {
+      "id": "gapdrop-l1-opus",
+      "task": "gap_drop_L1",
+      "agent": "opus-5.5",
+      "phase": "cross",
+      "reproduced": true,
+      "mass_g": 482.94,
+      "mass_ref": 482.94,
+      "time_s": 6.899,
+      "time_ref": 6.889
+    },
+    {
+      "id": "wall-l1-opus",
+      "task": "wall_L1",
+      "agent": "opus-5.5",
+      "phase": "cross",
+      "reproduced": false,
+      "reason": "fails the offset_1mm (broke (stud joint released: r_mot/r_dB2))",
+      "mass_g": 462.24,
+      "mass_ref": 462.24,
+      "time_s": 2.92,
+      "time_ref": 2.89
+    },
+    {
+      "id": "uturn-l1-opus",
+      "task": "u_turn_L1",
+      "agent": "opus-5.5",
+      "phase": "cross",
+      "reproduced": true,
+      "mass_g": 339.73,
+      "mass_ref": 339.73,
+      "time_s": 6.779,
+      "time_ref": 6.209
+    }
+  ]
+}
