@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from forge import active, control, loop
 from forge.assembly import sequence
@@ -135,15 +136,27 @@ class System(unittest.TestCase):
             steps = sequence(d, name, report)
             self.assertEqual(len(d["connections"]), sum(len(s["joins"]) for s in steps))
             self.assertEqual(len(d["parts"]), sum(len(s["parts"]) for s in steps))
-        for key in PLANS.values():
-            b, p = named_spec(key, self.root / key)
-            verified = exact_verdict(p, self.task)
-            self.assertTrue(verified["passed"])
-            new = read(p)
-            new["motor_program"][-1]["t"] += 0.01
-            save(p, new)
-            with self.assertRaises(ValueError):
-                check_binding(verified, p, "ramp", 1)
+    def test_recorded_verdicts(self):
+        for name, key in PLANS.items():
+            with self.subTest(name=name), patch("forge.package.official") as live:
+                task = read(ROOT / "examples/stairs.json") if name == "star8" else self.task
+                _, p = named_spec(key, self.root / key)
+                verified = exact_verdict(p, task)
+                live.assert_not_called()
+                self.assertTrue(verified["passed"])
+                self.assertEqual(verified["verification"]["origin"], "recorded")
+                other = self.task if name == "star8" else read(ROOT / "examples/stairs.json")
+                with self.assertRaisesRegex(ValueError, "course"):
+                    check_binding(verified, p, other["bench"], other["level"])
+                live.side_effect = RuntimeError("uncached course")
+                with self.assertRaisesRegex(RuntimeError, "uncached course"):
+                    exact_verdict(p, other)
+                live.assert_called_once_with(p, other["bench"], other["level"])
+                new = read(p)
+                new["motor_program"][-1]["t"] += 0.01
+                save(p, new)
+                with self.assertRaisesRegex(ValueError, "program"):
+                    check_binding(verified, p, task["bench"], task["level"])
 
     def test_camera_measurement(self):
         bank = read(STUDY / "decision-bank.json")
