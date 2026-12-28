@@ -1,0 +1,1275 @@
+{
+  "all": {
+    "actions": {
+      "measure": 2,
+      "revise": 7
+    },
+    "any_pass": {
+      "all_case_bounds": {
+        "always_correct": [
+          0.03133186004635604,
+          0.1734033765068005
+        ],
+        "always_correct_minus_constant": [
+          -0.01929313995364395,
+          0.000556154284578253
+        ],
+        "always_correct_minus_pre": [
+          -0.020837640980959686,
+          -0.00010861396362635278
+        ],
+        "always_correct_minus_upstream": [
+          -0.04881884571542172,
+          0.03133186004635604
+        ],
+        "constant": [
+          0.05062499999999999,
+          0.17284722222222224
+        ],
+        "decision": [
+          0.052169501027315726,
+          0.17351199047042684
+        ],
+        "decision_minus_constant": [
+          -0.0029163198329064804,
+          0.005125589108426837
+        ],
+        "decision_minus_pre": [
+          0.0,
+          0.0
+        ],
+        "decision_minus_upstream": [
+          -0.04871023175179537,
+          0.052169501027315726
+        ],
+        "pre": [
+          0.052169501027315726,
+          0.17351199047042684
+        ],
+        "success_share": [
+          0.7777777777777778,
+          1.0
+        ],
+        "upstream": [
+          0.0,
+          0.2222222222222222
+        ]
+      },
+      "clusters": 4,
+      "missing": [
+        "steps-l1-opus",
+        "steps-l2-opus"
+      ],
+      "observed": {
+        "always_correct": 0.030980227227835447,
+        "always_correct_minus_constant": -0.019644772772164542,
+        "always_correct_minus_pre": -0.02128140238611601,
+        "always_correct_minus_upstream": 0.030980227227835447,
+        "constant": 0.05062499999999999,
+        "decision": 0.052261629613951456,
+        "decision_minus_constant": 0.0016366296139514666,
+        "decision_minus_pre": 0.0,
+        "decision_minus_upstream": 0.052261629613951456,
+        "pre": 0.052261629613951456,
+        "upstream": 0.0
+      },
+      "observed_successes": 7,
+      "paired": 7,
+      "paired_intervals": {
+        "always_correct": {
+          "defined": 256,
+          "hi": 0.04108634501949647,
+          "lo": 0.023400638884089678,
+          "total": 256
+        },
+        "always_correct_minus_constant": {
+          "defined": 256,
+          "hi": -0.00953865498050352,
+          "lo": -0.02722436111591031,
+          "total": 256
+        },
+        "always_correct_minus_pre": {
+          "defined": 256,
+          "hi": -0.017900929533120544,
+          "lo": -0.02692018348209313,
+          "total": 256
+        },
+        "always_correct_minus_upstream": {
+          "defined": 256,
+          "hi": 0.04108634501949647,
+          "lo": 0.023400638884089678,
+          "total": 256
+        },
+        "constant": {
+          "defined": 256,
+          "hi": 0.05062499999999999,
+          "lo": 0.05062499999999999,
+          "total": 256
+        },
+        "decision": {
+          "defined": 256,
+          "hi": 0.06687504454293977,
+          "lo": 0.04130156841721022,
+          "total": 256
+        },
+        "decision_minus_constant": {
+          "defined": 256,
+          "hi": 0.01625004454293978,
+          "lo": -0.009323431582789768,
+          "total": 256
+        },
+        "decision_minus_pre": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "decision_minus_upstream": {
+          "defined": 256,
+          "hi": 0.06687504454293977,
+          "lo": 0.04130156841721022,
+          "total": 256
+        },
+        "pre": {
+          "defined": 256,
+          "hi": 0.06687504454293977,
+          "lo": 0.04130156841721022,
+          "total": 256
+        },
+        "upstream": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        }
+      }
+    },
+    "first": {
+      "all_case_bounds": {
+        "always_correct": [
+          0.10377987963613382,
+          0.23408249162902273
+        ],
+        "always_correct_minus_constant": [
+          -0.008388227463866194,
+          0.000556154284578253
+        ],
+        "always_correct_minus_pre": [
+          -0.013081820583404125,
+          0.014652625132151459
+        ],
+        "always_correct_minus_upstream": [
+          -0.09925084170431059,
+          -0.007331231474977287
+        ],
+        "constant": [
+          0.1117361111111111,
+          0.23395833333333335
+        ],
+        "decision": [
+          0.11686170021953794,
+          0.21942986649687127
+        ],
+        "decision_minus_constant": [
+          -0.014528466836462084,
+          0.005125589108426837
+        ],
+        "decision_minus_pre": [
+          0.0,
+          0.0
+        ],
+        "decision_minus_upstream": [
+          -0.11390346683646205,
+          0.005750589108426837
+        ],
+        "pre": [
+          0.11686170021953794,
+          0.21942986649687127
+        ],
+        "success_share": [
+          0.6666666666666666,
+          0.8888888888888888
+        ],
+        "upstream": [
+          0.1111111111111111,
+          0.3333333333333333
+        ]
+      },
+      "clusters": 4,
+      "missing": [
+        "steps-l2-sol",
+        "steps-l2-opus"
+      ],
+      "observed": {
+        "always_correct": 0.12109437107725184,
+        "always_correct_minus_constant": -0.008102057494176737,
+        "always_correct_minus_pre": -0.008281127359458365,
+        "always_correct_minus_upstream": -0.021762771779891013,
+        "constant": 0.12919642857142857,
+        "decision": 0.1293754984367102,
+        "decision_minus_constant": 0.00017906986528162805,
+        "decision_minus_pre": 0.0,
+        "decision_minus_upstream": -0.013481644420432648,
+        "pre": 0.1293754984367102,
+        "upstream": 0.14285714285714285
+      },
+      "observed_successes": 6,
+      "paired": 7,
+      "paired_intervals": {
+        "always_correct": {
+          "defined": 256,
+          "hi": 0.30766206254155687,
+          "lo": 0.023400638884089678,
+          "total": 256
+        },
+        "always_correct_minus_constant": {
+          "defined": 256,
+          "hi": 0.021322776827271128,
+          "lo": -0.02722436111591031,
+          "total": 256
+        },
+        "always_correct_minus_pre": {
+          "defined": 256,
+          "hi": 0.01447691655429073,
+          "lo": -0.02420263204962536,
+          "total": 256
+        },
+        "always_correct_minus_upstream": {
+          "defined": 256,
+          "hi": 0.033690373959778835,
+          "lo": -0.1178332867469356,
+          "total": 256
+        },
+        "constant": {
+          "defined": 256,
+          "hi": 0.28633928571428574,
+          "lo": 0.05062499999999999,
+          "total": 256
+        },
+        "decision": {
+          "defined": 256,
+          "hi": 0.2913021262538296,
+          "lo": 0.04130156841721022,
+          "total": 256
+        },
+        "decision_minus_constant": {
+          "defined": 256,
+          "hi": 0.014415611357835978,
+          "lo": -0.009323431582789768,
+          "total": 256
+        },
+        "decision_minus_pre": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "decision_minus_upstream": {
+          "defined": 256,
+          "hi": 0.057893006009404196,
+          "lo": -0.13231020330122634,
+          "total": 256
+        },
+        "pre": {
+          "defined": 256,
+          "hi": 0.2913021262538296,
+          "lo": 0.04130156841721022,
+          "total": 256
+        },
+        "upstream": {
+          "defined": 256,
+          "hi": 0.42857142857142855,
+          "lo": 0.0,
+          "total": 256
+        }
+      }
+    },
+    "retry_vs_replace": {
+      "all_case_bounds": {
+        "attempts_each": [
+          18,
+          18
+        ],
+        "cost_change_per_task": [
+          0.6788888888888889,
+          0.6788888888888889
+        ],
+        "replacement_cost": [
+          27.745,
+          27.745
+        ],
+        "replacement_cost_per_success": [
+          3.468125,
+          4.6241666666666665
+        ],
+        "replacement_false_passes": [
+          10,
+          12
+        ],
+        "replacement_successes": [
+          6,
+          8
+        ],
+        "replacement_tests_per_success": [
+          2.25,
+          3.0
+        ],
+        "replacement_unsuccessful_geometries": [
+          10,
+          12
+        ],
+        "retry_cost": [
+          21.635,
+          21.635
+        ],
+        "retry_cost_per_success": null,
+        "retry_false_passes": [
+          18,
+          18
+        ],
+        "retry_successes": [
+          0,
+          0
+        ],
+        "retry_tests_per_success": null,
+        "retry_unsuccessful_geometries": [
+          9,
+          9
+        ],
+        "success_change": [
+          0.6666666666666666,
+          0.8888888888888888
+        ],
+        "success_share": [
+          0.6666666666666666,
+          0.8888888888888888
+        ],
+        "unsuccessful_change_per_task": [
+          0.11111111111111116,
+          0.33333333333333337
+        ]
+      },
+      "clusters": 4,
+      "missing": [
+        "steps-l2-sol",
+        "steps-l2-opus"
+      ],
+      "observed": {
+        "attempts_each": 14,
+        "cost_change_per_task": 0.4892857142857144,
+        "replacement_cost": 20.12,
+        "replacement_cost_per_success": 3.3533333333333335,
+        "replacement_false_passes": 8,
+        "replacement_successes": 6,
+        "replacement_tests_per_success": 2.3333333333333335,
+        "replacement_unsuccessful_geometries": 8,
+        "retry_cost": 16.695,
+        "retry_cost_per_success": null,
+        "retry_false_passes": 14,
+        "retry_successes": 0,
+        "retry_tests_per_success": null,
+        "retry_unsuccessful_geometries": 7,
+        "success_change": 0.8571428571428571,
+        "unsuccessful_change_per_task": 0.1428571428571429
+      },
+      "observed_successes": 6,
+      "paired": 7,
+      "paired_intervals": {
+        "cost_change_per_task": {
+          "defined": 256,
+          "hi": 0.9169999999999998,
+          "lo": 0.31000000000000005,
+          "total": 256
+        },
+        "replacement_cost_per_success": {
+          "defined": 256,
+          "hi": 4.96,
+          "lo": 2.58375,
+          "total": 256
+        },
+        "replacement_tests_per_success": {
+          "defined": 256,
+          "hi": 3.5,
+          "lo": 2.0,
+          "total": 256
+        },
+        "retry_cost_per_success": {
+          "defined": 0,
+          "hi": null,
+          "lo": null,
+          "total": 256
+        },
+        "retry_tests_per_success": {
+          "defined": 0,
+          "hi": null,
+          "lo": null,
+          "total": 256
+        },
+        "success_change": {
+          "defined": 256,
+          "hi": 1.0,
+          "lo": 0.5714285714285714,
+          "total": 256
+        },
+        "unsuccessful_change_per_task": {
+          "defined": 256,
+          "hi": 0.4285714285714286,
+          "lo": 0.0,
+          "total": 256
+        }
+      }
+    },
+    "total": 9
+  },
+  "cases": [
+    {
+      "action": "revise",
+      "any_pass": true,
+      "cue": "travel",
+      "early_overlap": 0,
+      "features": {
+        "chains": 0,
+        "commands": 2,
+        "gears": 1,
+        "level": 1,
+        "mass_g": 225.31,
+        "motors": 1,
+        "pieces": 36,
+        "pins": 0,
+        "printed": false,
+        "sim_pass": true,
+        "sim_s": 4.529
+      },
+      "first": true,
+      "first_take": "benchmark/L1/bridge/gpt-6-astra/try_0",
+      "id": "bridge-l1-astra",
+      "match": "byte",
+      "obstacle": "bridge",
+      "parent": "runs/gpt-6-astra/cross/bridge_L1/accepted/design.json",
+      "predictions": {
+        "always_correct": 0.863274492642,
+        "constant": 0.775,
+        "decision": 0.817004613288,
+        "pre": 0.817004613288,
+        "upstream": 1.0
+      },
+      "redesign_tapes": {
+        "0": "loop/L1/bridge/gpt-6-astra/try_0",
+        "1": "loop/L1/bridge/gpt-6-astra/try_1",
+        "2": "loop/L1/bridge/gpt-6-astra/try_2",
+        "3": "loop/L1/bridge/gpt-6-astra/try_3"
+      },
+      "redesign_tries": {
+        "0": "pass",
+        "1": "pass",
+        "2": "pass",
+        "3": null
+      },
+      "replacement": "loop/gpt-6-astra/bridge_L1/redesign_design.json",
+      "replacement_cost": 2.3200000000000003,
+      "retry": false,
+      "retry_cost": 2.14,
+      "retry_tape": "benchmark/L1/bridge/gpt-6-astra/try_1",
+      "strict": true
+    },
+    {
+      "action": "revise",
+      "any_pass": true,
+      "cue": "travel",
+      "early_overlap": 0,
+      "features": {
+        "chains": 2,
+        "commands": 2,
+        "gears": 0,
+        "level": 2,
+        "mass_g": 260.29,
+        "motors": 1,
+        "pieces": 132,
+        "pins": 0,
+        "printed": false,
+        "sim_pass": true,
+        "sim_s": 8.119
+      },
+      "first": true,
+      "first_take": "benchmark/L2/bridge/gpt-6-astra/try_0",
+      "id": "bridge-l2-astra",
+      "match": "byte",
+      "obstacle": "bridge",
+      "parent": "runs/gpt-6-astra/cross/bridge_L2/accepted/design.json",
+      "predictions": {
+        "always_correct": 0.819723289714,
+        "constant": 0.775,
+        "decision": 0.762765273887,
+        "pre": 0.762765273887,
+        "upstream": 1.0
+      },
+      "redesign_tapes": {
+        "0": "loop/L2/bridge/gpt-6-astra/try_0",
+        "1": "loop/L2/bridge/gpt-6-astra/try_1",
+        "2": "loop/L2/bridge/gpt-6-astra/try_2"
+      },
+      "redesign_tries": {
+        "0": "pass",
+        "1": "pass",
+        "2": "pass"
+      },
+      "replacement": "loop/gpt-6-astra/bridge_L2/redesign_design.json",
+      "replacement_cost": 3.1750000000000003,
+      "retry": false,
+      "retry_cost": 2.515,
+      "retry_tape": "benchmark/L2/bridge/gpt-6-astra/try_1",
+      "strict": true
+    },
+    {
+      "action": "measure",
+      "any_pass": true,
+      "cue": "stationary",
+      "early_overlap": 0,
+      "features": {
+        "chains": 0,
+        "commands": 2,
+        "gears": 2,
+        "level": 1,
+        "mass_g": 325.45,
+        "motors": 2,
+        "pieces": 90,
+        "pins": 32,
+        "printed": false,
+        "sim_pass": true,
+        "sim_s": 6.779
+      },
+      "first": true,
+      "first_take": "benchmark/L1/steps/gpt-6.1-sol/try_0",
+      "id": "steps-l1-sol",
+      "match": "byte",
+      "obstacle": "steps",
+      "parent": "runs/gpt-6.1-sol/cross/steps_L1/accepted/design.json",
+      "predictions": {
+        "always_correct": 0.83191699225,
+        "constant": 0.775,
+        "decision": 0.797909917361,
+        "pre": 0.797909917361,
+        "upstream": 1.0
+      },
+      "redesign_tapes": {
+        "0": "loop/L1/steps/gpt-6.1-sol/try_0",
+        "2": "loop/L1/steps/gpt-6.1-sol/try_2",
+        "3": "loop/L1/steps/gpt-6.1-sol/try_3"
+      },
+      "redesign_tries": {
+        "0": "pass",
+        "2": "pass",
+        "3": "pass"
+      },
+      "replacement": "loop/gpt-6.1-sol/steps_L1/redesign_design.json",
+      "replacement_cost": 2.7600000000000002,
+      "retry": false,
+      "retry_cost": 2.31,
+      "retry_tape": "benchmark/L1/steps/gpt-6.1-sol/try_1",
+      "strict": true
+    },
+    {
+      "action": "revise",
+      "any_pass": true,
+      "cue": "travel",
+      "early_overlap": 0,
+      "features": {
+        "chains": 1,
+        "commands": 2,
+        "gears": 4,
+        "level": 2,
+        "mass_g": 649.67,
+        "motors": 2,
+        "pieces": 177,
+        "pins": 36,
+        "printed": true,
+        "sim_pass": true,
+        "sim_s": 14.01
+      },
+      "first": null,
+      "first_take": "benchmark/L2/steps/gpt-6.1-sol/try_0",
+      "id": "steps-l2-sol",
+      "match": "byte",
+      "obstacle": "steps",
+      "parent": "runs/gpt-6.1-sol/cross/steps_L2/accepted/design.json",
+      "predictions": {
+        "always_correct": 0.77305601805,
+        "constant": 0.775,
+        "decision": 0.706630442119,
+        "pre": 0.706630442119,
+        "upstream": 1.0
+      },
+      "redesign_tapes": {
+        "2": "loop/L2/steps/gpt-6.1-sol/try_2",
+        "3": "loop/L2/steps/gpt-6.1-sol/try_3",
+        "4": "loop/L2/steps/gpt-6.1-sol/try_4"
+      },
+      "redesign_tries": {
+        "2": "pass",
+        "3": "pass",
+        "4": "pass"
+      },
+      "replacement": "loop/gpt-6.1-sol/steps_L2/redesign_design.json",
+      "replacement_cost": 3.74,
+      "retry": false,
+      "retry_cost": 2.355,
+      "retry_tape": "benchmark/L2/steps/gpt-6.1-sol/try_1",
+      "strict": true
+    },
+    {
+      "action": "revise",
+      "any_pass": true,
+      "cue": "travel",
+      "early_overlap": 0,
+      "features": {
+        "chains": 0,
+        "commands": 1,
+        "gears": 10,
+        "level": 2,
+        "mass_g": 608.98,
+        "motors": 1,
+        "pieces": 140,
+        "pins": 20,
+        "printed": true,
+        "sim_pass": true,
+        "sim_s": 15.38
+      },
+      "first": true,
+      "first_take": "benchmark/L2/bumps/opus-5.5/try_0",
+      "id": "bumps-l2-opus",
+      "match": "byte",
+      "obstacle": "bumps",
+      "parent": "runs/opus-5.5/cross/bumps_L2/accepted/design.json",
+      "predictions": {
+        "always_correct": 0.79142491371,
+        "constant": 0.775,
+        "decision": 0.728487505561,
+        "pre": 0.728487505561,
+        "upstream": 1.0
+      },
+      "redesign_tapes": {
+        "0": "loop/L2/bumps/opus-5.5/try_0",
+        "1": "loop/L2/bumps/opus-5.5/try_1",
+        "2": "loop/L2/bumps/opus-5.5/try_2"
+      },
+      "redesign_tries": {
+        "0": "pass",
+        "1": "pass",
+        "2": "pass"
+      },
+      "replacement": "loop/opus-5.5/bumps_L2/redesign_design.json",
+      "replacement_cost": 3.9749999999999996,
+      "retry": false,
+      "retry_cost": 2.775,
+      "retry_tape": "benchmark/L2/bumps/opus-5.5/try_1",
+      "strict": true
+    },
+    {
+      "action": "measure",
+      "any_pass": null,
+      "cue": "stationary",
+      "early_overlap": 0,
+      "features": {
+        "chains": 0,
+        "commands": 82,
+        "gears": 4,
+        "level": 1,
+        "mass_g": 353.17,
+        "motors": 2,
+        "pieces": 107,
+        "pins": 80,
+        "printed": false,
+        "sim_pass": true,
+        "sim_s": 7.899
+      },
+      "first": false,
+      "first_take": "benchmark/L1/steps/opus-5.5/try_0",
+      "id": "steps-l1-opus",
+      "match": "byte",
+      "obstacle": "steps",
+      "parent": "runs/opus-5.5/cross/steps_L1/accepted/design.json",
+      "predictions": {
+        "always_correct": 0.826016088154,
+        "constant": 0.775,
+        "decision": 0.791114896365,
+        "pre": 0.791114896365,
+        "upstream": 1.0
+      },
+      "redesign_tapes": {
+        "0": "loop/L1/steps/opus-5.5/try_0",
+        "1": "loop/L1/steps/opus-5.5/try_1",
+        "2": "loop/L1/steps/opus-5.5/try_2",
+        "3": "loop/L1/steps/opus-5.5/try_3"
+      },
+      "redesign_tries": {
+        "0": "fail",
+        "1": "fail",
+        "2": "fail",
+        "3": null
+      },
+      "replacement": "loop/opus-5.5/steps_L1/redesign_design.json",
+      "replacement_cost": 3.0500000000000003,
+      "retry": false,
+      "retry_cost": 2.515,
+      "retry_tape": "benchmark/L1/steps/opus-5.5/try_1",
+      "strict": true
+    },
+    {
+      "action": "revise",
+      "any_pass": null,
+      "cue": "travel",
+      "early_overlap": 0,
+      "features": {
+        "chains": 0,
+        "commands": 3,
+        "gears": 4,
+        "level": 2,
+        "mass_g": 452.76,
+        "motors": 2,
+        "pieces": 160,
+        "pins": 136,
+        "printed": true,
+        "sim_pass": true,
+        "sim_s": 4.39
+      },
+      "first": null,
+      "first_take": "benchmark/L2/steps/opus-5.5/try_0",
+      "id": "steps-l2-opus",
+      "match": "byte",
+      "obstacle": "steps",
+      "parent": "runs/opus-5.5/cross/steps_L2/accepted/design.json",
+      "predictions": {
+        "always_correct": 0.813305735918,
+        "constant": 0.775,
+        "decision": 0.754926306129,
+        "pre": 0.754926306129,
+        "upstream": 1.0
+      },
+      "redesign_tapes": {},
+      "redesign_tries": {},
+      "replacement": "loop/opus-5.5/steps_L2/redesign_design.json",
+      "replacement_cost": 3.885,
+      "retry": false,
+      "retry_cost": 2.585,
+      "retry_tape": "benchmark/L2/steps/opus-5.5/try_1",
+      "strict": true
+    },
+    {
+      "action": "revise",
+      "any_pass": true,
+      "cue": "travel",
+      "early_overlap": 0,
+      "features": {
+        "chains": 0,
+        "commands": 4,
+        "gears": 0,
+        "level": 2,
+        "mass_g": 271.4,
+        "motors": 2,
+        "pieces": 41,
+        "pins": 0,
+        "printed": false,
+        "sim_pass": true,
+        "sim_s": 3.75
+      },
+      "first": true,
+      "first_take": "benchmark/L2/bridge/sonnet-5.5/try_0",
+      "id": "bridge-l2-sonnet",
+      "match": "byte",
+      "obstacle": "bridge",
+      "parent": "runs/sonnet-5.5/cross/bridge_L2/accepted/design.json",
+      "predictions": {
+        "always_correct": 0.857038511262,
+        "constant": 0.775,
+        "decision": 0.809124896031,
+        "pre": 0.809124896031,
+        "upstream": 1.0
+      },
+      "redesign_tapes": {
+        "0": "loop/L2/bridge/sonnet-5.5/try_0",
+        "1": "loop/L2/bridge/sonnet-5.5/try_1",
+        "2": "loop/L2/bridge/sonnet-5.5/try_2"
+      },
+      "redesign_tries": {
+        "0": "pass",
+        "1": "pass",
+        "2": "pass"
+      },
+      "replacement": "loop/sonnet-5.5/bridge_L2/redesign_design.json",
+      "replacement_cost": 2.43,
+      "retry": false,
+      "retry_cost": 2.225,
+      "retry_tape": "benchmark/L2/bridge/sonnet-5.5/try_1",
+      "strict": true
+    },
+    {
+      "action": "revise",
+      "any_pass": true,
+      "cue": "travel",
+      "early_overlap": 0,
+      "features": {
+        "chains": 0,
+        "commands": 2,
+        "gears": 2,
+        "level": 1,
+        "mass_g": 249.29,
+        "motors": 1,
+        "pieces": 39,
+        "pins": 0,
+        "printed": false,
+        "sim_pass": true,
+        "sim_s": 12.32
+      },
+      "first": true,
+      "first_take": "benchmark/L1/seesaw/sonnet-5.5/try_0",
+      "id": "seesaw-l1-sonnet",
+      "match": "byte",
+      "obstacle": "seesaw",
+      "parent": "runs/sonnet-5.5/cross/seesaw_L1/accepted/design.json",
+      "predictions": {
+        "always_correct": 0.85177378221,
+        "constant": 0.775,
+        "decision": 0.802502299958,
+        "pre": 0.802502299958,
+        "upstream": 1.0
+      },
+      "redesign_tapes": {
+        "0": "loop/L1/seesaw/sonnet-5.5/try_0"
+      },
+      "redesign_tries": {
+        "0": "pass"
+      },
+      "replacement": "loop/sonnet-5.5/seesaw_L1/redesign_design.json",
+      "replacement_cost": 2.4099999999999997,
+      "retry": false,
+      "retry_cost": 2.215,
+      "retry_tape": "benchmark/L1/seesaw/sonnet-5.5/try_1",
+      "strict": true
+    }
+  ],
+  "forecasts": "2f18c1b04c16a9711a64024bdf6996148138c54870278d80fd7cf50d83f167a2",
+  "index": "462dc4e3e7362418c415ea2049a93f3ebfe86ec6ca77cc17e9a28cc57c68b85e",
+  "measurements": "0f6a99322b52f1c4e89da242d6ced9c51a116aa38d98b1039103f90066246e5f",
+  "strict": {
+    "actions": {
+      "measure": 2,
+      "revise": 7
+    },
+    "any_pass": {
+      "all_case_bounds": {
+        "always_correct": [
+          0.03133186004635604,
+          0.1734033765068005
+        ],
+        "always_correct_minus_constant": [
+          -0.01929313995364395,
+          0.000556154284578253
+        ],
+        "always_correct_minus_pre": [
+          -0.020837640980959686,
+          -0.00010861396362635278
+        ],
+        "always_correct_minus_upstream": [
+          -0.04881884571542172,
+          0.03133186004635604
+        ],
+        "constant": [
+          0.05062499999999999,
+          0.17284722222222224
+        ],
+        "decision": [
+          0.052169501027315726,
+          0.17351199047042684
+        ],
+        "decision_minus_constant": [
+          -0.0029163198329064804,
+          0.005125589108426837
+        ],
+        "decision_minus_pre": [
+          0.0,
+          0.0
+        ],
+        "decision_minus_upstream": [
+          -0.04871023175179537,
+          0.052169501027315726
+        ],
+        "pre": [
+          0.052169501027315726,
+          0.17351199047042684
+        ],
+        "success_share": [
+          0.7777777777777778,
+          1.0
+        ],
+        "upstream": [
+          0.0,
+          0.2222222222222222
+        ]
+      },
+      "clusters": 4,
+      "missing": [
+        "steps-l1-opus",
+        "steps-l2-opus"
+      ],
+      "observed": {
+        "always_correct": 0.030980227227835447,
+        "always_correct_minus_constant": -0.019644772772164542,
+        "always_correct_minus_pre": -0.02128140238611601,
+        "always_correct_minus_upstream": 0.030980227227835447,
+        "constant": 0.05062499999999999,
+        "decision": 0.052261629613951456,
+        "decision_minus_constant": 0.0016366296139514666,
+        "decision_minus_pre": 0.0,
+        "decision_minus_upstream": 0.052261629613951456,
+        "pre": 0.052261629613951456,
+        "upstream": 0.0
+      },
+      "observed_successes": 7,
+      "paired": 7,
+      "paired_intervals": {
+        "always_correct": {
+          "defined": 256,
+          "hi": 0.04108634501949647,
+          "lo": 0.023400638884089678,
+          "total": 256
+        },
+        "always_correct_minus_constant": {
+          "defined": 256,
+          "hi": -0.00953865498050352,
+          "lo": -0.02722436111591031,
+          "total": 256
+        },
+        "always_correct_minus_pre": {
+          "defined": 256,
+          "hi": -0.017900929533120544,
+          "lo": -0.02692018348209313,
+          "total": 256
+        },
+        "always_correct_minus_upstream": {
+          "defined": 256,
+          "hi": 0.04108634501949647,
+          "lo": 0.023400638884089678,
+          "total": 256
+        },
+        "constant": {
+          "defined": 256,
+          "hi": 0.05062499999999999,
+          "lo": 0.05062499999999999,
+          "total": 256
+        },
+        "decision": {
+          "defined": 256,
+          "hi": 0.06687504454293977,
+          "lo": 0.04130156841721022,
+          "total": 256
+        },
+        "decision_minus_constant": {
+          "defined": 256,
+          "hi": 0.01625004454293978,
+          "lo": -0.009323431582789768,
+          "total": 256
+        },
+        "decision_minus_pre": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "decision_minus_upstream": {
+          "defined": 256,
+          "hi": 0.06687504454293977,
+          "lo": 0.04130156841721022,
+          "total": 256
+        },
+        "pre": {
+          "defined": 256,
+          "hi": 0.06687504454293977,
+          "lo": 0.04130156841721022,
+          "total": 256
+        },
+        "upstream": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        }
+      }
+    },
+    "first": {
+      "all_case_bounds": {
+        "always_correct": [
+          0.10377987963613382,
+          0.23408249162902273
+        ],
+        "always_correct_minus_constant": [
+          -0.008388227463866194,
+          0.000556154284578253
+        ],
+        "always_correct_minus_pre": [
+          -0.013081820583404125,
+          0.014652625132151459
+        ],
+        "always_correct_minus_upstream": [
+          -0.09925084170431059,
+          -0.007331231474977287
+        ],
+        "constant": [
+          0.1117361111111111,
+          0.23395833333333335
+        ],
+        "decision": [
+          0.11686170021953794,
+          0.21942986649687127
+        ],
+        "decision_minus_constant": [
+          -0.014528466836462084,
+          0.005125589108426837
+        ],
+        "decision_minus_pre": [
+          0.0,
+          0.0
+        ],
+        "decision_minus_upstream": [
+          -0.11390346683646205,
+          0.005750589108426837
+        ],
+        "pre": [
+          0.11686170021953794,
+          0.21942986649687127
+        ],
+        "success_share": [
+          0.6666666666666666,
+          0.8888888888888888
+        ],
+        "upstream": [
+          0.1111111111111111,
+          0.3333333333333333
+        ]
+      },
+      "clusters": 4,
+      "missing": [
+        "steps-l2-sol",
+        "steps-l2-opus"
+      ],
+      "observed": {
+        "always_correct": 0.12109437107725184,
+        "always_correct_minus_constant": -0.008102057494176737,
+        "always_correct_minus_pre": -0.008281127359458365,
+        "always_correct_minus_upstream": -0.021762771779891013,
+        "constant": 0.12919642857142857,
+        "decision": 0.1293754984367102,
+        "decision_minus_constant": 0.00017906986528162805,
+        "decision_minus_pre": 0.0,
+        "decision_minus_upstream": -0.013481644420432648,
+        "pre": 0.1293754984367102,
+        "upstream": 0.14285714285714285
+      },
+      "observed_successes": 6,
+      "paired": 7,
+      "paired_intervals": {
+        "always_correct": {
+          "defined": 256,
+          "hi": 0.30766206254155687,
+          "lo": 0.023400638884089678,
+          "total": 256
+        },
+        "always_correct_minus_constant": {
+          "defined": 256,
+          "hi": 0.021322776827271128,
+          "lo": -0.02722436111591031,
+          "total": 256
+        },
+        "always_correct_minus_pre": {
+          "defined": 256,
+          "hi": 0.01447691655429073,
+          "lo": -0.02420263204962536,
+          "total": 256
+        },
+        "always_correct_minus_upstream": {
+          "defined": 256,
+          "hi": 0.033690373959778835,
+          "lo": -0.1178332867469356,
+          "total": 256
+        },
+        "constant": {
+          "defined": 256,
+          "hi": 0.28633928571428574,
+          "lo": 0.05062499999999999,
+          "total": 256
+        },
+        "decision": {
+          "defined": 256,
+          "hi": 0.2913021262538296,
+          "lo": 0.04130156841721022,
+          "total": 256
+        },
+        "decision_minus_constant": {
+          "defined": 256,
+          "hi": 0.014415611357835978,
+          "lo": -0.009323431582789768,
+          "total": 256
+        },
+        "decision_minus_pre": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "decision_minus_upstream": {
+          "defined": 256,
+          "hi": 0.057893006009404196,
+          "lo": -0.13231020330122634,
+          "total": 256
+        },
+        "pre": {
+          "defined": 256,
+          "hi": 0.2913021262538296,
+          "lo": 0.04130156841721022,
+          "total": 256
+        },
+        "upstream": {
+          "defined": 256,
+          "hi": 0.42857142857142855,
+          "lo": 0.0,
+          "total": 256
+        }
+      }
+    },
+    "retry_vs_replace": {
+      "all_case_bounds": {
+        "attempts_each": [
+          18,
+          18
+        ],
+        "cost_change_per_task": [
+          0.6788888888888889,
+          0.6788888888888889
+        ],
+        "replacement_cost": [
+          27.745,
+          27.745
+        ],
+        "replacement_cost_per_success": [
+          3.468125,
+          4.6241666666666665
+        ],
+        "replacement_false_passes": [
+          10,
+          12
+        ],
+        "replacement_successes": [
+          6,
+          8
+        ],
+        "replacement_tests_per_success": [
+          2.25,
+          3.0
+        ],
+        "replacement_unsuccessful_geometries": [
+          10,
+          12
+        ],
+        "retry_cost": [
+          21.635,
+          21.635
+        ],
+        "retry_cost_per_success": null,
+        "retry_false_passes": [
+          18,
+          18
+        ],
+        "retry_successes": [
+          0,
+          0
+        ],
+        "retry_tests_per_success": null,
+        "retry_unsuccessful_geometries": [
+          9,
+          9
+        ],
+        "success_change": [
+          0.6666666666666666,
+          0.8888888888888888
+        ],
+        "success_share": [
+          0.6666666666666666,
+          0.8888888888888888
+        ],
+        "unsuccessful_change_per_task": [
+          0.11111111111111116,
+          0.33333333333333337
+        ]
+      },
+      "clusters": 4,
+      "missing": [
+        "steps-l2-sol",
+        "steps-l2-opus"
+      ],
+      "observed": {
+        "attempts_each": 14,
+        "cost_change_per_task": 0.4892857142857144,
+        "replacement_cost": 20.12,
+        "replacement_cost_per_success": 3.3533333333333335,
+        "replacement_false_passes": 8,
+        "replacement_successes": 6,
+        "replacement_tests_per_success": 2.3333333333333335,
+        "replacement_unsuccessful_geometries": 8,
+        "retry_cost": 16.695,
+        "retry_cost_per_success": null,
+        "retry_false_passes": 14,
+        "retry_successes": 0,
+        "retry_tests_per_success": null,
+        "retry_unsuccessful_geometries": 7,
+        "success_change": 0.8571428571428571,
+        "unsuccessful_change_per_task": 0.1428571428571429
+      },
+      "observed_successes": 6,
+      "paired": 7,
+      "paired_intervals": {
+        "cost_change_per_task": {
+          "defined": 256,
+          "hi": 0.9169999999999998,
+          "lo": 0.31000000000000005,
+          "total": 256
+        },
+        "replacement_cost_per_success": {
+          "defined": 256,
+          "hi": 4.96,
+          "lo": 2.58375,
+          "total": 256
+        },
+        "replacement_tests_per_success": {
+          "defined": 256,
+          "hi": 3.5,
+          "lo": 2.0,
+          "total": 256
+        },
+        "retry_cost_per_success": {
+          "defined": 0,
+          "hi": null,
+          "lo": null,
+          "total": 256
+        },
+        "retry_tests_per_success": {
+          "defined": 0,
+          "hi": null,
+          "lo": null,
+          "total": 256
+        },
+        "success_change": {
+          "defined": 256,
+          "hi": 1.0,
+          "lo": 0.5714285714285714,
+          "total": 256
+        },
+        "unsuccessful_change_per_task": {
+          "defined": 256,
+          "hi": 0.4285714285714286,
+          "lo": 0.0,
+          "total": 256
+        }
+      }
+    },
+    "total": 9
+  }
+}

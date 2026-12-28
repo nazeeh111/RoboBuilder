@@ -111,6 +111,17 @@ The first command generates virtual trials and local completions. The second rep
 
 A fresh run of the [physical menu study](../study/archive-coder/README.md) uses the same local runtime variables with `python checks/archive_coder.py --live --out out/new-retrieval`. It generates only anonymous calls to whole archived designs. The Linux-only helper `python checks/model_runtime.py` can fetch the pinned public GGUF and Ubuntu CPU binary into `out/dependencies`, hash both, and run this comparison offline. Add `--replicate` to repeat the two virtual studies with an isolated cache. These two optional operations are also available as manual workflow inputs `retrieval` and `replicate`. No weights or executables are distributed. [Runtime source](https://github.com/ggml-org/llama.cpp/releases/tag/b13741) · [Ollama model](https://ollama.com/library/qwen3:0.6b)
 
+## Follow-up recordings
+
+`python checks/redesign.py` runs the [replacement comparison](../study/redesign/README.md)
+on the checked measurements. To verify them from source, run
+`python checks/redesign_media.py` first. The second command retrieves nine
+published redesigns and 33 original videos into `out/redesign-media`
+and checks the feature counts and motion summaries. Allow about 2.7 GB
+for these extra source files. No raw media enters Git or the portable
+workbench. The manual workflow input is `redesign`. The viewer's
+replacement table links to the corresponding original and follow-up takes.
+
 ## Cross-model sensitivity
 
 ```sh

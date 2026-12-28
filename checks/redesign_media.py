@@ -8,9 +8,9 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 import sys
 import time
+from pathlib import Path
 from urllib.error import URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -28,19 +28,30 @@ def scope(index):
     pairs = {}
     wanted = {}
     for path, row in designs.items():
-        if row["used_in"] != "hardware_loop" or row["obstacle"] not in SPLIT["reserved"]:
+        if (
+            row["used_in"] != "hardware_loop"
+            or row["obstacle"] not in SPLIT["reserved"]
+        ):
             continue
         candidates = [
-            earlier for earlier, r in designs.items()
+            earlier
+            for earlier, r in designs.items()
             if r["used_in"] == "benchmark" and r["sim_id"] == row["original_sim_id"]
         ]
-        require(len(candidates) == 1 and row["original_sim_id"], "missing or ambiguous parent")
+        require(
+            len(candidates) == 1 and row["original_sim_id"],
+            "missing or ambiguous parent",
+        )
         previous = candidates[0]
         parent = designs[previous]
         require(
             all(row[f] == parent[f] for f in ("level", "obstacle", "agent"))
-            and all(row[f] != parent[f] for f in ("hardware", "morphology", "commands", "physical"))
-            and row["crossed"] and parent["crossed"],
+            and all(
+                row[f] != parent[f]
+                for f in ("hardware", "morphology", "commands", "physical")
+            )
+            and row["crossed"]
+            and parent["crossed"],
             "out of scope or same design",
         )
         require(previous not in pairs.values(), "repeated ancestor")
@@ -51,8 +62,11 @@ def scope(index):
                 continue
             name = item["id"]
             require(
-                item["identity"] and item["clip"] and item["use"] == designs[src]["used_in"]
-                and item["sim"] == designs[src]["sim_id"] and name not in wanted,
+                item["identity"]
+                and item["clip"]
+                and item["use"] == designs[src]["used_in"]
+                and item["sim"] == designs[src]["sim_id"]
+                and name not in wanted,
                 "ambiguous follow-up",
             )
             wanted[name] = {k: item[k] for k in ("clip", "path", "video")}
@@ -64,7 +78,8 @@ def scope(index):
 def geometry(path, record):
     obj = read(path)
     require(
-        digest(obj) == record["canonical_sha256"] and morphology(obj) == record["morphology"]
+        digest(obj) == record["canonical_sha256"]
+        and morphology(obj) == record["morphology"]
         and digest(obj.get("motor_program")) == record["commands"],
         "incorrect replacement",
     )
@@ -72,7 +87,10 @@ def geometry(path, record):
     # also counts loose links, so n_pieces need not equal len(parts).
     return {
         "build": record["design_sha256"],
-        "motors": sum(p["part"] in {"58120c01", "99499c01", "58121c01", "99498c01"} for p in obj["parts"]),
+        "motors": sum(
+            p["part"] in {"58120c01", "99499c01", "58121c01", "99498c01"}
+            for p in obj["parts"]
+        ),
         "pins": sum(c["kind"] == "pin" for c in obj["connections"]),
         "commands": len(obj.get("motor_program") or []),
         "gears": len(obj.get("gear_meshes", [])),
@@ -87,7 +105,7 @@ def retrieve(root, name, expected, cap):
         except (RuntimeError, TimeoutError, URLError, ConnectionError):
             if attempt == 2:
                 raise RuntimeError(f"unavailable pinned input {name}") from None
-            time.sleep(2 ** attempt)
+            time.sleep(2**attempt)
 
 
 def measure(root):
@@ -104,11 +122,17 @@ def measure(root):
         signal = signals(frames(clip))
         del signal["motion_curve"]
         result = {
-            "clip": item["clip"], "build": index["designs"][item["path"]]["design_sha256"],
-            "real": signal, "size": clip.stat().st_size,
+            "clip": item["clip"],
+            "build": index["designs"][item["path"]]["design_sha256"],
+            "real": signal,
+            "size": clip.stat().st_size,
         }
         output["takes"][tid] = result
-        print("REDESIGN_TAKE", json.dumps([tid, result], separators=(",", ":")), flush=True)
+        print(
+            "REDESIGN_TAKE",
+            json.dumps([tid, result], separators=(",", ":")),
+            flush=True,
+        )
     print("REDESIGN_MEDIA", digest(output), flush=True)
     save(root / "measurements.json", output)
     return output
@@ -119,12 +143,15 @@ def verify(data, reference):
     require(data["takes"].keys() == reference["takes"].keys(), "different controls")
     for name, row in data["takes"].items():
         expected = reference["takes"][name]
-        require(all(row[k] == expected[k] for k in ("clip", "size", "build")), "take mismatch")
+        require(
+            all(row[k] == expected[k] for k in ("clip", "size", "build")),
+            "take mismatch",
+        )
         a, b = row["real"], expected["real"]
         require(abs(a["frames"] - b["frames"]) <= 1, "frame count changed")
         for f in ("active_fraction", "motion_span"):
             require(
-                a[f] == b[f] or (None not in (a[f], b[f]) and abs(a[f] - b[f]) < .03),
+                a[f] == b[f] or (None not in (a[f], b[f]) and abs(a[f] - b[f]) < 0.03),
                 "changed camera measurement",
             )
 

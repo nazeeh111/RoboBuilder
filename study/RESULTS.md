@@ -9,6 +9,12 @@ The evidence suggests four priorities for the next build.
 * The first matched coding-model trial saved seven failed attempts yet wasted **14 more chassis**. Count chassis, not only attempts.
 * A new measurement changed six decisions in the 80-case controller study. The controller without the measurement solved exactly as many tasks at slightly lower cost.
 
+## The same robot or the authors’ replacement?
+
+[Follow the nine hardware changes](redesign/README.md) on the reserved courses. The authors changed both hardware and control. In seven cases with paired recordings, six replacements crossed on try zero. Zero original robots crossed on try one. Two first-take outcomes for the redesigns are unavailable. Even in the seven cases with known results, more crossings went along with one additional unsuccessful design geometry and 3.425 additional cost units. The authors may have observed repeated failures before selecting these cases. This comparison of recordings provides no causal estimate for a new controller.
+
+The unchanged decision rule recommended revision seven times and asked for a measurement twice. It never selected a simulator correction here. Forcing the shared-error adjustment on all seven observed first takes lowered the squared probability error by .0083. The paired interval spans zero, and the two missing takes can reverse the result. No change was adopted.
+
 ## Tests on new landing lengths
 
 After the earlier comparisons, we reserved platform lengths outside either simulation training bank. On 60 new 3D scenarios the [two-model controller](agreement/README.md) solved 17 tasks and spent 80 attempts, versus 17 solves and 106 attempts with conditional retry without sensing. Both wasted 43 chassis. Direct feedback solved 14 and wasted 46. Active feedback solved 18 and wasted 54. The new policy stopped on 30 failures. Four of these were recoverable in the complete simulation bank. It did not buy an extra measurement or replace hardware. Its improvement over the simpler rule was fewer tests. There is no evidence in this comparison for superior measurement or rebuild decisions on real robots.

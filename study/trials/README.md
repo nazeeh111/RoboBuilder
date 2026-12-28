@@ -142,6 +142,10 @@ The same-actor free design counterfactual remains unobserved. The analysis
 can identify which filmed robot would have been chosen within a fixed set,
 not whether a new redesign would have worked.
 
+## Redesigns on reserved courses
+
+[Compare nine original and replacement programs](../redesign/README.md) after the original robot failed. The analysis uses the replacement’s own recorded trial numbers and separately tests the frozen shared-error adjustment.
+
 ## Rope retest
 
 The Sonnet original, simulation `sonnet-5.5/cross/rope_L1/019`, failed

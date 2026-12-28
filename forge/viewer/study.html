@@ -111,6 +111,20 @@ footer{padding:20px 0;color:var(--mute);font-size:13px}
   <div id="firstScores" class="scroll"></div>
   <p class="note">A Brier score is a mean squared probability error. Lower is better. The model stayed frozen. The 29 designs with individual records cover levels 1 and 2. Each has three labelled attempts.</p>
 </section>
+<section id="replacements">
+  <div class="bar"><h2>Retry the same robot or change it?</h2>
+    <select id="endpoint" aria-label="Redesign outcome">
+      <option value="first">Redesign · try zero</option>
+      <option value="any_pass">Redesign · any documented crossing</option>
+    </select>
+  </div>
+  <p>All nine originals failed on their first two attempts. The authors changed both the hardware and the program. Choose a row to inspect its footage and the numbered trial records.</p>
+  <div class="cal" id="pairedResult"></div>
+  <p id="pairedScope" class="note" aria-live="polite"></p>
+  <div id="replacementTable" class="scroll"></div>
+  <p id="redesignLoss"></p>
+  <p class="note">The cue and advice come from the frozen controller on the original’s first take. “Measure” has no observed sensor response. These were the authors’ selected failures and replacements. They could use multiple attempts to inform a redesign. This comparison cannot establish the effect of changing robots after one failure.</p>
+</section>
 <section id="policies">
   <div class="bar"><h2>Did the controller waste fewer builds?</h2><select id="study" aria-label="Experiment"></select></div>
   <p id="comparisonNote"></p>
@@ -223,6 +237,39 @@ $('failure').onclick=()=>{
   showCase()
 }
 const stat=(v,k)=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>'
+function followUps(){
+  const endpoint=$('endpoint').value
+  const tab=d.replacements.all[endpoint], loss=tab.observed
+  const first=endpoint==='first', counts=tab.all_case_bounds.success_share
+  $('pairedResult').innerHTML=stat('0 / '+tab.paired,'Original · try one')+
+    stat(tab.observed_successes+' / '+tab.paired,'Replacement · '+(first?'try zero':'ever crossed'))+
+    stat(tab.missing.length+' / '+d.replacements.all.total,'Unknown replacements')
+  $('pairedScope').textContent=(first?'One paid test per branch after the initial failure. ':
+    'This view allows multiple replacement attempts. The two test budgets differ. ')+
+    'The two counts use the same '+tab.paired+' known pairs for this outcome. Allowing any result for missing labels gives '+
+    pct(counts[0])+' to '+pct(counts[1])+' across all nine replacements.'
+  const rows=d.replacements.cases.map((r,i)=>[
+    '<button data-detail="'+i+'">'+r.id+'</button>',
+    title(r.cue), title(r.action), r.retry?'Crossed':'Failed',
+    r[endpoint]==null?'Unknown':(r[endpoint]?'<b class="ok">Crossed</b>':'<b class="bad">Failed</b>'),
+    pct(r.predictions.pre),pct(r.predictions.always_correct)
+  ])
+  $('replacementTable').innerHTML=table(['Inspect original','Original motion','Advice','Retry',first?'New try 0':'Any new pass','Pre-build','Force update'],rows)
+  for(const button of $('replacementTable').querySelectorAll('button')){
+    button.onclick=()=>{
+      $('case').value=d.replacements.cases[Number(button.dataset.detail)].id
+      showCase()
+      $('case').focus({preventScroll:true})
+      $('replay').scrollIntoView()
+    }
+  }
+  const bounds=tab.all_case_bounds.always_correct_minus_pre
+  $('redesignLoss').textContent='The controller requested no simulator corrections here. Its measured probability error was '+
+    loss.pre.toFixed(3)+'. Forcing the update on every case gave '+loss.always_correct.toFixed(3)+
+    '. With missing outcomes included, the change could range from '+bounds[0].toFixed(4)+' to '+bounds[1].toFixed(4)+'. Lower is better.'
+}
+$('endpoint').onchange=followUps
+followUps()
 function showRepeats(){
   const a=d.attempts[$('subset').value], t=a.total
   const x=a.intervals.first

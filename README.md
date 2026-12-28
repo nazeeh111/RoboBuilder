@@ -10,6 +10,8 @@ Design a brick robot for an obstacle, check every piece, simulate the motor prog
 
 **No physical waste reduction has been demonstrated.** The four reserved obstacles have 35 matched gallery entries. Twelve simulated passes failed in the field. The authors also released individual recordings for 29 of these builds. Of those, 17 crossed on try zero and 20 crossed at least once.
 
+In [seven selected hardware-loop pairs](study/redesign/README.md), six authors’ replacements crossed on their first recorded try. None of the originals crossed on their second. Two replacement first tries are missing. The authors chose which failed robots to redesign.
+
 On the same first choices, the [Qwen3 historical replay](study/archive-coder/README.md) solved 36 of 40 cases with fitted feedback, 35 with direct feedback, 37 with the upstream control and 39 with a simpler score hint. Eight tasks are repeated across five order seeds. In a [separate virtual coding study](study/RESULTS.md#matched-local-coding-model), the active controller saved seven failed attempts but wasted 14 more chassis. No parameter change was promoted.
 
 ## Run the full loop without hardware

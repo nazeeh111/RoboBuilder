@@ -1,0 +1,507 @@
+{
+  "designs": {
+    "loop/gpt-6-astra/bridge_L1/redesign_design.json": {
+      "build": "48d104067313a340acd3448597c629292273ba95e570e66bbda543eb72da8f61",
+      "chains": 0,
+      "commands": 2,
+      "gears": 1,
+      "motors": 1,
+      "pins": 0
+    },
+    "loop/gpt-6-astra/bridge_L2/redesign_design.json": {
+      "build": "044ff02a790b2602f1a126d2d3fed1d95d058796cda6890bb3f7ae403fa0d57f",
+      "chains": 2,
+      "commands": 2,
+      "gears": 0,
+      "motors": 1,
+      "pins": 0
+    },
+    "loop/gpt-6.1-sol/steps_L1/redesign_design.json": {
+      "build": "7ab17f04e05d7062002b532842ee365064d282e227a4f4af34f9e8d53fcc4d36",
+      "chains": 0,
+      "commands": 2,
+      "gears": 2,
+      "motors": 2,
+      "pins": 32
+    },
+    "loop/gpt-6.1-sol/steps_L2/redesign_design.json": {
+      "build": "527b0e255d4aa7937e193900414cd6588ced4b717f37ed8e4c39393ac47ac826",
+      "chains": 1,
+      "commands": 2,
+      "gears": 4,
+      "motors": 2,
+      "pins": 36
+    },
+    "loop/opus-5.5/bumps_L2/redesign_design.json": {
+      "build": "cdb3f72f07e90cc4a3a10fea4bd674130f3d185847afb2d515ad91d7705e523b",
+      "chains": 0,
+      "commands": 1,
+      "gears": 10,
+      "motors": 1,
+      "pins": 20
+    },
+    "loop/opus-5.5/steps_L1/redesign_design.json": {
+      "build": "2c2766271210d3b311e6861ec21add0c842afae85d5728b083cf7ea4bd1717a8",
+      "chains": 0,
+      "commands": 82,
+      "gears": 4,
+      "motors": 2,
+      "pins": 80
+    },
+    "loop/opus-5.5/steps_L2/redesign_design.json": {
+      "build": "02add06638f023ed260e25ed5c6979f70f17e71ded69327960b9bace8fe681aa",
+      "chains": 0,
+      "commands": 3,
+      "gears": 4,
+      "motors": 2,
+      "pins": 136
+    },
+    "loop/sonnet-5.5/bridge_L2/redesign_design.json": {
+      "build": "fe149b83ae25e233b97f6eef38a2cf400ec468ede2ac7d434498bbb337725dbf",
+      "chains": 0,
+      "commands": 4,
+      "gears": 0,
+      "motors": 2,
+      "pins": 0
+    },
+    "loop/sonnet-5.5/seesaw_L1/redesign_design.json": {
+      "build": "67907400fea88cd1a0f22f1e7ffcee3a3c241344cc3c0d565dc0ac7159bf9010",
+      "chains": 0,
+      "commands": 2,
+      "gears": 2,
+      "motors": 1,
+      "pins": 0
+    }
+  },
+  "takes": {
+    "benchmark/L1/bridge/gpt-6-astra/try_1": {
+      "build": "5f6ede1f9b7a581e55faa8d220caf848ff8e47a61c335997ab90902b1de6df13",
+      "clip": "18e3554da42e06d9ca7e340bcfc77677898a85af7541a6bf01237ec2ea9e3c70",
+      "real": {
+        "active_fraction": 0.5882,
+        "duration_proxy_s": 2.25,
+        "flags": [],
+        "frames": 18,
+        "motion_span": 0.4143,
+        "sample_hz": 8
+      },
+      "size": 16099006
+    },
+    "benchmark/L1/seesaw/sonnet-5.5/try_1": {
+      "build": "3a3bf6e881fe09f91c4dd333a5fe8c3f6f4783cd6d89b4daaabfb69498f3ea2b",
+      "clip": "0e67e720d6ed770e3d77ff8875e8619346a10dd842cb098906ca954b5113163b",
+      "real": {
+        "active_fraction": 0.6957,
+        "duration_proxy_s": 3.0,
+        "flags": [],
+        "frames": 24,
+        "motion_span": 0.1605,
+        "sample_hz": 8
+      },
+      "size": 20819799
+    },
+    "benchmark/L1/steps/gpt-6.1-sol/try_1": {
+      "build": "73e1f6071b3e14a7d0de6bf1f5d1e90971dcd04419dbc51247baddba9d7970f8",
+      "clip": "fd7cdc4c656a10ccc56439988c11045dbb0985f976eeee76fed379262ae8d5ed",
+      "real": {
+        "active_fraction": 0.6216,
+        "duration_proxy_s": 9.375,
+        "flags": [],
+        "frames": 75,
+        "motion_span": 0.1245,
+        "sample_hz": 8
+      },
+      "size": 34413434
+    },
+    "benchmark/L1/steps/opus-5.5/try_1": {
+      "build": "e867c45740fa5eccbcb57ebc6520fe034410574620bbf0458317a610a0bb4513",
+      "clip": "f6189e99589cde076239aff385367be4a56c3b77f798e310c8a4235b8953629b",
+      "real": {
+        "active_fraction": 0.814,
+        "duration_proxy_s": 5.5,
+        "flags": [],
+        "frames": 44,
+        "motion_span": 0.2578,
+        "sample_hz": 8
+      },
+      "size": 32981683
+    },
+    "benchmark/L2/bridge/gpt-6-astra/try_1": {
+      "build": "207b95e852d69e94634f0c3c1716b62bf2c8a474cfe3678cf5dbe115779dfdb6",
+      "clip": "449a9ffa8830b2700a5b47bec62abfe00ddd0109ba2b323f330abae62533fd31",
+      "real": {
+        "active_fraction": 0.6538,
+        "duration_proxy_s": 3.375,
+        "flags": [],
+        "frames": 27,
+        "motion_span": 0.2671,
+        "sample_hz": 8
+      },
+      "size": 22888429
+    },
+    "benchmark/L2/bridge/sonnet-5.5/try_1": {
+      "build": "e3b39f98de7cef037ca24c2f2245c4d59d81327f54ffa7403535ee20166ba39d",
+      "clip": "c6bc4e8f6af12ad1de99992d814720f2ea575721b94be049bdea15885dc19aae",
+      "real": {
+        "active_fraction": 0.7273,
+        "duration_proxy_s": 2.875,
+        "flags": [],
+        "frames": 23,
+        "motion_span": 0.3019,
+        "sample_hz": 8
+      },
+      "size": 20449216
+    },
+    "benchmark/L2/bumps/opus-5.5/try_1": {
+      "build": "7af4484d89ca6f994cb8162d506a6608877144dd5b73e3dbdb63c7248b243bb1",
+      "clip": "daf98c4e2b2b8dfd177d6354c098c24c22b583f406e0165b75d3c53cb85ccd79",
+      "real": {
+        "active_fraction": 0.9042,
+        "duration_proxy_s": 21.0,
+        "flags": [],
+        "frames": 168,
+        "motion_span": 0.1894,
+        "sample_hz": 8
+      },
+      "size": 131141692
+    },
+    "benchmark/L2/steps/gpt-6.1-sol/try_1": {
+      "build": "eb1129f81c22f6bf5a25e0ad2e00753c68d72a0c2241c949bd927c922c05052a",
+      "clip": "2b5ab55bf022c20ca0850e3ddbf93a89ecfb40fe1f1f6df7f3c2aa67b7d9cd54",
+      "real": {
+        "active_fraction": 0.875,
+        "duration_proxy_s": 9.125,
+        "flags": [],
+        "frames": 73,
+        "motion_span": 0.1956,
+        "sample_hz": 8
+      },
+      "size": 56757705
+    },
+    "benchmark/L2/steps/opus-5.5/try_1": {
+      "build": "61428c308d7eeac1f0d7214040a2281d66a3bcc647910b705dfb60291c6c14b2",
+      "clip": "04bca24f0dd4cafb5c211c1777ca984205add28295083b68029702030206fec4",
+      "real": {
+        "active_fraction": 0.7037,
+        "duration_proxy_s": 6.875,
+        "flags": [],
+        "frames": 55,
+        "motion_span": 0.205,
+        "sample_hz": 8
+      },
+      "size": 42657838
+    },
+    "loop/L1/bridge/gpt-6-astra/try_0": {
+      "build": "48d104067313a340acd3448597c629292273ba95e570e66bbda543eb72da8f61",
+      "clip": "613ff8b91d0ee514962627401184ba4e57274910b659c104ca95e62ac48be784",
+      "real": {
+        "active_fraction": 0.7619,
+        "duration_proxy_s": 2.75,
+        "flags": [],
+        "frames": 22,
+        "motion_span": 0.6865,
+        "sample_hz": 8
+      },
+      "size": 20116074
+    },
+    "loop/L1/bridge/gpt-6-astra/try_1": {
+      "build": "48d104067313a340acd3448597c629292273ba95e570e66bbda543eb72da8f61",
+      "clip": "594e5438ccd15a271ff3466be2bf5f64fa0a8eb439c87cf686e497efb2d8e9f8",
+      "real": {
+        "active_fraction": 0.7083,
+        "duration_proxy_s": 3.125,
+        "flags": [],
+        "frames": 25,
+        "motion_span": 0.6978,
+        "sample_hz": 8
+      },
+      "size": 23294949
+    },
+    "loop/L1/bridge/gpt-6-astra/try_2": {
+      "build": "48d104067313a340acd3448597c629292273ba95e570e66bbda543eb72da8f61",
+      "clip": "abb1fa6d17ce7d20b258aab66e13433db6ba437606f549c866d10929cfd130ce",
+      "real": {
+        "active_fraction": 0.7308,
+        "duration_proxy_s": 3.375,
+        "flags": [],
+        "frames": 27,
+        "motion_span": 0.6603,
+        "sample_hz": 8
+      },
+      "size": 25103180
+    },
+    "loop/L1/bridge/gpt-6-astra/try_3": {
+      "build": "48d104067313a340acd3448597c629292273ba95e570e66bbda543eb72da8f61",
+      "clip": "c1d475cf59b7ca2dcf2afe8a3b840d1537e6703da2c66e4778a2b4bcae1231c8",
+      "real": {
+        "active_fraction": 0.7931,
+        "duration_proxy_s": 3.75,
+        "flags": [],
+        "frames": 30,
+        "motion_span": 0.7112,
+        "sample_hz": 8
+      },
+      "size": 26743049
+    },
+    "loop/L1/seesaw/sonnet-5.5/try_0": {
+      "build": "67907400fea88cd1a0f22f1e7ffcee3a3c241344cc3c0d565dc0ac7159bf9010",
+      "clip": "9c12650bb2731e7e61c2d2557b1842b91cb45f84ef1101b7df1846e0fa2c8cef",
+      "real": {
+        "active_fraction": 0.8152,
+        "duration_proxy_s": 11.625,
+        "flags": [],
+        "frames": 93,
+        "motion_span": 0.6139,
+        "sample_hz": 8
+      },
+      "size": 73714346
+    },
+    "loop/L1/steps/gpt-6.1-sol/try_0": {
+      "build": "7ab17f04e05d7062002b532842ee365064d282e227a4f4af34f9e8d53fcc4d36",
+      "clip": "d83da21278dbd72bda3b3453c3c438e34ec89d2b04f5b26eb166ed9c6fc7c78d",
+      "real": {
+        "active_fraction": 0.8269,
+        "duration_proxy_s": 6.625,
+        "flags": [],
+        "frames": 53,
+        "motion_span": 0.4217,
+        "sample_hz": 8
+      },
+      "size": 41663680
+    },
+    "loop/L1/steps/gpt-6.1-sol/try_2": {
+      "build": "7ab17f04e05d7062002b532842ee365064d282e227a4f4af34f9e8d53fcc4d36",
+      "clip": "536019be76f29b378630920657c6c7a04e6550e5a1d0230d2c7ad58b8c3d08d1",
+      "real": {
+        "active_fraction": 0.8219,
+        "duration_proxy_s": 9.25,
+        "flags": [],
+        "frames": 74,
+        "motion_span": 0.4767,
+        "sample_hz": 8
+      },
+      "size": 56446703
+    },
+    "loop/L1/steps/gpt-6.1-sol/try_3": {
+      "build": "7ab17f04e05d7062002b532842ee365064d282e227a4f4af34f9e8d53fcc4d36",
+      "clip": "ff55c6a5c7401790930260a4bac30ac2454cd6e382445949703fd8281f3c3828",
+      "real": {
+        "active_fraction": 0.8462,
+        "duration_proxy_s": 6.625,
+        "flags": [],
+        "frames": 53,
+        "motion_span": 0.5489,
+        "sample_hz": 8
+      },
+      "size": 40908403
+    },
+    "loop/L1/steps/opus-5.5/try_0": {
+      "build": "2c2766271210d3b311e6861ec21add0c842afae85d5728b083cf7ea4bd1717a8",
+      "clip": "f66e38a08c0ccebeb376b08a757790765b0a113f5c8b40e3387bbfc7dfe598e9",
+      "real": {
+        "active_fraction": 0.2574,
+        "duration_proxy_s": 63.25,
+        "flags": [],
+        "frames": 506,
+        "motion_span": 0.1112,
+        "sample_hz": 8
+      },
+      "size": 381227225
+    },
+    "loop/L1/steps/opus-5.5/try_1": {
+      "build": "2c2766271210d3b311e6861ec21add0c842afae85d5728b083cf7ea4bd1717a8",
+      "clip": "2156f166385156c45766b6637471178806b7dafab26a3818d6369fa071ba41d2",
+      "real": {
+        "active_fraction": 0.9868,
+        "duration_proxy_s": 28.625,
+        "flags": [],
+        "frames": 229,
+        "motion_span": 0.0702,
+        "sample_hz": 8
+      },
+      "size": 170056195
+    },
+    "loop/L1/steps/opus-5.5/try_2": {
+      "build": "2c2766271210d3b311e6861ec21add0c842afae85d5728b083cf7ea4bd1717a8",
+      "clip": "39c699d607859ae8bc85f19465e0374d4279e1dd3a9ba19c30ee27c073d5800d",
+      "real": {
+        "active_fraction": 0.8053,
+        "duration_proxy_s": 23.875,
+        "flags": [],
+        "frames": 191,
+        "motion_span": 0.1255,
+        "sample_hz": 8
+      },
+      "size": 139090803
+    },
+    "loop/L1/steps/opus-5.5/try_3": {
+      "build": "2c2766271210d3b311e6861ec21add0c842afae85d5728b083cf7ea4bd1717a8",
+      "clip": "22fa4f960f692c7b28cd3ff075ae83bcfbbd063b5c186466594d00b68085b5ca",
+      "real": {
+        "active_fraction": 0.2257,
+        "duration_proxy_s": 63.25,
+        "flags": [],
+        "frames": 506,
+        "motion_span": 0.0738,
+        "sample_hz": 8
+      },
+      "size": 367687813
+    },
+    "loop/L2/bridge/gpt-6-astra/try_0": {
+      "build": "044ff02a790b2602f1a126d2d3fed1d95d058796cda6890bb3f7ae403fa0d57f",
+      "clip": "9bdaa5038baadd49f6c86dcacefeff19586c318b6c206c2adf77942965770e34",
+      "real": {
+        "active_fraction": 0.8298,
+        "duration_proxy_s": 6.0,
+        "flags": [],
+        "frames": 48,
+        "motion_span": 0.6625,
+        "sample_hz": 8
+      },
+      "size": 42345128
+    },
+    "loop/L2/bridge/gpt-6-astra/try_1": {
+      "build": "044ff02a790b2602f1a126d2d3fed1d95d058796cda6890bb3f7ae403fa0d57f",
+      "clip": "dd5d328537509f3c4219fa788135374e346f302f900ba4d1c0ac0accd6f75490",
+      "real": {
+        "active_fraction": 0.8298,
+        "duration_proxy_s": 6.0,
+        "flags": [],
+        "frames": 48,
+        "motion_span": 0.6772,
+        "sample_hz": 8
+      },
+      "size": 42112230
+    },
+    "loop/L2/bridge/gpt-6-astra/try_2": {
+      "build": "044ff02a790b2602f1a126d2d3fed1d95d058796cda6890bb3f7ae403fa0d57f",
+      "clip": "236dcaf96c6397d7526835086df60e65c69f3606e32b267d4d521dfa00d4cb02",
+      "real": {
+        "active_fraction": 0.8298,
+        "duration_proxy_s": 6.0,
+        "flags": [],
+        "frames": 48,
+        "motion_span": 0.6783,
+        "sample_hz": 8
+      },
+      "size": 43020701
+    },
+    "loop/L2/bridge/sonnet-5.5/try_0": {
+      "build": "fe149b83ae25e233b97f6eef38a2cf400ec468ede2ac7d434498bbb337725dbf",
+      "clip": "92ef2143dd722a5b6043ea2c103184e59703020a7f56c280961b8b5972f4ce32",
+      "real": {
+        "active_fraction": 0.7647,
+        "duration_proxy_s": 4.375,
+        "flags": [],
+        "frames": 35,
+        "motion_span": 0.6904,
+        "sample_hz": 8
+      },
+      "size": 30341791
+    },
+    "loop/L2/bridge/sonnet-5.5/try_1": {
+      "build": "fe149b83ae25e233b97f6eef38a2cf400ec468ede2ac7d434498bbb337725dbf",
+      "clip": "fd8f4d7cfabc8ea5d7c1bae49d9cd8d1c733ae14931e0137b184399fe0968fc4",
+      "real": {
+        "active_fraction": 0.7429,
+        "duration_proxy_s": 4.5,
+        "flags": [],
+        "frames": 36,
+        "motion_span": 0.6894,
+        "sample_hz": 8
+      },
+      "size": 31561880
+    },
+    "loop/L2/bridge/sonnet-5.5/try_2": {
+      "build": "fe149b83ae25e233b97f6eef38a2cf400ec468ede2ac7d434498bbb337725dbf",
+      "clip": "fcae341b8251741e255ab7e640f8d84df40d7f5565d673b35c6bc55961050916",
+      "real": {
+        "active_fraction": 0.75,
+        "duration_proxy_s": 4.625,
+        "flags": [],
+        "frames": 37,
+        "motion_span": 0.6924,
+        "sample_hz": 8
+      },
+      "size": 32943854
+    },
+    "loop/L2/bumps/opus-5.5/try_0": {
+      "build": "cdb3f72f07e90cc4a3a10fea4bd674130f3d185847afb2d515ad91d7705e523b",
+      "clip": "2b7aa642c60106d3b5cf75476551f3bb9182791e669b5a664e0005301729aa0d",
+      "real": {
+        "active_fraction": 0.8862,
+        "duration_proxy_s": 15.5,
+        "flags": [],
+        "frames": 124,
+        "motion_span": 0.6148,
+        "sample_hz": 8
+      },
+      "size": 103753539
+    },
+    "loop/L2/bumps/opus-5.5/try_1": {
+      "build": "cdb3f72f07e90cc4a3a10fea4bd674130f3d185847afb2d515ad91d7705e523b",
+      "clip": "a09cad790be589f8ba3eea44799c0351bc96218d07fadc27aee46358952070fb",
+      "real": {
+        "active_fraction": 0.9008,
+        "duration_proxy_s": 16.5,
+        "flags": [],
+        "frames": 132,
+        "motion_span": 0.6405,
+        "sample_hz": 8
+      },
+      "size": 110137460
+    },
+    "loop/L2/bumps/opus-5.5/try_2": {
+      "build": "cdb3f72f07e90cc4a3a10fea4bd674130f3d185847afb2d515ad91d7705e523b",
+      "clip": "a87c142af6d72ba0d4e06aef3c84474f9c89c10d0c7c5ab91dc0ac34b2ca4632",
+      "real": {
+        "active_fraction": 0.8906,
+        "duration_proxy_s": 16.125,
+        "flags": [],
+        "frames": 129,
+        "motion_span": 0.5677,
+        "sample_hz": 8
+      },
+      "size": 106768730
+    },
+    "loop/L2/steps/gpt-6.1-sol/try_2": {
+      "build": "527b0e255d4aa7937e193900414cd6588ced4b717f37ed8e4c39393ac47ac826",
+      "clip": "58021b0dda3027eb2435946f24f02e5829a36378b517acfaa7339180b9bdb0d9",
+      "real": {
+        "active_fraction": 0.876,
+        "duration_proxy_s": 15.25,
+        "flags": [],
+        "frames": 122,
+        "motion_span": 0.4288,
+        "sample_hz": 8
+      },
+      "size": 105289670
+    },
+    "loop/L2/steps/gpt-6.1-sol/try_3": {
+      "build": "527b0e255d4aa7937e193900414cd6588ced4b717f37ed8e4c39393ac47ac826",
+      "clip": "2a4b2e72b838aa2cbd9019b40be787a810a1ec6cd8f3b9b215fc74c1c7c67ead",
+      "real": {
+        "active_fraction": 0.904,
+        "duration_proxy_s": 15.75,
+        "flags": [],
+        "frames": 126,
+        "motion_span": 0.532,
+        "sample_hz": 8
+      },
+      "size": 105550992
+    },
+    "loop/L2/steps/gpt-6.1-sol/try_4": {
+      "build": "527b0e255d4aa7937e193900414cd6588ced4b717f37ed8e4c39393ac47ac826",
+      "clip": "8a62fc9a5a0a168c9da124a66653a9278a7ff498206a72e74ad8e8277dc3aa7a",
+      "real": {
+        "active_fraction": 0.9,
+        "duration_proxy_s": 15.125,
+        "flags": [],
+        "frames": 121,
+        "motion_span": 0.5087,
+        "sample_hz": 8
+      },
+      "size": 102639794
+    }
+  }
+}

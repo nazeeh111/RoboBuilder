@@ -226,6 +226,7 @@ def payload(out, site):
     return {
         "spatial": read(STUDY / "spatial/refined/sensitivity.json"),
         "attempts": filters,
+        "replacements": read(STUDY / "redesign/report.json"),
         "matched": matched,
         "hf": rev,
         "gallery": entries,
