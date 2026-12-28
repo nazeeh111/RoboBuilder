@@ -79,6 +79,8 @@ jobs:
           python -m unittest discover -s checks -p 'test_*.py'
           python checks/release.py
           python checks/observations.py out/release/Ridge96
+          pilot=$(python -m forge.pilot register out/release/Ridge96 examples/pilot.json --out out/example-pilot)
+          python -m forge.pilot audit out/example-pilot --fingerprint "$pilot" --out out/example-pilot/blank.json
           python checks/lab.py
           python checks/workbench.py
           python checks/clip_index.py out/release/gallery

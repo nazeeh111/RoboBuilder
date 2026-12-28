@@ -88,7 +88,7 @@ python -m forge report --gallery out/gallery --out out/evidence.html
 
 These commands use the authors' pinned public [gallery repository](https://github.com/ghadinehme/robobuilder.github.io/tree/ce606cd11281edab7dc90966fa21b02cc3a639a4) for local viewing. Footage is not distributed here. The Sonnet rope design crossed in 5.639 simulated seconds but remained at the starting edge in the physical clip. The original design has three chains and fails today's two-loop rule. The [authors’ redesigned robot](examples/rope-retest.json) changed both drive and commands. The original failed three recorded tries and the redesign crossed three. The gallery sample is separate from the six numbered recordings. [The trial audit](study/trials/README.md) checks the exact program, video hashes and possible upstream exposure.
 
-[The field guide](docs/field-guide.md) explains how to bind a new trial to its design, course and recording. A marker can supply timing. A human adjudicates the crossing. The policy can request better evidence or generate an untested follow-up for review. The trial commands never open a serial port.
+[The field guide](docs/field-guide.md) explains how to bind a new trial to its design, course and recording. A marker can supply timing. A human adjudicates the crossing. The policy can request better evidence or generate an untested follow-up for review. The trial commands never open a serial port. A [matched pilot tool](docs/pilot.md) can randomize test order, check independent grades and track missing trials and real costs.
 
 ## Inspect the two drives
 

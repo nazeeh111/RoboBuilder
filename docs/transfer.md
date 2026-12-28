@@ -17,6 +17,10 @@ simulator. No real trials of the extension have been authorized or run.
 
 ## Minimum evidence for a comparative trial
 
+The [pilot tool](pilot.md) creates a randomized schedule, locks the initial
+program and limits, and audits the records without operating a robot.
+It separates missing observations, assembly failures and launched tests.
+
 The packages and scripts do not confer authorization. Use only an approved
 rig with a qualified operator, reviewed containment and a power disconnect.
 Follow [the field guide](field-guide.md) and each package's TEST.md.

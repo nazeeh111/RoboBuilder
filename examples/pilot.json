@@ -1,0 +1,12 @@
+{
+  "seed": 700117,
+  "currency": "USD",
+  "cost_limit": 60,
+  "labor_minutes_limit": 120,
+  "development_families": ["practice"],
+  "setups": [
+    {"id": "A1", "family": "A", "condition": "Example board A, binding to be specified before registration"},
+    {"id": "B1", "family": "B", "condition": "Example board B, binding to be specified before registration"}
+  ],
+  "example": true
+}

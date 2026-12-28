@@ -75,6 +75,10 @@ python -m forge score-forecast work/decision1/forecast.json out/Ridge112 \
 
 The scorer checks the original fingerprint, regenerates its prediction, and rejects the same trial, same clip, same hardware or a different nominal course. A negative Brier change means a lower squared probability error for this observation. One result cannot validate a causal mechanism. The software never promotes a parameter change automatically.
 
+## Compare multiple controllers on later builds
+
+[Register a matched pilot](pilot.md) to lock a common first kit and equal limits, randomize arm order within each physical setup, reconcile separate observer grades and count actual labor, money and failed assemblies. The included example allocates eight pending slots and cannot accept outcomes. This is a separate prospective protocol. It does not change the historical or virtual studies.
+
 ## Evidence still needed
 
 1. Verify the Ridge 96 and 112 mechanical sequence, gearing, battery placement, receiver stack, axle retention and five-second stop on the measured board. Test the full schedule and both starting and timing perturbations.
