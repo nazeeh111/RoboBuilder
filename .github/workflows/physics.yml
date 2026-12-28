@@ -6,7 +6,7 @@ on:
         description: "Physics test cases"
         type: choice
         default: baseline
-        options: [release, baseline, shortlist, diversity, rope, development, reserved]
+        options: [print, release, baseline, shortlist, diversity, rope, development, reserved]
 permissions:
   contents: read
 jobs:
@@ -31,13 +31,15 @@ jobs:
         env:
           RB_SUITE: ${{ inputs.suite }}
           CSIM_WALL_S: '320'
+      - if: inputs.suite == 'print'
+        run: python checks/printed.py
       - if: inputs.suite == 'release'
         run: |
           python -m unittest discover -s checks -p 'test_*.py'
           python checks/release.py
           node checks/render.cjs out/release/Ridge96/viewer.html out/projections
           python checks/manual.py
-      - if: inputs.suite != 'release' && inputs.suite != 'development' && inputs.suite != 'reserved'
+      - if: inputs.suite != 'print' && inputs.suite != 'release' && inputs.suite != 'development' && inputs.suite != 'reserved'
         run: python checks/physics.py
         env:
           RB_SUITE: ${{ inputs.suite }}

@@ -46,6 +46,12 @@ def judge(path, bench, level, historical=None):
     from .evidence import REF, records
     params = ROOT / "robobuilder/sim/params/learned.json"
     rules, specs = {}, []
+    from robobuilder.validate import printed_ids
+    if not historical and printed_ids(str(path)):
+        from .printable import SPEC, WHEEL, register
+        require(printed_ids(str(path)) == [WHEEL], "unregistered print")
+        register()
+        specs = [str(SPEC)]
     if historical:
         case = records()[historical]
         require(sha(path) == case["design_sha256"] and (bench, level) == (case["bench"], case["level"]),
