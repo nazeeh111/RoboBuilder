@@ -84,6 +84,11 @@ def setup(mode):
 
             spatial(folder.parent / mode, live=True, export=True, refined=mode == "refined")
             return
+        if mode == "short-deck":
+            from checks.agreement_eval import run as score_deck
+
+            score_deck(folder.parent / "deck", live=True, export=True)
+            return
         if mode == "replicate":
             from checks.portability import run as repeat
 
@@ -101,4 +106,5 @@ if __name__ == "__main__":
     cli.add_argument("--replicate", action="store_const", const="replicate", dest="mode")
     cli.add_argument("--spatial", action="store_const", const="spatial", dest="mode")
     cli.add_argument("--refined", action="store_const", const="refined", dest="mode")
+    cli.add_argument("--short-deck", action="store_const", const="short-deck", dest="mode")
     setup(cli.parse_args().mode)

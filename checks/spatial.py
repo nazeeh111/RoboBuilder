@@ -248,10 +248,10 @@ def json_line(item):
     return json.dumps(item, sort_keys=True, separators=(",", ":"))
 
 
-def generate(out, export=False, dt=0.001):
+def generate(out, export=False, dt=0.001, *, groups=None):
     controls, _ = catalogue(out / "programs")
     smoke(controls, out)
-    worlds, _ = cells()
+    worlds = cells()[0] if groups is None else groups
     primary, half = {}, {}
     for name, world in sorted(worlds.items()):
         primary[name] = {}

@@ -51,7 +51,7 @@ class Bench(Experiment):
         return self._sensors[kind]
 
 
-def guarded(arm, seed, common, cases, generator, lab, bank):
+def guarded(arm, seed, common, cases, generator, lab, bank, *, policy=None):
     remaining=dict(common)
     prior=sorted(k for k,v in cases.items() if v["passed"])
     checks,history,calls,events=[],[],[],[]
@@ -70,7 +70,11 @@ def guarded(arm, seed, common, cases, generator, lab, bank):
         seen=lab.run(key)
         if seen["passed"] or len(lab.tried)==2 or i==3:
             break
-        d=decide(prior,key,seen,bank,measure=arm=="guard")
+        if policy is None:
+            d=decide(prior,key,seen,bank,measure=arm=="guard")
+        else:
+            require(arm in ("agreement","agreement_no_assay"), "unexpected policy")
+            d=policy.decide(prior,key,seen,measure=arm=="agreement")
         choices=d["choices"]
         info={"possible":choices, "signal":None, "values":d.get("net_value",{}),
               "support":d["support"],"cue":seen["camera"]}
