@@ -106,18 +106,21 @@ def portability(report, control):
     return change
 
 
-def run(folder, live=False, export=False):
+def run(folder, live=False, export=False, refined=False):
+    source = EVIDENCE / "refined" if refined else EVIDENCE
     folder.mkdir(parents=True, exist_ok=True)
     if live:
         from checks.spatial import generate
 
-        primary, fine = generate(folder, export)
+        primary, fine = generate(folder, export, 0.0005 if refined else 0.001)
     else:
-        primary, fine = read(EVIDENCE / "oracle.json"), read(EVIDENCE / "half.json")
+        primary, fine = read(source / "oracle.json"), read(source / "half.json")
     contrast = sensitivity(read(STUDY / "rescue/oracle.json"), primary, fine)
     print("SPATIAL_SHIFT", contrast["pairs"], contrast["reasons"], contrast["refinement"], flush=True)
     cache = read(STUDY / "linux/completions.json")
-    new = {} if live else read(EVIDENCE / "additional.json")
+    if refined:
+        cache.update(read(EVIDENCE / "additional.json"))
+    new = {} if live else read(source / "additional.json")
     require(not set(new) & cache.keys(), "altered Linux reply")
     model = Generator({**cache, **new}, live=live)
 
@@ -139,9 +142,20 @@ def run(folder, live=False, export=False):
         "additional": digest(new),
         "shared_bank": sha(STUDY / "linux/completions.json"),
     }
+    if refined:
+        previous = read(EVIDENCE / "oracle.json")
+        repeated = read(EVIDENCE / "half.json")
+        bundled.update(
+            half_step_against_previous=sensitivity(previous, primary, fine),
+            repeat_switches=sum(
+                primary[n][k]["passed"] != v["passed"] for n, q in repeated.items() for k, v in q.items()
+            ),
+            against_coarser=portability(result, read(EVIDENCE / "report.json")),
+            reused_spatial_replies=sha(EVIDENCE / "additional.json"),
+        )
     if not live:
         require(
-            result == read(EVIDENCE / "report.json") and bundled == read(EVIDENCE / "sensitivity.json"),
+            result == read(source / "report.json") and bundled == read(source / "sensitivity.json"),
             "different cross-solver results",
         )
     save(folder / "sensitivity.json", bundled)
@@ -163,5 +177,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--out", type=Path, default=ROOT / "out/replay-spatial")
     cli.add_argument("--live", action="store_true")
+    cli.add_argument("--refined", action="store_true")
     a = cli.parse_args()
-    run(a.out, live=a.live)
+    run(a.out, live=a.live, refined=a.refined)

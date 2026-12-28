@@ -79,10 +79,10 @@ def setup(mode):
         os.environ.update(
             LLAMA_COMPLETION=str(found[0]), RB_GGUF=str(model), LD_LIBRARY_PATH=str(found[0].parent)
         )
-        if mode == "spatial":
+        if mode in ("spatial", "refined"):
             from checks.spatial_replay import run as spatial
 
-            spatial(folder.parent / "spatial", live=True, export=True)
+            spatial(folder.parent / mode, live=True, export=True, refined=mode == "refined")
             return
         if mode == "replicate":
             from checks.portability import run as repeat
@@ -100,4 +100,5 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--replicate", action="store_const", const="replicate", dest="mode")
     cli.add_argument("--spatial", action="store_const", const="spatial", dest="mode")
+    cli.add_argument("--refined", action="store_const", const="refined", dest="mode")
     setup(cli.parse_args().mode)

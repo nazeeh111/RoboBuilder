@@ -248,7 +248,7 @@ def json_line(item):
     return json.dumps(item, sort_keys=True, separators=(",", ":"))
 
 
-def generate(out, export=False):
+def generate(out, export=False, dt=0.001):
     controls, _ = catalogue(out / "programs")
     smoke(controls, out)
     worlds, _ = cells()
@@ -259,9 +259,9 @@ def generate(out, export=False):
         if reduced:
             half[name] = {}
         for key, item in sorted(controls.items()):
-            primary[name][key] = trial(item, name, world)
+            primary[name][key] = trial(item, name, world, dt)
             if reduced:
-                half[name][key] = trial(item, name, world, 0.0005)
+                half[name][key] = trial(item, name, world, dt / 2)
             if export:
                 print(
                     "SPATIAL_TRIAL",

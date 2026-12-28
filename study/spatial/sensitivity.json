@@ -1,0 +1,209 @@
+{
+  "additional": "75529ecbde674324dad51c5da25478f984f3448e142e31eedf85d4f737e13312",
+  "against_planar": {
+    "direct": {
+      "chassis_difference": 5,
+      "episodes": 60,
+      "same_attempts": 50,
+      "solves_gained": 2,
+      "solves_lost": 7
+    },
+    "guard": {
+      "chassis_difference": 2,
+      "episodes": 60,
+      "same_attempts": 53,
+      "solves_gained": 4,
+      "solves_lost": 7
+    },
+    "guard_no_assay": {
+      "chassis_difference": 3,
+      "episodes": 60,
+      "same_attempts": 51,
+      "solves_gained": 4,
+      "solves_lost": 6
+    },
+    "learned": {
+      "chassis_difference": 2,
+      "episodes": 60,
+      "same_attempts": 49,
+      "solves_gained": 4,
+      "solves_lost": 6
+    },
+    "upstream": {
+      "chassis_difference": 4,
+      "episodes": 60,
+      "same_attempts": 53,
+      "solves_gained": 2,
+      "solves_lost": 6
+    }
+  },
+  "by_cell": {
+    "0": {
+      "fail_to_fail": 60
+    },
+    "1": {
+      "pass_to_pass": 60
+    },
+    "10": {
+      "fail_to_fail": 60
+    },
+    "11": {
+      "pass_to_pass": 60
+    },
+    "2": {
+      "fail_to_fail": 29,
+      "pass_to_fail": 17,
+      "pass_to_pass": 14
+    },
+    "3": {
+      "fail_to_fail": 60
+    },
+    "4": {
+      "fail_to_fail": 58,
+      "pass_to_fail": 2
+    },
+    "5": {
+      "pass_to_pass": 60
+    },
+    "6": {
+      "fail_to_fail": 1,
+      "fail_to_pass": 3,
+      "pass_to_fail": 23,
+      "pass_to_pass": 33
+    },
+    "7": {
+      "fail_to_fail": 46,
+      "fail_to_pass": 5,
+      "pass_to_pass": 9
+    },
+    "8": {
+      "fail_to_fail": 60
+    },
+    "9": {
+      "fail_to_fail": 56,
+      "fail_to_pass": 4
+    }
+  },
+  "by_program": {
+    "pair-112-8x24-d1": {
+      "fail_to_fail": 36,
+      "fail_to_pass": 2,
+      "pass_to_fail": 3,
+      "pass_to_pass": 19
+    },
+    "pair-112-8x24-d3": {
+      "fail_to_fail": 35,
+      "fail_to_pass": 2,
+      "pass_to_fail": 1,
+      "pass_to_pass": 22
+    },
+    "pair-112-8x24-d5": {
+      "fail_to_fail": 34,
+      "fail_to_pass": 1,
+      "pass_to_fail": 2,
+      "pass_to_pass": 23
+    },
+    "pair-112-8x24-p0": {
+      "fail_to_fail": 38,
+      "fail_to_pass": 1,
+      "pass_to_fail": 1,
+      "pass_to_pass": 20
+    },
+    "pair-112-8x24-p1": {
+      "fail_to_fail": 35,
+      "pass_to_fail": 3,
+      "pass_to_pass": 22
+    },
+    "pair-112-8x24-p2": {
+      "fail_to_fail": 40,
+      "pass_to_fail": 2,
+      "pass_to_pass": 18
+    },
+    "pair-96-8x24-d0": {
+      "fail_to_fail": 32,
+      "fail_to_pass": 5,
+      "pass_to_fail": 2,
+      "pass_to_pass": 21
+    },
+    "pair-96-8x24-d2": {
+      "fail_to_fail": 35,
+      "pass_to_fail": 8,
+      "pass_to_pass": 17
+    },
+    "pair-96-8x24-d4": {
+      "fail_to_fail": 35,
+      "pass_to_fail": 7,
+      "pass_to_pass": 18
+    },
+    "pair-96-8x24-p0": {
+      "fail_to_fail": 38,
+      "fail_to_pass": 1,
+      "pass_to_fail": 3,
+      "pass_to_pass": 18
+    },
+    "pair-96-8x24-p1": {
+      "fail_to_fail": 35,
+      "pass_to_fail": 6,
+      "pass_to_pass": 19
+    },
+    "pair-96-8x24-p2": {
+      "fail_to_fail": 37,
+      "pass_to_fail": 4,
+      "pass_to_pass": 19
+    }
+  },
+  "intervals": {
+    "changed_share": {
+      "defined": 4096,
+      "hi": 0.1578125,
+      "lo": 0.011111111111111112,
+      "total": 4096
+    },
+    "spatial_minus_planar": {
+      "defined": 4096,
+      "hi": 0.016666666666666666,
+      "lo": -0.12083333333333332,
+      "total": 4096
+    }
+  },
+  "pairs": {
+    "fail_to_fail": 430,
+    "fail_to_pass": 12,
+    "pass_to_fail": 42,
+    "pass_to_pass": 236
+  },
+  "peak_lateral_mm": 34.3,
+  "peak_roll_deg": 4.76,
+  "reasons": {
+    "overrun": 102,
+    "pass": 248,
+    "stall": 370
+  },
+  "refinement": {
+    "checks": 144,
+    "cue_switches": 6,
+    "pass_switches": 3,
+    "timing_switches": 16
+  },
+  "shared_bank": "3430f1a4e564ac813356773c2773fa8e82cf5fdf36625e3683341f2eb4f42be3",
+  "switches": [
+    [
+      "6/117",
+      "pair-112-8x24-d1",
+      "stall",
+      "pass"
+    ],
+    [
+      "6/117",
+      "pair-112-8x24-p2",
+      "stall",
+      "pass"
+    ],
+    [
+      "6/117",
+      "pair-96-8x24-d2",
+      "stall",
+      "pass"
+    ]
+  ]
+}
