@@ -52,7 +52,7 @@ def download(url, path, expected_size, expected_digest):
     return path
 
 
-def setup():
+def setup(portability=False):
     require(
         sys.platform == "linux" and os.uname().machine == "x86_64" and VERSION == "13741",
         "this helper targets the Ubuntu CPU runner",
@@ -79,10 +79,15 @@ def setup():
         os.environ.update(
             LLAMA_COMPLETION=str(found[0]), RB_GGUF=str(model), LD_LIBRARY_PATH=str(found[0].parent)
         )
+        if portability:
+            from checks.portability import run as repeat
+
+            repeat(folder.parent / "linux", live=True, export=True)
+            return
         from checks.archive_coder import run
 
         run(folder.parent / "archive", live=True, export=True)
 
 
 if __name__ == "__main__":
-    setup()
+    setup(portability=sys.argv[1:] == ["--replicate"])

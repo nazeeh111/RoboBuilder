@@ -6,7 +6,7 @@ on:
         description: "Physics test cases"
         type: choice
         default: baseline
-        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest, retrieval]
+        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest, retrieval, replicate]
       take:
         description: "Optional trial ID for a single file retry in the takes suite"
         required: false
@@ -43,6 +43,8 @@ jobs:
           CSIM_WALL_S: '320'
       - if: inputs.suite == 'retest'
         run: python checks/rope_source.py
+      - if: inputs.suite == 'replicate'
+        run: python checks/model_runtime.py --replicate
       - if: inputs.suite == 'retrieval'
         run: python checks/model_runtime.py
       - if: inputs.suite == 'takes'
@@ -61,6 +63,8 @@ jobs:
           python checks/audit.py
           python checks/coder_replay.py
           python checks/results.py
+          python checks/archive_coder.py
+          if test -f study/linux/rescue.json; then python checks/portability.py; fi
           python -m forge design examples/limited.json --out out/limited
           if test -f builds/SHA256SUMS; then python checks/distribute.py --check; fi
           if test -f study/rescue/report.json; then python checks/rescue.py; fi
