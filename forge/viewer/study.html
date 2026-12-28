@@ -194,7 +194,7 @@ function lineage(r){
   }
   let html=''
   if(r.attempts){
-    html+=ledge('Submitted build',r.sha,r.attempts[0].path,r.attempts)
+    html+=ledge('Submitted build',r.attempt_sha,r.attempts[0].path,r.attempts)
     if(r.match==='metadata')html+='<p class="note">Program and physical design match. The file metadata differs.</p>'
     if(r.early)html+='<p class="note">'+r.early+' recordings also appear in the first-build collection.</p>'
   } else html+='<p class="note">No verified individual trial record. The gallery verdict is a build-level observation.</p>'

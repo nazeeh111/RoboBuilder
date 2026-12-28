@@ -49,6 +49,8 @@ The standard policy uses the original 64-world prior. The optional `--guard` use
 
 If another reading is requested, keep the original trial ID and hashes. Supply only the measured value in an amended copy and write the decision to a new folder. A proposed `next/` package is simulation-only. Review its warnings, costs and eligibility before spending material. For a reduced inventory, pass the original `--task` file. Feedback recommendations are restricted to supported ramp L1 variants. Blank or ambiguous evidence cannot advance the trial.
 
+For the [two-model policy](../study/agreement/README.md) select `--agreement` instead of `--guard`. It compares the conditional success estimates of the original planar and 3D development banks, taking the lower estimate. Both models must justify a reading. To disable paid diagnostics, add `--no-reading` to either policy. A missing or unusable camera recording still leads to a request for usable evidence. These are experimental forecasts. No automatic promotion to the official simulator takes place. Do not use a synthetic lab forecast to score field data.
+
 ## Optional marker timing
 
 Use a single isolated red fiducial at the tracked centre, clear of red backgrounds and occlusions. Record its position and added mass. Set the horizontal reference line with a fixed, calibrated side camera at the travel plane. The input uses a fraction of the image width measured from the left. The example below is illustrative. Replace it with the actual line and GO timestamp.
@@ -61,7 +63,7 @@ Add `--calibration work/markers.json` to the feedback command. FFmpeg samples at
 
 ## Falsify a correction
 
-A failed trial with adequate evidence can produce `forecast.json`. This file contains an unmodified and a reweighted ensemble prediction for each remaining allowed program, plus the full distribution over assumed conditions. Record its printed fingerprint **before** observing the new run. Put the file and fingerprint in your independent trial log. A fingerprint binds content but cannot prove when a file was created.
+A failed trial with adequate evidence can produce `forecast.json`. This file contains an unmodified and a reweighted prediction for each remaining allowed program. The single-model policies include weights over operating conditions. Agreement mode records separate forecasts from each engine. Record its printed fingerprint **before** observing the new run. Put the file and fingerprint in your independent trial log. A fingerprint binds content but cannot prove when a file was created.
 
 Use a new, physically independent chassis from the other supported wheelbase, on the same measured course, and preselect its exact program. Create and adjudicate its record as above. Then compare the earlier forecast against the new observation.
 

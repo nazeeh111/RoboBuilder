@@ -9,6 +9,12 @@ The evidence suggests four priorities for the next build.
 * The first matched coding-model trial saved seven failed attempts yet wasted **14 more chassis**. Count chassis, not only attempts.
 * A new measurement changed six decisions in the 80-case controller study. The controller without the measurement solved exactly as many tasks at slightly lower cost.
 
+## Tests on new landing lengths
+
+After the earlier comparisons, we reserved platform lengths outside either simulation training bank. On 60 new 3D scenarios the [two-model controller](agreement/README.md) solved 17 tasks and spent 80 attempts, versus 17 solves and 106 attempts with conditional retry without sensing. Both wasted 43 chassis. Direct feedback solved 14 and wasted 46. Active feedback solved 18 and wasted 54. The new policy stopped on 30 failures. Four of these were recoverable in the complete simulation bank. It did not buy an extra measurement or replace hardware. Its improvement over the simpler rule was fewer tests. There is no evidence in this comparison for superior measurement or rebuild decisions on real robots.
+
+[CPU sensitivity](linux/README.md) · [Cross-solver and time-step disagreement](spatial/README.md) · [Physical trials required](../docs/transfer.md)
+
 ## Historical prediction
 
 The four reserved obstacle families never entered the fit. An observed success means the project gallery marks that submitted robot as having crossed. The gallery is a curated build-level record. It is not a random sample of individual attempts. [Acquisition, exclusions and upstream exposure](EVIDENCE.md)

@@ -1,0 +1,63 @@
+# What could still fail on a bench?
+
+**Current recommendation.** Begin with an unpowered fit inspection of
+Ridge 96 if a controlled bench becomes available. Retain the original
+simulator. No real trials of the extension have been authorized or run.
+
+| Claim | What the project checked | Evidence still required |
+|---|---|---|
+| Ridge 96 can be assembled | Stock counts, joint review, 29 nominal insertion paths, scheduled motor commands | Physical stock, mould tolerances, insertions, tooth phase, shaft drift, lead reach and two-motor electrical loading |
+| The new ramp program crosses and stops | Original judge, offset and timing challenges, C++ and separate 3D stress checks | Calibrated 30.02° board, actual grade and lip, load, IR latency, battery state, measured end margin and five-second contained stop |
+| The longer chassis or a timing edit rescues a failure | A separately bound simulation verdict for the proposed build | Independent recording of that exact follow-up and same-course controls under equivalent conditions |
+| The rope reference is safe to reproduce | Exact program match to the authors' three recorded crossings, a current simulation pass and two schematic chain routes | Independent drum and chain fit, shaft restraint, battery retention, loaded sag, stopping clearance and a new trial for every edit. The kit remains dry only. |
+| The printed star wheels fit and carry the load | Closed mesh, compensated bore, volume and envelope compared with CAD | A printed coupon and rotor, dimensional repeatability, strength, mass, shaft play, wiring reach and an independent complete assembly. Dry only. |
+| A low-grip or low-speed diagnosis is correct | Matched program and outcome identities, limited historical interventions and virtual sensors | Blind separate measurements of wheel speed, slip, payload and surface, with a controlled intervention that separates causes |
+| The reweighted simulator transfers | Fixed historical residual, grip falsification, other-build scores and a reproducible independent scoring API | Forecast registered before the next test and scored on different physical hardware with no reuse of fitting clips |
+| Fewer real assemblies are wasted | Budgeted replays and counterfactual simulations | A randomized experiment with new hardware, real hours, failed print records, interventions, unsuccessful chassis and uncertainty across independent setups |
+
+## Minimum evidence for a comparative trial
+
+The packages and scripts do not confer authorization. Use only an approved
+rig with a qualified operator, reviewed containment and a power disconnect.
+Follow [the field guide](field-guide.md) and each package's TEST.md.
+Do not operate the rope or printed reference kits.
+
+Before collecting outcomes, assign whole independent builds and obstacle
+setups to development or evaluation and freeze the code revision, stock,
+controller versions, allowable operations, principal contrasts and stopping
+rules. Establish whether the simulator was calibrated on related footage.
+Capture setup dimensions and an unedited time-coded clip for every assigned
+attempt. Retain unperformed tasks and failed setups.
+
+For each held-out configuration, use matched blocks with a common coding
+model, inventory, energy constraints, rule version, seed and quota. Compare
+the upstream control, direct measured video and the experimental controller.
+Include the simpler pre-build hint or no-reading policy. Use an identical
+first proposal in one analysis to isolate the feedback effect. In a separate
+end-to-end comparison let each policy choose its own first design. Do not
+pool those estimands. Randomize arm order within blocks, reset the rig and
+conceal policy identity during outcome adjudication. Keep human intervention,
+assay and fabrication times.
+
+The virtual comparisons allow two attempts, at most one extra reading and
+four code calls and official checks. Give every arm equal ceilings and log
+unused slots. Use the same physical parts across arms only after equivalent
+inspection, resetting and randomized assignment. Never reuse a film for a
+different program or count a repeated take as an independent fabrication.
+
+The primary outcomes are completed tasks and unsuccessful distinct chassis
+per assigned task. A robot can fail a first program and succeed after a
+timing edit, leaving zero unsuccessful chassis. Record that as two tests.
+A replacement that succeeds after a failed first assembly leaves one
+unsuccessful chassis. Stops before a trial cannot be counted as successes.
+Also report failed physical attempts among verified simulated passes,
+attempts and realized cost per success, stock and print losses, adverse
+events and the number of unscoreable clips. A zero-success cost ratio is
+undefined. Report separate crossing and contained-stop endpoints.
+
+Estimate uncertainty with paired resampling by independent configuration or
+build family. Include worst- and best-case outcome bounds for missing labels.
+Determine sample size before launch from desired precision, physical budget
+and pilot variance. Repeating five tests on a single machine does not
+substitute for more independent machines. Do not adopt a controller solely
+because it abstains more often or improves an estimated probability.

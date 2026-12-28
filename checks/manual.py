@@ -70,6 +70,15 @@ TESTS = {
         click('#finish')
         ok(el('#time').textContent!=='0.000 s','end of trace')
         """,
+    "workbench/index.html": """
+        ok(el('h1').textContent==='Ridge 96','entry point')
+        ok([...document.images].length===4&&[...document.images].every(img=>img.naturalWidth>0),'local figures')
+        ok(el('#builds').querySelectorAll('article').length===3,'other builds')
+        ok(el('#data').querySelectorAll('.track b').length===40,'reserved designs')
+        ok(el('#data').querySelectorAll('.failed').length===12,'matched failures')
+        ok(document.querySelectorAll('a[href$="viewer.html"]').length===4,'manuals')
+        ok(document.querySelectorAll('a[href^="lab/"]').length===4,'virtual demos')
+        """,
     "overrun/index.html": """
         ok(el('#title').textContent.includes('Change the motor timing'),'lab decision')
         ok(document.querySelectorAll('video').length===2,'both camera clips')
@@ -99,6 +108,9 @@ TESTS = {
         ok(el('#matched').textContent.includes('68.8%'),'identical starts')
         select('#cohortChoice','all')
         ok(el('#matched').textContent.includes('90.6%'),'common first')
+        select('#case','bumps-l2-astra')
+        ok(el('#recorded').textContent.includes('7c130d7ba6c9'),'source file identity')
+        ok(el('#recorded').textContent.includes('metadata'),'source metadata difference')
         click('#failure')
         ok(el('#case').value!=='rope-l1-sonnet','next')
         ok(el('#solverTotals').textContent.includes('48 / 720'),'matched configurations')
@@ -149,6 +161,8 @@ def inspect_file(src, tests, browser):
     )
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "manual.html"
+        if src.parent.name == "workbench":
+            shutil.copytree(src.parent / "figures", path.parent / "figures")
         if src.name == "index.html":
             for clip in src.parent.glob("*-SIM.mp4"):
                 shutil.copyfile(clip, path.parent / clip.name)

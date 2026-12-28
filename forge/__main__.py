@@ -33,6 +33,11 @@ def parser():
         if label != "screen":
             p.add_argument("--rerun", action="store_true", help="rerun the official judge on Linux")
             p.add_argument("--zip", type=Path, help="new ZIP file outside the output folder")
+    p = sub.add_parser(
+        "workbench", help="package the four offline guides, virtual demos and numerical viewer"
+    )
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--zip", type=Path, help="optional new ZIP outside the destination")
     from .lab import CASES
 
     p = sub.add_parser("lab", help="test a full synthetic camera, measurement and redesign loop")
@@ -93,6 +98,11 @@ def parser():
 
 
 def handle(a):
+    if a.command == "workbench":
+        from .workbench import build
+
+        print(build(a.out, a.zip))
+        return
     if a.command == "lab":
         from .lab import run
 

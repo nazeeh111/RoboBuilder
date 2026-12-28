@@ -102,6 +102,7 @@ def payload(out, site):
         if k in entries:
             entries[k]["attempts"] = sorted(links[row["path"]], key=lambda t: t["try"])
             entries[k]["early"] = row["early_overlap"]
+            entries[k]["attempt_sha"] = published["designs"][row["path"]]["design_sha256"]
             entries[k]["match"] = row["match"]
     for path, row in secondary["redesigns"].items():
         k = row["original"]

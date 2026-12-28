@@ -12,6 +12,24 @@ Design a brick robot for an obstacle, check every piece, simulate the motor prog
 
 On the same first choices, the [Qwen3 historical replay](study/archive-coder/README.md) solved 36 of 40 cases with fitted feedback, 35 with direct feedback, 37 with the upstream control and 39 with a simpler score hint. Eight tasks are repeated across five order seeds. In a [separate virtual coding study](study/RESULTS.md#matched-local-coding-model), the active controller saved seven failed attempts but wasted 14 more chassis. No parameter change was promoted.
 
+## Run the full loop without hardware
+
+Use Python 3.12 with NumPy, imageio-ffmpeg and a C++17 compiler as described [below](#rebuild-and-replay). Run one command, then open **out/overrun/index.html**.
+
+```sh
+python -m forge lab --scene overrun --out out/overrun
+```
+
+The lab filters the available parts, verifies the ranked program, builds the manual, simulates a delayed drive and decodes a synthetic camera recording. It then retimes the motor program and tests the second package. Drag the time slider to compare the overshoot with the contained stop. [Try a failed redesign or a measurement](docs/lab.md)
+
+For a single offline folder with all four build guides, four interactive replays and a numerical evidence viewer, run the following and open **out/Workbench/index.html**.
+
+```sh
+python -m forge workbench --out out/Workbench --zip out/RoboBuilder.zip
+```
+
+Only synthetic clips are bundled. The [source gallery option](#watch-a-discrepancy) is separate. On newly reserved shorter platforms the [two-model rule](study/agreement/README.md) matched a simpler controller's 17 solves with 26 fewer synthetic trials. Both wasted 43 chassis. [Which claims still need a bench](docs/transfer.md)
+
 ## Pick a build
 
 | Package | Robot | Official simulation | Physical status |

@@ -18,6 +18,14 @@ The exact simulator uses Python 3.12, MuJoCo 3.12.0 and NumPy 2.5.3 on Linux. C+
 
 For the recorded evidence and preverified builds on macOS, use the smaller installation in [the README](../README.md). The author's Linux agent sandbox uses Bubblewrap. This extension's offline model generates strings from a closed grammar and executes none of the strings as shell or Python. For the full upstream harness and its own CLI prerequisites, follow [usage](usage.md).
 
+## One portable package
+
+```sh
+python -m forge workbench --out out/Workbench --zip out/RoboBuilder.zip
+```
+
+Open `index.html` after extraction. The four guides, four simulated camera cases, measurements and numerical studies work offline. The archive includes its own per-file digests. The guide generation and camera encodings are reproducible computations. Exact MP4 bytes can vary between encoders. Only simulated clips are included. For one case at a time see [the lab commands](lab.md).
+
 ## Build and print
 
 ```sh
@@ -102,6 +110,22 @@ python -m forge.coder --out out/new-coder
 The first command generates virtual trials and local completions. The second replays them. New inference can differ with hardware and runtime, while stored responses make the ledger replay exact. The CPU runtime uses two threads. One timed-out local invocation during the conditional follow-up produced no complete program. Its process deadline was extended from 240 to 1200 seconds, leaving the token, model, seed, grammar and resource protocol unchanged. A timeout is not a successful trial.
 
 A fresh run of the [physical menu study](../study/archive-coder/README.md) uses the same local runtime variables with `python checks/archive_coder.py --live --out out/new-retrieval`. It generates only anonymous calls to whole archived designs. The Linux-only helper `python checks/model_runtime.py` can fetch the pinned public GGUF and Ubuntu CPU binary into `out/dependencies`, hash both, and run this comparison offline. Add `--replicate` to repeat the two virtual studies with an isolated cache. These two optional operations are also available as manual workflow inputs `retrieval` and `replicate`. No weights or executables are distributed. [Runtime source](https://github.com/ggml-org/llama.cpp/releases/tag/b13741) · [Ollama model](https://ollama.com/library/qwen3:0.6b)
+
+## Cross-model sensitivity
+
+```sh
+python checks/spatial_replay.py
+python checks/spatial_replay.py --refined --out out/spatial-half
+python checks/learn_agreement.py
+python checks/agreement_eval.py
+python checks/ledger.py
+```
+
+These offline checks use the recorded case banks and exact model responses. The first two reconstruct all five policies in a different, 3D engine on both time steps. The third refits only the two earlier simulation banks with whole operating cells removed. The fourth replays the new shorter landings. The last independently re-identifies chassis from rigid parts and joints, binds each attempt to its actual program call, checks all logical quotas, recomputes costs and checks the denominators.
+
+Run `python checks/spatial.py --nominal` on Linux with the full physics installation to write the test scene and verify the powered and unpowered controls. Use `python checks/model_runtime.py --spatial`, `--refined` or `--short-deck` to regenerate that experiment with the pinned Ubuntu CPU runner. Each uses a separate ignored output tree. Within a new comparison only missing exact program replies are generated. The CLI does not write to the published ledger. Expect new calls and possible numerical differences across systems.
+
+[CPU reproduction](../study/linux/README.md) · [Spatial comparison](../study/spatial/README.md) · [Reserved landing lengths](../study/agreement/README.md)
 
 ## Verification artifacts
 
