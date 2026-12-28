@@ -49,6 +49,22 @@ python checks/observations.py out/Ridge96
 
 Run `RB_SUITE=rope python checks/physics.py` for the old-rule discrepancy and `RB_SUITE=shortlist` or `RB_SUITE=diversity` for their respective candidate sets. No registered hardware is contacted. The authors' ten-course test is `python tests/selftest.py --quick --workers 1 --out out/selftest`. It returned **8 of 10** on our [reference run](../study/reference/README.md). Two historical acceptances failed on a second runner as well. Run `python checks/reference_drift.py` for their full historical checks and targeted repeats. Use `python checks/reference_audit.py` and `python checks/unstable.py` to replay the physical join and exclusion sensitivity offline. With the pinned Ubuntu CPU runtime, `python checks/model_runtime.py --unstable` regenerates the changed model requests. The workflow inputs are `reference`, `drift` and `unstable` respectively. Reproducing their complete leaderboard with four paid frontier agents is outside the local experiments.
 
+## Original broker and rendered video
+
+Run `python -I checks/camera_bundle.py` and `python checks/cameras.py`
+to verify the eight recorded synthetic clips and both exact commands.
+The first check uses only the standard library. The second decodes the
+clips. Open `out/Workbench/cameras/index.html` for synchronized playback.
+
+On a Linux system with the full installation, Xvfb and software OpenGL,
+use `MUJOCO_GL=glfw LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a python checks/harness.py`
+to repeat the Cross task calls, submissions, camera recording, virtual
+feedback, revision and stress probes. The private manual workflow input
+is `harness`. The original broker requires Unix sockets. Only the literal
+upstream CLI tool commands run. This path requires no paid agent, device
+or model downloads. New renderer bytes can vary. The [pinned
+evidence](../study/harness/README.md) remains unchanged.
+
 ## Historical evidence
 
 ```sh

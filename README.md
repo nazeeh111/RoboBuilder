@@ -34,6 +34,8 @@ python -m forge workbench --out out/Workbench --zip out/RoboBuilder.zip
 
 Only synthetic clips are bundled. The [source gallery option](#watch-a-discrepancy) is separate. On newly reserved shorter platforms the [two-model rule](study/agreement/README.md) matched a simpler controller's 17 solves with 26 fewer synthetic trials. Both wasted 43 chassis. [Which claims still need a bench](docs/transfer.md)
 
+In the workbench, open **Compare the two MuJoCo runs**. Both programs received crossing credit under extra supply and delay. In the [original camera and motor records](study/harness/README.md), one run ended at the platform edge before its brake. Check the stopping endpoint separately.
+
 ## Pick a build
 
 | Package | Robot | Official simulation | Physical status |

@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; font-src data:">
+<title>Ridge 96 · Compare the braking programs</title>
+<style>
+@font-face{font-family:Plex;font-weight:100 700;src:url(data:font/ttf;base64,@FONT@)}
+:root{--ink:#172a32;--muted:#4a606b;--accent:#006575;--line:#d4e0e5;--rust:#9b3e1b}
+*{box-sizing:border-box}
+body{font:16px/1.48 Plex,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0;background:#f4f7f8;color:var(--ink)}
+header,main{max-width:1176px;margin:auto;padding:0 22px}
+header,.bar,.tools,.row,.events,.end{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{height:74px;font-weight:600}
+a{color:var(--accent);text-underline-offset:4px}
+p,h1,h2{margin:0}
+h1,h2{line-height:1.14;font-weight:600}
+h1{font-size:clamp(27px,3vw,38px);letter-spacing:-.5px}
+h2{font-size:21px}
+.sub{color:var(--muted);font-size:14px}
+small{font-size:12px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--accent)}
+.bar{align-items:flex-end;margin-bottom:16px}
+.tools{gap:8px}
+button,select{background:white;border:1px solid #adbdc4;padding:9px 12px;border-radius:7px;font:inherit;font-size:14px;max-width:100%;color:var(--ink);cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid #3691ac;outline-offset:3px}
+button:disabled{cursor:wait;opacity:.62}
+button.selected,#play{background:var(--accent);color:white;border-color:var(--accent)}
+#play{min-width:82px}
+#condition{margin:0 0 20px;color:var(--muted);max-width:90ch}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.row,.events{padding:13px 18px}
+video{display:block;aspect-ratio:16/9;width:100%;background:#1b2930;object-fit:contain}
+.events{gap:7px;justify-content:flex-start;min-height:68px}
+.events button{padding:6px 9px;font-size:14px}
+.events strong{margin-right:auto;font-weight:500}
+.tag{font-size:14px;color:var(--accent);font-weight:600}
+.tag.fail{color:var(--rust)}
+#timeline{padding:16px 0 22px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto auto 1fr 88px auto;gap:16px;align-items:center}
+#clock{min-width:0;width:100%;accent-color:var(--accent);cursor:pointer}
+#time{font-size:17px;text-align:right}
+#note{min-height:20px;margin-top:5px;font-size:14px;color:var(--rust)}
+section{padding:24px 0}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+section p{margin-top:8px;max-width:70ch}
+.end{margin:6px 0 38px;border-top:1px solid var(--line);padding-top:16px;font-size:14px}
+code{overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--accent);font-weight:500}
+details{padding-bottom:24px}
+details p{font-size:14px;max-width:88ch}
+@media(max-width:810px){.pair,.readout{grid-template-columns:minmax(0,1fr);gap:14px}
+header,main{padding:0 14px}header{font-size:14px;height:56px}
+#timeline{grid-template-columns:auto auto 1fr auto;gap:10px;padding:10px 0;background:#f4f7f8;position:sticky;bottom:0}
+#clock{grid-column:1/-1;grid-row:1}
+#time{justify-self:end}.row,.events{padding:9px 12px;gap:6px}.events{min-height:50px}.events strong{font-size:14px}
+.events button{font-size:12px;padding:6px}#play{min-width:65px}#condition{font-size:14px}h2{font-size:18px}.tag{font-size:13px}}
+@media(max-width:410px){.events strong{width:100%}button,select{padding:8px}#time{font-size:15px}
+#play{min-width:56px}#timeline{gap:6px}.tools{gap:6px}.tools select{font-size:13px}}
+</style>
+<!-- @OFL@ -->
+</head>
+<body>
+<header><a href="../index.html">← RoboBuilder</a><span>Ridge 96 · Ramp 1</span></header>
+<main>
+<div class="bar">
+ <div><small>MuJoCo · Simulated cameras</small><h1>When should the wheels brake?</h1></div>
+ <div class="tools">
+  <select id="test" aria-label="Operating condition"><option value="nominal">Nominal run</option><option value="stress">Supply and delay</option></select>
+  <select id="angle" aria-label="Camera angle"><option value="overview">Side view</option><option value="follow">Follow robot</option></select>
+ </div>
+</div>
+<p id="condition"></p>
+<div class="pair">
+ <article><div class="row"><h2>Original program</h2><span id="firstResult" class="tag"></span></div>
+ <video id="first" muted playsinline preload="auto" aria-label="Original program in the simulator"></video>
+ <div id="firstEvents" class="events"></div></article>
+ <article><div class="row"><h2>Revised timing</h2><span id="nextResult" class="tag"></span></div>
+ <video id="next" muted playsinline preload="auto" aria-label="Revised program in the simulator"></video>
+ <div id="nextEvents" class="events"></div></article>
+</div>
+<p id="note" role="status"></p>
+<div id="timeline">
+ <button id="play" disabled>Play</button><button id="reset">Start</button>
+ <input id="clock" type="range" aria-label="Seconds after GO" min="0" max="8" step="0.05" value="0">
+ <output id="time" for="clock">0.00 s</output>
+ <select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value="0.5">½×</option><option value="0.25">¼×</option></select>
+</div>
+<section class="readout">
+ <div><h2>One chassis, two programs</h2>
+ <p>The first program slows to level 3 before braking. The revision stays at level 7 and requests the brake 0.54 seconds earlier. Select a command under either view to compare that moment on both drives.</p></div>
+ <div><h2 id="finding"></h2><p id="detail"></p></div>
+</section>
+<details><summary>How to read the clocks and verdicts</summary>
+<p>The upstream renderer records 20 frames per second. The clock begins after the 0.5 s settling period. Command labels show the scheduled issue times. The model also applies its own IR latency. A clip that finishes first holds its final frame.</p>
+<p id="checks"></p><p>Each program received its own simulation slot and two free reliability checks through the original task broker. The additional supply experiment is separate. These videos record computed motion only. The controller used the calibrated synthetic camera in the planar C++ lab for its revision.</p>
+</details>
+<div class="end"><a href="../lab/overrun/index.html">Inspect the C++ feedback</a><a href="../builds/Ridge96/viewer.html">Assembly guide</a><a href="results.json">Simulation record</a></div>
+</main>
+<script id="data" type="application/json">@DATA@</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), d=JSON.parse($('data').textContent)
+const keys=['first','next'], clips=keys.map(k=>$(k)), offset=d.settle
+let time=0, end=8, running=false, raf=0, token=0, master
+const stamp=x=>x.toFixed(2)+' s'
+const live=()=>clipReady()&&clips.every(v=>!v.error)
+const clipReady=()=>clips.every(v=>v.readyState>=1&&Number.isFinite(v.duration))
+const issue=(ev,i)=>ev.t+(i&&$('test').value==='stress'?Number(d.intervention.RB_SETTLE_DELTA):0)
+const label=a=>a==='brake'?'Brake':'Level '+a
+function render(){
+  $('clock').value=String(time)
+  $('time').textContent=stamp(time)
+  for(const k of keys){
+    const events=d.programs[k]
+    let current=0
+    events.forEach((v,i)=>{if(issue(v,i)<=time+.0001)current=i})
+    const buttons=$(k+'Events').querySelectorAll('button')
+    const view=$(k), ended=Number.isFinite(view.duration)&&time>=view.duration-offset
+    buttons.forEach((b,i)=>b.classList.toggle('selected',i===current&&!ended))
+    $(k+'Events').querySelector('strong').textContent=ended?'Clip ended':'Commands'
+  }
+}
+function pause(){
+  running=false
+  cancelAnimationFrame(raf)
+  for(const v of clips)v.pause()
+  $('play').textContent='Play'
+}
+function seek(v){
+  pause()
+  time=Math.min(end,Math.max(0,v))
+  for(const c of clips)if(c.readyState>=1)c.currentTime=Math.min(offset+time,c.duration)
+  render()
+}
+function step(){
+  if(!running)return
+  time=Math.max(0,Math.min(end,master.currentTime-offset))
+  for(const c of clips)if(c!==master&&!c.seeking&&Math.abs(c.currentTime-master.currentTime)>.11&&!c.ended)
+      c.currentTime=Math.min(c.duration,master.currentTime)
+  render()
+  if(master.ended||time>=end-.001)pause()
+  else raf=requestAnimationFrame(step)
+}
+async function play(){
+  if(running){pause();return}
+  if(!live())return
+  if(time>=end-.05)seek(0)
+  running=true
+  $('play').textContent='Pause'
+  const id=token
+  try{
+    await Promise.all(clips.map(c=>c.duration>time+offset+.005?c.play():Promise.resolve()))
+    if(id===token&&running)step()
+  }catch(e){
+    if(id===token&&running){pause();$('note').textContent='Playback was interrupted. Select Play to resume.'}
+  }
+}
+function ready(){
+  if(!live())return
+  master=clips[0].duration>=clips[1].duration?clips[0]:clips[1]
+  end=master.duration-offset
+  $('clock').max=String(end)
+  $('play').disabled=false
+  seek(time)
+}
+function load(){
+  const test=$('test').value, stress=test==='stress'
+  pause();token++
+  $('play').disabled=true
+  $('note').textContent=stress?'The first clip ends before the brake fires. Its last image is held while the other clip continues.':''
+  $('condition').textContent=stress?'Stress test · Supply scale 1.11. Commands after launch are 0.10 s late. The nominal acceptance rules stay unchanged.':'Official plain run · Same ramp, inventory and initial pose. Both programs also passed the placement and command-delay checks.'
+  for(const k of keys){
+    const r=d[test][k], result=$(k+'Result')
+    const pass=!stress||r.crossed
+    const short=stress&&k==='first'
+    result.textContent=short?'Crossed · left goal':pass?'Crossed · '+stamp(stress?r.time_s:r.plain_time_s):'Failed · '+stamp(r.time_s)
+    result.className='tag'+(pass&&!short?'':' fail')
+    const row=$(k+'Events')
+    row.replaceChildren()
+    const heading=document.createElement('strong')
+    heading.textContent='Commands'
+    row.append(heading)
+    d.programs[k].forEach((e,i)=>{
+      const btn=document.createElement('button')
+      const t=issue(e,i)
+      const beyond=stress&&k==='first'&&e.A==='brake'
+      btn.textContent=label(e.A)+' · '+stamp(t)
+      if(beyond)btn.title='Scheduled after this recording ended. This command is absent from the motor log.'
+      btn.onclick=()=>seek(t)
+      row.append(btn)
+    })
+    const v=$(k)
+    v.onloadedmetadata=ready
+    v.onerror=()=>{$('note').textContent='Could not load the local videos. Extract the complete workbench and reopen this page.'}
+    v.src=r.views[$('angle').value].file
+    v.playbackRate=Number($('rate').value)
+    v.load()
+  }
+  render()
+}
+$('play').onclick=play
+$('reset').onclick=()=>seek(0)
+$('clock').oninput=e=>seek(Number(e.target.value))
+$('test').onchange=$('angle').onchange=load
+$('rate').onchange=()=>clips.forEach(v=>v.playbackRate=Number($('rate').value))
+$('finding').textContent=d.finding.title
+$('detail').textContent=d.finding.text
+$('checks').textContent=keys.map(k=> (k==='first'?'Original':'Revision')+' · '+d.nominal[k].nudges.map(n=>(n.nudge==='offset_1mm'?'1 mm offset ':'50 ms delay ')+stamp(n.time_s)).join(', ')).join('. ')+'.'
+load()
+</script>
+</body>
+</html>

@@ -79,6 +79,22 @@ TESTS = {
         ok(document.querySelectorAll('a[href$="viewer.html"]').length===4,'manuals')
         ok(document.querySelectorAll('a[href^="lab/"]').length===4,'virtual demos')
         """,
+    "workbench/cameras/index.html": """
+        ok(el('#first').readyState>=1 && el('#next').readyState>=1,'both official videos loaded')
+        ok(el('#firstEvents').querySelectorAll('button').length===3,'three original commands')
+        click('#nextEvents button:last-child')
+        ok(el('#time').textContent==='2.49 s','jump to revision brake')
+        select('#test','stress')
+        ok(el('#firstResult').textContent.includes('left goal'),'preserve early exit')
+        ok(el('#firstEvents').textContent.includes('3.13 s'),'late first brake')
+        ok(el('#nextEvents').textContent.includes('2.59 s'),'late second brake')
+        select('#angle','follow')
+        ok(el('#first').getAttribute('src')==='first-stress-follow-SIM.mp4','change camera')
+        select('#rate','0.25')
+        ok(el('#next').playbackRate===0.25,'slow down')
+        click('#reset')
+        ok(el('#time').textContent==='0.00 s','start')
+        """,
     "overrun/index.html": """
         ok(el('#title').textContent.includes('Change the motor timing'),'lab decision')
         ok(document.querySelectorAll('video').length===2,'both camera clips')

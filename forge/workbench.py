@@ -113,6 +113,10 @@ def collect(folder):
         include(root / name)
     for name in ("ridge96", "rope", "insertion", "star8"):
         include(root / "figures" / (name + ".png"))
+    from .cameras import verify as verify_cameras
+
+    for name in verify_cameras(root):
+        include(root / "cameras" / name)
     links = 0
     for name in sorted(included):
         content = (root / name).read_bytes()
@@ -138,7 +142,7 @@ def finish(folder, archive=None):
     for file in ("LICENSE", "LICENSE-DATA", "LICENSE-BSD"):
         shutil.copyfile(ROOT / file, folder / file)
     notice = (ROOT / "NOTICE.md").read_text().replace("forge/viewer/fonts/OFL.txt", "OFL.txt")
-    (folder / "NOTICE.md").write_text(notice)
+    (folder / "NOTICE.md").write_text(notice + "\n" + (STUDY / "harness/CREDIT.md").read_text())
     shutil.copyfile(assets / "fonts/OFL.txt", folder / "OFL.txt")
     (folder / "figures").mkdir(exist_ok=True)
     for key in ("ridge96", "insertion", "rope", "star8"):
@@ -155,6 +159,9 @@ def finish(folder, archive=None):
     page = page.replace("@OFL@", (assets / "fonts/OFL.txt").read_text())
     (folder / "index.html").write_text(page)
     create(folder / "evidence.html")
+    from .cameras import export as export_cameras
+
+    export_cameras(folder)
     files = collect(folder)
     save(folder / "contents.json", {item: sha(folder / item) for item in files})
     if archive:

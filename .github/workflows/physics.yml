@@ -114,6 +114,8 @@ jobs:
           python checks/step_sensitivity.py
           python checks/redesign.py
           python checks/reference_audit.py
+          python -I checks/camera_bundle.py
+          python checks/cameras.py
           python checks/unstable.py
           python checks/catalog_matrix.py
           cmp out/catalog-survey/coverage.json study/catalog-coverage.json

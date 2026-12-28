@@ -18,6 +18,16 @@ plateau are drawn from the same surface segments that enter the C++ solver.
 The chart uses the marker tracks measured after encoding and decoding.
 Open the linked first or follow-up program to see its own assembly guide.
 
+## Follow the same two programs into MuJoCo
+
+Generate the [workbench](reproduce.md#one-portable-package). Open
+`cameras/index.html` in the extracted folder. Choose the follow camera
+or side view. Select a motor event to jump to the corresponding time on
+both recordings. Under extra supply and late commands the original clip
+ends near the platform edge. The revised clip continues through the final
+hold period. The upstream goal test can credit a crossing after the robot
+leaves the goal. See the [original output audit](../study/harness/README.md).
+
 ## What happens in one run
 
 1. Filter twelve recorded, officially accepted ramp programs by stock,
