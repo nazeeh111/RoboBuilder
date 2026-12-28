@@ -6,7 +6,7 @@ on:
         description: "Physics test cases"
         type: choice
         default: baseline
-        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest]
+        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest, retrieval]
       take:
         description: "Optional trial ID for a single file retry in the takes suite"
         required: false
@@ -43,6 +43,8 @@ jobs:
           CSIM_WALL_S: '320'
       - if: inputs.suite == 'retest'
         run: python checks/rope_source.py
+      - if: inputs.suite == 'retrieval'
+        run: python checks/model_runtime.py
       - if: inputs.suite == 'takes'
         run: |
           if test -n "$RB_TAKE"; then python checks/native_video.py; else python checks/native_video.py --rerun; fi
