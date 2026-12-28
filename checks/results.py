@@ -1,5 +1,6 @@
 """Independently recount the model ledger and uncertainty in the hardware denominator."""
 
+import argparse
 from collections import Counter, defaultdict
 import sys
 from pathlib import Path
@@ -84,7 +85,9 @@ def compute(directory):
 
 if __name__ == "__main__":
     result = {k: compute(k) for k in ("coder", "rescue") if (STUDY / k / "report.json").exists()}
-    save(ROOT / "out/recount.json", result)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, default=ROOT / "out/recount.json")
+    save(parser.parse_args().out, result)
     for k, info in result.items():
         print(k, info["episodes"], info["recoverable_count"])
         print(

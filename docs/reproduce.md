@@ -18,6 +18,33 @@ The exact simulator uses Python 3.12, MuJoCo 3.12.0 and NumPy 2.5.3 on Linux. C+
 
 For the recorded evidence and preverified builds on macOS, use the smaller installation in [the README](../README.md). The author's Linux agent sandbox uses Bubblewrap. This extension's offline model generates strings from a closed grammar and executes none of the strings as shell or Python. For the full upstream harness and its own CLI prerequisites, follow [usage](usage.md).
 
+## Run the recorded comparisons together
+
+```sh
+python checks/reproduce.py --out out/verified
+```
+
+This runs without model weights, paid APIs, hardware, downloaded recordings
+or a fresh MuJoCo installation. Use the small installation from the
+[README](../README.md#rebuild-and-replay). The checker rebuilds the stock
+guide, runs its dry controller, tests a restricted bin, replays the rope
+failure, checks submitted programs and recorded outcomes, refits the frozen
+models and replays coding decisions. It also decodes the eight generated
+MuJoCo clips. The C++ compiler runs during the stock build.
+
+Read `out/verified/verified.json` for a receipt. Each stage has its own
+local log. The full ZIP byte comparison is reported separately. The design,
+commands, inventory and assembly files must match. Cross-platform archive
+and floating-point differences may affect the complete ZIP. The viewer
+is `out/verified/evidence.html`. Use a fresh folder after a failed
+verification so its diagnostics remain available.
+
+To repeat the live source-video check, first use
+`python -m forge replay --gallery out/gallery` to obtain the pinned source
+gallery. Run the checker again with `--gallery out/gallery` and a new
+output directory. Replay of a recorded verdict is separate from a
+fresh historical self-test. All original disagreements remain visible.
+
 ## One portable package
 
 ```sh

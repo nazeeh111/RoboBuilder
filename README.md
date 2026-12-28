@@ -66,6 +66,8 @@ python -m forge attempts
 python -m forge report
 ```
 
+For the complete recorded comparison suite run `python checks/reproduce.py --out out/verified`. It checks the matched builds, calls, motion measurements, costs and intervals. Open `out/verified/evidence.html` for the results or read `out/verified/verified.json` for the verification receipt.
+
 For a fresh three-trajectory simulation, install the full dependencies on Linux with `python -m pip install -e '.[test]'`, then add `--rerun` and choose a new output folder. The compact route verifies the exact recorded verdict against the submitted design bytes. It also compiles and runs the independent C++ stress test.
 
 ### Start with a task and a parts bin

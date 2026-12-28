@@ -1,6 +1,7 @@
 """Replay the exact local model transcripts and hidden bank without model files."""
 
 from __future__ import annotations
+import argparse
 from pathlib import Path
 import sys
 
@@ -12,11 +13,14 @@ from checks.audit import count_ledger
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, default=ROOT / "out/replay-coder")
+    args = parser.parse_args()
     directory = STUDY / "coder"
     cached = read(directory / "completions.json")
     oracle = read(directory / "oracle.json")
     expected = read(directory / "report.json")
-    result = study(Generator(cached), ROOT / "out/replay-coder", oracle)
+    result = study(Generator(cached), args.out, oracle)
     require(result == expected, "exact model replay drift")
     calls = {call for row in result["episodes"] for call in row["model_calls"]}
     require(calls == set(cached), "incomplete or unused transcript")
