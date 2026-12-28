@@ -64,6 +64,17 @@ footer{padding:20px 0;color:var(--mute);font-size:13px}
 @media(max-width:820px){main{padding:0 20px;border-radius:0}nav{gap:12px}.bar,.intro,.foot{display:flex;flex-direction:column;align-items:stretch;gap:16px}.brand{font-size:16px}header{gap:12px}h1{font-size:30px}.cal{flex-wrap:wrap}.cal div{min-width:130px}.line{grid-template-columns:64px 1fr 70px}.legend{gap:8px}section{padding:24px 0}#videos{grid-template-columns:1fr}}
 @media(max-width:470px){nav a:first-child{display:none}header{padding:0 12px}.brand svg{width:26px}.rail b{height:18px}.line{gap:8px}}
 @media print{header nav,button,video{display:none}body{background:white}main{border:none;padding:0}.scroll{overflow:visible}table{font-size:11px}th,td{padding:5px 2px}section{break-inside:avoid}}
+#recorded{margin:20px 0 12px}
+#recorded .lineage{padding:12px 0;border-top:1px solid var(--rule)}
+.lineage h3{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 6px}
+.takes{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px}
+.takes a{text-decoration-thickness:1px;text-underline-offset:3px}
+#repeat .cal{margin:18px 0}
+#repeat .cal strong{font-size:26px}
+#repeat .cal small{display:block}
+#matchedText{max-width:85ch}
+#repeat select{max-width:100%;min-width:0}
+@media(max-width:520px){.cal{gap:10px}.cal strong,#repeat .cal strong{font-size:20px}.cal small{font-size:12px}h1{font-size:27px}}
 </style>
 <!-- @license@ -->
 </head>
@@ -83,6 +94,22 @@ footer{padding:20px 0;color:var(--mute);font-size:13px}
   <p id="assay" class="note"></p>
   <p class="note">Each clip has its own clock and camera. The changed-pixel measurement describes screen motion only. Crossing verdicts come from the authors.</p>
   <p class="note" id="source"></p>
+  <div id="recorded"></div>
+</section>
+<section id="repeat">
+  <div class="bar"><h2>How often did the first try work?</h2>
+    <select id="subset" aria-label="Attempt inclusion criteria">
+      <option value="all">All matched designs</option>
+      <option value="no_early_overlap">Exclude earlier recordings</option>
+      <option value="byte_exact">Identical design files</option>
+      <option value="strict">Identical files, no earlier overlap</option>
+    </select>
+  </div>
+  <div id="repeats" class="cal"></div>
+  <p id="firstNote"></p>
+  <p class="note" id="early"></p>
+  <div id="firstScores" class="scroll"></div>
+  <p class="note">A Brier score is a mean squared probability error. Lower is better. The model stayed frozen. The 29 designs with individual records cover levels 1 and 2. Each has three labelled attempts.</p>
 </section>
 <section id="policies">
   <div class="bar"><h2>Did the controller waste fewer builds?</h2><select id="study" aria-label="Experiment"></select></div>
@@ -93,6 +120,18 @@ footer{padding:20px 0;color:var(--mute);font-size:13px}
   <div id="trial" class="scroll"></div>
   <p class="note">Costs are assumptions in experimental units. An unbuilt chassis has no physical label. Repeated orders of a historical menu reuse the same robots.</p>
 </section>
+<section id="common">
+  <div class="bar"><h2>What if everyone starts with the same robot?</h2>
+    <select id="cohortChoice" aria-label="Cohort for the matched-start test">
+      <option value="all">Original try 0</option><option value="strict">Try 0 · strict subset</option>
+      <option value="gallery">Gallery verdicts</option>
+    </select>
+  </div>
+  <p>Each row starts with the same shuffled design. The policies can change the second choice. The comparison uses every possible order, with equal weight for each task.</p>
+  <div class="scroll" id="matched"></div>
+  <p id="matchedText"></p>
+  <p class="note">Exploratory replay. Asking for an unavailable measurement consumes the last slot. Spending less can leave a solvable task unfinished.</p>
+</section>
 <section id="checks">
   <h2>Predictive checks</h2>
   <div class="cal" id="brier"></div>
@@ -102,9 +141,9 @@ footer{padding:20px 0;color:var(--mute);font-size:13px}
 </section>
 <section class="foot">
   <div><h3>What transfers</h3><p>The historical labels validate only the builds in those clips. Candidate stop margins, action values and costs depend on the assumed physical and measurement models. No new physical robot has been tested here.</p></div>
-  <div><h3>How to interpret the split</h3><p>All levels of bridge, bumps, steps and seesaw were set aside before fitting. Upstream calibration preceded the benchmark. No per-clip manifest proves complete historical separation.</p></div>
+  <div><h3>How to interpret the split</h3><p>All levels of bridge, bumps, steps and seesaw were set aside before fitting. The authors describe benchmark designs as unseen during fitting. The first-build collection includes copies of 21 benchmark recordings. Which clips the simulator used for calibration remains unknown.</p></div>
 </section>
-<footer>Reference data by Ghadi Nehme, Dahyun Nam, Akshay Govind Srinivasan and Faez Ahmed · <a href="https://arxiv.org/abs/2611.23855">Paper</a> · <a href="https://github.com/ghadinehme/RoboBuilder">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Grouping, measurements and simulator comparisons added here.</footer>
+<footer><a href="https://huggingface.co/datasets/DeCoDELab/RoboBuilder/tree/55b80cf4a125ba760c37f1a4894f7ce37fb64ce1">Public trial tables</a> · Reference data by Ghadi Nehme, Dahyun Nam, Akshay Govind Srinivasan and Faez Ahmed · <a href="https://arxiv.org/abs/2611.23855">Paper</a> · <a href="https://github.com/ghadinehme/RoboBuilder">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Grouping, measurements and simulator comparisons added here.</footer>
 </main>
 <script type="application/json" id="evidence">@data@</script>
 <script>
@@ -133,8 +172,26 @@ $('chart').insertAdjacentHTML('beforeend','<div class="legend"><span>Real crossi
 const ids=Object.keys(d.gallery).sort()
 setOptions('case',ids.map(id=>[id,id+(d.gallery[id].physical?'':' · failed')]))
 $('case').value='rope-l1-sonnet'
+const hfBase='https://huggingface.co/datasets/DeCoDELab/RoboBuilder/blob/'+d.hf+'/'
+function lineage(r){
+  const ledge=(title,sha,path,rows)=>{
+    const item=t=>'<a href="'+hfBase+t.video+'" class="'+(t.label==='fail'?'bad':t.label==='pass'?'ok':'')+
+      '" title="Video SHA-256 '+t.clip+'">Try '+t.try+' · '+({pass:'Crossed',fail:'Failed'}[t.label]||'Unscored')+'</a>'
+    return '<div class="lineage"><h3>'+title+' <a href="'+hfBase+path+'"><code>'+sha.slice(0,12)+'</code></a></h3>'+
+      '<div class="takes">'+(rows.map(item).join('')||'No retest recording')+'</div></div>'
+  }
+  let html=''
+  if(r.attempts){
+    html+=ledge('Submitted build',r.sha,r.attempts[0].path,r.attempts)
+    if(r.match==='metadata')html+='<p class="note">Program and physical design match. The file metadata differs.</p>'
+    if(r.early)html+='<p class="note">'+r.early+' recordings also appear in the first-build collection.</p>'
+  } else html+='<p class="note">No verified individual trial record. The gallery verdict is a build-level observation.</p>'
+  if(r.followup)html+=ledge('Authors’ redesign',r.followup.sha,r.followup.path,r.followup.trials)
+  $('recorded').innerHTML=html
+}
 function showCase(){
   const key=$('case').value, r=d.gallery[key]
+  lineage(r)
   $('caseTitle').textContent=title(r.bench)+' · level '+r.level+' · '+r.agent
   $('caseInfo').textContent=title(r.subset)+' case · '+r.pieces+' pieces · '+r.mass+' g · '+r.sha.slice(0,12)
   const display=(src,title,res,pass,caption)=>{
@@ -153,6 +210,39 @@ $('failure').onclick=()=>{
   $('case').value=[...ids.slice(i+1),...ids.slice(0,i+1)].find(k=>!d.gallery[k].physical)
   showCase()
 }
+const stat=(v,k)=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>'
+function showRepeats(){
+  const a=d.attempts[$('subset').value], t=a.total
+  const x=a.intervals.first
+  $('repeats').innerHTML=stat(t.first_pass+' / '+t.first_known,'Crossed on try 0')+
+    stat(t.any_pass+' / '+t.builds,'Crossed at least once')+stat(t.all_pass+' / '+t.builds,'Crossed every time')
+  $('firstNote').textContent=t.gallery_pass_first_failed+' of '+t.gallery_pass_first_known+
+    ' gallery successes had a recorded initial failure. The first-try success rate was '+pct(t.first_pass/t.first_known)+
+    ' with a 95% obstacle interval of '+pct(x.lo)+' to '+pct(x.hi)+'.'
+  $('early').textContent=t.attempt_pass+' crossings in '+t.attempts+' labelled attempts. '+t.overlap_files+
+    ' files appear in both benchmark and first-build collections. Repeated takes are grouped by robot.'
+  $('firstScores').innerHTML=table(['First-try forecast','Brier score','False passes','Predicted passes'],
+    [['upstream','Upstream'],['constant','Constant'],['corrected','Fitted residual']].map(([k,text])=>{
+      const s=a.scores[k]
+      return [text,s.brier.toFixed(3),s.false_passes,s.predicted_passes]
+    }))
+}
+function showMatched(){
+  const r=d.matched[$('cohortChoice').value], m=r.means
+  $('matched').innerHTML=table(['Second decision','Solved','Failed tries / task','Cost / task'],
+    [['upstream','Next in order'],['direct','Direct feedback'],['prior_only','Rank without video'],['common_first','Fitted policy']].map(([k,text])=>
+      [text,pct(m[k].success),num(m[k].failures),num(m[k].cost)]))
+  const gap=m.common_first.success-m.direct.success
+  const ci=r.paired_intervals['common_first_minus_direct/success']
+  $('matchedText').textContent='Fitted policy versus direct feedback after a common start — '+(gap*100).toFixed(2)+
+    ' points in success. Paired 95% obstacle interval '+(ci.lo*100).toFixed(2)+' to '+(ci.hi*100).toFixed(2)+
+    ' points. If the policy can choose the first build, it solves '+pct(m.learned.success)+
+    '. Ranking both builds without a video update solves '+pct(m.rank_only.success)+'.'
+}
+$('subset').onchange=showRepeats
+$('cohortChoice').onchange=showMatched
+showRepeats()
+showMatched()
 const order=['upstream','direct','learned','guard','guard_no_assay','no_assay','no_update']
 setOptions('study',d.experiments.map((e,i)=>[String(i),e.title]))
 function showEpisode(){

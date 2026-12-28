@@ -16,7 +16,7 @@ STATIC = ROOT / "forge/viewer"
 
 
 def _comparison(filename, title, note, interval_key="intervals"):
-    r = read(STUDY / filename)
+    r = read(STUDY / filename) if isinstance(filename, str) else filename
     if filename == "comparison.json":
         r = r["menu"]
     ids = sorted({(e["bench"], e["level"], e["seed"]) for e in r["episodes"]})
@@ -80,6 +80,37 @@ def payload(out, site):
                 },
             }
     entries[ROPE]["retest"] = source("loop/" + ROPE + "-real")
+    from .trials import source as trial_source
+
+    published = trial_source()
+    secondary = read(STUDY / "trials/report.json")
+    matched = read(STUDY / "trials/matched.json")
+    rev = read(STUDY / "trials/source.json")["revision"]
+    links = {}
+    for event in published["trials"]:
+        if event.get("path"):
+            links.setdefault(event["path"], []).append(
+                {
+                    "try": event["recorded_try"],
+                    "label": event["label"],
+                    "clip": event["clip"],
+                    "video": quote(event["video"]),
+                    "path": quote(event["path"]),
+                }
+            )
+    for k, row in secondary["initial"].items():
+        if k in entries:
+            entries[k]["attempts"] = sorted(links[row["path"]], key=lambda t: t["try"])
+            entries[k]["early"] = row["early_overlap"]
+            entries[k]["match"] = row["match"]
+    for path, row in secondary["redesigns"].items():
+        k = row["original"]
+        if k in entries:
+            entries[k]["followup"] = {
+                "sha": published["designs"][path]["design_sha256"],
+                "path": quote(path),
+                "trials": sorted(links.get(path, []), key=lambda t: t["try"]),
+            }
     prediction = read(STUDY / "comparison.json")["prediction"]
     audit = read(STUDY / "audit.json")
     tests = [
@@ -121,7 +152,28 @@ def payload(out, site):
                 "guard_minus_others",
             )
         )
+    filters = {}
+    for k, subset in secondary["reserved"].items():
+        filters[k] = {key: subset[key] for key in ("total", "intervals")}
+        filters[k]["scores"] = subset["prediction"]["summary"]
+    for key, name in (("all", "Original try 0"), ("strict", "Try 0 · strict subset")):
+        tests.append(
+            _comparison(
+                secondary["reserved"][key]["try_zero"],
+                name,
+                "Eight recorded tasks, each replayed with five order seeds. Camera cues and labels come "
+                "from the first individually numbered recording. Historical prices and two slots apply. "
+                + (
+                    "All 29 matched designs before the common-rule filter."
+                    if key == "all"
+                    else "Only identical files with no exact recording in the first-build collection."
+                ),
+            )
+        )
     return {
+        "attempts": filters,
+        "matched": matched,
+        "hf": rev,
         "gallery": entries,
         "prediction": prediction,
         "experiments": tests,
