@@ -6,7 +6,7 @@ on:
         description: "Physics test cases"
         type: choice
         default: baseline
-        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest, retrieval, replicate, spatial-smoke, spatial, refined, short-deck]
+        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest, retrieval, replicate, spatial-smoke, spatial, refined, short-deck, reference]
       take:
         description: "Optional trial ID for a single file retry in the takes suite"
         required: false
@@ -16,7 +16,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: ${{ inputs.suite == 'reference' && 180 || 50 }}
     env:
       OPENBLAS_NUM_THREADS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -36,6 +36,10 @@ jobs:
         run: python -m pip install -e '.[test]'
       - if: inputs.suite != 'index'
         run: python -m pytest tests/test_basic.py -k 'not printed_part'
+      - if: inputs.suite == 'reference'
+        run: python tests/selftest.py --quick --workers 1 --out out/selftest
+      - if: inputs.suite == 'reference' && !cancelled()
+        run: python -m pytest tests/test_basic.py -k printed_part
       - if: inputs.suite == 'development' || inputs.suite == 'reserved'
         run: python checks/contact_probe.py "$RB_SUITE"
         env:
