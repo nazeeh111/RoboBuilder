@@ -1,0 +1,953 @@
+{
+  "media": [
+    {
+      "path": "assets/vid/all/bridge-astra.mp4",
+      "sha256": "9d3b2552626c56062739ddff4f1e1c71f4a55fc190a0401fc789d6a0a78c7204"
+    },
+    {
+      "path": "assets/vid/all/bridge-opus.mp4",
+      "sha256": "41bf3c4045e0b8ff741744f3c26785d7c1181e5eb2345eb6cf3239f59d9991e9"
+    },
+    {
+      "path": "assets/vid/all/bridge-sol.mp4",
+      "sha256": "939524c19e8a32c38aa434abafc7a0c32a3017b19ad5b05692f8a02aa7d8121d"
+    },
+    {
+      "path": "assets/vid/all/bridge-sonnet.mp4",
+      "sha256": "aec436aa7208a81e366f9f074b0ae61653667589bce747e0a5ac218b55bd1ee3"
+    },
+    {
+      "path": "assets/vid/all/bumps-astra.mp4",
+      "sha256": "3c0b18567a807c6f325e6fbeacc88078dd389373891b8e5247a269c6198c3850"
+    },
+    {
+      "path": "assets/vid/all/bumps-opus.mp4",
+      "sha256": "d180da9a58682de0fc242ebb215d0e01022225f6299a663c304b654101122e29"
+    },
+    {
+      "path": "assets/vid/all/bumps-sol.mp4",
+      "sha256": "6118d7e5f06bf19b9304e899316f3dd2f62085548c9537730947677f0386dab9"
+    },
+    {
+      "path": "assets/vid/all/bumps-sonnet.mp4",
+      "sha256": "0bf2dd1e85324f627701a2a9af950cdfa3aaa5cbb8dfff941fd29ff1ccd0aa37"
+    },
+    {
+      "path": "assets/vid/all/gap-astra.mp4",
+      "sha256": "6aed55cb89ff1f7ee828262f137f3bb7e007be85f53665382361b9dae23dfc17"
+    },
+    {
+      "path": "assets/vid/all/gap-opus.mp4",
+      "sha256": "5d5c917358f5a4947055746ce3adf328839ee7cdc10a24228c95f12f87c95fdc"
+    },
+    {
+      "path": "assets/vid/all/gap-sol.mp4",
+      "sha256": "e310f615fd42e309db1704bd0d026f552971951f8f803eec3a5238d17362a999"
+    },
+    {
+      "path": "assets/vid/all/gap-sonnet.mp4",
+      "sha256": "dc11dfbc3350a38dc160049095d367ac54b1a562b03a3ae023fb3f5383f7ddbd"
+    },
+    {
+      "path": "assets/vid/all/gapdrop-astra.mp4",
+      "sha256": "eda312cc93fed9987e6934e0d133d41d34469d25ec7c0c4b4ac2586cab16f42e"
+    },
+    {
+      "path": "assets/vid/all/gapdrop-opus.mp4",
+      "sha256": "bc20e400e898571e01ad5c50049dacdc174643dcaa242e8050b3311cafb7bc36"
+    },
+    {
+      "path": "assets/vid/all/gapdrop-sol.mp4",
+      "sha256": "d2011b3a658e7cb14e49f7958dc91466cb3785e9f74185b7c192afc48a2beacd"
+    },
+    {
+      "path": "assets/vid/all/gapdrop-sonnet.mp4",
+      "sha256": "151f7fec4732f4745c276f82c9162055c359cdd304633178b7e05814fd701f05"
+    },
+    {
+      "path": "assets/vid/all/ramp-astra.mp4",
+      "sha256": "6b20f2889cef4759220462890d83dbc020e1a3a3bffbac5e701491db04cfcd06"
+    },
+    {
+      "path": "assets/vid/all/ramp-opus.mp4",
+      "sha256": "2023b297d9787a5c3efe63f2e1dfd8ce38e035725e978ce30d8b8b860ee87ac3"
+    },
+    {
+      "path": "assets/vid/all/ramp-sol.mp4",
+      "sha256": "7017a16654a0f9a61000dd58a2e22a0c251e7ff92c52746346b9c7e6f2189036"
+    },
+    {
+      "path": "assets/vid/all/ramp-sonnet.mp4",
+      "sha256": "6ae608b9fb2418976984f70e6e3f79588ea824d86572865dcc22aa656d0d6c7a"
+    },
+    {
+      "path": "assets/vid/all/seesaw-astra.mp4",
+      "sha256": "90aeca392e5e909cbc8ff9e53cd2171e8e3fbb393298ee01d047502a8059a665"
+    },
+    {
+      "path": "assets/vid/all/seesaw-opus.mp4",
+      "sha256": "86ded3896fcbd626fae3b224ea475141af6e6cb135fb41474db8b41c7bfb514e"
+    },
+    {
+      "path": "assets/vid/all/seesaw-sol.mp4",
+      "sha256": "7b0422919aac8bd8f0551de00811a2d3abd9c1f0174f6b1e4b9227671477908d"
+    },
+    {
+      "path": "assets/vid/all/seesaw-sonnet.mp4",
+      "sha256": "6c68c0a5ea3e0dbbd092c5c598b1f5616a487152cf1be9b552c4f26b2dba720f"
+    },
+    {
+      "path": "assets/vid/all/steps-astra.mp4",
+      "sha256": "9bd6306023a7c2f2a35c5f12bf7f5529b566e823e017b18a43636cfa7750858c"
+    },
+    {
+      "path": "assets/vid/all/steps-opus.mp4",
+      "sha256": "cd6e176edd8c3359232d3504d34c6e9656d46a8d327ddffa0501c8aeb29080c8"
+    },
+    {
+      "path": "assets/vid/all/steps-sol.mp4",
+      "sha256": "38a5c8f0af21422680daebbf1e787713d77b02be6161c96c75d015cd009e70a7"
+    },
+    {
+      "path": "assets/vid/all/steps-sonnet.mp4",
+      "sha256": "02a78eb82fd4e6eb556d36b409843a2f7b23dfe9547afc24511d87233e51336d"
+    },
+    {
+      "path": "assets/vid/all/wall-astra.mp4",
+      "sha256": "c98a3e26caa45c92106efe65c61c100d7f3379f87bf40c7b3ffe47240add8ec9"
+    },
+    {
+      "path": "assets/vid/all/wall-opus.mp4",
+      "sha256": "cd387991389b7c41bbd702cc1a30cbf32ae31e1db9f01b00c30f4b391f810c0a"
+    },
+    {
+      "path": "assets/vid/all/wall-sol.mp4",
+      "sha256": "9b5598ed8e91f86eac7abd11df56a08978b117ccaaa0bae61f03f76cbd7efa79"
+    },
+    {
+      "path": "assets/vid/all/wall-sonnet.mp4",
+      "sha256": "2635ca7dd38946d052ceed8f0fa08752ab5e926d09a3e0cdf84f17d9aa252971"
+    },
+    {
+      "path": "assets/vid/hero/bridge-l3-opus.mp4",
+      "sha256": "651db16f96eb6a6257ae173380d64bbb281ad3ca6f1ae1e24284820372b17566"
+    },
+    {
+      "path": "assets/vid/hero/bumps-l3-opus.mp4",
+      "sha256": "959118ef5c2e6c17fc2ec2a5cb2050e4155a1cc24afc5f676721c01a6ad50188"
+    },
+    {
+      "path": "assets/vid/hero/gap-l2-sol.mp4",
+      "sha256": "90c2c9e16fa476491ee1550613b3c6deb6c4ef5a31b55d36204e5b3a3c3089d7"
+    },
+    {
+      "path": "assets/vid/hero/gapdrop-l1-sonnet.mp4",
+      "sha256": "0d7b174df34a4770a68afc034d99611a9e6f78d30414748348f0efcba3636495"
+    },
+    {
+      "path": "assets/vid/hero/rope-l1-opus.mp4",
+      "sha256": "cb3cb07748060ca116106d633039b72a7e437b558463b204b65eb665a37592ac"
+    },
+    {
+      "path": "assets/vid/hero/rope-l2-astra.mp4",
+      "sha256": "87f978176569eceab16144f6b8c8c849df8950b4d49c0ca46c8cf2fd82628b22"
+    },
+    {
+      "path": "assets/vid/hero/seesaw-l2-sol.mp4",
+      "sha256": "65432f481a51ea861e0cf23d938ca8cf6b0c5f7f00e26c2322f9dbfd6416e69c"
+    },
+    {
+      "path": "assets/vid/hero/steps-l2-astra.mp4",
+      "sha256": "43987e4ec37bda2c9241e0860071ce98e2c0ed8a0edbc1f8a433e4443464c663"
+    },
+    {
+      "path": "assets/vid/hero/steps-l2-sol-loop.mp4",
+      "sha256": "b6d66523ad7e1325e1cff4f97612fe8f8b2658d1d6f15da2c5c14d63e299647f"
+    },
+    {
+      "path": "assets/vid/hero/uturn-l2-sol.mp4",
+      "sha256": "5d82388bfdf05953d0c9530dc519fd09831c3851524ebcd94c3a8828f4a52a1a"
+    },
+    {
+      "path": "assets/vid/hero/wall-l1-sonnet.mp4",
+      "sha256": "89f6da952d4ddf59dc5e6eb96a02a6bd29b745a2a4ed4255139f5289c9daa5e2"
+    },
+    {
+      "path": "assets/vid/hero/wall-l2-astra-loop.mp4",
+      "sha256": "60b10c6e71ab1556b1a70ba8ade229d1af8f7b21565c726d6fdf45eea3e7848e"
+    },
+    {
+      "path": "assets/vid/loop/bridge-l1-astra-fail.mp4",
+      "sha256": "1c79d6b77455f61a0eb15343a2e18e14ad33ddafa977d1bd5b8c7e0c5d77f974"
+    },
+    {
+      "path": "assets/vid/loop/bridge-l1-astra-real.mp4",
+      "sha256": "9014723e1ed9c9ebfc95c059afbe2ce1888a1b1a02c0c7200a3fd03e18cbbea2"
+    },
+    {
+      "path": "assets/vid/loop/bridge-l2-astra-fail.mp4",
+      "sha256": "92e054d2ff0919584377d296fdb3858c5407a55385b529292ca537f2daaf6ad2"
+    },
+    {
+      "path": "assets/vid/loop/bridge-l2-astra-real.mp4",
+      "sha256": "849ee8886c3d9732af510834a414821b7300c74ec6d3a737eea14ef5f59aaba7"
+    },
+    {
+      "path": "assets/vid/loop/bridge-l2-sonnet-fail.mp4",
+      "sha256": "8efa9b202cba1f3d30adf3677165a65a5c57403047eb74a4b715fb78e2432405"
+    },
+    {
+      "path": "assets/vid/loop/bridge-l2-sonnet-real.mp4",
+      "sha256": "bcbe23e69bb21fc99e6e4b5b45f0d6dfaf78dfe3f448927b100dea52afb4183e"
+    },
+    {
+      "path": "assets/vid/loop/bumps-l2-opus-fail.mp4",
+      "sha256": "5e4b5c120d04c0431efb43071229ae1549fbf97986c90d053e7fa35e8c3db0d9"
+    },
+    {
+      "path": "assets/vid/loop/bumps-l2-opus-real.mp4",
+      "sha256": "7a13904547fbb00686aa16b7af44c6c94a9bf6c2f769a809f0c721c5159f5a06"
+    },
+    {
+      "path": "assets/vid/loop/rope-l1-astra-fail.mp4",
+      "sha256": "1b2343eeb59eb1707430503e0d1b3add9943b65343f4feb24e76840895785419"
+    },
+    {
+      "path": "assets/vid/loop/rope-l1-astra-real.mp4",
+      "sha256": "25ff60cfbb80c6c2d95806ffb2548f84f322290153896f7e60a8b6ccb7bcd99b"
+    },
+    {
+      "path": "assets/vid/loop/rope-l1-sonnet-fail.mp4",
+      "sha256": "29dda86704a3ae96afbe765c8162fd1fbef99fe113dc0ca257fe7aeadf21f7a6"
+    },
+    {
+      "path": "assets/vid/loop/rope-l1-sonnet-real.mp4",
+      "sha256": "dbfd0af5c9a169c7bc18d51c090ec846552606f44652e465f54d0134e67dff4e"
+    },
+    {
+      "path": "assets/vid/loop/rope-l2-opus-fail.mp4",
+      "sha256": "215790233cd441d50a4e044fabfce3d712c436d9fd62ef4f6f6dbdb011e379f1"
+    },
+    {
+      "path": "assets/vid/loop/rope-l2-opus-real.mp4",
+      "sha256": "49152b28f929b1584beef9454d75ec29ee19860e27e3db977793de8280575e0b"
+    },
+    {
+      "path": "assets/vid/loop/seesaw-l1-sonnet-fail.mp4",
+      "sha256": "6d4c0e47816f5412eec5e636b3858779164f91ddf72d9501cfede6458492b829"
+    },
+    {
+      "path": "assets/vid/loop/seesaw-l1-sonnet-real.mp4",
+      "sha256": "ce1f84e4385bebe54dcb61f10d4753738e72054ed496cd20ea3e30369ba03577"
+    },
+    {
+      "path": "assets/vid/loop/steps-l1-sol-fail.mp4",
+      "sha256": "6e25c1546c97a48a5be7476db4c1fe79c5cba47d496f345017aef22cb1eb0920"
+    },
+    {
+      "path": "assets/vid/loop/steps-l1-sol-real.mp4",
+      "sha256": "4d76583c6297f6e44e6afbfd1f11c62b871e915962051242e151ea1f146fe9c9"
+    },
+    {
+      "path": "assets/vid/loop/steps-l2-sol-fail.mp4",
+      "sha256": "8c87e3bff4e6dab5f43be2b6c4e76c70e7251ca28329ed2ae883c8c7195752e5"
+    },
+    {
+      "path": "assets/vid/loop/steps-l2-sol-real.mp4",
+      "sha256": "52b67af41d7304fd359c6b0eeeccf5e0e15b928962dcb89b46bcfe0dda3bdf4b"
+    },
+    {
+      "path": "assets/vid/loop/wall-l1-opus-fail.mp4",
+      "sha256": "4e10dd0a79422a817afce9a8602dbf453502524343a93ea6f1dffe6c20c119fd"
+    },
+    {
+      "path": "assets/vid/loop/wall-l1-opus-real.mp4",
+      "sha256": "bed952bcf026e60a7f291962bd9cd0425080870ad993c092892afa1ffba1b170"
+    },
+    {
+      "path": "assets/vid/loop/wall-l1-sol-fail.mp4",
+      "sha256": "be6880432de22d54c2cb94ef70ee28a935e4bce1b13eac9116a4c0e49d4ab1a9"
+    },
+    {
+      "path": "assets/vid/loop/wall-l1-sol-real.mp4",
+      "sha256": "34192d6a5cdb66bb2573b9f6e85cba377b02c4687f07f45cdb08f0fa74c3a4cb"
+    },
+    {
+      "path": "assets/vid/loop/wall-l2-astra-fail.mp4",
+      "sha256": "5b5f5182e7a3125a14b9300996072c8fedeca7602b4e3745e233e44e6e1001c1"
+    },
+    {
+      "path": "assets/vid/loop/wall-l2-astra-real.mp4",
+      "sha256": "3a6be490cfcccdd1ba700cfb68a4874cb2055672cdd80d54f1d0ccf99ccfa79e"
+    },
+    {
+      "path": "assets/vid/measure/brick.mp4",
+      "sha256": "c4f99f0256e892da3d5b7b456fbedd47080c5b4c4b67b7e31084f69ea7f7467b"
+    },
+    {
+      "path": "assets/vid/measure/cal1__A2_ramp_L3.mp4",
+      "sha256": "044f85b75282e9386e7751e4b954be2c83946189460293294a4d127a0edcea75"
+    },
+    {
+      "path": "assets/vid/measure/cal2__opus_steps_L1.mp4",
+      "sha256": "972340f9f5b133c18faaef80400ae8cb17cafd23ba8f018c1cd195e62b76f724"
+    },
+    {
+      "path": "assets/vid/measure/pin.mp4",
+      "sha256": "77bb97821c78f4c79514aaff5946629b7585dd85b7754b038822aa88ba1d849d"
+    },
+    {
+      "path": "assets/vid/measure/speed.mp4",
+      "sha256": "8fe20af023c5aa00a856fda1ae7c672688df13935b5ee453b087cdeb336b98d3"
+    },
+    {
+      "path": "assets/vid/measure/stud4.mp4",
+      "sha256": "37833f48785ccf5bea7a06ce83ec81a9960ebf5f42a1d33c3b84620e2b54cc35"
+    },
+    {
+      "path": "assets/vid/real/bridge-l1-astra.mp4",
+      "sha256": "e34c16a19e7e7f4956d2d244bd25d30ff39b7077670c7789b0089bcbdfbb886e"
+    },
+    {
+      "path": "assets/vid/real/bridge-l1-opus.mp4",
+      "sha256": "018de39cae9da64900cbfda8de8270b779438c2e8b8ea33bf42f60f5544b6c20"
+    },
+    {
+      "path": "assets/vid/real/bridge-l1-sol.mp4",
+      "sha256": "bc4d2019b4dae291bb3671c56d853fe0ccf96b419780b770fcd257ece0c229a2"
+    },
+    {
+      "path": "assets/vid/real/bridge-l1-sonnet.mp4",
+      "sha256": "728a19e6ae3e29592f3a8ad031e7868b037192f3a2df694d665594e1633b2c15"
+    },
+    {
+      "path": "assets/vid/real/bridge-l2-astra.mp4",
+      "sha256": "4a3c5c0072b8a5539ead09476e7b81caf3b3536ead18e8ac2f6ade7f8faa6d54"
+    },
+    {
+      "path": "assets/vid/real/bridge-l2-opus.mp4",
+      "sha256": "9605c2b1b44f4ce745996a972f6a18ffce65992b85194fb4f43f445bc5c32c28"
+    },
+    {
+      "path": "assets/vid/real/bridge-l2-sol.mp4",
+      "sha256": "e2e62bd6224e72051471f6e54e93d02cd163d603d9e94f58b9e6616df2bdf480"
+    },
+    {
+      "path": "assets/vid/real/bridge-l2-sonnet.mp4",
+      "sha256": "8efa9b202cba1f3d30adf3677165a65a5c57403047eb74a4b715fb78e2432405"
+    },
+    {
+      "path": "assets/vid/real/bridge-l3-astra.mp4",
+      "sha256": "2253c4d628cece057121ba0dddbe21fbf655a3802af63888dc50c074c8a79f62"
+    },
+    {
+      "path": "assets/vid/real/bridge-l3-opus.mp4",
+      "sha256": "d37c74362968afd8bff17085ded1a245c31a694a34d0d1342075be8894daff9a"
+    },
+    {
+      "path": "assets/vid/real/bridge-l3-sol.mp4",
+      "sha256": "dc16c97119fe8627fe7a56f5c967951d90828365d06ca9e67b1c940e72ac6b38"
+    },
+    {
+      "path": "assets/vid/real/bridge-l3-sonnet.mp4",
+      "sha256": "282cc90e47a14d60b13423fed358e3b32feabd7c9b0fe26ec132c421276bed1e"
+    },
+    {
+      "path": "assets/vid/real/bumps-l1-astra.mp4",
+      "sha256": "8f9272827ff5f5a0dcf73a66e03d9adedac82e364caaacbfdce1e7d408fb0cce"
+    },
+    {
+      "path": "assets/vid/real/bumps-l1-opus.mp4",
+      "sha256": "825d12918443df14b4ec5c0eb39fca34a9b1f8835ba03443602f7a643e8c9b81"
+    },
+    {
+      "path": "assets/vid/real/bumps-l1-sol.mp4",
+      "sha256": "e58d5b6fa82d0b8760a8faca2f31d8e8a8a85147e36ddb6c7987f0aa792ae6a3"
+    },
+    {
+      "path": "assets/vid/real/bumps-l1-sonnet.mp4",
+      "sha256": "a0894985e7e664dd6ea875086936e5653670369031fb1ec3b1fa5fa0bc3dc733"
+    },
+    {
+      "path": "assets/vid/real/bumps-l2-astra.mp4",
+      "sha256": "2f795316bed4f0fd479825d70076f0ffa168f46c15abd4b5a69bd5c85f4d75c6"
+    },
+    {
+      "path": "assets/vid/real/bumps-l2-opus.mp4",
+      "sha256": "5e4b5c120d04c0431efb43071229ae1549fbf97986c90d053e7fa35e8c3db0d9"
+    },
+    {
+      "path": "assets/vid/real/bumps-l3-astra.mp4",
+      "sha256": "082acfc7d27e1683eaec536f9f7e29b604ff387593ede25d35ae433f0cc72ef9"
+    },
+    {
+      "path": "assets/vid/real/bumps-l3-opus.mp4",
+      "sha256": "17490a07c8c5103c90dca8e8292f2d117ff12149bacb570831f0e4e5ae7b5d05"
+    },
+    {
+      "path": "assets/vid/real/gap-l1-astra.mp4",
+      "sha256": "ba1c84598f36edd5185a3d4df5fa98262e608aedc38b1c96a502ff65d5ab4e12"
+    },
+    {
+      "path": "assets/vid/real/gap-l1-opus.mp4",
+      "sha256": "12e5e2d8d4a6fee0d3ba398b7ac72de7fa56f20c735ef747b566158c70bf6e46"
+    },
+    {
+      "path": "assets/vid/real/gap-l1-sol.mp4",
+      "sha256": "68cc09a4feb0eb1017db120f7a66158e30f204926302ea7b0a963411902d68a1"
+    },
+    {
+      "path": "assets/vid/real/gap-l1-sonnet.mp4",
+      "sha256": "17f4d9555870b2c189986d3912ddf5bd60d05c0466c3c696552e9bcc7e04dec1"
+    },
+    {
+      "path": "assets/vid/real/gap-l2-astra.mp4",
+      "sha256": "1a8d3e64a53017830d11ec7709a9472385596b0e9e4e64758e59892360e6a326"
+    },
+    {
+      "path": "assets/vid/real/gap-l2-opus.mp4",
+      "sha256": "e881e1b74e9ad48f4128498974ef959f90d84f2cc820ff554c199443a2e4b380"
+    },
+    {
+      "path": "assets/vid/real/gap-l2-sol.mp4",
+      "sha256": "b5d7d4d610ae73e32b6c325505ca4fd00034fe12075d4acb18f8f74192b73fb0"
+    },
+    {
+      "path": "assets/vid/real/gap-l2-sonnet.mp4",
+      "sha256": "b87a7661102acc63a309170a00d21cf7a4afec4c9982344d859d376aa026c03d"
+    },
+    {
+      "path": "assets/vid/real/gapdrop-l1-astra.mp4",
+      "sha256": "180558939345859617285fd535a02bf4f5d87ef3096ca8b5b1941539c18d11e4"
+    },
+    {
+      "path": "assets/vid/real/gapdrop-l1-opus.mp4",
+      "sha256": "8f48f84dc5a033a5409c1e021b216475e15cf8c94e782637b0469c2d45b9861a"
+    },
+    {
+      "path": "assets/vid/real/gapdrop-l1-sol.mp4",
+      "sha256": "58a8a4a72be64d6dfea4946a6aa27131c38723bf08ebfaa3104f9f9cc46b8a6b"
+    },
+    {
+      "path": "assets/vid/real/gapdrop-l1-sonnet.mp4",
+      "sha256": "075831984f753a770097dae6b340e0c2382d553ad0384de30173bffeb630fdb9"
+    },
+    {
+      "path": "assets/vid/real/gapdrop-l2-astra.mp4",
+      "sha256": "5d1e33b6d194a2545bc97e0750bbbeaf405fd9a068d3391664ec813086ad67b0"
+    },
+    {
+      "path": "assets/vid/real/gapdrop-l2-opus.mp4",
+      "sha256": "393043b7921f148fe034eedca68f1e46d494a077c23a22a84d8dc516a7dbef7d"
+    },
+    {
+      "path": "assets/vid/real/gapdrop-l2-sol.mp4",
+      "sha256": "cd2bd49f2671945d49c934fbb3d667c1da02345ffc86d3f707334503145aab20"
+    },
+    {
+      "path": "assets/vid/real/gapdrop-l2-sonnet.mp4",
+      "sha256": "4865b7131991d148d6ab9124152f8655e4c6da5534944062c71d6f8607463288"
+    },
+    {
+      "path": "assets/vid/real/gapdrop-l3-astra.mp4",
+      "sha256": "f8f2ce381ba26039ef1d8f68877a89a82d594ee443b57400642c5808f2f7e72f"
+    },
+    {
+      "path": "assets/vid/real/gapdrop-l3-sol.mp4",
+      "sha256": "ec02d883dbfd1d92331b798c28294cb84c8ba1da14d5a4d1aa0d9b1d9e5ac824"
+    },
+    {
+      "path": "assets/vid/real/ramp-l1-astra.mp4",
+      "sha256": "ecc40e0ee2d42e0a7b80f7ca5146a36a563772dfdb755cccc068dda70ef39b9f"
+    },
+    {
+      "path": "assets/vid/real/ramp-l1-opus.mp4",
+      "sha256": "228655f6fa7724fb73e40e632486f5c017ef2ea170b553d72bbe8b61f812bfc1"
+    },
+    {
+      "path": "assets/vid/real/ramp-l1-sol.mp4",
+      "sha256": "2748937c60e1d1f78b9ac7fa5169c0eebf882b8182e07a61290bcb2b19994638"
+    },
+    {
+      "path": "assets/vid/real/ramp-l1-sonnet.mp4",
+      "sha256": "0ab5f4dd5da80c2f688f8f4b3a3f597acd3f52c748b8fa7d470cc5aaae091405"
+    },
+    {
+      "path": "assets/vid/real/rope-l1-astra.mp4",
+      "sha256": "81dfa338297b3d8e9e7bca2bff5e4a68da498d303580e21be6123ef969632c52"
+    },
+    {
+      "path": "assets/vid/real/rope-l1-opus.mp4",
+      "sha256": "93f8769a3cbdd88d47e30c3e85811f46c529c02924df1f0301dd0fa7bc324970"
+    },
+    {
+      "path": "assets/vid/real/rope-l1-sol.mp4",
+      "sha256": "6b6c008f258c8fe7d2c555e2fc2225835cc0fdf7784254780bec3b6c4772dfe8"
+    },
+    {
+      "path": "assets/vid/real/rope-l1-sonnet.mp4",
+      "sha256": "d63309233f3c5d547865de0b729d4e98688c1b34a8cdc21861a7b4a7861cdb9d"
+    },
+    {
+      "path": "assets/vid/real/rope-l2-astra.mp4",
+      "sha256": "b09b73c3241312a9344f3f65f96eb2a41b024dad94d491a289843b09043956d4"
+    },
+    {
+      "path": "assets/vid/real/rope-l2-opus.mp4",
+      "sha256": "0274b1cc3a0b27cba9a9a6c8a92161b504664f42117fe3c4012385f8f0a120e9"
+    },
+    {
+      "path": "assets/vid/real/rope-l2-sol.mp4",
+      "sha256": "76163c2529cbccb0ea6ee569e8e645f7a83099d5fe62a5fe6d563435a69e7b81"
+    },
+    {
+      "path": "assets/vid/real/seesaw-l1-astra.mp4",
+      "sha256": "4784658db9303ca5ad17a3676db6edab88ff3febd938549f5f582c8968a16421"
+    },
+    {
+      "path": "assets/vid/real/seesaw-l1-opus.mp4",
+      "sha256": "42ec50143909fb04ef0bed0f5ff1f04d30ed41fa7a134b0cd84c393555b502d4"
+    },
+    {
+      "path": "assets/vid/real/seesaw-l1-sol.mp4",
+      "sha256": "c3778f1083482a6e205fa99ad232bb8a8b66c854ec802505de27efef7f278670"
+    },
+    {
+      "path": "assets/vid/real/seesaw-l1-sonnet.mp4",
+      "sha256": "29454a7dfee3a43b29c0a8d6fc2aacf5bd0996609c48619d00d70472e51ca4de"
+    },
+    {
+      "path": "assets/vid/real/seesaw-l2-astra.mp4",
+      "sha256": "94d2b8780bce566a523ee5e02a6947c14b43055ac16825d932bd930ff27e41d3"
+    },
+    {
+      "path": "assets/vid/real/seesaw-l2-opus.mp4",
+      "sha256": "4466b0c3927efdf1611befa23ea6b554ae90ffb8491ab28c171830df9b110ece"
+    },
+    {
+      "path": "assets/vid/real/seesaw-l2-sol.mp4",
+      "sha256": "9ea107bd40de9d5f8b338438c7caba021035729ec537d7ce94950ab0cb596b6b"
+    },
+    {
+      "path": "assets/vid/real/seesaw-l2-sonnet.mp4",
+      "sha256": "328d2a00b6dd613bebf740ad2a0fe243f7fb6f5d797c8818ef667616fb6fe63c"
+    },
+    {
+      "path": "assets/vid/real/steps-l1-astra.mp4",
+      "sha256": "04cad264988b16f7d171b36eb07ef454cac2283ba131089dc7ab81a103aa1f2c"
+    },
+    {
+      "path": "assets/vid/real/steps-l1-opus.mp4",
+      "sha256": "e17f00caaa0336bbf5be60c018b04f6cacc1ad6e43bc944d58b10663b4753ef6"
+    },
+    {
+      "path": "assets/vid/real/steps-l1-sol.mp4",
+      "sha256": "ee686f749f529fa686b687c43deb3045f0274090ffd07d0c4741c41ad3754cec"
+    },
+    {
+      "path": "assets/vid/real/steps-l1-sonnet.mp4",
+      "sha256": "ae099812098c755d1792b97dd2fe4d36cebbfcbce0ec6731c6d600d632fba2ee"
+    },
+    {
+      "path": "assets/vid/real/steps-l2-astra.mp4",
+      "sha256": "8fc8f760bd900a9fc81e8de376b6c49a0a9d27f775f923ac6149ab23b9a52e7a"
+    },
+    {
+      "path": "assets/vid/real/steps-l2-opus.mp4",
+      "sha256": "8e659476df3cc8be1c577ba511e734cdca55a75181770db0be726932a3d61389"
+    },
+    {
+      "path": "assets/vid/real/steps-l2-sol.mp4",
+      "sha256": "8c87e3bff4e6dab5f43be2b6c4e76c70e7251ca28329ed2ae883c8c7195752e5"
+    },
+    {
+      "path": "assets/vid/real/uturn-l1-astra.mp4",
+      "sha256": "da1c5d461ce3ed2960fc1358ea29116c75ef9574f8f28132a42a982b9abee670"
+    },
+    {
+      "path": "assets/vid/real/uturn-l1-opus.mp4",
+      "sha256": "77ee362d3d546ac6ddcb568b0985a2489dc252e6c606cc1380db47f642ee26c0"
+    },
+    {
+      "path": "assets/vid/real/uturn-l1-sol.mp4",
+      "sha256": "2f4b631e3c5af305b7fa52b68fb9a45cb2c0a1646cdf195eede3c94b9f89627c"
+    },
+    {
+      "path": "assets/vid/real/uturn-l2-astra.mp4",
+      "sha256": "a7280d411f7e8f8692ce8562768de45dde3f241bebdebd7085b956ee1309dc25"
+    },
+    {
+      "path": "assets/vid/real/uturn-l2-sol.mp4",
+      "sha256": "d7de3c5c6d84ff848e1fe26573cd40ddf628e340891083415f96f14a228580d3"
+    },
+    {
+      "path": "assets/vid/real/wall-l1-astra.mp4",
+      "sha256": "62db6d336dea0f9b17f1033c6682ea1aee862e940e962c97674be5f1002232d2"
+    },
+    {
+      "path": "assets/vid/real/wall-l1-sol.mp4",
+      "sha256": "1b643ec297a04cba1b76d0a72566dca760c0cbac0d81dc26ede94c0ed4ecd2d1"
+    },
+    {
+      "path": "assets/vid/real/wall-l1-sonnet.mp4",
+      "sha256": "d209f5e309d3a3a36b3b512e102951d9f623108c3d71d2cd302bb9700b7df01d"
+    },
+    {
+      "path": "assets/vid/real/wall-l2-astra.mp4",
+      "sha256": "2d6d494d4a1be0f3f9f1084f210622512b9fd073560a8e2a2ba7f39a49788d0e"
+    },
+    {
+      "path": "assets/vid/real/wall-l2-opus.mp4",
+      "sha256": "588e4ec167d33ed9541498eebf399a891b1771ad4041bfe7245a3b73545972c9"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l1-astra-loop.mp4",
+      "sha256": "47fa9462fb6ac7db189ef91ec54e0a64dcc688968547bd45b85cfa83ec07f39e"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l1-astra.mp4",
+      "sha256": "5e65c4dc7eaf8cdcb816f3124a3cddbdf5ced4f6f62b4735c45ee9d737547b68"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l1-opus.mp4",
+      "sha256": "63e14c528e15e851748a269ee6865a4fe1b7cc85ca43b1b3f140dd6e992f01d4"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l1-sol.mp4",
+      "sha256": "9cbb88d18a44ff8727a0b723de8609308540ce1d336e9fb0b108840f68d70f4f"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l1-sonnet.mp4",
+      "sha256": "16541af5135ff3209670088bef2739e9df80630911150cf3266e431b381419fe"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l2-astra-loop.mp4",
+      "sha256": "4fe6010911650fe5da2f37a2873a740e272da23b36c9807d3f3b8246d1ea9a67"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l2-astra.mp4",
+      "sha256": "6fc25ae9ada9b667442b1394e80a2d70ae8cc82d4222b973a23fac18480fee89"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l2-opus.mp4",
+      "sha256": "ca3c52ab5c7015491a14c58ed20aff398e3a797a20795792cc7c4445d4371cc4"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l2-sol.mp4",
+      "sha256": "7d934fb9144ec346bef136f3450332636d815e211eb7de6165c70a9202cf62de"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l2-sonnet-loop.mp4",
+      "sha256": "edb7854bf81e9d9cddc546272a2fc9d820dd0ef69e9249773331f47b90a14de2"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l2-sonnet.mp4",
+      "sha256": "7be5eeff3cdbc065e692dcd0278da37a854bcd3c06157b34e5d9edf09d704f85"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l3-astra.mp4",
+      "sha256": "1abb3cc45e59dc692474a2d2787a00ab3c9308f5796cded6e06ec734e8f27c3b"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l3-opus.mp4",
+      "sha256": "ccafa0c893ea90ba8b1c63fb8509cff37d22f0a7340a6a337becb4229eb3623c"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l3-sol.mp4",
+      "sha256": "37119a60b68a1a0cd06e900956b868bcdba12b79e49a38f2737c0ac41ce62456"
+    },
+    {
+      "path": "assets/vid/sim/bridge-l3-sonnet.mp4",
+      "sha256": "80604bd7489dbe165876869c9989488cf0160760c11844e3360db67a90b4b758"
+    },
+    {
+      "path": "assets/vid/sim/bumps-l1-astra.mp4",
+      "sha256": "8901c46ed51c9450adf9cbd77552d5c72cce947c66f185b25875ec9da2041305"
+    },
+    {
+      "path": "assets/vid/sim/bumps-l1-opus.mp4",
+      "sha256": "db5922724e979c4fd2f6187e884fad38458a3f8bbb2d946d18a8a64090b42db3"
+    },
+    {
+      "path": "assets/vid/sim/bumps-l1-sol.mp4",
+      "sha256": "5e4bb2bafc515c4e9ccb4e3e20884787649ea1079929dc1e68839302bc6f87c6"
+    },
+    {
+      "path": "assets/vid/sim/bumps-l1-sonnet.mp4",
+      "sha256": "7c9b3e3293939eca2b08b0b24dcaace4ab61394f626a4f0bbfe64c21908afc8d"
+    },
+    {
+      "path": "assets/vid/sim/bumps-l2-astra.mp4",
+      "sha256": "b0e5b71771603569750da33a00b31646c764f94435c8f213d60db8800492f6ea"
+    },
+    {
+      "path": "assets/vid/sim/bumps-l2-opus-loop.mp4",
+      "sha256": "1521dea73b07bc4a0c2b011ea3a095de16be08f2f74dbc9684a1f799aec28d40"
+    },
+    {
+      "path": "assets/vid/sim/bumps-l2-opus.mp4",
+      "sha256": "4f5c9ce77c9e4327803af500665e0ead3b01e9f3c4d1f543a64521251c13d415"
+    },
+    {
+      "path": "assets/vid/sim/bumps-l3-astra.mp4",
+      "sha256": "465d729cdb552e1ede868b7567c356fe22d76963b89d58782832204fb0730f6a"
+    },
+    {
+      "path": "assets/vid/sim/bumps-l3-opus.mp4",
+      "sha256": "5d7750126f9ba3fb96cc66cccffdfc6b15bd1e8775783b093dc6bce40586cce3"
+    },
+    {
+      "path": "assets/vid/sim/gap-l1-astra.mp4",
+      "sha256": "326e3c0c71cd842af74cd441c3c1f170a3c840b72bfdbcc447fdae9a81e5ce5e"
+    },
+    {
+      "path": "assets/vid/sim/gap-l1-opus.mp4",
+      "sha256": "b1c2b09b60acef922777bcf04cf27cf13b45c1d92408c3238997cdd66bc58527"
+    },
+    {
+      "path": "assets/vid/sim/gap-l1-sol.mp4",
+      "sha256": "24acde49c22746061935894ce26ed1d3c9b0da843bf1333ba70a886b516629fb"
+    },
+    {
+      "path": "assets/vid/sim/gap-l1-sonnet.mp4",
+      "sha256": "f7c3858799e41d411fab90a84697cf05839daefa7b11914dc483c94a52512fbb"
+    },
+    {
+      "path": "assets/vid/sim/gap-l2-astra.mp4",
+      "sha256": "af3980c909f4058e380d31aa76f46b8aa0b407260f8234bc9d8639391ec63b71"
+    },
+    {
+      "path": "assets/vid/sim/gap-l2-opus.mp4",
+      "sha256": "0e04f8cd999a041e8f4064ff5074cadb35f34d45ceac93fea7aa1142776c5766"
+    },
+    {
+      "path": "assets/vid/sim/gap-l2-sol.mp4",
+      "sha256": "5f009629d6650a29e32dfc7a91febce6bce09edc897495057fa864d28414069f"
+    },
+    {
+      "path": "assets/vid/sim/gap-l2-sonnet.mp4",
+      "sha256": "14be4f67114762255f9f5abe37cca5081337356ebfc2239d019d8a97a72cb5b0"
+    },
+    {
+      "path": "assets/vid/sim/gapdrop-l1-astra.mp4",
+      "sha256": "25a884b13d5578dbf4034b7c5df8a6c68aca1970fb17bb95055e588d58186ece"
+    },
+    {
+      "path": "assets/vid/sim/gapdrop-l1-opus.mp4",
+      "sha256": "cad509e19b002051a4f48c31704dc53427dcbba8029e2e00d7ac9f22fca7dd64"
+    },
+    {
+      "path": "assets/vid/sim/gapdrop-l1-sol.mp4",
+      "sha256": "ed422cc8e6867a78218e61bf6b51283ce53c1eea16d168835555c0211b778f82"
+    },
+    {
+      "path": "assets/vid/sim/gapdrop-l1-sonnet.mp4",
+      "sha256": "a0817cc6546ad2aee519a3ecd482ee9cc78fde955b33ef2acc04a7eb22a0884c"
+    },
+    {
+      "path": "assets/vid/sim/gapdrop-l2-astra.mp4",
+      "sha256": "fa5532b0ce6253b43b910c661f8b9d6628c58c4d8968c9ccfd869cce5a39ad58"
+    },
+    {
+      "path": "assets/vid/sim/gapdrop-l2-opus.mp4",
+      "sha256": "7a66464b011e37b0036c9354a4375354bf95a58571ecc8368b10c7420d77c511"
+    },
+    {
+      "path": "assets/vid/sim/gapdrop-l2-sol.mp4",
+      "sha256": "7da5b9f61b37f788d506d520cd6054981fe69e5d4421c62a1c57ad0f7b98660f"
+    },
+    {
+      "path": "assets/vid/sim/gapdrop-l2-sonnet.mp4",
+      "sha256": "a3b43313b0d41b6f52289c1971a27b8de84e7e6484ee99b9ddd2a6f7608d1547"
+    },
+    {
+      "path": "assets/vid/sim/gapdrop-l3-astra.mp4",
+      "sha256": "749dc3cbdc27ac9d025e6b03b569fd839eea4d81f58af084299c043ce3b3491d"
+    },
+    {
+      "path": "assets/vid/sim/gapdrop-l3-sol.mp4",
+      "sha256": "41d5301fdc3af725a9e2aa1dff9cc3721852a359d9cfb28f5847a50a660028ff"
+    },
+    {
+      "path": "assets/vid/sim/ramp-l1-astra.mp4",
+      "sha256": "559d264e1819de5f9a76a81b93ace53255e20ff744ad12a7c4ae4ddc13b03abe"
+    },
+    {
+      "path": "assets/vid/sim/ramp-l1-opus.mp4",
+      "sha256": "8c904ddb15887986296be52fbe5afc8579c8515494828c43bf60db970047827e"
+    },
+    {
+      "path": "assets/vid/sim/ramp-l1-sol.mp4",
+      "sha256": "9e2bb47869372a8dd66f3e52a36bcea5c4f7f38bcc97c78eea39bfbabf7fdef8"
+    },
+    {
+      "path": "assets/vid/sim/ramp-l1-sonnet.mp4",
+      "sha256": "5b2ac670feab0b4c1c655200ebbca8d78a740ef557a82c06ef68adca39b2b5e7"
+    },
+    {
+      "path": "assets/vid/sim/rope-l1-astra-loop.mp4",
+      "sha256": "3abec103a33815b711c6f875863f19b88a68a0c84d87567920f331ff6d6a5a64"
+    },
+    {
+      "path": "assets/vid/sim/rope-l1-astra.mp4",
+      "sha256": "266bfc84756ba8e16bf596c9e84f6913600e1aa20c113fd80540f3ab55c85582"
+    },
+    {
+      "path": "assets/vid/sim/rope-l1-opus.mp4",
+      "sha256": "07181f1d86a64f799e0e056a5a8f5894454d38583272193057f979d2d4d01438"
+    },
+    {
+      "path": "assets/vid/sim/rope-l1-sol.mp4",
+      "sha256": "13e829eb160eb9c923b48f4d9cd66036bb9d5a1a7ab1eefecbac033cf8131218"
+    },
+    {
+      "path": "assets/vid/sim/rope-l1-sonnet-loop.mp4",
+      "sha256": "b86573703100133528fbf064011a8adf53d7ed6bb1ebb2d5d07ad2bb8734e6ec"
+    },
+    {
+      "path": "assets/vid/sim/rope-l1-sonnet.mp4",
+      "sha256": "fc80e9bd8a2c910361a99fd3a7c003f64bbbbab78335d7e55625b074074a9fe5"
+    },
+    {
+      "path": "assets/vid/sim/rope-l2-astra.mp4",
+      "sha256": "f53bf96420d8d3596eef8af57d6bf8613cd438f52de74752020dfc46ca760ed0"
+    },
+    {
+      "path": "assets/vid/sim/rope-l2-opus-loop.mp4",
+      "sha256": "5759a245da001e6c024bdc137cda27eec99c8c7d276f67f77f36acdce3b88240"
+    },
+    {
+      "path": "assets/vid/sim/rope-l2-opus.mp4",
+      "sha256": "10994642428f1338735e9c66b8add8ba2fc996abde628aa75f21bf797b091841"
+    },
+    {
+      "path": "assets/vid/sim/rope-l2-sol.mp4",
+      "sha256": "c56a0a8ae812f0d10e387be3527ad8a20755069c4417b71ec87803c166d2b36a"
+    },
+    {
+      "path": "assets/vid/sim/seesaw-l1-astra.mp4",
+      "sha256": "6d53605d399f2a96a980c3abbba4bc42aca63204e799fa822610d7997912b8b5"
+    },
+    {
+      "path": "assets/vid/sim/seesaw-l1-opus.mp4",
+      "sha256": "432c01cf8530a04ce2a35773920d2b72f9e132ac552f2c2d4768082d73c1ad63"
+    },
+    {
+      "path": "assets/vid/sim/seesaw-l1-sol.mp4",
+      "sha256": "1775a60a51886dbc54f748c3f4afabc47b3c8e47363d53277ff86f0a7bc2b2bb"
+    },
+    {
+      "path": "assets/vid/sim/seesaw-l1-sonnet-loop.mp4",
+      "sha256": "e4d2e6364cf5833493649de631cd394ab1cdd056b1329729c38e734ffd01061f"
+    },
+    {
+      "path": "assets/vid/sim/seesaw-l1-sonnet.mp4",
+      "sha256": "34eba3ef2bfea367b6995587c90531ad04cc81266514f400d79a5e11d3a2bcbd"
+    },
+    {
+      "path": "assets/vid/sim/seesaw-l2-astra.mp4",
+      "sha256": "bec574f477a61b94e03c43947a3adb51b0fb3cdeaabde50c92842e7c7d28658f"
+    },
+    {
+      "path": "assets/vid/sim/seesaw-l2-opus.mp4",
+      "sha256": "9366a6b7614beff69fd297a72cc957362cc6e07e2ea3c9e0410d70c081c9ac0d"
+    },
+    {
+      "path": "assets/vid/sim/seesaw-l2-sol.mp4",
+      "sha256": "6527a2624a65a42f44327360571255f6736e609fea10b5c27b08cc20a2d5d7fb"
+    },
+    {
+      "path": "assets/vid/sim/seesaw-l2-sonnet.mp4",
+      "sha256": "3bee61e826f2839c48886bb2b0b4a176e92a6e58d8b496ce30e90ca60c8967a3"
+    },
+    {
+      "path": "assets/vid/sim/steps-l1-astra.mp4",
+      "sha256": "c7cd52ed39efb69e200e30abc18f9a5627f7d4f91988e32acc4123c9b5a178a6"
+    },
+    {
+      "path": "assets/vid/sim/steps-l1-opus.mp4",
+      "sha256": "2fb037a8786390fbc337c21bca03b1825d1b0f5db5d1731f39810446ccdd9d6d"
+    },
+    {
+      "path": "assets/vid/sim/steps-l1-sol-loop.mp4",
+      "sha256": "3049efa4a4b84accf1e8605f22f6e50031e946ef09ca124f0338b5c0c8a2177a"
+    },
+    {
+      "path": "assets/vid/sim/steps-l1-sol.mp4",
+      "sha256": "cfd174b98d80855ff80c626986eb57fd8b073498dbf25aef1a0ee47c181a337e"
+    },
+    {
+      "path": "assets/vid/sim/steps-l1-sonnet.mp4",
+      "sha256": "8719489fad944322417e1bb6fdcbf9105814101017c1de75216abf8a127d8bd9"
+    },
+    {
+      "path": "assets/vid/sim/steps-l2-astra.mp4",
+      "sha256": "54bb6b57fac4419cc04a2b109f7ad4a0deb716f8b43e60da9aa2b3d14cae7d68"
+    },
+    {
+      "path": "assets/vid/sim/steps-l2-opus.mp4",
+      "sha256": "e9b2771c98dd793fe8d46fc55e390e6070c19212459cc568d5c74a399b9ab06f"
+    },
+    {
+      "path": "assets/vid/sim/steps-l2-sol-loop.mp4",
+      "sha256": "391df3a95b83882a514e68ea1a759776f7dfcadb35bbef95cdde847f6aad4d63"
+    },
+    {
+      "path": "assets/vid/sim/steps-l2-sol.mp4",
+      "sha256": "26572f736d204cc5322e30cafb6e24c44495c52a66f2e9ea64a8b2be61af69eb"
+    },
+    {
+      "path": "assets/vid/sim/uturn-l1-astra.mp4",
+      "sha256": "70057093cf4cfeeaf391cf054957da73e54d50c58272685b40fe8b97bb1d0ae5"
+    },
+    {
+      "path": "assets/vid/sim/uturn-l1-opus.mp4",
+      "sha256": "c333411d8d0587cf314eafc255486fadc9d9108cc25d2991cabd6129cdcb9081"
+    },
+    {
+      "path": "assets/vid/sim/uturn-l1-sol.mp4",
+      "sha256": "42f3a26161a32fece8b42a6ed8fab5c79f1e8bdb3b00db8769f10ee04cd9a649"
+    },
+    {
+      "path": "assets/vid/sim/uturn-l2-astra.mp4",
+      "sha256": "7fb71129aee410a3b869fff631e3f30257f3df7225d5dc1f8add09267d05d390"
+    },
+    {
+      "path": "assets/vid/sim/uturn-l2-sol.mp4",
+      "sha256": "42f27ea8c00f7de5d208e48bfa7e65f7caa204bc1fcb5ced30e653037b65ff1b"
+    },
+    {
+      "path": "assets/vid/sim/wall-l1-astra.mp4",
+      "sha256": "d390e551fdf3e9df0d2024bba63615c7a567b2b1b590c329260748b4ae036c58"
+    },
+    {
+      "path": "assets/vid/sim/wall-l1-opus-loop.mp4",
+      "sha256": "3fd71b3361edc78ceb804796304708ae33559bccbf2c6b16dfc905c641b5a9b2"
+    },
+    {
+      "path": "assets/vid/sim/wall-l1-sol-loop.mp4",
+      "sha256": "bd241deb710e5a5443ba167165f46160b0ecddafbf296b5dfa82a93576f85d08"
+    },
+    {
+      "path": "assets/vid/sim/wall-l1-sol.mp4",
+      "sha256": "8ddf2a0991db4045cf688e67968ede4747457860f7ecb922bb59ec2558d26575"
+    },
+    {
+      "path": "assets/vid/sim/wall-l1-sonnet.mp4",
+      "sha256": "586222ab5c7daa99df8406df25566dccfb898e3e8aefcddf4c9cbd27b258e0e9"
+    },
+    {
+      "path": "assets/vid/sim/wall-l2-astra-loop.mp4",
+      "sha256": "90843c88df64fe1f6647f016be0ddc37a637927de75976b60754ab728b233e36"
+    },
+    {
+      "path": "assets/vid/sim/wall-l2-astra.mp4",
+      "sha256": "0782df01b3bddfa6c42d9c450be4f4d9a66f9e72f2f2e4b4b5420a64c6675206"
+    },
+    {
+      "path": "assets/vid/sim/wall-l2-opus.mp4",
+      "sha256": "b8ddc8efd9df568342182c84504ab5c6719b224b4a2c645936a0bf92b8e2c832"
+    }
+  ],
+  "source": "ce606cd11281edab7dc90966fa21b02cc3a639a4"
+}

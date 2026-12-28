@@ -34,8 +34,18 @@ def parser():
     p=sub.add_parser("replay")
     p.add_argument("--gallery", type=Path, help="check out or use the pinned gallery and re-decode the clips")
     p.add_argument("--out", type=Path, default=Path("out/discrepancy.json"))
+    p=sub.add_parser("report")
+    p.add_argument("--out",type=Path,default=Path("out/evidence.html"))
+    p.add_argument("--gallery",type=Path,help="optional pinned gallery checkout for local clip playback")
     p=sub.add_parser("compare")
     p.add_argument("--out",type=Path,default=Path("out/comparison.json"))
+    p=sub.add_parser("score-forecast")
+    p.add_argument("forecast",type=Path)
+    p.add_argument("package",type=Path)
+    p.add_argument("video",type=Path)
+    p.add_argument("record",type=Path)
+    p.add_argument("--fingerprint",required=True)
+    p.add_argument("--out",required=True,type=Path)
     for name in ("trial","feedback"):
         p=sub.add_parser(name)
         p.add_argument("package",type=Path)
@@ -43,6 +53,8 @@ def parser():
         p.add_argument("--out",type=Path,required=True)
         if name=="feedback":
             p.add_argument("record",type=Path)
+            p.add_argument("--calibration",type=Path,help="GO and marker line for red fiducial tracking")
+            p.add_argument("--guard",action="store_true",help="use conditional retry and measurement pricing")
             p.add_argument("--task",type=Path,default=ROOT/"examples/task.json")
     return cmd
 
@@ -91,12 +103,25 @@ def handle(a):
         print("Observed failure",result["physical"]["observation"])
         print("Next decision",result["diagnosis"]["action"])
         print("Separate historical redesign crossed",result["independent_historical_retest"]["retest_crossed"])
+    elif a.command=="report":
+        from .report import create
+        print(create(a.out,a.gallery))
     elif a.command=="compare":
         from .evaluate import evaluate
         result=evaluate()
         save(a.out,result)
         print(json.dumps({"prediction":result["prediction"]["summary"],
                           "menu":result["menu"]["summary"]},indent=2))
+    elif a.command=="score-forecast":
+        from .loop import _check_trial
+        from .forecast import score
+        require(not a.out.exists(),"will not overwrite an independent evaluation")
+        trial=read(a.record)
+        _check_trial(a.package,a.video,trial)
+        manifest=verify(a.package)
+        result=score(read(a.forecast),a.fingerprint,trial,manifest["variant"])
+        save(a.out,result)
+        print(result["status"],"Brier change",result["change"])
     elif a.command=="trial":
         from .loop import trial_contract
         require(not a.out.exists(),"will not overwrite an observation")
@@ -104,8 +129,11 @@ def handle(a):
         print("Unscored operator record",a.out)
     elif a.command=="feedback":
         from .loop import feedback
-        decision=feedback(a.package,a.video,read(a.record),read(a.task),a.out)
+        decision=feedback(a.package,a.video,read(a.record),read(a.task),a.out,
+                          calibration=read(a.calibration) if a.calibration else None,guard=a.guard)
         print(decision["action"],a.out/"decision.json")
+        if "forecast_fingerprint" in decision:
+            print("Record this before the next trial",decision["forecast_fingerprint"])
 
 
 def main():

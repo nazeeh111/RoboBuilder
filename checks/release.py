@@ -8,7 +8,7 @@ import tempfile
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from forge.io import ROOT, STUDY, read, save, sha, require
-from forge.judge import official
+from forge.report import create
 from forge.loop import replay
 from forge.package import named, archive, verify, motor_test
 from forge.evaluate import evaluate
@@ -28,6 +28,9 @@ def main():
     actual=evaluate()
     expected=read(STUDY/"comparison.json")
     require(actual["menu"]["summary"]==expected["menu"]["summary"],"comparison drift")
+    named("star8",base/"Star8",base/"print-inputs")
+    print(motor_test(base/"Star8"))
+    create(base/"evidence.html")
     print("Release accepted",flush=True)
 
 

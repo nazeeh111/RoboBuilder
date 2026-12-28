@@ -35,7 +35,7 @@ def mesh(pid):
                 "colors": encoded(colors.astype("u1").tobytes())}
 
 
-def html(meta, path, items, steps, report, verdict, stress, course):
+def html(meta, path, items, steps, report, verdict, stress, course,trajectory):
     models = place(Design.load(str(path)))
     design = read(path)
     instances = []
@@ -49,7 +49,7 @@ def html(meta, path, items, steps, report, verdict, stress, course):
                           "R":placed.R.flatten().round(8).tolist(),
                           "kind":placed.bp.kind, "yaw":part.get("yaw_deg",0),
                           "spin":part.get("spin_deg",0)})
-    payload = {"meta":meta, "inventory":items, "steps":steps, "parts":instances, "hardware":geometry,
+    payload = {"trajectories":trajectory,"meta":meta, "inventory":items, "steps":steps, "parts":instances, "hardware":geometry,
                "report":report, "verdict":verdict, "stress":stress, "course":course["description"],
                "wires":wire_text(report["schedule"])}
     raw = json.dumps(payload, allow_nan=False, ensure_ascii=False, separators=(",",":")).replace("<", "\\u003c")
@@ -57,6 +57,6 @@ def html(meta, path, items, steps, report, verdict, stress, course):
     for key, file in (("SANS","PlexSans.ttf"), ("MONO","PlexMono.ttf")):
         out = out.replace("@"+key+"@",encoded((VIEWER/"fonts"/file).read_bytes()))
     out = out.replace("@LICENSE@", (VIEWER/"fonts/OFL.txt").read_text())
-    for name in ("manual.css","render.js","manual.js"):
+    for name in ("manual.css","render.js","trajectory.js","manual.js"):
         out = out.replace("@"+name+"@",(VIEWER/name).read_text())
     return out.replace("@BUILD@",raw)

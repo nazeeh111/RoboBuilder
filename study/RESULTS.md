@@ -1,0 +1,114 @@
+# What changed when the simulation was wrong?
+
+**No reduction in real fabrication waste has been demonstrated.** The physical data are historical. Previously built robots can be reordered in a replay. We cannot observe the physical outcome of a different program or assembly without testing it.
+
+Three findings matter for the next build.
+
+* A global grip reduction turned a real steps success into a predicted failure. It did not fix the bridge error. Keep the original physics.
+* The first matched coding-model trial saved seven failed attempts yet wasted **14 more chassis**. Count chassis, not only attempts.
+* A new measurement changed six decisions in the 80-case controller study. The controller without the measurement solved exactly as many tasks at slightly lower cost.
+
+## Historical prediction
+
+The four reserved obstacle families never entered the fit. An observed success means the project gallery marks that submitted robot as having crossed. The gallery is a curated build-level record. It is not a random sample of individual attempts. [Acquisition, exclusions and upstream exposure](EVIDENCE.md)
+
+| Held-out obstacle | Matched passes in simulation | Crossed in the field | False passes | Missing |
+|---|---:|---:|---:|---:|
+| Bridge | 12 | 7 | 5 | 0 |
+| Bumps | 8 | 6 | 2 | 1 |
+| Seesaw | 8 | 7 | 1 | 1 |
+| Steps | 7 | 3 | 4 | 3 |
+| **Total** | **35** | **23** | **12** | **5** |
+
+Among the 35 matches, 65.7% crossed and 34.3% were false passes. Resampling whole obstacle families gives a descriptive 95% interval of 18.8%–48.3% for the false-pass share. There are just four clusters. If all five missing labels were failures, 23 of 40 accepted builds would have crossed. If all were successes, 28 of 40 would have crossed. That range is **57.5%–70.0%**. We cannot estimate performance on designs rejected in simulation.
+
+The probability correction is a regularized logistic model of real success given a simulated pass. Inputs include size, mass, level, simulated time, component counts and program complexity. Development-only cross-validation holds out one obstacle at a time. It selected strong shrinkage. The pre-build estimate never reads the physical outcome or the clip. A Brier score is the mean squared difference between a predicted probability and a zero-or-one outcome. Lower is better.
+
+| Forecast | Brier score | False passes at a 0.50 threshold |
+|---|---:|---:|
+| Every official pass will cross | 0.3429 | 12 / 35 |
+| Smoothed development frequency, 0.775 | **0.2392** | 12 / 35 |
+| Fitted correction | 0.2423 | 12 / 35 |
+
+Corrected minus constant was +0.0031 with a paired cluster interval from −0.0070 to +0.0121. The fit improved on certainty, but yielded no evidence of a better forecast than the constant. The threshold rejected nothing. The case for better ranking must be tested separately. [Predictions and intervals](comparison.json)
+
+## Direct intervention on the simulator
+
+We ran the unchanged MuJoCo implementation with two parameter files. The contrast reduced four grip coefficients by 20%. There were no edits to geometry, code or controller timing. Each data point is a plain trajectory, not a new build authorization.
+
+| Group | Cases | Nominal errors | Lower-grip errors | Result |
+|---|---:|---:|---:|---|
+| Development | 4 | 2 | 3 | Missed Sonnet ramp L1 and left both original failures unresolved |
+| Independent reserved obstacles | 4 | 1 | 2 | Missed Sonnet steps L1 and retained the bridge false pass |
+
+The contrast failed the predeclared nomination rule. The four reserved checks were run regardless, as specified. Neither group establishes the cause of a particular failure. See [plan](CONTACT.md), [development run](probe-development.json), [reserved run](probe-reserved.json) and [paired identities](audit.json).
+
+## Historical ordering
+
+Each episode starts with the same eligible menu in all arms. The control consumes the common shuffled order, with the unmodified upstream pass as its gate. Direct feedback uses a measured motion cue after a paid try. The fitted policy orders by pre-build probability and uses a shared-failure model after a miss. A requested measurement without evidence consumes the remaining slot. No alternative receives another robot's outcome. The menu study combines recorded submissions from different coding agents. It isolates the decision layer, not the model author.
+
+Within each obstacle and level we kept the largest group with the same recorded fabrication and print rules. Different rules removed two cases from the menu. Ten tasks remain. Each was replayed in five orders with two slots and a stop on success. In this table each selected archived design is one experiment. Cost is 1 plus the piece count divided by 200 and 0.5 for a print, with 0.2 for a measurement.
+
+| Policy | Solved | Failed tries / all tries | Tries / success | Total cost | Cost / success |
+|---|---:|---:|---:|---:|---:|
+| Upstream order | 40 / 50 | 30 / 70 | 1.75 | 104.71 | 2.62 |
+| Direct video cue | 39 / 50 | 31 / 70 | 1.79 | 104.10 | 2.67 |
+| Fitted ordering | 45 / 50 | 20 / 65 | 1.44 | 91.70 | 2.04 |
+
+The success difference versus direct feedback was 12 percentage points, with a 95% paired obstacle interval from 0 to 24 points. Failed tries per assigned task changed by −0.22, with an interval from −0.422 to −0.067. No measurement was purchased in the main historical run. The observed gain is mainly an ordering result.
+
+**Order sensitivity.** After scoring, we enumerated every possible permutation within each menu. We averaged within task before averaging across tasks. Success was 85% for each baseline and 90% for the fitted order. Failed attempts per task were 0.45, 0.45 and 0.40. This sensitivity check is exploratory. Repeats do not create additional physical evidence. [All orders and leave-one-obstacle results](audit.json)
+
+## Matched local coding model
+
+The most direct test ran the same Qwen3 0.6B model offline in every arm. It generated executable robot programs in a finite language. Each program specifies rail length, gear pair, start gap and both motors' timed levels. There are 16 complete legal programs, of which 12 passed the independent three-run official judge. A failing proposal returns its real simulator reason to the model. The grammar never marks success in advance.
+
+After an accepted proposal, the independent planar engine produces a hidden virtual trial. The direct arm sees a failure class and positions extracted from a virtual 8 Hz view. The active arm also uses a bank of simulated operating conditions, possibly buys a speed observation and recommends a revision or reprogramming. The small text model receives camera measurements, not raw video tokens. It followed 28 of 30 recommendations. The controls have no knowledge of the next candidate's virtual result.
+
+Each of ten operating configurations used the same five seeds. Limits were four model calls, 768 context tokens and 96 new tokens per call, up to four official three-trajectory checks, two virtual attempts and at most one reading. All arms share the same inventory, command semantics, tested grammar and cost ceiling of 2.30. Logical uses are charged separately even when identical calls are cached. Shared preprocessing and its cost are reported below.
+
+| Arm | Solved | Failed tries / tries | Unsuccessful / built chassis | Tries / success | Readings | Cost / success |
+|---|---:|---:|---:|---:|---:|---:|
+| Upstream judge, no camera | 15 / 50 | 72 / 87 | 35 / 50 | 5.80 | 0 | 3.83 |
+| Direct camera feedback | 15 / 50 | 72 / 87 | 35 / 50 | 5.80 | 0 | 3.83 |
+| Active feedback | 15 / 50 | 65 / 80 | 49 / 64 | 5.33 | 20 | 4.61 |
+
+The impossibility check used the hidden results **after** policy decisions. In 35 of 50 situations the entire approved language failed. All arms solved the 15 with at least one feasible option. The paired success contrast is identically zero. The active arm wasted 0.28 more chassis per assigned task than direct feedback, with a 95% cell-resampled interval from +0.12 to +0.46. Modeled cost per task increased by 0.236 against direct feedback, with a 95% paired interval from 0.096 to 0.392. A zero success contrast on these cells does not prove equivalence elsewhere.
+
+| Arm | Logical completions / checks | Prompt tokens | Generation evaluation runs | Modeled cost |
+|---|---:|---:|---:|---:|
+| Control | 187 / 187 | 33,837 | 6,245 | 57.4 |
+| Direct | 187 / 187 | 36,103 | 6,210 | 57.4 |
+| Active | 180 / 180 | 35,054 | 5,954 | 69.2 |
+
+The 554 logical completions came from 87 distinct model invocations, with 3,859.894 seconds of recorded wall time. Generation evaluation runs are the runtime's counter, not a billable token estimate. Shared offline work included 16 official checks, the 64 × 12 prior and 50 × 12 hidden virtual outcomes. The control does not consult the prior. Prices below are experiment proxies, not compute-inclusive dollars.
+
+[Locked coding plan](CODER_PLAN.md) · [Emitted source](coder/completions.json) · [All episodes and paired intervals](coder/report.json) · [Hidden virtual outcomes](coder/oracle.json)
+
+## Earlier virtual experiments
+
+These studies use the program compiler directly without a language model. Neither uses a historical video to score a new assembly.
+
+**First stress screen.** In 56 of 60 episodes, all six programs had the same outcome. Upstream order solved 30, direct feedback 29 and the learned controller 28. Failed attempts were 62, 63 and 66. Tries per success were 3.07, 3.17 and 3.36. No assay was purchased. The learned-minus-control success difference was −3.3 points with a 95% interval from −10 to 0 points. The first screen charges one unit per try, including a retry. [Worlds](WORLDS.json) · [Ledger](virtual.json)
+
+**Second stress screen.** A 4 × 4 grid of grip and motor scale, with five repetitions, added a physical distinction between changing a program and changing a chassis. The wider set included six additional accepted programs. All four proposed 12-to-20 gear programs stalled under the original judge and stayed in the rejection ledger. The 16 cells have shared perturbations and 12 eligible programs.
+
+| Policy | Solved / 80 | Failed tries / tries | Unsuccessful / built chassis | Tries / success | Readings | Total cost |
+|---|---:|---:|---:|---:|---:|---:|
+| Upstream order | 31 | 103 / 134 | 72 / 103 | 4.32 | 0 | 109.2 |
+| Direct feedback | 38 | 96 / 134 | 76 / 114 | 3.53 | 0 | 118.0 |
+| Active | 38 | 79 / 117 | 59 / 97 | 3.08 | 24 | 103.4 |
+| Disable extra measurement | 38 | 81 / 119 | 61 / 99 | 3.13 | 0 | 103.0 |
+| Disable updating | 29 | 105 / 134 | 51 / 80 | 4.62 | 0 | 90.8 |
+
+The active versus direct change in unsuccessful chassis per task was −0.213 with an interval from −0.513 to +0.075. The paired cost change was −0.183, interval −0.457 to +0.082. The no-update policy used the fewest chassis and also solved the fewest tasks. Abstaining always leaves the task unsolved. [Plan](ACTIVE_PLAN.md) · [Results](active.json) · [Current-rule rechecks](diversity-verdicts.json)
+
+## How to read costs and uncertainty
+
+The second screen and coding studies count a new chassis once per distinct wheelbase and gear set within an episode. Each costs 0.8. A test costs 0.2 even if the same assembly is reused. A measurement costs 0.1. A wasted chassis is one that never succeeds in that episode, including a first chassis replaced before success. A failed test is any unsuccessful attempt. Ratios divide totals by total successes and are undefined at zero. There were no actual purchases.
+
+Interval endpoints are the 2.5th and 97.5th percentiles of paired resamples of whole obstacle groups or operating cells. The archive enumerates all 256 ordered draws of four groups. Larger studies use 4,096 draws. These are descriptive sensitivity intervals with few clusters, fixed seeds, a curated archive and no multiplicity correction. The first six-program screen, expanded screen, coding trial and conditional retry follow-up answer different questions. Do not pool them.
+
+## What would establish a field benefit?
+
+A controlled prospective comparison needs new builds from the three arms, blinded adjudication, randomized run order, common stock and energy state, synchronized native-rate video and logs, and an accounting of actual assembly time, interventions and print failures. Recheck the earlier false passes under independently measured contact, speed and alignment. Use the [field protocol](../docs/field-guide.md). Until then the change in physical waste, transfer of simulator corrections, measured costs and success of all new programs remain unknown.

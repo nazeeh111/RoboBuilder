@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .active import BINS, advise, catalogue, chassis
-from .design import Build, check_input, inspect
+from .active import advise, chassis
+from .design import check_input, inspect
 from .evidence import REF, SITE, dataset, gallery
 from .io import ROOT, STUDY, digest, read, require, save, sha
 from .judge import check_binding
@@ -54,7 +54,11 @@ def replay(site=None):
 
 def trial_contract(package, video):
     m = verify(package)
-    return {"trial_id":"", "design_sha256":m["design_sha256"],
+    archive=read(STUDY/"media.json")
+    require(archive["source"]==SITE,"unrecognized archive")
+    require(sha(video) not in {r["sha256"] for r in archive["media"]},
+            "a previously published clip cannot be used as a new trial")
+    return {"trial_id":"", "new_capture":False,"grip":None, "design_sha256":m["design_sha256"],
             "course_sha256":sha(Path(package)/"course.json"), "clip_sha256":sha(video),
             "result":"unknown", "camera":None, "approach_frame":None, "motor_scale":None,
             "fixed_camera":False, "operator_reviewed":False}
@@ -73,7 +77,10 @@ def _check_trial(package, video, event):
     require(event["clip_sha256"] not in demo["sha256"].values(), "historical retest cannot label a new build")
     require(isinstance(event["trial_id"],str) and event["trial_id"].strip(), "missing trial identity")
     require(event["result"] in ("unknown","pass","fail"), "unknown outcome")
+    require(type(event["new_capture"]) is bool and type(event["fixed_camera"]) is bool and
+            type(event["operator_reviewed"]) is bool, "camera and review flags must be boolean")
     if event["result"] != "unknown":
+        require(event["new_capture"] is True,"a new physical capture must be attested")
         require(event["operator_reviewed"] is True, "an observed outcome requires human adjudication")
 
 
@@ -102,7 +109,34 @@ def next_action(controls, bank, name, observation, scale=None):
             "variant":candidate, "decision":decision, "physical_pass":None}
 
 
-def feedback(package, video, event, task, folder):
+def guarded_action(controls,bank,first,event):
+    from .rescue import bin_reading, decide
+    advice=decide(sorted(controls),first,event,bank)
+    candidates=advice["choices"]
+    scores=advice.get("success",{})
+    if advice["action"]=="unknown":
+        return {"action":"measure","request":"Out of scope. Collect a matched trajectory before redesign.",
+                "decision":advice}
+    if advice["action"]=="measure":
+        key=advice["request"]
+        field="grip" if key=="grip" else "motor_scale"
+        if event[field] is None:
+            instruction=("Measure effective drive grip on a sample of the same board. Supply the dimensionless grip ratio."
+                         if field=="grip" else "Measure no-load motor speed divided by nominal speed. Supply motor_scale.")
+            return {"action":"measure","request":instruction,"decision":advice}
+        reading=bin_reading(key,event[field])
+        alternative=advice["after"][reading]
+        scores=alternative["success"]
+        candidates=alternative["choices"]
+        advice["reading"]=reading
+    if not candidates:
+        return {"action":"stop","reason":"no positive-value alternative under the assumptions","decision":advice}
+    k=max(candidates,key=lambda item: 5*scores[item]-.8*(chassis(item)!=chassis(first)))
+    return {"action":"correct_and_reprogram" if chassis(k)==chassis(first) else "revise",
+            "variant":k,"decision":advice,"physical_pass":None}
+
+
+def feedback(package, video, event, task, folder, *, calibration=None, guard=False):
     """Process a new, explicitly adjudicated trial without touching the historical experiment."""
     package, folder = Path(package), Path(folder)
     _check_trial(package,video,event)
@@ -113,7 +147,16 @@ def feedback(package, video, event, task, folder):
             "the active bank is only valid on ramp level one")
     require(meta["stock_sha256"]==digest(task["inventory"]), "inventory changed since packaging")
     signal = signals(frames(video))
-    result = {"trial":event,"signals":signal,"program_sha256":meta["files"]["program.json"]}
+    result = {"trial":dict(event),"signals":signal,"program_sha256":meta["files"]["program.json"],
+              "policy":"guard" if guard else "active"}
+    if calibration is not None:
+        from .tracker import red_track, timing
+        trace=timing(red_track(video),calibration)
+        result["track"]=trace
+        if event["approach_frame"] is not None and trace["approach_frame"] is not None:
+            require(abs(event["approach_frame"]-trace["approach_frame"])<=1,"manual and marker timing disagree")
+        event={**event, "approach_frame":trace["approach_frame"]}
+        signal["flags"].extend(trace["flags"])
     if event["result"]=="pass":
         result.update(action="retain", reason="logged for this design and trial only")
     elif (event["result"]=="unknown" or not event["fixed_camera"] or signal["flags"]
@@ -132,8 +175,22 @@ def feedback(package, video, event, task, folder):
             require(sha(p)==ids[key], "action catalogue drift")
             if inspect(p,task)["ok"]:
                 allowed[key]=ids[key]
-        advice = next_action(allowed,bank["prior"],current,event,event["motor_scale"])
+        advice=(guarded_action(allowed,bank["prior"],current,event) if guard else
+                next_action(allowed,bank["prior"],current,event,event["motor_scale"]))
         result.update(advice)
+        from .forecast import propose
+        detail=advice["decision"]
+        actual=None
+        if detail.get("reading"):
+            actual=[detail.get("request","speed"),detail["reading"]]
+        elif detail.get("observe") and event.get("motor_scale") is not None:
+            from .rescue import bin_reading
+            actual=["speed",bin_reading("speed",event["motor_scale"])]
+        if detail.get("support",1)>0:
+            candidate=propose(bank,current,event,allowed,guard=guard,reading=actual)
+            save(folder/"forecast.json",candidate)
+            result["forecast_fingerprint"]=candidate["fingerprint"]
+        result["decision_basis"]="Synthetic prior, conditional on operator-supplied observations. Prospective only."
         if "variant" in result:
             key = result["variant"]
             build,p = named_spec(key,folder/"work"/key)

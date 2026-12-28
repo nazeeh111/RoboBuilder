@@ -118,3 +118,12 @@ footer{justify-content:space-between;margin-top:24px;gap:12px;color:var(--muted)
  #printable section,tr{break-inside:avoid}
  #printable h2{margin:18px 0 6px}
 }
+
+[hidden]{display:none!important}
+#experiment{min-height:380px;padding-bottom:16px}
+#experiment .row{margin:0 0 12px;border:0;flex-wrap:wrap}
+#experiment h3{margin:0}
+#sideView{width:100%;border-radius:8px;display:block}
+.scrub{display:flex;align-items:center;gap:8px;margin:12px 0}
+#time{min-width:0;flex:1;accent-color:var(--accent)}
+#readout{line-height:1.8}

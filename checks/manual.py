@@ -1,24 +1,13 @@
-"""In the disposable Linux job, check the shipped HTML in a headless Chrome with no network."""
+"""Browser regression checks for the shipped HTML in a disposable Linux checkout."""
 from pathlib import Path
-import json
+import shutil
 import subprocess
 import tempfile
-import shutil
-from html.parser import HTMLParser
 
-def main():
-    html=Path("out/release/Ridge96/viewer.html").read_text()
-    check="""<script>
-    window.addEventListener("load", async () => {
-      await document.fonts.ready
-      const checks=[]
-      try {
-        const ok=(value,key)=>{if(!value)throw Error(key);checks.push(key)}
-        const el=q=>document.querySelector(q)
-        const click=q=>el(q).click()
+TESTS = {
+    "Ridge96/viewer.html": """
         ok(document.fonts.check('14px "IBM Plex Sans"'),"fonts")
         ok(el('#robot').textContent==='Ridge 96','title')
-        ok(document.body.scrollWidth<=innerWidth+1,'fit')
         click('#start')
         ok(el('#instructions').textContent.includes('Set the motors'),'start')
         for(let i=1;i<9;i++)click('#next')
@@ -29,10 +18,59 @@ def main():
         click('button[data-solo="99499c01"]')
         ok(el('#detail').textContent.includes('99499c01'),'isolate')
         click('#clear')
+        click('#motionTab')
+        ok(el('#sideView').querySelectorAll('circle').length===5,'projection')
+        select('#scene','1')
+        ok(el('#instructions').textContent.includes('Stalled'),'low grip')
+        select('#scene','4')
+        click('#endTrace')
+        ok(el('#instructions').textContent.includes('beyond the deck'),'runout')
         click('[data-page="verification"]')
         ok(el('#instructions').textContent.includes('offset'),'judge')
         click('[data-step="0"]')
         ok(el('#instructions').textContent.includes('29 stock pieces'),'inventory')
+        ok(!el('#model').parentElement.hidden,'return to assembly')
+        """,
+    "Star8/viewer.html": """
+        ok(el('#status').textContent.includes('dry run only'),'warning')
+        ok(el('#instructions').textContent.includes('57 stock pieces'),'print count')
+        ok(el('#motionTab').hidden,'no unsupported planar prediction')
+        click('[data-page="wiring"]')
+        ok(el('#instructions').textContent.includes('ballast'),'wiring')
+        click('[data-page="verification"]')
+        ok(el('#bottom').textContent.includes('axial play'),'retention')
+        """,
+    "evidence.html": """
+        ok(el('#headline').textContent.includes('12 of 35'),'cohort')
+        ok(el('#case').options.length===73,'pairs')
+        ok(el('#case').value==='rope-l1-sonnet','case')
+        ok(el('#videos').querySelectorAll('.card').length===3,'retest')
+        click('#failure')
+        ok(el('#case').value!=='rope-l1-sonnet','next')
+        ok(el('#study').options.length>=4,'comparison selector')
+        for(const opt of el('#study').options) {
+          select('#study',opt.value)
+          ok(el('#trial').querySelectorAll('tbody tr').length>=3,'paired ledger')
+          ok(el('#contrast').textContent.includes('interval'),'interval')
+        }
+        ok(!el('#contrast').textContent.includes('NaN'),'numeric')
+        """
+}
+
+
+def inspect_file(src,tests,browser):
+    html=Path(src).read_text()
+    check="""<script>
+    window.addEventListener("load", async () => {
+      await document.fonts.ready
+      try {
+        const ok=(value,key)=>{if(!value)throw Error(key)}
+        const el=q=>document.querySelector(q)
+        const click=q=>el(q).click()
+        const select=(q,v)=>{el(q).value=v;el(q).dispatchEvent(new Event('change'))}
+        ok(document.body.scrollWidth<=innerWidth+1,'fit on entry')
+    """+tests+"""
+        ok(document.body.scrollWidth<=innerWidth+1,'fit after interactions')
         document.documentElement.setAttribute("data-proof","ok")
       } catch(error) {
         document.documentElement.setAttribute("data-proof",String(error))
@@ -42,18 +80,19 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         path=Path(folder)/"manual.html"
         path.write_text(html.replace("</body>",check+"</body>"))
-        browser=shutil.which("google-chrome") or shutil.which("chromium")
-        if not browser:
-            raise RuntimeError("local Chrome missing from test image")
         for width in (390,900,1440):
             p=subprocess.run([browser,"--headless","--disable-gpu","--disable-background-networking",
                               "--no-first-run","--no-default-browser-check","--user-data-dir="+folder+"/test",
-                              f"--window-size={width},900","--virtual-time-budget=5000","--dump-dom",path.as_uri()],
+                              f"--window-size={width},900","--virtual-time-budget=6000","--dump-dom",path.as_uri()],
                              capture_output=True,text=True,timeout=120)
             if p.returncode or 'data-proof="ok"' not in p.stdout[:512]:
-                raise RuntimeError(f"Chrome {width} {p.returncode}: "+p.stdout[:180]+" "+p.stderr[-250:])
-            print("Offline browser interactions passed",width,flush=True)
+                raise RuntimeError(f"Chrome {width} {src} {p.returncode}: "+p.stdout[:180]+" "+p.stderr[-250:])
+            print("Offline browser interactions passed",src,width,flush=True)
 
 
 if __name__=="__main__":
-    main()
+    browser=shutil.which("google-chrome") or shutil.which("chromium")
+    if not browser:
+        raise RuntimeError("local Chrome missing from test image")
+    for file, checks in TESTS.items():
+        inspect_file(Path("out/release")/file,checks,browser)

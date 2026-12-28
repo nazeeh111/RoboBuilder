@@ -223,7 +223,9 @@ stall, edge approach without room to stop or any loss of control. Record interve
    policies with matched inventory and quotas, count physical rebuilds separately
    from retries, and report uncertainty across builds rather than frames.
 
-Use trials.csv for the log. A live run requires a qualified operator present at the
+Copy trials.csv outside this folder for the log. Keep the package immutable.
+If this package is marked dry-only, hardware execution is disabled. Otherwise
+a live run requires a qualified operator present at the
 disconnect, an approved bench, the exact serial device, the hash prefix in manifest.json
 and a typed confirmation. The help screen lists the options. This guide authorizes no run.
 """
@@ -273,12 +275,18 @@ def bundle(path, task, build, folder, *, key, verdict, stress=None, convergence=
     save(folder/"checks.json",{"mechanical": report, "judge":verdict, "stress":stress, "step_size":convergence})
     (folder/"ASSEMBLY.md").write_text(guide(meta,d,steps,report))
     (folder/"TEST.md").write_text(test_plan(meta,course,report))
-    for file in ("LICENSE","LICENSE-DATA","LICENSE-BSD","NOTICE.md"):
+    notice=(ROOT/"NOTICE.md").read_text().replace("forge/viewer/fonts/OFL.txt","OFL.txt")
+    (folder/"NOTICE.md").write_text(notice)
+    for file in ("LICENSE","LICENSE-DATA","LICENSE-BSD"):
         shutil.copyfile(ROOT/file, folder/file)
     shutil.copytree(ROOT/"real_world/firmware/ir_bridge",folder/"ir_bridge")
     shutil.copyfile(ROOT/"forge/control.py",folder/"control.py")
     shutil.copyfile(ROOT/"forge/viewer/fonts/OFL.txt", folder/"OFL.txt")
-    (folder/"viewer.html").write_text(html(meta, target, items, steps, report, verdict, stress, course))
+    from .trajectory import traces
+    trajectory=traces(target,task,build)
+    if trajectory:
+        save(folder/"trajectories.json",trajectory)
+    (folder/"viewer.html").write_text(html(meta, target, items, steps, report, verdict, stress, course,trajectory))
     files = {p.relative_to(folder).as_posix():sha(p) for p in sorted(folder.rglob("*")) if p.is_file()}
     save(folder/"manifest.json", {**meta,"files":files})
     verify(folder)
@@ -297,11 +305,20 @@ def verify(folder):
                 "TEST.md","program.json","control.py","checks.json","trials.csv","ir_bridge/ir_bridge.ino"}
     require(required <= expected.keys(), "missing package files")
     design = folder/"design.json"
-    require(sha(design)==manifest["design_sha256"],"design binding failed")
+    require(sha(design)==manifest["design_sha256"]==expected["design.json"],"design binding failed")
+    require(manifest["official_pass"] is True and manifest["physical_pass"] is None,
+            "unverified evidence status")
     checks = read(folder/"checks.json")
     c = read(folder/"course.json")
     require(checks["judge"]["passed"] and checks["mechanical"]["ok"],"invalid verification")
     check_binding(checks["judge"],design,c["bench"],c["level"])
+    require(digest(c)==digest(courses.task(c["bench"],c["level"])),"nominal course drift")
+    require(manifest["task"]==c["id"] and manifest["stock_sha256"]==checks["mechanical"]["stock_digest"],
+            "task or inventory mismatch")
+    if checks["mechanical"]["warnings"] or manifest["print_required"]:
+        require(manifest.get("dry_only") is True, "fit review required")
+    if checks["judge"]["verification"]["origin"]=="recorded":
+        require(checks["judge"]==exact_verdict(design,c),"recorded judge drift")
     if manifest.get("print_required"):
         from .printable import register
         register()

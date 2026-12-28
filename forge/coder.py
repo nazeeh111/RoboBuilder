@@ -114,7 +114,7 @@ class Generator:
                 start=time.monotonic()
                 result=subprocess.run([self.exe,"-m",self.model,*ARGS,"--seed",str(seed),
                        "--grammar-file",str(rules),"-f",str(file)],stdin=subprocess.DEVNULL,
-                       capture_output=True,text=True,timeout=240)
+                       capture_output=True,text=True,timeout=1200)
                 elapsed=time.monotonic()-start
                 require(result.returncode==0,"completion failed: "+result.stderr[-220:])
                 answer=result.stdout.strip().removesuffix("[end of text]").strip()

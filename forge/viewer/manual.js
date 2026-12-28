@@ -91,6 +91,12 @@ function render() {
   document.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-pressed',page===b.dataset.page))
   document.querySelectorAll('[data-step]').forEach(b=>b.setAttribute('aria-current',page==='assembly'&&step===+b.dataset.step))
   $('selectStep').value=step
+  if(data.trajectories) $('motionTab').hidden=false
+  const previous=$('experiment')
+  if(previous && previous.remove)previous.remove()
+  if(page==='motion')return trajectoryView()
+  if($('model').parentElement)$('model').parentElement.hidden=false
+  $('detail').hidden=false
   let a='',b=''
   if(page==='parts'){
     a=head('Pick list',total+' pieces')

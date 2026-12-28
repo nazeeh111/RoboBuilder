@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass
+from pathlib import Path
 
 from robobuilder import courses, real
 from robobuilder.core.design import Design
@@ -162,4 +163,10 @@ def draft(build, program, gap_mm, path):
         design["motor_program"] = program
     if gap_mm is not None:
         design["start_gap_mm"] = gap_mm
+    original = ROOT / "examples" / (build.family+".json")
+    if original.exists() and read(original)==design:
+        path=Path(path)
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_bytes(original.read_bytes())
+        return path
     return save(path, design)

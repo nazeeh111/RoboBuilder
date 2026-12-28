@@ -37,6 +37,14 @@ jobs:
         run: |
           python -m unittest discover -s checks -p 'test_*.py'
           python checks/release.py
+          python checks/observations.py out/release/Ridge96
+          python checks/clip_index.py out/release/gallery
+          python checks/audit.py
+          python checks/coder_replay.py
+          python checks/results.py
+          python -m forge design examples/limited.json --out out/limited
+          if test -f builds/SHA256SUMS; then python checks/distribute.py --check; fi
+          if test -f study/rescue/report.json; then python checks/rescue.py; fi
           node checks/render.cjs out/release/Ridge96/viewer.html out/projections
           python checks/manual.py
       - if: inputs.suite != 'print' && inputs.suite != 'release' && inputs.suite != 'development' && inputs.suite != 'reserved'
