@@ -162,6 +162,11 @@ def inspect_file(src, tests, browser):
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "manual.html"
         if src.parent.name == "workbench":
+            # The landing page is deliberately script-free. Authorize only the
+            # harness in this disposable copy, leaving the actual page unchanged.
+            assert "<script" not in html and "script-src" not in html
+            html = html.replace("default-src 'none';", "default-src 'none'; script-src 'nonce-Y2hlY2tz';")
+            check = check.replace("<script>", '<script nonce="Y2hlY2tz">', 1)
             shutil.copytree(src.parent / "figures", path.parent / "figures")
         if src.name == "index.html":
             for clip in src.parent.glob("*-SIM.mp4"):
