@@ -1,0 +1,210 @@
+{
+  "per_arm": {
+    "agreement": {
+      "changed_action": 0,
+      "changed_arrival": 0,
+      "changed_track": 9,
+      "episodes": 12,
+      "fixed": 3,
+      "lower": 2,
+      "original": 4,
+      "replayed": 10,
+      "unknown": 2,
+      "upper": 3
+    },
+    "agreement_no_assay": {
+      "changed_action": 0,
+      "changed_arrival": 0,
+      "changed_track": 9,
+      "episodes": 12,
+      "fixed": 3,
+      "lower": 2,
+      "original": 4,
+      "replayed": 10,
+      "unknown": 2,
+      "upper": 3
+    },
+    "direct": {
+      "changed_action": 0,
+      "changed_arrival": 0,
+      "changed_track": 9,
+      "episodes": 12,
+      "fixed": 3,
+      "lower": 2,
+      "original": 4,
+      "replayed": 8,
+      "unknown": 4,
+      "upper": 4
+    },
+    "guard": {
+      "changed_action": 0,
+      "changed_arrival": 0,
+      "changed_track": 9,
+      "episodes": 12,
+      "fixed": 3,
+      "lower": 2,
+      "original": 4,
+      "replayed": 10,
+      "unknown": 2,
+      "upper": 3
+    },
+    "guard_no_assay": {
+      "changed_action": 0,
+      "changed_arrival": 0,
+      "changed_track": 9,
+      "episodes": 12,
+      "fixed": 3,
+      "lower": 2,
+      "original": 4,
+      "replayed": 10,
+      "unknown": 2,
+      "upper": 3
+    },
+    "learned": {
+      "changed_action": 0,
+      "changed_arrival": 0,
+      "changed_track": 9,
+      "episodes": 12,
+      "fixed": 3,
+      "lower": 2,
+      "original": 4,
+      "replayed": 10,
+      "unknown": 2,
+      "upper": 3
+    },
+    "upstream": {
+      "changed_action": 0,
+      "changed_arrival": 0,
+      "changed_track": 9,
+      "episodes": 12,
+      "fixed": 3,
+      "lower": 3,
+      "original": 4,
+      "replayed": 12,
+      "upper": 3
+    }
+  },
+  "unknown_continuations": [
+    [
+      "deck00/117",
+      "direct",
+      1
+    ],
+    [
+      "deck03/117",
+      "direct",
+      1
+    ],
+    [
+      "deck03/117",
+      "learned",
+      1
+    ],
+    [
+      "deck03/117",
+      "guard",
+      1
+    ],
+    [
+      "deck03/117",
+      "guard_no_assay",
+      1
+    ],
+    [
+      "deck03/117",
+      "agreement",
+      1
+    ],
+    [
+      "deck03/117",
+      "agreement_no_assay",
+      1
+    ],
+    [
+      "deck05/117",
+      "direct",
+      0
+    ],
+    [
+      "deck08/117",
+      "direct",
+      0
+    ],
+    [
+      "deck08/117",
+      "learned",
+      0
+    ],
+    [
+      "deck08/117",
+      "guard",
+      0
+    ],
+    [
+      "deck08/117",
+      "guard_no_assay",
+      0
+    ],
+    [
+      "deck08/117",
+      "agreement",
+      0
+    ],
+    [
+      "deck08/117",
+      "agreement_no_assay",
+      0
+    ]
+  ],
+  "verdict_changes_on_selected_paths": [
+    [
+      "deck01/117",
+      "upstream",
+      "pair-96-8x24-d0",
+      true,
+      false
+    ],
+    [
+      "deck01/117",
+      "direct",
+      "pair-96-8x24-d0",
+      true,
+      false
+    ],
+    [
+      "deck01/117",
+      "learned",
+      "pair-96-8x24-d0",
+      true,
+      false
+    ],
+    [
+      "deck01/117",
+      "guard",
+      "pair-96-8x24-d0",
+      true,
+      false
+    ],
+    [
+      "deck01/117",
+      "guard_no_assay",
+      "pair-96-8x24-d0",
+      true,
+      false
+    ],
+    [
+      "deck01/117",
+      "agreement",
+      "pair-96-8x24-d0",
+      true,
+      false
+    ],
+    [
+      "deck01/117",
+      "agreement_no_assay",
+      "pair-96-8x24-d0",
+      true,
+      false
+    ]
+  ]
+}

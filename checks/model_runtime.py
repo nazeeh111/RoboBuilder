@@ -89,6 +89,11 @@ def setup(mode):
 
             score_deck(folder.parent / "deck", live=True, export=True)
             return
+        if mode == "fine":
+            from checks.step_sensitivity import complete
+
+            complete(folder.parent / "fine")
+            return
         if mode == "replicate":
             from checks.portability import run as repeat
 
@@ -107,4 +112,5 @@ if __name__ == "__main__":
     cli.add_argument("--spatial", action="store_const", const="spatial", dest="mode")
     cli.add_argument("--refined", action="store_const", const="refined", dest="mode")
     cli.add_argument("--short-deck", action="store_const", const="short-deck", dest="mode")
+    cli.add_argument("--fine", action="store_const", const="fine", dest="mode")
     setup(cli.parse_args().mode)

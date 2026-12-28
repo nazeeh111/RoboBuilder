@@ -6,7 +6,7 @@ on:
         description: "Physics test cases"
         type: choice
         default: baseline
-        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest, retrieval, replicate, spatial-smoke, spatial, refined, short-deck, reference]
+        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest, retrieval, replicate, spatial-smoke, spatial, refined, short-deck, reference, fine]
       take:
         description: "Optional trial ID for a single file retry in the takes suite"
         required: false
@@ -51,6 +51,8 @@ jobs:
         run: python checks/model_runtime.py --replicate
       - if: inputs.suite == 'short-deck'
         run: python checks/model_runtime.py --short-deck
+      - if: inputs.suite == 'fine'
+        run: python checks/model_runtime.py --fine
       - if: inputs.suite == 'refined'
         run: python checks/model_runtime.py --refined
       - if: inputs.suite == 'spatial'
@@ -78,6 +80,7 @@ jobs:
           python checks/coder_replay.py
           python checks/results.py
           python checks/archive_coder.py
+          python checks/step_sensitivity.py
           python checks/ledger.py
           python checks/learn_agreement.py
           if test -f study/agreement/report.json; then python checks/agreement_eval.py; fi
