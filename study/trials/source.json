@@ -1,0 +1,54 @@
+{
+  "revision": "55b80cf4a125ba760c37f1a4894f7ce37fb64ce1",
+  "source": "DeCoDELab/RoboBuilder",
+  "tables": {
+    "final_designs": {
+      "columns": {
+        "agent": "large_string",
+        "cross_time_s": "double",
+        "crossed": "bool",
+        "design": "large_string",
+        "level": "large_string",
+        "loop_dir": "string",
+        "mass_g": "double",
+        "n_pieces": "int64",
+        "obstacle": "large_string",
+        "original_sim_id": "string",
+        "printed_parts": "list<element: string>",
+        "real_pass": "bool",
+        "robot_id": "large_string",
+        "sim_id": "large_string",
+        "sims_used": "int64",
+        "task": "large_string",
+        "used_in": "large_string"
+      },
+      "oid": "7a3d1042aa7b6f09d9ebee1ba421563767af5013",
+      "path": "data/final_designs.parquet",
+      "rows": 296,
+      "sha256": "e73006fa28b7459f2f67e095b241df57a4b2583840696e628656baf3a9e14e22",
+      "size": 28402
+    },
+    "real_videos": {
+      "columns": {
+        "agent": "large_string",
+        "cross_time_s": "double",
+        "design": "large_string",
+        "failure": "large_string",
+        "level": "large_string",
+        "note": "large_string",
+        "obstacle": "large_string",
+        "paired_sim_id": "large_string",
+        "try": "int64",
+        "used_in": "large_string",
+        "verdict": "large_string",
+        "video": "large_string",
+        "video_id": "large_string"
+      },
+      "oid": "927fa436a8cdf3814b5d69fba887efebc21f52dd",
+      "path": "data/real_videos.parquet",
+      "rows": 417,
+      "sha256": "acd4c6e39d355ec3bda76fd4bcb59ab2d42d0520da547ef91c15b4b872b67832",
+      "size": 32197
+    }
+  }
+}

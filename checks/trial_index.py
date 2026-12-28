@@ -7,6 +7,7 @@ the revision. No individual outcome is read by the schema inspection.
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
 import io
 import json
@@ -17,13 +18,14 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from forge.io import read, require, save, sha
+from forge.io import STUDY, read, require, save, sha
 
 HOST = "https://huggingface.co"
 NAME = "DeCoDELab/RoboBuilder"
 API = f"{HOST}/api/datasets/{NAME}"
 TABLES = ("real_videos", "final_designs")
 CAP = 8 * 1024 * 1024
+PIN = read(STUDY / "trials/source.json")
 
 
 def get(url, limit=CAP):
@@ -41,8 +43,6 @@ def get(url, limit=CAP):
 
 
 def index(revision):
-    if revision is None:
-        revision = json.loads(get(API + "?expand%5B%5D=sha"))["sha"]
     require(re.fullmatch("[0-9a-f]{40}", revision), "immutable revision required")
     entries = json.loads(get(f"{API}/tree/{revision}/data"))
     tables = {}
@@ -87,13 +87,14 @@ def open_table(folder, revision, row):
     return table
 
 
-def prepare(folder, revision=None):
+def prepare(folder):
     spec = folder / "tables.json"
     previous = read(spec) if spec.exists() else None
-    rev, meta = index(revision or (previous and previous["revision"]))
+    rev, meta = index(PIN["revision"])
     print("Public revision", rev, flush=True)
     tables = {key: open_table(folder, rev, row) for key, row in meta.items()}
     summary = {"source": NAME, "revision": rev, "tables": meta}
+    require(summary == PIN, "unexpected trial table content or schema")
     if previous:
         require(summary == previous, "public inputs changed")
     else:
@@ -102,9 +103,25 @@ def prepare(folder, revision=None):
     return summary, tables
 
 
+def describe(tables):
+    for name, table in tables.items():
+        rows = table.read().to_pylist()
+        counts = {col: sorted(Counter(str(r[col]) for r in rows).items())
+                  for col in ("used_in", "task", "agent", "verdict") if col in rows[0]}
+        print("TABLE_COUNTS", name, json.dumps(counts), flush=True)
+        for cohort in counts["used_in"]:
+            view = [row for row in rows if str(row["used_in"]) == cohort[0]]
+            r = next((row for row in view if row["obstacle"] == "rope" and row["level"] == "L1"), view[0])
+            example = {k: str(v)[:115] for k, v in r.items() if k not in ("failure", "note", "verdict")}
+            print("KEY_EXAMPLE", name, json.dumps(example), flush=True)
+            if name == "real_videos":
+                print("COVERAGE", cohort[0], json.dumps({key: len({r[key] for r in view if r[key]})
+                      for key in ("video", "video_id", "design", "paired_sim_id")}), flush=True)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=Path("out/public"))
-    parser.add_argument("--revision")
     args = parser.parse_args()
-    prepare(args.out, args.revision)
+    _, tables = prepare(args.out)
+    describe(tables)
