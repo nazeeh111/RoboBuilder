@@ -7,16 +7,17 @@ rules, compile the motor timeline and submit the exact output to the judge.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from pathlib import Path
 import shutil
+from dataclasses import dataclass
+from functools import cache
+from pathlib import Path
 
 from robobuilder import courses, real
 from robobuilder.core.design import Design
 
 from .design import bill, check_input, inspect
-from .evidence import REF
-from .io import ROOT, STUDY, read, require, save, sha
+from .evidence import REF, dataset, records
+from .io import ROOT, STUDY, digest, read, require, save, sha
 from .package import bundle, exact_verdict
 
 
@@ -30,16 +31,68 @@ class Mechanism:
         return self.source
 
 
+def identity(task_name, design, specs):
+    """Keep complete placement, commands, wiring and print references tied to a single course."""
+    body = {k: v for k, v in design.items() if k not in ("description", "name")}
+    return digest([task_name, body, sorted(specs)])
+
+
+@cache
+def catalog_evidence():
+    """Post-study evidence only. Do not count the gallery as an extra numbered attempt."""
+    from .trials import joined, source
+
+    initial, _, _ = joined(source())
+    gallery = {r["id"]: r["crossed"] for subset in ("development", "reserved") for r in dataset(subset)[0]}
+    quick = read(STUDY / "reference/quick.json")
+    require(
+        digest(quick) == "0bb6749fe4fb0fb76aa7e87c4b66bb0688e619a275f3d6e1d0b41ae05d95c4fa",
+        "unexpected reference sample",
+    )
+    original = {r["id"]: r["reproduced"] for r in quick["verdicts"]}
+    checked = read(STUDY / "reference/recheck.json")
+    require(
+        digest(checked) == "1ebca558f745ceb6de203bc14a35986e8e6ae9da068271b1064afd7eb35c5454",
+        "unverified reproduction check",
+    )
+    result = {}
+    for key, parent in records().items():
+        t = initial.get(key)
+        g = gallery.get(key)
+        replay = checked["verdicts"].get(key)
+        if replay is not None:
+            require(
+                replay["design_sha256"] == parent["design_sha256"] and replay["accepted"] == original[key],
+                "changed reproduction input",
+            )
+        if t is None and g is None and replay is None:
+            continue
+        if t is not None and g is not None and t["any_pass"] is not None:
+            require(g == t["any_pass"], "conflicting physical outcomes")
+        observed = t["any_pass"] if t is not None and t["any_pass"] is not None else g
+        name = courses.task_id(parent["bench"], parent["level"])
+        stamp = identity(name, read(REF / parent["path"]), parent["specs"])
+        require(stamp not in result, "ambiguous trial evidence")
+        result[stamp] = {
+            "submission": key,
+            "gallery_crossing": g,
+            "numbered_attempts": t["tries"] if t else {},
+            "recorded_crossing": observed,
+            "reproduced_acceptance": original.get(key),
+            "earlier_overlap": t["early_overlap"] if t else None,
+        }
+    return result
+
+
+def evidence_for(name, design, specs):
+    found = catalog_evidence().get(identity(name, design, specs))
+    return None if found is None else {**found, "numbered_attempts": dict(found["numbered_attempts"])}
+
+
 def seed_pool(request, with_print=False):
     """No import from the library into the study. This is for a builder after evaluation."""
     t = check_input(request)
     name = courses.task_id(t["bench"], t["level"])
-    failed = {
-        row["design_sha256"]
-        for group in ("development", "reserved")
-        for row in read(STUDY / f"{group}.json")["cases"]
-        if row.get("crossed") is False
-    }
     table = read(REF / "results.json")
     pool = []
     seen = set()
@@ -56,8 +109,12 @@ def seed_pool(request, with_print=False):
                 continue
             seen.add(ident)
             key = f"{agent}-{phase}"
+            raw = read(path)
+            evidence = evidence_for(name, raw, rec["printed_parts"])
             row = {
                 "key": key,
+                "source_evidence": evidence,
+                "specs": rec["printed_parts"],
                 "parent": rec["design"],
                 "sha256": ident,
                 "pieces": rec["pieces"],
@@ -68,7 +125,7 @@ def seed_pool(request, with_print=False):
             reason = None
             if key in t["exclude"] or ident in t["exclude"]:
                 reason = "explicitly excluded"
-            elif ident in failed:
+            elif evidence and evidence["recorded_crossing"] is False:
                 reason = "observed false pass of this program"
             elif row["printed"]:
                 from .printable import DESIGN
@@ -76,7 +133,6 @@ def seed_pool(request, with_print=False):
                 if not with_print or path != DESIGN:
                     reason = "unsupported printed part or no printer"
             if not reason:
-                raw = read(path)
                 if any(p["part"] == "12787c01" for p in raw["parts"]):
                     reason = "spring launch has no IR stop"
                 elif (
@@ -108,7 +164,19 @@ def seed_pool(request, with_print=False):
             row["excluded"] = reason
             pool.append(row)
     field = {"light": "nominal_mass_g", "fast": "recorded_s", "robust": "pieces"}[t["objective"]]
-    return sorted(pool, key=lambda r: (bool(r["excluded"]), r[field], r["key"]))
+
+    def ranking(row):
+        # A source is a starting point only. Every output faces the current judge.
+        source = row["source_evidence"]
+        tier = 1
+        if t["objective"] == "robust" and source:
+            if source["reproduced_acceptance"] is False or "fail" in source["numbered_attempts"].values():
+                tier = 2
+            elif source["recorded_crossing"] and source["numbered_attempts"]:
+                tier = 0
+        return bool(row["excluded"]), tier, row[field], row["key"]
+
+    return sorted(pool, key=ranking)
 
 
 def absolute_program(source, course, t_cross):
@@ -120,7 +188,11 @@ def absolute_program(source, course, t_cross):
     timeline = [{k: ev[k] for k in ("t", "motor", "level")} for ev in events]
     if timeline[-1]["level"] != "brake":
         timeline.append(
-            {"t": round(max(timeline[-1]["t"] + 0.20, t_cross + 0.25), 2), "motor": "all", "level": "brake"}
+            {
+                "t": round(max(timeline[-1]["t"] + 0.20, t_cross + 0.25), 2),
+                "motor": "all",
+                "level": "brake",
+            }
         )
     return timeline
 
@@ -129,7 +201,10 @@ def rollout(request, folder, *, with_print=False, screen_only=False, rerun=False
     """Search under an explicit candidate ceiling. Keep every rejection for inspection."""
     task = check_input(request)
     folder = Path(folder)
-    require(not folder.exists() or not any(folder.iterdir()), "choose an empty experiment folder")
+    require(
+        not folder.exists() or not any(folder.iterdir()),
+        "choose an empty experiment folder",
+    )
     folder.mkdir(parents=True, exist_ok=True)
     items = seed_pool(task, with_print)
     course = courses.task(task["bench"], task["level"])
@@ -169,6 +244,17 @@ def rollout(request, folder, *, with_print=False, screen_only=False, rerun=False
                     d["motor_program"] = cmd
                     save(path, d)
                 attempt["design_sha256"] = sha(path)
+                # An edit can lose its source label, or land on another filmed program.
+                evidence = evidence_for(
+                    courses.task_id(task["bench"], task["level"]),
+                    read(path),
+                    item["specs"],
+                )
+                attempt["exact_evidence"] = evidence
+                require(
+                    not evidence or evidence["recorded_crossing"] is not False,
+                    "proposed program matches an observed failure",
+                )
                 mechanical = inspect(path, task)
                 attempt["mechanical"] = mechanical
                 require(mechanical["ok"], "inventory, assembly or control rejected")

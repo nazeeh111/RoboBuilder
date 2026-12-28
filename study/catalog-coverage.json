@@ -2,28 +2,28 @@
   "bridge_L1": {
     "checked": [
       {
-        "parts": 24,
-        "sha256": "3c9bab0ade563fe80dede1f896797c78c2b51b741196551cbbbdf2d37fd9bef7",
-        "source": "designs/gpt-6.1-sol/bridge_L1/fast.json",
-        "stages": 5,
-        "warnings": 5
+        "parts": 33,
+        "sha256": "a1af7c52af614e1535ebf23ecc53c4e3b97e9bc867bc2f0e8813cc539470c6d0",
+        "source": "designs/opus-5.5/bridge_L1/cross.json",
+        "stages": 7,
+        "warnings": 2
       }
     ],
-    "current_static": "designs/gpt-6.1-sol/bridge_L1/fast.json",
+    "current_static": "designs/opus-5.5/bridge_L1/cross.json",
     "inventory_candidates": 6,
     "released": 12
   },
   "bridge_L2": {
     "checked": [
       {
-        "parts": 25,
-        "sha256": "a30982e636e1b7f834c0bc5f3e14a2a23cbf4e1b9f67abb17c87da91ce83b539",
-        "source": "designs/sonnet-5.5/bridge_L2/light.json",
-        "stages": 5,
+        "parts": 36,
+        "sha256": "e14acd7452a8eaeedb55944076a39e62eea250039f60fc8c29288cb61f9fdceb",
+        "source": "designs/opus-5.5/bridge_L2/cross.json",
+        "stages": 8,
         "warnings": 2
       }
     ],
-    "current_static": "designs/sonnet-5.5/bridge_L2/light.json",
+    "current_static": "designs/opus-5.5/bridge_L2/cross.json",
     "inventory_candidates": 5,
     "released": 11
   },
@@ -45,27 +45,27 @@
     "checked": [
       {
         "parts": 31,
-        "sha256": "1c38b170d23c7d6542b6be65b78e3c7c2679a061681d2aacdcc5acccf972aa60",
-        "source": "designs/gpt-6.1-sol/bumps_L1/fast.json",
+        "sha256": "63fa110e572df5c3645a77b26e92be64d5d675d78b89ad808a225b7ea02e1e54",
+        "source": "designs/sonnet-5.5/bumps_L1/cross.json",
         "stages": 7,
-        "warnings": 0
+        "warnings": 1
       }
     ],
-    "current_static": "designs/gpt-6.1-sol/bumps_L1/fast.json",
+    "current_static": "designs/sonnet-5.5/bumps_L1/cross.json",
     "inventory_candidates": 8,
     "released": 9
   },
   "bumps_L2": {
     "checked": [
       {
-        "parts": 61,
-        "sha256": "713f345d6aa9b700789b94233a4e979a593d1f32be7407ca58a7a8295bbbfb12",
-        "source": "designs/sonnet-5.5/bumps_L2/light.json",
-        "stages": 13,
-        "warnings": 12
+        "parts": 138,
+        "sha256": "dd5d4b109f4aac9b5c1fb8d35b86212b8f7f29100a7bebe8b7feb502f256f313",
+        "source": "designs/gpt-6-astra/bumps_L2/cross.json",
+        "stages": 28,
+        "warnings": 22
       }
     ],
-    "current_static": "designs/sonnet-5.5/bumps_L2/light.json",
+    "current_static": "designs/gpt-6-astra/bumps_L2/cross.json",
     "inventory_candidates": 3,
     "released": 4
   },
@@ -86,28 +86,28 @@
   "gap_L1": {
     "checked": [
       {
-        "parts": 45,
-        "sha256": "db5296a1ebb247fae49298588ec2d61b645b03084bb773c2212a2795df11f4a0",
-        "source": "designs/gpt-6.1-sol/gap_L1/light.json",
+        "parts": 44,
+        "sha256": "59b5f84628b95ebd7297555b3820d95ed74aac9be9555cf253211accc55e37cb",
+        "source": "designs/sonnet-5.5/gap_L1/cross.json",
         "stages": 9,
-        "warnings": 7
+        "warnings": 14
       }
     ],
-    "current_static": "designs/gpt-6.1-sol/gap_L1/light.json",
+    "current_static": "designs/sonnet-5.5/gap_L1/cross.json",
     "inventory_candidates": 9,
     "released": 12
   },
   "gap_L2": {
     "checked": [
       {
-        "parts": 92,
-        "sha256": "860e947b001c7fbd980694d54d8e76b1bf29cf4024b92f2a8f5be61f35474f81",
-        "source": "designs/opus-5.5/gap_L2/light.json",
-        "stages": 14,
-        "warnings": 27
+        "parts": 304,
+        "sha256": "8bf1821b1cb804e03c4389f2c81a57478ce3e5c9ec271863d16e15f1b50c7d7b",
+        "source": "designs/opus-5.5/gap_L2/cross.json",
+        "stages": 43,
+        "warnings": 20
       }
     ],
-    "current_static": "designs/opus-5.5/gap_L2/light.json",
+    "current_static": "designs/opus-5.5/gap_L2/cross.json",
     "inventory_candidates": 6,
     "released": 9
   },
@@ -134,14 +134,14 @@
   "gap_drop_L2": {
     "checked": [
       {
-        "parts": 31,
-        "sha256": "4b4212add3b8814be2726b892f670a9f928ee778ea37c613ef98f19880e64ede",
-        "source": "designs/gpt-6-astra/gap_drop_L2/light.json",
-        "stages": 6,
-        "warnings": 1
+        "parts": 87,
+        "sha256": "148809ab6ca1a13eae2e0884a9550a10069b0d908c4963f05d0b71ca96727bc6",
+        "source": "designs/sonnet-5.5/gap_drop_L2/cross.json",
+        "stages": 18,
+        "warnings": 14
       }
     ],
-    "current_static": "designs/gpt-6-astra/gap_drop_L2/light.json",
+    "current_static": "designs/sonnet-5.5/gap_drop_L2/cross.json",
     "inventory_candidates": 9,
     "released": 11
   },
@@ -208,14 +208,14 @@
   "rope_L2": {
     "checked": [
       {
-        "parts": 171,
-        "sha256": "50a9923fbfb38498ba68d77d1f55dc14c9bb0c220d82384d390989440477b944",
-        "source": "designs/sonnet-5.5/rope_L2/fast.json",
-        "stages": 21,
-        "warnings": 24
+        "parts": 190,
+        "sha256": "14ce299edeece0a0516ef72dc8c24510ef18daa58900512c05403a79e2328ee3",
+        "source": "designs/gpt-6-astra/rope_L2/cross.json",
+        "stages": 24,
+        "warnings": 14
       }
     ],
-    "current_static": "designs/sonnet-5.5/rope_L2/fast.json",
+    "current_static": "designs/gpt-6-astra/rope_L2/cross.json",
     "inventory_candidates": 2,
     "released": 5
   },
@@ -228,28 +228,28 @@
   "seesaw_L1": {
     "checked": [
       {
-        "parts": 57,
-        "sha256": "a65520c3d7e61eab72b110f2498111ceb8f713d451ddb5f1c849d4de73dd090e",
-        "source": "designs/sonnet-5.5/seesaw_L1/light.json",
-        "stages": 5,
-        "warnings": 10
+        "parts": 54,
+        "sha256": "b491d56946a7c35ceb605ca891d92dae2e34ac4da9d1572be23596cba432b854",
+        "source": "designs/gpt-6.1-sol/seesaw_L1/cross.json",
+        "stages": 11,
+        "warnings": 4
       }
     ],
-    "current_static": "designs/sonnet-5.5/seesaw_L1/light.json",
+    "current_static": "designs/gpt-6.1-sol/seesaw_L1/cross.json",
     "inventory_candidates": 6,
     "released": 8
   },
   "seesaw_L2": {
     "checked": [
       {
-        "parts": 69,
-        "sha256": "115109eb8b67b17c203188e9162124edf0e9ae26621d866206225faf616ed5e1",
-        "source": "designs/opus-5.5/seesaw_L2/fast.json",
-        "stages": 14,
-        "warnings": 17
+        "parts": 87,
+        "sha256": "a3ca7932e5979f54531a718275521e05b6e2e4c02366f62247256b80211529fd",
+        "source": "designs/opus-5.5/seesaw_L2/cross.json",
+        "stages": 18,
+        "warnings": 15
       }
     ],
-    "current_static": "designs/opus-5.5/seesaw_L2/fast.json",
+    "current_static": "designs/opus-5.5/seesaw_L2/cross.json",
     "inventory_candidates": 8,
     "released": 8
   },
@@ -276,14 +276,14 @@
   "steps_L2": {
     "checked": [
       {
-        "parts": 66,
-        "sha256": "9430a92526eefa254830565654ac45dfc776ff671abd041a4bc10e9f7a849074",
-        "source": "designs/gpt-6.1-sol/steps_L2/fast.json",
-        "stages": 14,
-        "warnings": 8
+        "parts": 115,
+        "sha256": "4802a2fe71c758e8f266927447413e61f9ebadaa360e71bbc4dd7e7277d8f08a",
+        "source": "designs/gpt-6-astra/steps_L2/cross.json",
+        "stages": 23,
+        "warnings": 14
       }
     ],
-    "current_static": "designs/gpt-6.1-sol/steps_L2/fast.json",
+    "current_static": "designs/gpt-6-astra/steps_L2/cross.json",
     "inventory_candidates": 3,
     "released": 5
   },
@@ -304,28 +304,28 @@
   "u_turn_L1": {
     "checked": [
       {
-        "parts": 9,
-        "sha256": "8453d87cc6bdb39d682d83dd387089835ad3360392cbcd6d2820b5dcc43d1417",
-        "source": "designs/sonnet-5.5/u_turn_L1/light.json",
-        "stages": 2,
-        "warnings": 3
+        "parts": 112,
+        "sha256": "93107d683bbf3b8d3be9ccbf5be84fcf0470de24b2f8f88de3c370c178187496",
+        "source": "designs/opus-5.5/u_turn_L1/cross.json",
+        "stages": 14,
+        "warnings": 13
       }
     ],
-    "current_static": "designs/sonnet-5.5/u_turn_L1/light.json",
+    "current_static": "designs/opus-5.5/u_turn_L1/cross.json",
     "inventory_candidates": 7,
     "released": 9
   },
   "u_turn_L2": {
     "checked": [
       {
-        "parts": 39,
-        "sha256": "2d504c4e46b6e6714e639047eab231bfdb226dd17bcd721ad2c8aeb6412842e2",
-        "source": "designs/opus-5.5/u_turn_L2/fast.json",
-        "stages": 8,
-        "warnings": 3
+        "parts": 108,
+        "sha256": "fa5781efd08ba8bca4f18ef37440fc73d52513969082aabbf3c5adb422aaea7a",
+        "source": "designs/gpt-6.1-sol/u_turn_L2/cross.json",
+        "stages": 9,
+        "warnings": 12
       }
     ],
-    "current_static": "designs/opus-5.5/u_turn_L2/fast.json",
+    "current_static": "designs/gpt-6.1-sol/u_turn_L2/cross.json",
     "inventory_candidates": 10,
     "released": 10
   },
@@ -354,7 +354,7 @@
       }
     ],
     "current_static": "designs/sonnet-5.5/wall_L1/cross.json",
-    "inventory_candidates": 6,
+    "inventory_candidates": 5,
     "released": 7
   },
   "wall_L2": {

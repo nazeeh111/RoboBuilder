@@ -1,0 +1,91 @@
+{
+  "runtime": {
+    "arch": "x86_64",
+    "dependencies": {
+      "mujoco": "3.12.0",
+      "numpy": "2.5.3",
+      "scipy": "1.17.0"
+    },
+    "model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+    "process_hash_seed": "unspecified",
+    "python": "3.12.16",
+    "seed": 0
+  },
+  "verdicts": {
+    "bumps-l1-opus": {
+      "accepted": false,
+      "checks": {
+        "commands_50ms_late": {
+          "failure": "broke (stud joint released: strip_r/r1R_r)",
+          "max_progress": 0.639,
+          "passed": false,
+          "time_s": 1.579
+        },
+        "offset_1mm": {
+          "failure": null,
+          "max_progress": 3.474,
+          "passed": true,
+          "time_s": 3.2
+        },
+        "plain": {
+          "failure": "broke (stud joint released: strip_r/r1R_r)",
+          "max_progress": 0.639,
+          "passed": false,
+          "time_s": 1.579
+        }
+      },
+      "design_sha256": "063605e070d7ec5faa8ac113ccbd3aac34efb48bc26f8a8e45e4910338068b81",
+      "mass_g": 488.56,
+      "probe": "plain",
+      "rules": {
+        "cross_index": false,
+        "max_chains": null,
+        "start_boards": false
+      },
+      "seed117": {
+        "failure": "broke (stud joint released: strip_r/r1R_r)",
+        "max_progress": 0.639,
+        "passed": false,
+        "time_s": 1.579
+      }
+    },
+    "wall-l1-opus": {
+      "accepted": false,
+      "checks": {
+        "commands_50ms_late": {
+          "failure": null,
+          "max_progress": 1.388,
+          "passed": true,
+          "time_s": 2.93
+        },
+        "offset_1mm": {
+          "failure": "broke (stud joint released: r_mot/r_dB2)",
+          "max_progress": 0.891,
+          "passed": false,
+          "time_s": 2.63
+        },
+        "plain": {
+          "failure": null,
+          "max_progress": 1.367,
+          "passed": true,
+          "time_s": 2.92
+        }
+      },
+      "design_sha256": "b00c0248e283b93fff07986ff58563dd75427d1310ab88f083a1c89361d49ef2",
+      "mass_g": 462.24,
+      "probe": "offset_1mm",
+      "rules": {
+        "cross_index": false,
+        "max_chains": null,
+        "start_boards": false
+      },
+      "seed117": {
+        "failure": "broke (stud joint released: r_mot/r_dB2)",
+        "max_progress": 0.891,
+        "passed": false,
+        "time_s": 2.63
+      }
+    }
+  }
+}

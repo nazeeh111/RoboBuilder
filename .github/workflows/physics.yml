@@ -88,6 +88,10 @@ jobs:
           python checks/archive_coder.py
           python checks/step_sensitivity.py
           python checks/redesign.py
+          python checks/reference_audit.py
+          python checks/unstable.py
+          python checks/catalog_matrix.py
+          cmp out/catalog-survey/coverage.json study/catalog-coverage.json
           python checks/ledger.py
           python checks/learn_agreement.py
           if test -f study/agreement/report.json; then python checks/agreement_eval.py; fi

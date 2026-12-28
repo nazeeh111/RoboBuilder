@@ -21,6 +21,12 @@ After the earlier comparisons, we reserved platform lengths outside either simul
 
 [CPU sensitivity](linux/README.md) · [Cross-solver and time-step disagreement](spatial/README.md) · [Physical trials required](../docs/transfer.md)
 
+## Can the published passes be reproduced?
+
+On the [original ten-course self-test](reference/README.md), two historical acceptances failed again on independent fresh runs. The Bumps robot lost a stud joint in the plain run despite three physical crossings. Wall failed the offset test and had three physical failures. The published and fresh verdicts both made two errors over the nine robots with numbered try-zero labels. This is a check of ten references. Most published acceptances were not re-run.
+
+Removing both from the selection pool and recomputing changed prompts left the Qwen3 success counts unchanged. Every policy incurred one more failed attempt. With the Bumps pass removed, the historical gallery false-pass rate is 12 / 34 and the individual first-try rate is 12 / 28. These are sensitivity checks. The original estimates below use the frozen historical population.
+
 ## Historical prediction
 
 The four reserved obstacle families never entered the fit. An observed success means the project gallery marks that submitted robot as having crossed. The gallery is a curated build-level record. It is not a random sample of individual attempts. [Acquisition, exclusions and upstream exposure](EVIDENCE.md)

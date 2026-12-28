@@ -112,6 +112,20 @@ def payload(out, site):
                 "path": quote(path),
                 "trials": sorted(links.get(path, []), key=lambda t: t["try"]),
             }
+    # The quick sample includes an original that is absent from the gallery.
+    # Its trial-zero link comes from the published trial table only.
+    references = []
+    probes = read(STUDY / "reference/recheck.json")["verdicts"]
+    for record in read(STUDY / "reference/quick.json")["verdicts"]:
+        entry = secondary["initial"][record["id"]]
+        zero = next((t for t in links[entry["path"]] if t["try"] == 0), None)
+        references.append(
+            {
+                **record,
+                "recording": zero,
+                "probe": probes.get(record["id"], {}).get("probe", "").replace("_", " "),
+            }
+        )
     prediction = read(STUDY / "comparison.json")["prediction"]
     audit = read(STUDY / "audit.json")
     tests = [
@@ -227,6 +241,7 @@ def payload(out, site):
         "spatial": read(STUDY / "spatial/refined/sensitivity.json"),
         "attempts": filters,
         "replacements": read(STUDY / "redesign/report.json"),
+        "reference": references,
         "matched": matched,
         "hf": rev,
         "gallery": entries,

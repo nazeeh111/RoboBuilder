@@ -1,0 +1,3447 @@
+{
+  "coder": {
+    "all": {
+      "new_episodes_for_changed_tasks": [
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "3e44aaa45a5703bf47c60938b619e59eb3cb7a247a8f48a9d01a12e1e4e0eadb"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "3e44aaa45a5703bf47c60938b619e59eb3cb7a247a8f48a9d01a12e1e4e0eadb"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "3e44aaa45a5703bf47c60938b619e59eb3cb7a247a8f48a9d01a12e1e4e0eadb"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "prior_only",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "3e44aaa45a5703bf47c60938b619e59eb3cb7a247a8f48a9d01a12e1e4e0eadb"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "1bd434c61e549995447b77650c46d4b5d8d761937916545e3c764b8f34235e50"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "1bd434c61e549995447b77650c46d4b5d8d761937916545e3c764b8f34235e50"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "1bd434c61e549995447b77650c46d4b5d8d761937916545e3c764b8f34235e50"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "prior_only",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "1bd434c61e549995447b77650c46d4b5d8d761937916545e3c764b8f34235e50"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "fd272c7f4752facfa0b0938776609d9fba5e379d549aa74ffe3115499e24765b"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "fd272c7f4752facfa0b0938776609d9fba5e379d549aa74ffe3115499e24765b"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "fd272c7f4752facfa0b0938776609d9fba5e379d549aa74ffe3115499e24765b"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "prior_only",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "fd272c7f4752facfa0b0938776609d9fba5e379d549aa74ffe3115499e24765b"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "model_calls": [
+            "61f778041a8ba6c2a04b491c961eaa894e71bdbd8072e7b406580a7944279c87",
+            "471a07aa9426ac51f15c3006badc416f5d738f54e9c6c244d6a5b78ffb200c2b"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "waste": 1
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "model_calls": [
+            "61f778041a8ba6c2a04b491c961eaa894e71bdbd8072e7b406580a7944279c87",
+            "c89e7e84f74c18a0d4b698d7b26aca8955322a9aae05a5a49ac5873d9d76f351"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "waste": 1
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "hint": "bumps-l1-sol",
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "model_calls": [
+            "61f778041a8ba6c2a04b491c961eaa894e71bdbd8072e7b406580a7944279c87",
+            "406028725bb3d182c3e6a4caeedb7bfa3ce9f7c191396ac93ed6b0e82502d20f"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "waste": 1
+        },
+        {
+          "actions": [
+            "prior"
+          ],
+          "arm": "prior_only",
+          "bench": "bumps",
+          "cost": 2.34,
+          "experiments": 2,
+          "hint": "bumps-l1-sonnet",
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "model_calls": [
+            "61f778041a8ba6c2a04b491c961eaa894e71bdbd8072e7b406580a7944279c87",
+            "19324421750ba88bd50c3d469e41eb9786ecb63e953e1198ea1f7b7d814f5503"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "waste": 1
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "9fe8a84889e7f65e269210f0bccded3c0d175d84ad62500cd6ca868dfc76a1e1"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "9fe8a84889e7f65e269210f0bccded3c0d175d84ad62500cd6ca868dfc76a1e1"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "9fe8a84889e7f65e269210f0bccded3c0d175d84ad62500cd6ca868dfc76a1e1"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "prior_only",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "9fe8a84889e7f65e269210f0bccded3c0d175d84ad62500cd6ca868dfc76a1e1"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "waste": 0
+        }
+      ],
+      "paired_intervals": {
+        "learned_minus_direct/cost_per_success": {
+          "defined": 256,
+          "hi": -0.0035000000000000586,
+          "lo": -0.4707933740191801,
+          "total": 256
+        },
+        "learned_minus_direct/cost_per_task": {
+          "defined": 256,
+          "hi": -0.0035000000000000586,
+          "lo": -0.2755000000000001,
+          "total": 256
+        },
+        "learned_minus_direct/experiments_per_success": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.3208333333333333,
+          "total": 256
+        },
+        "learned_minus_direct/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.10526315789473684,
+          "total": 256
+        },
+        "learned_minus_direct/requests_per_task": {
+          "defined": 256,
+          "hi": 0.225,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_direct/task_success": {
+          "defined": 256,
+          "hi": 0.15000000000000002,
+          "lo": -0.07499999999999996,
+          "total": 256
+        },
+        "learned_minus_direct/waste_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.19999999999999996,
+          "total": 256
+        },
+        "learned_minus_prior_only/cost_per_success": {
+          "defined": 256,
+          "hi": 0.37476923076923097,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_prior_only/cost_per_task": {
+          "defined": 256,
+          "hi": 0.017999999999999794,
+          "lo": -0.22499999999999964,
+          "total": 256
+        },
+        "learned_minus_prior_only/experiments_per_success": {
+          "defined": 256,
+          "hi": 0.18870967741935485,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_prior_only/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.062200956937799035,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_prior_only/requests_per_task": {
+          "defined": 256,
+          "hi": 0.225,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_prior_only/task_success": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.22499999999999998,
+          "total": 256
+        },
+        "learned_minus_prior_only/waste_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_upstream/cost_per_success": {
+          "defined": 256,
+          "hi": -0.003249999999999975,
+          "lo": -0.11554545454545462,
+          "total": 256
+        },
+        "learned_minus_upstream/cost_per_task": {
+          "defined": 256,
+          "hi": -0.003249999999999975,
+          "lo": -0.2753749999999999,
+          "total": 256
+        },
+        "learned_minus_upstream/experiments_per_success": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.10246679316888052,
+          "total": 256
+        },
+        "learned_minus_upstream/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.03315649867374004,
+          "total": 256
+        },
+        "learned_minus_upstream/requests_per_task": {
+          "defined": 256,
+          "hi": 0.225,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_upstream/task_success": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.07499999999999996,
+          "total": 256
+        },
+        "learned_minus_upstream/waste_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.15000000000000002,
+          "total": 256
+        }
+      },
+      "previous_uses": {
+        "direct": 0,
+        "learned": 0,
+        "prior_only": 0,
+        "upstream": 0
+      },
+      "summary": {
+        "direct": {
+          "cost_per_success": 2.3502857142857145,
+          "cost_per_task": 2.0565,
+          "episodes": 40,
+          "evaluation_runs": 180,
+          "experiments": 59,
+          "experiments_per_success": 1.6857142857142857,
+          "failed_builds": 24,
+          "false_pass_rate": 0.4067796610169492,
+          "followed": 0,
+          "hints": 0,
+          "inferences": 59,
+          "invalid": 0,
+          "logical_inference_s": 88.889,
+          "prompt_tokens": 14255,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "singleton": 8,
+          "successes": 35,
+          "task_success": 0.875,
+          "total_cost": 82.26,
+          "waste_per_task": 0.6
+        },
+        "learned": {
+          "cost_per_success": 2.1630555555555557,
+          "cost_per_task": 1.9467500000000002,
+          "episodes": 40,
+          "evaluation_runs": 171,
+          "experiments": 56,
+          "experiments_per_success": 1.5555555555555556,
+          "failed_builds": 20,
+          "false_pass_rate": 0.35714285714285715,
+          "followed": 16,
+          "hints": 16,
+          "inferences": 56,
+          "invalid": 0,
+          "logical_inference_s": 84.027,
+          "prompt_tokens": 13505,
+          "requests": 3,
+          "requests_per_task": 0.075,
+          "singleton": 8,
+          "successes": 36,
+          "task_success": 0.9,
+          "total_cost": 77.87,
+          "waste_per_task": 0.5
+        },
+        "prior_only": {
+          "cost_per_success": 2.0674358974358973,
+          "cost_per_task": 2.0157499999999997,
+          "episodes": 40,
+          "evaluation_runs": 180,
+          "experiments": 59,
+          "experiments_per_success": 1.5128205128205128,
+          "failed_builds": 20,
+          "false_pass_rate": 0.3389830508474576,
+          "followed": 19,
+          "hints": 19,
+          "inferences": 59,
+          "invalid": 0,
+          "logical_inference_s": 89.088,
+          "prompt_tokens": 14369,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "singleton": 8,
+          "successes": 39,
+          "task_success": 0.975,
+          "total_cost": 80.63,
+          "waste_per_task": 0.5
+        },
+        "upstream": {
+          "cost_per_success": 2.224864864864865,
+          "cost_per_task": 2.058,
+          "episodes": 40,
+          "evaluation_runs": 180,
+          "experiments": 59,
+          "experiments_per_success": 1.5945945945945945,
+          "failed_builds": 22,
+          "false_pass_rate": 0.3728813559322034,
+          "followed": 0,
+          "hints": 0,
+          "inferences": 59,
+          "invalid": 0,
+          "logical_inference_s": 85.287,
+          "prompt_tokens": 13463,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "singleton": 8,
+          "successes": 37,
+          "task_success": 0.925,
+          "total_cost": 82.32,
+          "waste_per_task": 0.55
+        }
+      }
+    },
+    "strict": {
+      "new_episodes_for_changed_tasks": [
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "3e44aaa45a5703bf47c60938b619e59eb3cb7a247a8f48a9d01a12e1e4e0eadb"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "3e44aaa45a5703bf47c60938b619e59eb3cb7a247a8f48a9d01a12e1e4e0eadb"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "3e44aaa45a5703bf47c60938b619e59eb3cb7a247a8f48a9d01a12e1e4e0eadb"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "prior_only",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "3e44aaa45a5703bf47c60938b619e59eb3cb7a247a8f48a9d01a12e1e4e0eadb"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "1bd434c61e549995447b77650c46d4b5d8d761937916545e3c764b8f34235e50"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "1bd434c61e549995447b77650c46d4b5d8d761937916545e3c764b8f34235e50"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "1bd434c61e549995447b77650c46d4b5d8d761937916545e3c764b8f34235e50"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "prior_only",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "1bd434c61e549995447b77650c46d4b5d8d761937916545e3c764b8f34235e50"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "fd272c7f4752facfa0b0938776609d9fba5e379d549aa74ffe3115499e24765b"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "fd272c7f4752facfa0b0938776609d9fba5e379d549aa74ffe3115499e24765b"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "fd272c7f4752facfa0b0938776609d9fba5e379d549aa74ffe3115499e24765b"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "prior_only",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "model_calls": [
+            "fd272c7f4752facfa0b0938776609d9fba5e379d549aa74ffe3115499e24765b"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "model_calls": [
+            "61f778041a8ba6c2a04b491c961eaa894e71bdbd8072e7b406580a7944279c87",
+            "471a07aa9426ac51f15c3006badc416f5d738f54e9c6c244d6a5b78ffb200c2b"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "waste": 1
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "model_calls": [
+            "61f778041a8ba6c2a04b491c961eaa894e71bdbd8072e7b406580a7944279c87",
+            "c89e7e84f74c18a0d4b698d7b26aca8955322a9aae05a5a49ac5873d9d76f351"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "waste": 1
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "hint": "bumps-l1-sol",
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "model_calls": [
+            "61f778041a8ba6c2a04b491c961eaa894e71bdbd8072e7b406580a7944279c87",
+            "406028725bb3d182c3e6a4caeedb7bfa3ce9f7c191396ac93ed6b0e82502d20f"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "waste": 1
+        },
+        {
+          "actions": [
+            "prior"
+          ],
+          "arm": "prior_only",
+          "bench": "bumps",
+          "cost": 2.34,
+          "experiments": 2,
+          "hint": "bumps-l1-sonnet",
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "model_calls": [
+            "61f778041a8ba6c2a04b491c961eaa894e71bdbd8072e7b406580a7944279c87",
+            "19324421750ba88bd50c3d469e41eb9786ecb63e953e1198ea1f7b7d814f5503"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "waste": 1
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "9fe8a84889e7f65e269210f0bccded3c0d175d84ad62500cd6ca868dfc76a1e1"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "9fe8a84889e7f65e269210f0bccded3c0d175d84ad62500cd6ca868dfc76a1e1"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "9fe8a84889e7f65e269210f0bccded3c0d175d84ad62500cd6ca868dfc76a1e1"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "prior_only",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "hint": null,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "model_calls": [
+            "9fe8a84889e7f65e269210f0bccded3c0d175d84ad62500cd6ca868dfc76a1e1"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "singleton": 0,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "waste": 0
+        }
+      ],
+      "paired_intervals": {
+        "learned_minus_direct/cost_per_success": {
+          "defined": 256,
+          "hi": 0.10892857142857171,
+          "lo": -0.5901967592592596,
+          "total": 256
+        },
+        "learned_minus_direct/cost_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.27374999999999994,
+          "total": 256
+        },
+        "learned_minus_direct/experiments_per_success": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.4120370370370372,
+          "total": 256
+        },
+        "learned_minus_direct/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.11320754716981135,
+          "total": 256
+        },
+        "learned_minus_direct/requests_per_task": {
+          "defined": 256,
+          "hi": 0.225,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_direct/task_success": {
+          "defined": 256,
+          "hi": 0.15000000000000002,
+          "lo": -0.07499999999999996,
+          "total": 256
+        },
+        "learned_minus_direct/waste_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.20000000000000007,
+          "total": 256
+        },
+        "learned_minus_prior_only/cost_per_success": {
+          "defined": 256,
+          "hi": 1.0804285714285715,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_prior_only/cost_per_task": {
+          "defined": 256,
+          "hi": 0.018000000000000016,
+          "lo": -0.22499999999999987,
+          "total": 256
+        },
+        "learned_minus_prior_only/experiments_per_success": {
+          "defined": 256,
+          "hi": 0.6299999999999999,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_prior_only/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.10806174957118353,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_prior_only/requests_per_task": {
+          "defined": 256,
+          "hi": 0.225,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_prior_only/task_success": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.22499999999999998,
+          "total": 256
+        },
+        "learned_minus_prior_only/waste_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_upstream/cost_per_success": {
+          "defined": 256,
+          "hi": 0.10892857142857171,
+          "lo": -0.3282708333333333,
+          "total": 256
+        },
+        "learned_minus_upstream/cost_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.27374999999999994,
+          "total": 256
+        },
+        "learned_minus_upstream/experiments_per_success": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.20833333333333326,
+          "total": 256
+        },
+        "learned_minus_upstream/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.0566037735849057,
+          "total": 256
+        },
+        "learned_minus_upstream/requests_per_task": {
+          "defined": 256,
+          "hi": 0.225,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_upstream/task_success": {
+          "defined": 256,
+          "hi": 0.07499999999999996,
+          "lo": -0.07499999999999996,
+          "total": 256
+        },
+        "learned_minus_upstream/waste_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": -0.15000000000000002,
+          "total": 256
+        }
+      },
+      "previous_uses": {
+        "direct": 0,
+        "learned": 0,
+        "prior_only": 0,
+        "upstream": 0
+      },
+      "summary": {
+        "direct": {
+          "cost_per_success": 2.771153846153846,
+          "cost_per_task": 1.80125,
+          "episodes": 40,
+          "evaluation_runs": 159,
+          "experiments": 52,
+          "experiments_per_success": 2.0,
+          "failed_builds": 26,
+          "false_pass_rate": 0.5,
+          "followed": 0,
+          "hints": 0,
+          "inferences": 52,
+          "invalid": 0,
+          "logical_inference_s": 73.315,
+          "prompt_tokens": 11300,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "singleton": 14,
+          "successes": 26,
+          "task_success": 0.65,
+          "total_cost": 72.05,
+          "waste_per_task": 0.65
+        },
+        "learned": {
+          "cost_per_success": 2.5081481481481482,
+          "cost_per_task": 1.693,
+          "episodes": 40,
+          "evaluation_runs": 150,
+          "experiments": 49,
+          "experiments_per_success": 1.8148148148148149,
+          "failed_builds": 22,
+          "false_pass_rate": 0.4489795918367347,
+          "followed": 9,
+          "hints": 9,
+          "inferences": 49,
+          "invalid": 0,
+          "logical_inference_s": 68.451,
+          "prompt_tokens": 10508,
+          "requests": 3,
+          "requests_per_task": 0.075,
+          "singleton": 14,
+          "successes": 27,
+          "task_success": 0.675,
+          "total_cost": 67.72,
+          "waste_per_task": 0.55
+        },
+        "prior_only": {
+          "cost_per_success": 2.3493333333333335,
+          "cost_per_task": 1.762,
+          "episodes": 40,
+          "evaluation_runs": 159,
+          "experiments": 52,
+          "experiments_per_success": 1.7333333333333334,
+          "failed_builds": 22,
+          "false_pass_rate": 0.4230769230769231,
+          "followed": 12,
+          "hints": 12,
+          "inferences": 52,
+          "invalid": 0,
+          "logical_inference_s": 73.512,
+          "prompt_tokens": 11372,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "singleton": 14,
+          "successes": 30,
+          "task_success": 0.75,
+          "total_cost": 70.48,
+          "waste_per_task": 0.55
+        },
+        "upstream": {
+          "cost_per_success": 2.669259259259259,
+          "cost_per_task": 1.8017499999999997,
+          "episodes": 40,
+          "evaluation_runs": 159,
+          "experiments": 52,
+          "experiments_per_success": 1.9259259259259258,
+          "failed_builds": 25,
+          "false_pass_rate": 0.4807692307692308,
+          "followed": 0,
+          "hints": 0,
+          "inferences": 52,
+          "invalid": 0,
+          "logical_inference_s": 71.156,
+          "prompt_tokens": 10802,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "singleton": 14,
+          "successes": 27,
+          "task_success": 0.675,
+          "total_cost": 72.07,
+          "waste_per_task": 0.625
+        }
+      }
+    }
+  },
+  "fixed": {
+    "all": {
+      "false_pass_interval": {
+        "defined": 256,
+        "hi": 0.6538461538461539,
+        "lo": 0.21875,
+        "total": 256
+      },
+      "new_episodes_for_changed_tasks": [
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 2.34,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        }
+      ],
+      "observed_builds": 28,
+      "paired_intervals": {
+        "direct/cost_per_success": {
+          "defined": 256,
+          "hi": 3.0961290322580646,
+          "lo": 1.7965,
+          "total": 256
+        },
+        "direct/cost_per_task": {
+          "defined": 256,
+          "hi": 2.382,
+          "lo": 1.6830000000000003,
+          "total": 256
+        },
+        "direct/experiments_per_success": {
+          "defined": 256,
+          "hi": 2.129032258064516,
+          "lo": 1.3157894736842106,
+          "total": 256
+        },
+        "direct/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.5303030303030303,
+          "lo": 0.24,
+          "total": 256
+        },
+        "direct/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "direct/task_success": {
+          "defined": 256,
+          "hi": 1.0,
+          "lo": 0.75,
+          "total": 256
+        },
+        "direct/waste_per_task": {
+          "defined": 256,
+          "hi": 0.875,
+          "lo": 0.3,
+          "total": 256
+        },
+        "learned/cost_per_success": {
+          "defined": 256,
+          "hi": 2.1,
+          "lo": 1.5306250000000001,
+          "total": 256
+        },
+        "learned/cost_per_task": {
+          "defined": 256,
+          "hi": 2.1,
+          "lo": 1.5306250000000001,
+          "total": 256
+        },
+        "learned/experiments_per_success": {
+          "defined": 256,
+          "hi": 1.5,
+          "lo": 1.125,
+          "total": 256
+        },
+        "learned/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.3333333333333333,
+          "lo": 0.1111111111111111,
+          "total": 256
+        },
+        "learned/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned/task_success": {
+          "defined": 256,
+          "hi": 1.0,
+          "lo": 1.0,
+          "total": 256
+        },
+        "learned/waste_per_task": {
+          "defined": 256,
+          "hi": 0.5,
+          "lo": 0.125,
+          "total": 256
+        },
+        "learned_minus_direct/cost_per_success": {
+          "defined": 256,
+          "hi": -0.23625000000000007,
+          "lo": -1.0136290322580646,
+          "total": 256
+        },
+        "learned_minus_direct/cost_per_task": {
+          "defined": 256,
+          "hi": -0.07299999999999995,
+          "lo": -0.31700000000000017,
+          "total": 256
+        },
+        "learned_minus_direct/experiments_per_success": {
+          "defined": 256,
+          "hi": -0.05263157894736836,
+          "lo": -0.657258064516129,
+          "total": 256
+        },
+        "learned_minus_direct/false_pass_rate": {
+          "defined": 256,
+          "hi": -0.025518341307814996,
+          "lo": -0.22051282051282056,
+          "total": 256
+        },
+        "learned_minus_direct/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_direct/task_success": {
+          "defined": 256,
+          "hi": 0.25,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_direct/waste_per_task": {
+          "defined": 256,
+          "hi": -0.04999999999999999,
+          "lo": -0.4,
+          "total": 256
+        },
+        "learned_minus_upstream/cost_per_success": {
+          "defined": 256,
+          "hi": -0.22599999999999998,
+          "lo": -0.554779411764706,
+          "total": 256
+        },
+        "learned_minus_upstream/cost_per_task": {
+          "defined": 256,
+          "hi": -0.1282500000000002,
+          "lo": -0.2765000000000002,
+          "total": 256
+        },
+        "learned_minus_upstream/experiments_per_success": {
+          "defined": 256,
+          "hi": -0.05263157894736836,
+          "lo": -0.32770270270270263,
+          "total": 256
+        },
+        "learned_minus_upstream/false_pass_rate": {
+          "defined": 256,
+          "hi": -0.025518341307814996,
+          "lo": -0.14482758620689656,
+          "total": 256
+        },
+        "learned_minus_upstream/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_upstream/task_success": {
+          "defined": 256,
+          "hi": 0.15000000000000002,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_upstream/waste_per_task": {
+          "defined": 256,
+          "hi": -0.04999999999999999,
+          "lo": -0.25,
+          "total": 256
+        },
+        "upstream/cost_per_success": {
+          "defined": 256,
+          "hi": 2.5364864864864862,
+          "lo": 1.7931249999999999,
+          "total": 256
+        },
+        "upstream/cost_per_task": {
+          "defined": 256,
+          "hi": 2.3385,
+          "lo": 1.721,
+          "total": 256
+        },
+        "upstream/experiments_per_success": {
+          "defined": 256,
+          "hi": 1.8235294117647058,
+          "lo": 1.3157894736842106,
+          "total": 256
+        },
+        "upstream/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.4516129032258064,
+          "lo": 0.24,
+          "total": 256
+        },
+        "upstream/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "upstream/task_success": {
+          "defined": 256,
+          "hi": 1.0,
+          "lo": 0.85,
+          "total": 256
+        },
+        "upstream/waste_per_task": {
+          "defined": 256,
+          "hi": 0.725,
+          "lo": 0.3,
+          "total": 256
+        }
+      },
+      "prediction": {
+        "constant": {
+          "brier": 0.28633928571428574,
+          "coverage": 1.0,
+          "false_pass_rate": 0.42857142857142855,
+          "false_passes": 12,
+          "missed_crossings": 0,
+          "n": 28,
+          "predicted_passes": 28,
+          "real_passes": 16
+        },
+        "corrected": {
+          "brier": 0.297951120095261,
+          "coverage": 1.0,
+          "false_pass_rate": 0.42857142857142855,
+          "false_passes": 12,
+          "missed_crossings": 0,
+          "n": 28,
+          "predicted_passes": 28,
+          "real_passes": 16
+        },
+        "upstream": {
+          "brier": 0.42857142857142855,
+          "coverage": 1.0,
+          "false_pass_rate": 0.42857142857142855,
+          "false_passes": 12,
+          "missed_crossings": 0,
+          "n": 28,
+          "predicted_passes": 28,
+          "real_passes": 16
+        }
+      },
+      "previous_uses": {
+        "direct": 0,
+        "learned": 0,
+        "upstream": 0
+      },
+      "summary": {
+        "direct": {
+          "cost_per_success": 2.322857142857143,
+          "cost_per_task": 2.0324999999999998,
+          "episodes": 40,
+          "experiments": 58,
+          "experiments_per_success": 1.6571428571428573,
+          "failed_builds": 23,
+          "false_pass_rate": 0.39655172413793105,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "successes": 35,
+          "task_success": 0.875,
+          "total_cost": 81.3,
+          "waste_per_task": 0.575
+        },
+        "learned": {
+          "cost_per_success": 1.82375,
+          "cost_per_task": 1.82375,
+          "episodes": 40,
+          "experiments": 55,
+          "experiments_per_success": 1.375,
+          "failed_builds": 15,
+          "false_pass_rate": 0.2727272727272727,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "successes": 40,
+          "task_success": 1.0,
+          "total_cost": 72.95,
+          "waste_per_task": 0.375
+        },
+        "upstream": {
+          "cost_per_success": 2.1943243243243242,
+          "cost_per_task": 2.02975,
+          "episodes": 40,
+          "experiments": 58,
+          "experiments_per_success": 1.5675675675675675,
+          "failed_builds": 21,
+          "false_pass_rate": 0.3620689655172414,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "successes": 37,
+          "task_success": 0.925,
+          "total_cost": 81.19,
+          "waste_per_task": 0.525
+        }
+      }
+    },
+    "gallery": {
+      "false_pass_interval": {
+        "defined": 256,
+        "hi": 0.5,
+        "lo": 0.2,
+        "total": 256
+      },
+      "new_episodes_for_changed_tasks": [
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 1.185,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 1.185,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 1.185,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.185,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.185,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 1.185,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 1.185,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        }
+      ],
+      "observed_builds": 34,
+      "paired_intervals": {
+        "direct/cost_per_success": {
+          "defined": 256,
+          "hi": 3.3967647058823527,
+          "lo": 1.961081081081081,
+          "total": 256
+        },
+        "direct/cost_per_task": {
+          "defined": 256,
+          "hi": 2.3098,
+          "lo": 1.814,
+          "total": 256
+        },
+        "direct/experiments_per_success": {
+          "defined": 256,
+          "hi": 2.212121212121212,
+          "lo": 1.380952380952381,
+          "total": 256
+        },
+        "direct/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.547945205479452,
+          "lo": 0.27586206896551724,
+          "total": 256
+        },
+        "direct/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "direct/task_success": {
+          "defined": 256,
+          "hi": 0.925,
+          "lo": 0.68,
+          "total": 256
+        },
+        "direct/waste_per_task": {
+          "defined": 256,
+          "hi": 0.8666666666666667,
+          "lo": 0.35555555555555557,
+          "total": 256
+        },
+        "learned/cost_per_success": {
+          "defined": 256,
+          "hi": 2.4283333333333337,
+          "lo": 1.605,
+          "total": 256
+        },
+        "learned/cost_per_task": {
+          "defined": 256,
+          "hi": 2.092,
+          "lo": 1.5306250000000001,
+          "total": 256
+        },
+        "learned/experiments_per_success": {
+          "defined": 256,
+          "hi": 1.6363636363636362,
+          "lo": 1.125,
+          "total": 256
+        },
+        "learned/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.3888888888888889,
+          "lo": 0.1111111111111111,
+          "total": 256
+        },
+        "learned/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned/task_success": {
+          "defined": 256,
+          "hi": 1.0,
+          "lo": 0.7272727272727273,
+          "total": 256
+        },
+        "learned/waste_per_task": {
+          "defined": 256,
+          "hi": 0.6,
+          "lo": 0.125,
+          "total": 256
+        },
+        "learned_minus_direct/cost_per_success": {
+          "defined": 256,
+          "hi": -0.3014090909090912,
+          "lo": -1.0705147058823528,
+          "total": 256
+        },
+        "learned_minus_direct/cost_per_task": {
+          "defined": 256,
+          "hi": 0.012090909090909374,
+          "lo": -0.4673636363636364,
+          "total": 256
+        },
+        "learned_minus_direct/experiments_per_success": {
+          "defined": 256,
+          "hi": -0.15019762845849804,
+          "lo": -0.657258064516129,
+          "total": 256
+        },
+        "learned_minus_direct/false_pass_rate": {
+          "defined": 256,
+          "hi": -0.06722689075630256,
+          "lo": -0.22380952380952385,
+          "total": 256
+        },
+        "learned_minus_direct/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_direct/task_success": {
+          "defined": 256,
+          "hi": 0.24,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_direct/waste_per_task": {
+          "defined": 256,
+          "hi": -0.06666666666666665,
+          "lo": -0.4222222222222223,
+          "total": 256
+        },
+        "learned_minus_upstream/cost_per_success": {
+          "defined": 256,
+          "hi": -0.34512195121951206,
+          "lo": -0.7956910569105689,
+          "total": 256
+        },
+        "learned_minus_upstream/cost_per_task": {
+          "defined": 256,
+          "hi": -0.0421818181818181,
+          "lo": -0.4680000000000002,
+          "total": 256
+        },
+        "learned_minus_upstream/experiments_per_success": {
+          "defined": 256,
+          "hi": -0.21904761904761916,
+          "lo": -0.39473684210526305,
+          "total": 256
+        },
+        "learned_minus_upstream/false_pass_rate": {
+          "defined": 256,
+          "hi": -0.09663865546218486,
+          "lo": -0.15483870967741936,
+          "total": 256
+        },
+        "learned_minus_upstream/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_upstream/task_success": {
+          "defined": 256,
+          "hi": 0.21818181818181814,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_upstream/waste_per_task": {
+          "defined": 256,
+          "hi": -0.10909090909090913,
+          "lo": -0.28,
+          "total": 256
+        },
+        "upstream/cost_per_success": {
+          "defined": 256,
+          "hi": 3.1862820512820513,
+          "lo": 1.9501219512195123,
+          "total": 256
+        },
+        "upstream/cost_per_task": {
+          "defined": 256,
+          "hi": 2.2845999999999997,
+          "lo": 1.800875,
+          "total": 256
+        },
+        "upstream/experiments_per_success": {
+          "defined": 256,
+          "hi": 1.9761904761904763,
+          "lo": 1.375,
+          "total": 256
+        },
+        "upstream/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.49397590361445787,
+          "lo": 0.2727272727272727,
+          "total": 256
+        },
+        "upstream/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "upstream/task_success": {
+          "defined": 256,
+          "hi": 0.95,
+          "lo": 0.7,
+          "total": 256
+        },
+        "upstream/waste_per_task": {
+          "defined": 256,
+          "hi": 0.76,
+          "lo": 0.35,
+          "total": 256
+        }
+      },
+      "prediction": {
+        "constant": {
+          "brier": 0.24474264705882356,
+          "coverage": 1.0,
+          "false_pass_rate": 0.35294117647058826,
+          "false_passes": 12,
+          "missed_crossings": 0,
+          "n": 34,
+          "predicted_passes": 34,
+          "real_passes": 22
+        },
+        "corrected": {
+          "brier": 0.24841625535589784,
+          "coverage": 1.0,
+          "false_pass_rate": 0.35294117647058826,
+          "false_passes": 12,
+          "missed_crossings": 0,
+          "n": 34,
+          "predicted_passes": 34,
+          "real_passes": 22
+        },
+        "upstream": {
+          "brier": 0.35294117647058826,
+          "coverage": 1.0,
+          "false_pass_rate": 0.35294117647058826,
+          "false_passes": 12,
+          "missed_crossings": 0,
+          "n": 34,
+          "predicted_passes": 34,
+          "real_passes": 22
+        }
+      },
+      "previous_uses": {
+        "direct": 0,
+        "learned": 0,
+        "upstream": 0
+      },
+      "summary": {
+        "direct": {
+          "cost_per_success": 2.67,
+          "cost_per_task": 2.0826,
+          "episodes": 50,
+          "experiments": 70,
+          "experiments_per_success": 1.794871794871795,
+          "failed_builds": 31,
+          "false_pass_rate": 0.44285714285714284,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "successes": 39,
+          "task_success": 0.78,
+          "total_cost": 104.13,
+          "waste_per_task": 0.62
+        },
+        "learned": {
+          "cost_per_success": 2.037777777777778,
+          "cost_per_task": 1.834,
+          "episodes": 50,
+          "experiments": 65,
+          "experiments_per_success": 1.4444444444444444,
+          "failed_builds": 20,
+          "false_pass_rate": 0.3076923076923077,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "successes": 45,
+          "task_success": 0.9,
+          "total_cost": 91.7,
+          "waste_per_task": 0.4
+        },
+        "upstream": {
+          "cost_per_success": 2.6185,
+          "cost_per_task": 2.0947999999999998,
+          "episodes": 50,
+          "experiments": 70,
+          "experiments_per_success": 1.75,
+          "failed_builds": 30,
+          "false_pass_rate": 0.42857142857142855,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "successes": 40,
+          "task_success": 0.8,
+          "total_cost": 104.74,
+          "waste_per_task": 0.6
+        }
+      }
+    },
+    "strict": {
+      "false_pass_interval": {
+        "defined": 256,
+        "hi": 0.72,
+        "lo": 0.2727272727272727,
+        "total": 256
+      },
+      "new_episodes_for_changed_tasks": [
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-sonnet",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 117,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 283,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.395,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sol",
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "requests": 0,
+          "seed": 419,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 2.34,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-astra",
+            "bumps-l1-sonnet",
+            "bumps-l1-sol"
+          ],
+          "requests": 0,
+          "seed": 631,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        },
+        {
+          "actions": [],
+          "arm": "upstream",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [],
+          "arm": "direct",
+          "bench": "bumps",
+          "cost": 1.155,
+          "experiments": 1,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "slots": 1,
+          "success": true,
+          "tries": [
+            "bumps-l1-sonnet"
+          ],
+          "unanswered": 0,
+          "waste": 0
+        },
+        {
+          "actions": [
+            "revise"
+          ],
+          "arm": "learned",
+          "bench": "bumps",
+          "cost": 2.58,
+          "experiments": 2,
+          "level": 1,
+          "menu": [
+            "bumps-l1-sonnet",
+            "bumps-l1-sol",
+            "bumps-l1-astra"
+          ],
+          "requests": 0,
+          "seed": 809,
+          "slots": 2,
+          "success": true,
+          "tries": [
+            "bumps-l1-astra",
+            "bumps-l1-sol"
+          ],
+          "unanswered": 0,
+          "waste": 1
+        }
+      ],
+      "observed_builds": 22,
+      "paired_intervals": {
+        "direct/cost_per_success": {
+          "defined": 256,
+          "hi": 5.085,
+          "lo": 1.7747500000000003,
+          "total": 256
+        },
+        "direct/cost_per_task": {
+          "defined": 256,
+          "hi": 1.8947500000000002,
+          "lo": 1.65975,
+          "total": 256
+        },
+        "direct/experiments_per_success": {
+          "defined": 256,
+          "hi": 3.4285714285714284,
+          "lo": 1.35,
+          "total": 256
+        },
+        "direct/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.7083333333333334,
+          "lo": 0.25925925925925924,
+          "total": 256
+        },
+        "direct/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "direct/task_success": {
+          "defined": 256,
+          "hi": 1.0,
+          "lo": 0.35,
+          "total": 256
+        },
+        "direct/waste_per_task": {
+          "defined": 256,
+          "hi": 0.925,
+          "lo": 0.35,
+          "total": 256
+        },
+        "learned/cost_per_success": {
+          "defined": 256,
+          "hi": 3.5700000000000003,
+          "lo": 1.5637500000000002,
+          "total": 256
+        },
+        "learned/cost_per_task": {
+          "defined": 256,
+          "hi": 1.98125,
+          "lo": 1.38875,
+          "total": 256
+        },
+        "learned/experiments_per_success": {
+          "defined": 256,
+          "hi": 2.5,
+          "lo": 1.1428571428571428,
+          "total": 256
+        },
+        "learned/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.6,
+          "lo": 0.125,
+          "total": 256
+        },
+        "learned/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned/task_success": {
+          "defined": 256,
+          "hi": 1.0,
+          "lo": 0.5,
+          "total": 256
+        },
+        "learned/waste_per_task": {
+          "defined": 256,
+          "hi": 0.875,
+          "lo": 0.125,
+          "total": 256
+        },
+        "learned_minus_direct/cost_per_success": {
+          "defined": 256,
+          "hi": 0.40033333333333365,
+          "lo": -2.4934375,
+          "total": 256
+        },
+        "learned_minus_direct/cost_per_task": {
+          "defined": 256,
+          "hi": 0.30025000000000013,
+          "lo": -0.5060000000000002,
+          "total": 256
+        },
+        "learned_minus_direct/experiments_per_success": {
+          "defined": 256,
+          "hi": 0.3999999999999999,
+          "lo": -1.7125,
+          "total": 256
+        },
+        "learned_minus_direct/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.125,
+          "lo": -0.3055555555555556,
+          "total": 256
+        },
+        "learned_minus_direct/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_direct/task_success": {
+          "defined": 256,
+          "hi": 0.22499999999999998,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_direct/waste_per_task": {
+          "defined": 256,
+          "hi": 0.3,
+          "lo": -0.5,
+          "total": 256
+        },
+        "learned_minus_upstream/cost_per_success": {
+          "defined": 256,
+          "hi": 0.4166000000000003,
+          "lo": -1.041523809523809,
+          "total": 256
+        },
+        "learned_minus_upstream/cost_per_task": {
+          "defined": 256,
+          "hi": 0.28537500000000016,
+          "lo": -0.47450000000000014,
+          "total": 256
+        },
+        "learned_minus_upstream/experiments_per_success": {
+          "defined": 256,
+          "hi": 0.32894736842105265,
+          "lo": -0.6911764705882355,
+          "total": 256
+        },
+        "learned_minus_upstream/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.08333333333333331,
+          "lo": -0.23148148148148145,
+          "total": 256
+        },
+        "learned_minus_upstream/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_upstream/task_success": {
+          "defined": 256,
+          "hi": 0.09999999999999998,
+          "lo": 0.0,
+          "total": 256
+        },
+        "learned_minus_upstream/waste_per_task": {
+          "defined": 256,
+          "hi": 0.25,
+          "lo": -0.4,
+          "total": 256
+        },
+        "upstream/cost_per_success": {
+          "defined": 256,
+          "hi": 3.8583333333333334,
+          "lo": 1.9044736842105265,
+          "total": 256
+        },
+        "upstream/cost_per_task": {
+          "defined": 256,
+          "hi": 1.86325,
+          "lo": 1.6822500000000002,
+          "total": 256
+        },
+        "upstream/experiments_per_success": {
+          "defined": 256,
+          "hi": 2.6666666666666665,
+          "lo": 1.4210526315789473,
+          "total": 256
+        },
+        "upstream/false_pass_rate": {
+          "defined": 256,
+          "hi": 0.625,
+          "lo": 0.2962962962962963,
+          "total": 256
+        },
+        "upstream/requests_per_task": {
+          "defined": 256,
+          "hi": 0.0,
+          "lo": 0.0,
+          "total": 256
+        },
+        "upstream/task_success": {
+          "defined": 256,
+          "hi": 0.95,
+          "lo": 0.45,
+          "total": 256
+        },
+        "upstream/waste_per_task": {
+          "defined": 256,
+          "hi": 0.775,
+          "lo": 0.4,
+          "total": 256
+        }
+      },
+      "prediction": {
+        "constant": {
+          "brier": 0.325625,
+          "coverage": 1.0,
+          "false_pass_rate": 0.5,
+          "false_passes": 11,
+          "missed_crossings": 0,
+          "n": 22,
+          "predicted_passes": 22,
+          "real_passes": 11
+        },
+        "corrected": {
+          "brier": 0.3384438106052258,
+          "coverage": 1.0,
+          "false_pass_rate": 0.5,
+          "false_passes": 11,
+          "missed_crossings": 0,
+          "n": 22,
+          "predicted_passes": 22,
+          "real_passes": 11
+        },
+        "upstream": {
+          "brier": 0.5,
+          "coverage": 1.0,
+          "false_pass_rate": 0.5,
+          "false_passes": 11,
+          "missed_crossings": 0,
+          "n": 22,
+          "predicted_passes": 22,
+          "real_passes": 11
+        }
+      },
+      "previous_uses": {
+        "direct": 0,
+        "learned": 0,
+        "upstream": 0
+      },
+      "summary": {
+        "direct": {
+          "cost_per_success": 2.632962962962963,
+          "cost_per_task": 1.77725,
+          "episodes": 40,
+          "experiments": 51,
+          "experiments_per_success": 1.8888888888888888,
+          "failed_builds": 24,
+          "false_pass_rate": 0.47058823529411764,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "successes": 27,
+          "task_success": 0.675,
+          "total_cost": 71.09,
+          "waste_per_task": 0.6
+        },
+        "learned": {
+          "cost_per_success": 2.2325,
+          "cost_per_task": 1.674375,
+          "episodes": 40,
+          "experiments": 50,
+          "experiments_per_success": 1.6666666666666667,
+          "failed_builds": 20,
+          "false_pass_rate": 0.4,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "successes": 30,
+          "task_success": 0.75,
+          "total_cost": 66.975,
+          "waste_per_task": 0.5
+        },
+        "upstream": {
+          "cost_per_success": 2.5324999999999998,
+          "cost_per_task": 1.7727499999999998,
+          "episodes": 40,
+          "experiments": 51,
+          "experiments_per_success": 1.8214285714285714,
+          "failed_builds": 23,
+          "false_pass_rate": 0.45098039215686275,
+          "requests": 0,
+          "requests_per_task": 0.0,
+          "successes": 28,
+          "task_success": 0.7,
+          "total_cost": 70.91,
+          "waste_per_task": 0.575
+        }
+      }
+    }
+  },
+  "omitted": [
+    "bumps-l1-opus",
+    "wall-l1-opus"
+  ]
+}

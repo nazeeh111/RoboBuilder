@@ -5,7 +5,7 @@ import argparse
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from forge.catalog import seed_pool, absolute_program
+from forge.catalog import seed_pool, absolute_program, evidence_for
 from forge.io import read, save
 from forge.evidence import REF
 from forge.design import inspect
@@ -34,6 +34,10 @@ def probe(task, folder):
             if raw.get("motor_program") != program:
                 raw["motor_program"] = program
                 path = save(folder / "proposals" / item["parent"], raw)
+            label = evidence_for(courses.task_id(task["bench"], task["level"]), raw, item["specs"])
+            if label is not None and label["recorded_crossing"] is False:
+                entry["errors"] = ["proposed program matches an observed failure"]
+                continue
             result = inspect(path, task)
             if not result["ok"]:
                 entry["errors"] = result["errors"][:3]

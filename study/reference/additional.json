@@ -1,0 +1,65 @@
+{
+  "19324421750ba88bd50c3d469e41eb9786ecb63e953e1198ea1f7b7d814f5503": {
+    "eval_runs": 3,
+    "prompt_tokens": 244,
+    "seed": 732,
+    "source": "run(B)",
+    "wall_s": 1.409
+  },
+  "1bd434c61e549995447b77650c46d4b5d8d761937916545e3c764b8f34235e50": {
+    "eval_runs": 3,
+    "prompt_tokens": 223,
+    "seed": 283,
+    "source": "run(A)",
+    "wall_s": 1.32
+  },
+  "3e44aaa45a5703bf47c60938b619e59eb3cb7a247a8f48a9d01a12e1e4e0eadb": {
+    "eval_runs": 3,
+    "prompt_tokens": 223,
+    "seed": 117,
+    "source": "run(A)",
+    "wall_s": 1.317
+  },
+  "406028725bb3d182c3e6a4caeedb7bfa3ce9f7c191396ac93ed6b0e82502d20f": {
+    "eval_runs": 3,
+    "prompt_tokens": 244,
+    "seed": 732,
+    "source": "run(C)",
+    "wall_s": 1.409
+  },
+  "471a07aa9426ac51f15c3006badc416f5d738f54e9c6c244d6a5b78ffb200c2b": {
+    "eval_runs": 3,
+    "prompt_tokens": 196,
+    "seed": 732,
+    "source": "run(C)",
+    "wall_s": 1.264
+  },
+  "61f778041a8ba6c2a04b491c961eaa894e71bdbd8072e7b406580a7944279c87": {
+    "eval_runs": 3,
+    "prompt_tokens": 223,
+    "seed": 631,
+    "source": "run(A)",
+    "wall_s": 1.329
+  },
+  "9fe8a84889e7f65e269210f0bccded3c0d175d84ad62500cd6ca868dfc76a1e1": {
+    "eval_runs": 3,
+    "prompt_tokens": 223,
+    "seed": 809,
+    "source": "run(A)",
+    "wall_s": 1.31
+  },
+  "c89e7e84f74c18a0d4b698d7b26aca8955322a9aae05a5a49ac5873d9d76f351": {
+    "eval_runs": 3,
+    "prompt_tokens": 238,
+    "seed": 732,
+    "source": "run(C)",
+    "wall_s": 1.391
+  },
+  "fd272c7f4752facfa0b0938776609d9fba5e379d549aa74ffe3115499e24765b": {
+    "eval_runs": 3,
+    "prompt_tokens": 223,
+    "seed": 419,
+    "source": "run(A)",
+    "wall_s": 1.337
+  }
+}

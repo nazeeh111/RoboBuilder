@@ -1,0 +1,146 @@
+{
+  "cases": [
+    {
+      "early_overlap": 3,
+      "first": "pass",
+      "fresh": true,
+      "id": "ramp-l1-opus",
+      "published": true,
+      "sha256": "9aab2b6e1e2d1b5e3725636beb5fb0c34d9c11fb08d6fe07e69f88ccdc2910cd",
+      "split": "development"
+    },
+    {
+      "early_overlap": 0,
+      "first": "pass",
+      "fresh": true,
+      "id": "gap-l1-opus",
+      "published": true,
+      "sha256": "5d4dfe98d8b4db2b5a480697ddd56a4e8a7060800efc6c3fe2d490551093f2e8",
+      "split": "development"
+    },
+    {
+      "early_overlap": 0,
+      "first": "pass",
+      "fresh": true,
+      "id": "bridge-l1-opus",
+      "published": true,
+      "sha256": "a1af7c52af614e1535ebf23ecc53c4e3b97e9bc867bc2f0e8813cc539470c6d0",
+      "split": "reserved"
+    },
+    {
+      "early_overlap": 0,
+      "first": null,
+      "fresh": true,
+      "id": "rope-l1-opus",
+      "published": true,
+      "sha256": "a8b8d774a915155ed90906abd2768dc7084328d8ba85e4b27c4651765e36d5ec",
+      "split": "development"
+    },
+    {
+      "early_overlap": 0,
+      "first": "fail",
+      "fresh": true,
+      "id": "steps-l1-opus",
+      "published": true,
+      "sha256": "e867c45740fa5eccbcb57ebc6520fe034410574620bbf0458317a610a0bb4513",
+      "split": "reserved"
+    },
+    {
+      "early_overlap": 0,
+      "first": "pass",
+      "fresh": false,
+      "id": "bumps-l1-opus",
+      "published": true,
+      "sha256": "063605e070d7ec5faa8ac113ccbd3aac34efb48bc26f8a8e45e4910338068b81",
+      "split": "reserved"
+    },
+    {
+      "early_overlap": 0,
+      "first": "pass",
+      "fresh": true,
+      "id": "seesaw-l1-opus",
+      "published": true,
+      "sha256": "ea79a2b735ef8a10a04c9372e20523ddb082cd5ec033f5f1bd0c582f800aa31e",
+      "split": "reserved"
+    },
+    {
+      "early_overlap": 0,
+      "first": "pass",
+      "fresh": true,
+      "id": "gapdrop-l1-opus",
+      "published": true,
+      "sha256": "a525281b0ec648bab92e15726cb31ed14c3f271d7bd289f228e46516a666a5c4",
+      "split": "development"
+    },
+    {
+      "early_overlap": 0,
+      "first": "fail",
+      "fresh": false,
+      "id": "wall-l1-opus",
+      "published": true,
+      "sha256": "b00c0248e283b93fff07986ff58563dd75427d1310ab88f083a1c89361d49ef2",
+      "split": "development"
+    },
+    {
+      "early_overlap": 0,
+      "first": "pass",
+      "fresh": true,
+      "id": "uturn-l1-opus",
+      "published": true,
+      "sha256": "aa9533ab043167cd708a756e0c0a74e1360de35487ec05c6816721a2dae9daa2",
+      "split": "development"
+    }
+  ],
+  "counts": {
+    "available": {
+      "fresh": {
+        "accepted": 7,
+        "errors": 2,
+        "false_passes": 1,
+        "known": 9,
+        "missed_crossings": 1
+      },
+      "published": {
+        "accepted": 9,
+        "errors": 2,
+        "false_passes": 2,
+        "known": 9,
+        "missed_crossings": 0
+      }
+    },
+    "no_early_overlap": {
+      "fresh": {
+        "accepted": 6,
+        "errors": 2,
+        "false_passes": 1,
+        "known": 8,
+        "missed_crossings": 1
+      },
+      "published": {
+        "accepted": 8,
+        "errors": 2,
+        "false_passes": 2,
+        "known": 8,
+        "missed_crossings": 0
+      }
+    },
+    "reserved": {
+      "fresh": {
+        "accepted": 3,
+        "errors": 2,
+        "false_passes": 1,
+        "known": 4,
+        "missed_crossings": 1
+      },
+      "published": {
+        "accepted": 4,
+        "errors": 1,
+        "false_passes": 1,
+        "known": 4,
+        "missed_crossings": 0
+      }
+    }
+  },
+  "references": "0bb6749fe4fb0fb76aa7e87c4b66bb0688e619a275f3d6e1d0b41ae05d95c4fa",
+  "repeat": "1ebca558f745ceb6de203bc14a35986e8e6ae9da068271b1064afd7eb35c5454"
+}

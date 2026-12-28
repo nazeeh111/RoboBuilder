@@ -74,6 +74,8 @@ footer{padding:20px 0;color:var(--mute);font-size:13px}
 #repeat .cal small{display:block}
 #matchedText{max-width:85ch}
 #repeat select{max-width:100%;min-width:0}
+details{margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}
 @media(max-width:520px){.cal{gap:10px}.cal strong,#repeat .cal strong{font-size:20px}.cal small{font-size:12px}h1{font-size:27px}}
 </style>
 <!-- @license@ -->
@@ -95,6 +97,12 @@ footer{padding:20px 0;color:var(--mute);font-size:13px}
   <p class="note">Each clip has its own clock and camera. The changed-pixel measurement describes screen motion only. Crossing verdicts come from the authors.</p>
   <p class="note" id="source"></p>
   <div id="recorded"></div>
+  <details id="reference">
+    <summary>Did the original simulator reproduce its published passes?</summary>
+    <p id="stable"></p>
+    <div class="scroll" id="reproduction"></div>
+    <p class="note">The authors’ quick test uses one Opus design per course at level 1. A pass requires a plain run and both nudges. Times refer to the plain trajectory, including failure time. The new judge missed a real crossing on Bumps and rejected Wall, which failed in its own recordings. Of nine known first takes, both sets of predictions made two errors. The historical comparison above conditions on published passes.</p>
+  </details>
 </section>
 <section id="repeat">
   <div class="bar"><h2>How often did the first try work?</h2>
@@ -199,6 +207,16 @@ const ids=Object.keys(d.gallery).sort()
 setOptions('case',ids.map(id=>[id,id+(d.gallery[id].physical?'':' · failed')]))
 $('case').value='rope-l1-sonnet'
 const hfBase='https://huggingface.co/datasets/DeCoDELab/RoboBuilder/blob/'+d.hf+'/'
+const failuresOfRecord = d.reference.filter(r=>!r.reproduced)
+$('stable').textContent=(d.reference.length-failuresOfRecord.length)+' of '+d.reference.length+
+  ' acceptances repeated in the untouched upstream self-test. The two disagreements repeated on a second runner. Each involved a released stud joint.'
+$('reproduction').innerHTML=table(['Original robot','Published time','Rerun time','Full verdict','Try zero'],
+  d.reference.map(r=>{
+    const e=r.recording
+    const result=e?'<a href="'+hfBase+e.video+'">'+(e.label==='pass'?'Crossed':'Failed')+'</a>':'Unknown'
+    return [r.id,r.time_ref.toFixed(3)+' s',r.time_s.toFixed(3)+' s',
+      r.reproduced?'Pass':'<b class="bad">Fail · '+r.probe+'</b>',result]
+  }))
 function lineage(r){
   const ledge=(title,sha,path,rows)=>{
     const item=t=>'<a href="'+hfBase+t.video+'" class="'+(t.label==='fail'?'bad':t.label==='pass'?'ok':'')+
