@@ -1,0 +1,232 @@
+{
+  "engine": "3.12.0",
+  "intervention": {
+    "RB_SETTLE_DELTA": "0.10",
+    "RB_SUPPLY_SCALE": "1.11"
+  },
+  "nominal": {
+    "first": {
+      "commands": [
+        "read_doc",
+        "budget",
+        "validate",
+        "simulate",
+        "submit",
+        "budget"
+      ],
+      "design_sha256": "f97332b3dfeb1e12da8de463a437b26e8d1961fa761c7c54e83ffb27a35e5ad3",
+      "mass_g": 379.89,
+      "nudges": [
+        {
+          "nudge": "offset_1mm",
+          "passed": true,
+          "time_s": 2.41
+        },
+        {
+          "nudge": "commands_50ms_late",
+          "passed": true,
+          "time_s": 2.38
+        }
+      ],
+      "plain_time_s": 2.41,
+      "sims_charged": 1,
+      "variant": "pair-96-8x24-d4",
+      "views": {
+        "follow": {
+          "bytes": 152426,
+          "contact_sheet_sha256": "afcf97fc1382de0e0100fcd5e0f0cc5f22fb9de43da4c0c186d13560bd3ea27b",
+          "file": "first-nominal-follow-SIM.mp4",
+          "motion": {
+            "active_fraction": 0.3968,
+            "duration_proxy_s": 8.0,
+            "flags": [],
+            "frames": 64,
+            "motion_span": 0.2186,
+            "sample_hz": 8
+          },
+          "sha256": "7f0017b65b89656b3515e8582bc785b8143083b6f54a93a1053143dc8ddad084"
+        },
+        "overview": {
+          "bytes": 68365,
+          "contact_sheet_sha256": "e8e7ee45b389ce34cb0d172c89a07da9c87d6c5360a54dd6fbbcaabfaa58873f",
+          "file": "first-nominal-overview-SIM.mp4",
+          "motion": {
+            "active_fraction": 0.3968,
+            "duration_proxy_s": 8.0,
+            "flags": [],
+            "frames": 64,
+            "motion_span": 0.3673,
+            "sample_hz": 8
+          },
+          "sha256": "ed67f62ae7302813e75f93008dfe335c88ade7262cd10e2248efe125ce8bafdc"
+        }
+      }
+    },
+    "next": {
+      "commands": [
+        "read_doc",
+        "budget",
+        "validate",
+        "simulate",
+        "submit",
+        "budget"
+      ],
+      "design_sha256": "1da71faf124d01f3e4bdcae5bd64a9888b39913e38507293d9cdb8b7e5e3dd75",
+      "mass_g": 379.89,
+      "nudges": [
+        {
+          "nudge": "offset_1mm",
+          "passed": true,
+          "time_s": 2.37
+        },
+        {
+          "nudge": "commands_50ms_late",
+          "passed": true,
+          "time_s": 2.37
+        }
+      ],
+      "plain_time_s": 2.37,
+      "sims_charged": 1,
+      "variant": "pair-96-8x24-d0",
+      "views": {
+        "follow": {
+          "bytes": 141230,
+          "contact_sheet_sha256": "594e87218f6d59c20a48ae82ad19e95d351573775e5fc91a00d219bb003bfd4b",
+          "file": "next-nominal-follow-SIM.mp4",
+          "motion": {
+            "active_fraction": 0.3387,
+            "duration_proxy_s": 7.875,
+            "flags": [],
+            "frames": 63,
+            "motion_span": 0.1686,
+            "sample_hz": 8
+          },
+          "sha256": "7cd753ce081f71be6eb44607369947a8d77f91afd785a0b206d888693f8be4b0"
+        },
+        "overview": {
+          "bytes": 65768,
+          "contact_sheet_sha256": "c81f87f634ab41681eea1aef6d3266a2910effee6f96c3158f631cb4545d2061",
+          "file": "next-nominal-overview-SIM.mp4",
+          "motion": {
+            "active_fraction": 0.3226,
+            "duration_proxy_s": 7.875,
+            "flags": [],
+            "frames": 63,
+            "motion_span": 0.3058,
+            "sample_hz": 8
+          },
+          "sha256": "7c3c406878bec5faab88fc6c96c4e0a19d27323c052be6dccdd63f0e3ef12a55"
+        }
+      }
+    }
+  },
+  "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+  "physical_trials": 0,
+  "planar": {
+    "first": {
+      "clip_sha256": "f68fa9c0340159ab574c7545838bb850c22d60192f9f8e34c3b9083687972155",
+      "design_sha256": "f97332b3dfeb1e12da8de463a437b26e8d1961fa761c7c54e83ffb27a35e5ad3",
+      "result": "overrun"
+    },
+    "next": {
+      "clip_sha256": "46ebf5a8e95174e51d1facbf1145868f541ab01d0199d64dc75ae1130bff6a33",
+      "design_sha256": "1da71faf124d01f3e4bdcae5bd64a9888b39913e38507293d9cdb8b7e5e3dd75",
+      "result": "pass"
+    }
+  },
+  "stress": {
+    "first": {
+      "broken_joints": [],
+      "crossed": true,
+      "design_sha256": "f97332b3dfeb1e12da8de463a437b26e8d1961fa761c7c54e83ffb27a35e5ad3",
+      "failure": null,
+      "max_progress": 1.517,
+      "motor_program_log": [
+        "0.04 s motor_f: 7",
+        "0.04 s motor_r: 7",
+        "2.38 s motor_f: 3",
+        "2.38 s motor_r: 3"
+      ],
+      "params_file": "learned.json",
+      "reached_goal_s": 2.09,
+      "time_s": 2.09,
+      "views": {
+        "follow": {
+          "bytes": 136675,
+          "contact_sheet_sha256": "1ead98751e4b7e11a1b09ea91b988c5f2357ca44abfc37fec866658b300837a9",
+          "file": "first-stress-follow-SIM.mp4",
+          "motion": {
+            "active_fraction": 0.8571,
+            "duration_proxy_s": 3.625,
+            "flags": [],
+            "frames": 29,
+            "motion_span": 0.2102,
+            "sample_hz": 8
+          },
+          "sha256": "71cc363b0d19ea6e7e598e1e58ccfddb6ca4020bea9ce933eaf9304a3c8e5923"
+        },
+        "overview": {
+          "bytes": 60711,
+          "contact_sheet_sha256": "717c1d27eda178b4e1af1bfafeb60fb0d4b3c994bbc9b746bf21ef063e9f243f",
+          "file": "first-stress-overview-SIM.mp4",
+          "motion": {
+            "active_fraction": 0.8571,
+            "duration_proxy_s": 3.625,
+            "flags": [],
+            "frames": 29,
+            "motion_span": 0.4228,
+            "sample_hz": 8
+          },
+          "sha256": "f58b715d1eab29fc8bc28ee102d3152e635d338ddc04a84c6ce1326fc0e77070"
+        }
+      }
+    },
+    "next": {
+      "broken_joints": [],
+      "crossed": true,
+      "design_sha256": "1da71faf124d01f3e4bdcae5bd64a9888b39913e38507293d9cdb8b7e5e3dd75",
+      "failure": null,
+      "max_progress": 1.412,
+      "motor_program_log": [
+        "0.04 s motor_f: 7",
+        "0.04 s motor_r: 7",
+        "2.62 s motor_f: brake",
+        "2.62 s motor_r: brake"
+      ],
+      "params_file": "learned.json",
+      "reached_goal_s": 2.09,
+      "time_s": 2.09,
+      "views": {
+        "follow": {
+          "bytes": 144253,
+          "contact_sheet_sha256": "e0c1377a9cb59931db2c8fb736ea017edb78d5680b5a11a1f99de2ce68343fd9",
+          "file": "next-stress-follow-SIM.mp4",
+          "motion": {
+            "active_fraction": 0.3667,
+            "duration_proxy_s": 7.625,
+            "flags": [],
+            "frames": 61,
+            "motion_span": 0.1942,
+            "sample_hz": 8
+          },
+          "sha256": "83167ba8b4abf0e7feda0742408cb73936bf65803748ee47c70db1b9e1c7c4eb"
+        },
+        "overview": {
+          "bytes": 66177,
+          "contact_sheet_sha256": "40471b353f2e6256afd7ea3cbacca287a11e5bd86f6d1b55d0e6684887260721",
+          "file": "next-stress-overview-SIM.mp4",
+          "motion": {
+            "active_fraction": 0.35,
+            "duration_proxy_s": 7.625,
+            "flags": [],
+            "frames": 61,
+            "motion_span": 0.3858,
+            "sample_hz": 8
+          },
+          "sha256": "e361cce347a9288d6bce7094b5e79e50db7b34d1754f9cee037d34f3a218ee3c"
+        }
+      }
+    }
+  },
+  "upstream": "5d8ebfc07a7e99ed870d1777f53cd2ef59fec84a"
+}
