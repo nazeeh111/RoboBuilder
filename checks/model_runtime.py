@@ -52,7 +52,7 @@ def download(url, path, expected_size, expected_digest):
     return path
 
 
-def setup(portability=False):
+def setup(mode):
     require(
         sys.platform == "linux" and os.uname().machine == "x86_64" and VERSION == "13741",
         "this helper targets the Ubuntu CPU runner",
@@ -79,7 +79,12 @@ def setup(portability=False):
         os.environ.update(
             LLAMA_COMPLETION=str(found[0]), RB_GGUF=str(model), LD_LIBRARY_PATH=str(found[0].parent)
         )
-        if portability:
+        if mode == "spatial":
+            from checks.spatial_replay import run as spatial
+
+            spatial(folder.parent / "spatial", live=True, export=True)
+            return
+        if mode == "replicate":
             from checks.portability import run as repeat
 
             repeat(folder.parent / "linux", live=True, export=True)
@@ -90,4 +95,9 @@ def setup(portability=False):
 
 
 if __name__ == "__main__":
-    setup(portability=sys.argv[1:] == ["--replicate"])
+    import argparse
+
+    cli = argparse.ArgumentParser()
+    cli.add_argument("--replicate", action="store_const", const="replicate", dest="mode")
+    cli.add_argument("--spatial", action="store_const", const="spatial", dest="mode")
+    setup(cli.parse_args().mode)
