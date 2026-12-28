@@ -57,3 +57,51 @@ Inspect the [full motor and camera records](results.json) and the
 [original simulation run](https://github.com/nazeeh111/RoboBuilder/actions/runs/52387116194).
 The videos are synthetic and distributed under [CC BY 4.0](../../LICENSE-DATA).
 See the [credits](../../NOTICE.md).
+
+## Which program held the platform?
+
+The [wheel study](../CONTAINMENT_PLAN.md) locked its rule before the
+[extended trajectories](https://github.com/nazeeh111/RoboBuilder/actions/runs/52392295891).
+The two initial challenge videos were already known. The predeclared
+selection used four settings on all twelve approved programs and saved
+the choice before generating the separate checks. The engine continued
+for ten seconds after GO even when the original goal decision arrived
+earlier. Scoring used 501 samples at 100 Hz over five seconds from the
+credited crossing.
+
+The judge credited every one of the 48 screening trajectories.
+Only 34 satisfied the extra wheel-support, braking and rest checks.
+All twelve passed at nominal and lower supply, nine at the intermediate
+setting, and only one at the fast setting. That one is the new default
+Ridge 96 program, `pair-96-8x24-d0`.
+
+| Condition | Supply factor | Extra delay | Offset | Original final margin | Revised final margin |
+|---|---:|---:|---:|---:|---:|
+| Nominal | 1 | 0 ms | 0 | 104.3 mm | 77.6 mm |
+| Low | .945 | 30 ms | 0 | 71.8 mm | 19.4 mm |
+| Intermediate | 1.06 | 75 ms | 0 | 14.8 mm | 78.8 mm |
+| High | 1.11 | 100 ms | 0 | **−196.1 mm** | **11.7 mm** |
+| Separate placement | 1 | 0 ms | +1 mm | 103.3 mm | 77.6 mm |
+| Separate delay | 1 | 50 ms | 0 | 99.3 mm | 96.2 mm |
+| Separate slower | .97 | 65 ms | −1 mm | 103.6 mm | 63.6 mm |
+| Separate faster | 1.085 | 90 ms | +1 mm | **−208.8 mm** | **41.2 mm** |
+
+Margins are distances of wheel centres from the closest plateau edge
+during the final second. Negative distances show the extent of departure.
+In the high case the original front centre first went past the far edge
+at 2.92 s. Its brake fired at 3.165 s in the continued trajectory.
+The revised program braked at 2.625 s and kept every centre supported.
+The extra measurement reveals a stop failure hidden by a crossing score.
+These are simulated outcomes on one ramp and one engine.
+
+**Wheel centres are not the whole robot.** A 31.32 mm radius allows
+approximately 20 mm of front tyre overhang at the high setting and
+12 mm of rear overhang at the low setting. Do not claim full containment
+or physical safety. The new program also passed fewer of the original
+planar stress conditions, 33 of 64 compared with 37. Those trials use a
+different stop approximation and include grip and power stalls. Treat
+the 2.49 s recommendation as an inspection candidate, with real assembly
+and braking untested.
+
+[Wheel measurements for all 56 trajectories](containment.json) ·
+[Replay instructions](../../docs/reproduce.md#check-wheel-support-after-goal-credit)

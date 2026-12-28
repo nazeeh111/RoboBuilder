@@ -92,6 +92,16 @@ upstream CLI tool commands run. This path requires no paid agent, device
 or model downloads. New renderer bytes can vary. The [pinned
 evidence](../study/harness/README.md) remains unchanged.
 
+## Check wheel support after goal credit
+
+`python checks/containment.py` replays the selection and acceptance
+calculation on the saved wheel measurements. On Linux run
+`python checks/containment.py --simulate --out out/new-stops` to simulate
+the full trajectories. The manual workflow input is `stop`. Every accepted
+program gets four selection cases. The selected one and original program
+each get four separate checks. `--workers` accepts 1 to 4, default 2.
+The upstream judge, parameter file and reported crossing remain intact.
+
 ## Historical evidence
 
 ```sh

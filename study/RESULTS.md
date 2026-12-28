@@ -9,6 +9,20 @@ The evidence suggests four priorities for the next build.
 * The first matched coding-model trial saved seven failed attempts yet wasted **14 more chassis**. Count chassis, not only attempts.
 * A new measurement changed six decisions in the 80-case controller study. The controller without the measurement solved exactly as many tasks at slightly lower cost.
 
+## Crossing and braking
+
+The [unmodified Cross tool](harness/README.md) accepted the original
+Ridge 96 and its retimed version. Both reached the goal at 2.09 s in a
+high-supply, late-command challenge. Continuing the motion after credit
+revealed a front wheel-centre exit at 2.92 s for the original, before
+its brake at 3.165 s. In the separate 48-trajectory screen, 14 accepted
+crossings missed the five-second support and rest check. The revised
+program with a 2.49 s brake passed four of four screening cases and four
+of four further checks. It had 33 of 64 C++ passes versus 37 for the
+original. We prioritize the additional stopping evidence for the
+recommended first kit. This decision remains specific to the modeled
+conditions. Even the revised tyres may overhang a real board.
+
 ## The same robot or the authors’ replacement?
 
 [Follow the nine hardware changes](redesign/README.md) on the reserved courses. The authors changed both hardware and control. In seven cases with paired recordings, six replacements crossed on try zero. Zero original robots crossed on try one. Two first-take outcomes for the redesigns are unavailable. Even in the seven cases with known results, more crossings went along with one additional unsuccessful design geometry and 3.425 additional cost units. The authors may have observed repeated failures before selecting these cases. This comparison of recordings provides no causal estimate for a new controller.

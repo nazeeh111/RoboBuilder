@@ -171,6 +171,12 @@ function render() {
     a+=row('Plain run',verdict.plain.time_s.toFixed(2)+' s')
     verdict.nudges.forEach(c=>{a+=row(c.nudge==='offset_1mm'?'1 mm lateral offset':'50 ms late commands',c.time_s.toFixed(2)+' s')})
     if(plan.length)a+=row('Straight insertions',plan.length+' screened')
+    if(meta.landing){
+      a+='<h3>Five-second stop</h3>'
+      a+=row('Selection settings',meta.landing.screen_passes+' / 4')
+      if(meta.landing.checks)a+=row('Separate checks',meta.landing.check_passes+' / '+meta.landing.checks)
+      a+='<p>'+esc(meta.landing.note)+'</p>'
+    }
     if(stress)a+='<h3>Independent stress screen</h3>'
     if(stress)a+='<p>'+stress.passes+' of '+stress.count+' C++ simulations passed. These are synthetic conditions.</p>'
     a+='<p class="notice">No physical trial of this package. Follow TEST.md before operating.</p>'
@@ -185,6 +191,7 @@ function render() {
     a+='<p>'+(total-prints)+' stock pieces'+(prints?' and '+prints+' printed wheels':'')+' in '+stageCount+' steps. Keep the battery off while fitting the drive and receiver.</p>'
     a+=row('Drive',stats.n_motors+(stats.n_motors===1?' motor · ':' motors · ')+(prints?'15:1':stats.drive))+row('Mass',stats.mass_g.toFixed(2)+' g')+
        row('Clearance',fmt(stats.ground_clearance_mm)+' mm')+row('Robot prints',printInfo)
+    if(meta.landing)a+='<p class="notice">'+esc(meta.landing.note)+'</p>'
     if(rope)a+='<p class="notice">Historical retest. Two loops of 33 links. Inspect the shaft and battery warnings before assembly.</p>'
     a+='<h3>Before you start</h3><p>Lay out the parts on a flat surface. Identify the socket side of each motor.</p>'
     a+='<div class="actions">'+button('list','Pick list')+button('start','Begin build','primary')+'</div>'

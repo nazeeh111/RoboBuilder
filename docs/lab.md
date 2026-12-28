@@ -53,6 +53,8 @@ leaves the goal. See the [original output audit](../study/harness/README.md).
    Rebuild that exact package and repeat the trial with the same condition.
    Success and stopping in this rig are synthetic.
 
+The automatic lab start reproduces the earlier ranking on the C++ prior. It deliberately starts with `d4` for the full bin. The final default build uses the retimed `d0`. Repeat the illustrated first program with `--variant ridge96-prior` or start from the revised kit with `--variant ridge96`.
+
 The default demonstration uses the conditional controller. Try
 `--agreement` for the fitted cross-model policy or `--no-reading` to turn
 off additional sensing. Force a start with `--variant ridge96`,

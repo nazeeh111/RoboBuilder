@@ -72,6 +72,53 @@ class ContainedStop(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "incomplete"):
             rank(partial, bank)
 
+    def test_ledger_and_schedule(self):
+        from checks.containment import validate
+        from forge.landing import attachment, source
+        from forge.package import PLANS
+
+        ledger = source()
+        winner = validate(ledger)
+        self.assertEqual(winner, PLANS["ridge96"])
+        self.assertEqual(INITIAL, PLANS["ridge96-prior"])
+        for k, screen in ledger["screen"].items():
+            key = screen["high"]["design_sha256"]
+            details = attachment(key, "ramp_L1")
+            self.assertEqual(details["summary"]["selected"], winner == k)
+            self.assertIsNone(attachment(key, "ramp_L2"))
+            self.assertTrue(all(r["crossed"] for r in screen.values()))
+            self.assertEqual(screen["high"]["window"]["first_front_overrun_s"] is None, winner == k)
+        self.assertIsNone(attachment("0" * 64, "ramp_L1"))
+        self.assertEqual(sum(not r["contained"] for v in ledger["screen"].values() for r in v.values()), 14)
+        changed = deepcopy(ledger)
+        changed["verification"][winner]["fast_offset"]["design_sha256"] = screen["high"]["design_sha256"]
+        with self.assertRaisesRegex(ValueError, "invalid outcome"):
+            validate(changed)
+
+    def test_stock_and_costed_priority(self):
+        import tempfile
+        from pathlib import Path
+
+        from forge.design import Build
+        from forge.io import ROOT
+        from forge.package import PLANS
+        from forge.search import screen
+
+        with tempfile.TemporaryDirectory() as tmp:
+            base = read(ROOT / "examples/task.json")
+            task = {**base, "budget": 1, "scenarios": 2}
+            for label, options in [
+                ("full", task),
+                ("skip", {**task, "exclude": [PLANS["ridge96"]]}),
+                ("restricted", read(ROOT / "examples/limited.json")),
+            ]:
+                candidates = [Build("pair", 96, "8:24"), Build("pair", 112, "8:24")]
+                r = screen(options, Path(tmp) / label, admitted=candidates)
+                self.assertLessEqual(r["simulations"], options["budget"] * options["scenarios"])
+                self.assertEqual(label == "full", r["choice"] == PLANS["ridge96"])
+                if label == "restricted":
+                    self.assertTrue(all(v["wheelbase_mm"] == 112 for v in r["candidates"]))
+
     def test_published_camera_artifact(self):
         from checks.camera_bundle import DEST, NAMES, inspect
         from forge.cameras import PIN

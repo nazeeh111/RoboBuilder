@@ -81,6 +81,7 @@ def payload(out, site):
             }
     entries[ROPE]["retest"] = source("loop/" + ROPE + "-real")
     from .trials import source as trial_source
+    from .landing import SCENES, source as landing_source
 
     published = trial_source()
     secondary = read(STUDY / "trials/report.json")
@@ -242,6 +243,7 @@ def payload(out, site):
         "attempts": filters,
         "replacements": read(STUDY / "redesign/report.json"),
         "reference": references,
+        "landing": {**landing_source(), "conditions": SCENES},
         "opportunity": read(STUDY / "agreement/opportunity.json"),
         "matched": matched,
         "hf": rev,

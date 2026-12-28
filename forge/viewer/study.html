@@ -73,6 +73,13 @@ footer{padding:20px 0;color:var(--mute);font-size:13px}
 #repeat .cal strong{font-size:26px}
 #repeat .cal small{display:block}
 #matchedText{max-width:85ch}
+.marginKey{flex-wrap:wrap;gap:5px 20px;margin:20px 0 8px}
+#landingPlot{width:100%;min-width:0;font-size:13px;fill:#475d65}
+#landingPlot svg{display:block}
+#landing .scrub{display:grid;grid-template-columns:auto minmax(40px,1fr) 50px;align-items:center;gap:14px;font-size:14px}
+#afterGoal{width:100%;accent-color:var(--teal);margin:0}
+#goalTime{text-align:right;font-weight:600}
+#landing .cal{margin:15px 0 0}
 #target{width:100%;margin:16px 0 0;accent-color:var(--teal)}
 #capacity .card{margin-top:20px}
 #capacity .cal{flex-wrap:wrap;margin-top:12px;gap:12px}
@@ -124,6 +131,26 @@ summary{cursor:pointer;font-weight:600;color:var(--teal)}
   <p class="note" id="early"></p>
   <div id="firstScores" class="scroll"></div>
   <p class="note">A Brier score is a mean squared probability error. Lower is better. The model stayed frozen. The 29 designs with individual records cover levels 1 and 2. Each has three labelled attempts.</p>
+</section>
+<section id="landing">
+  <div class="bar"><h2>Did it stop after crossing?</h2>
+    <select id="surface" aria-label="Ridge 96 simulation condition"></select>
+  </div>
+  <p>All 48 screening runs received crossing credit. Fourteen failed the additional five-second wheel-support and rest check. The plot compares two motor programs on one 29-piece chassis.</p>
+  <div class="legend marginKey"><span>2.49 s brake · selected</span><span>3.03 s brake · original</span></div>
+  <div id="landingPlot"></div>
+  <div class="scrub">
+    <label for="afterGoal">After goal</label>
+    <input id="afterGoal" type="range" min="0" max="50" value="10" aria-label="Seconds since crossing">
+    <output for="afterGoal" id="goalTime"></output>
+  </div>
+  <div class="cal" id="margins" aria-live="polite"></div>
+  <p id="landingProfile"></p>
+  <p class="note">Each curve shows the nearest edge to any wheel centre, sampled every 0.1 s. The stop check uses ten times as many samples. Below zero a centre has left the platform. With a 31.32 mm radius, a tyre can overhang even with positive centre clearance. No physical stop has been measured.</p>
+  <details><summary>All twelve programs and the four screening conditions</summary>
+    <div class="scroll" id="stopCounts"></div>
+    <p class="note">The four separate checks were run on the original and selected programs only, after the choice was fixed. Supply factors change simulated motor parameters. They are not battery instructions.</p>
+  </details>
 </section>
 <section id="replacements">
   <div class="bar"><h2>Retry the same robot or change it?</h2>
@@ -311,6 +338,45 @@ function opportunity(){
 $('bank').onchange=opportunity
 $('target').oninput=updateTarget
 opportunity()
+const pick=d.landing.selected, original='pair-96-8x24-d4'
+const surfaces={high:'High',nominal:'Nominal',medium:'Intermediate',low:'Low',offset:'Extra · placement',late:'Extra · delay',
+   slow_offset:'Extra · slower',fast_offset:'Extra · faster'}
+setOptions('surface',Object.entries(surfaces))
+const stopNames=['nominal','low','medium','high']
+$('stopCounts').innerHTML=table(['Program',...stopNames.map(k=>surfaces[k]),'C++ passes'],d.landing.selection.map(row=>
+   [row.key+(row.key===pick?' · selected':''),...stopNames.map(k=>d.landing.screen[row.key][k].contained?'Held':'<span class="bad">Failed</span>'),row.cpp+' / 64']))
+function showLanding(){
+  const k=$('surface').value, data=stopNames.includes(k)?d.landing.screen:d.landing.verification
+  const [supply,delay,offset]=d.landing.conditions[k], t=Number($('afterGoal').value)
+  const revised=data[pick][k], prior=data[original][k]
+  const tracks=[revised,prior].map(r=>r.window.edge_10hz_mm)
+  const width=Math.max(270,$('landingPlot').clientWidth)
+  const x=i=>46+(width-66)*i/50, y=v=>18+((125-v)/375)*195
+  const colors=['#126478','#9f3a21']
+  let svg='<svg role="img" aria-label="Distance of the closest wheel centre from the nearest edge, in millimetres" viewBox="0 0 '+width+' 250" width="100%" height="250">'
+  for(const m of [100,0,-100,-200]){
+    svg+='<line x1="46" y1="'+y(m)+'" x2="'+x(50)+'" y2="'+y(m)+'" stroke="'+(m===0?'#40565d':'#dbe3e5')+'"/>'
+    svg+='<text x="39" y="'+(y(m)+5)+'" text-anchor="end">'+m+'</text>'
+  }
+  svg+='<text x="32" y="17" text-anchor="end">mm</text>'
+  for(let n=0;n<=5;n++)svg+='<text x="'+x(n*10)+'" y="235" text-anchor="middle">'+n+' s</text>'
+  svg+='<line x1="'+x(t)+'" y1="14" x2="'+x(t)+'" y2="217" stroke="#63767b" stroke-dasharray="4,3"/>'
+  tracks.forEach((values,i)=>{
+    svg+='<polyline points="'+values.map((v,j)=>x(j)+','+y(v)).join(' ')+'" fill="none" stroke="'+colors[i]+'" '+(i?'stroke-dasharray="6,4"':'')+' stroke-width="3"/>'
+    svg+='<circle cx="'+x(t)+'" cy="'+y(values[t])+'" r="5" fill="'+colors[i]+'" stroke="white"/>'
+  })
+  $('landingPlot').innerHTML=svg+'</svg>'
+  $('goalTime').textContent=(t/10).toFixed(1)+' s'
+  $('margins').innerHTML=stat(tracks[0][t].toFixed(1)+' mm','Selected margin')+stat(tracks[1][t].toFixed(1)+' mm','Original margin')
+  const exit=prior.window.first_front_overrun_s
+  $('landingProfile').textContent='Supply factor '+supply+', delay '+delay+' ms, lateral offset '+offset+' mm. '+
+    (exit==null?'Both meet the support and rest check.':'The original first loses front support at '+num(exit)+' s after GO. Its brake fires at '+prior.brake_s.motor_f.toFixed(3)+' s.')+
+    ' The selected program finishes with at least '+revised.window.final_edge_mm.toFixed(1)+' mm centre clearance in the final second.'
+}
+$('surface').onchange=showLanding
+$('afterGoal').oninput=showLanding
+window.addEventListener('resize',showLanding)
+showLanding()
 function followUps(){
   const endpoint=$('endpoint').value
   const tab=d.replacements.all[endpoint], loss=tab.observed

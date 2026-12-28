@@ -84,7 +84,7 @@ class System(unittest.TestCase):
 
     def test_exact_commands(self):
         _, data = control.load(self.kit)
-        self.assertEqual([control.command(e) for e in data["ir"]], ["C 1 7 0", "C 1 3 0", "C 1 brake 0"])
+        self.assertEqual([control.command(e) for e in data["ir"]], ["C 1 7 0", "C 1 brake 0"])
         for err in (False, True):
             serial = Wire(err)
             with contextlib.redirect_stdout(io.StringIO()):
@@ -101,8 +101,7 @@ class System(unittest.TestCase):
                 first = {}
                 for t, cmd in serial.sent[1:]:
                     first.setdefault(cmd, t - 5.0)
-                self.assertAlmostEqual(first[b"C 1 3 0\n"], 2.24, delta=0.006)
-                self.assertAlmostEqual(first[b"C 1 brake 0\n"], 3.03, delta=0.006)
+                self.assertAlmostEqual(first[b"C 1 brake 0\n"], 2.49, delta=0.006)
                 self.assertLess(max(b[0] - a[0] for a, b in zip(serial.sent[1:], serial.sent[2:])), 0.5)
         executable = self.root / "ir"
         subprocess.run(

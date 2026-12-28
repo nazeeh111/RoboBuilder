@@ -21,7 +21,8 @@ from .search import projected, propose, screen, verify_convergence
 
 CATALOG = ROOT / "robobuilder/core/data/inventory.json"
 PLANS = {
-    "ridge96": "pair-96-8x24-d4",
+    "ridge96": "pair-96-8x24-d0",
+    "ridge96-prior": "pair-96-8x24-d4",
     "ridge112": "pair-112-8x24-p2",
     "original": "pair-96-8x24-p0",
     "star8": "star8",
@@ -160,6 +161,15 @@ def guide(meta, d, steps, report):
         "Inspect the actual battery box and use the cells specified for it.",
         "",
     ]
+    if "landing" in meta:
+        out += [
+            "## Stopping check",
+            "",
+            meta["landing"]["note"],
+            "",
+            "See landing.json for the time series and five-second wheel-centre test.",
+            "",
+        ]
     if "insertion" in report:
         out += [
             "## Insertion paths",
@@ -324,6 +334,13 @@ Do not balance an unsecured assembly over a drop.
             "Tape the upper hinge, support the lower lip and verify the crest gap against course.json. "
             "Do not lengthen the scored landing. Provide a separate containment area beyond it."
         )
+    if "landing" in meta:
+        extra += "\n\n" + meta["landing"]["note"]
+        extra += (
+            "\n\nMeasure clearance to the actual tyre and body envelope, not just the wheel centres. "
+            "Leave room for latency, wheel slip, board error and handling tolerances. "
+            "Hold powered tests if a positive physical margin cannot be demonstrated separately."
+        )
     return f"""# {meta["title"]} controlled trial plan
 
 No physical trial is recorded for this package. The planned course is {meta["task"]}.
@@ -439,6 +456,12 @@ def bundle(path, task, build, folder, *, key, verdict, stress=None, convergence=
         "print_required": has_print,
         "dry_only": bool(report["warnings"]) or has_print or build.family in ("catalog", "rope"),
     }
+    from .landing import attachment
+
+    evidence = attachment(meta["design_sha256"], course["id"])
+    if evidence is not None:
+        meta["landing"] = evidence["summary"]
+        save(folder / "landing.json", evidence)
     if meta["dry_only"]:
         meta["state"] = "Simulation verified · fit review required · dry run only"
     table(folder / "inventory.csv", items)
@@ -527,6 +550,17 @@ def verify(folder):
         manifest["task"] == c["id"] and manifest["stock_sha256"] == checks["mechanical"]["stock_digest"],
         "task or inventory mismatch",
     )
+    from .landing import attachment
+
+    landing = attachment(manifest["design_sha256"], c["id"])
+    if "landing" in manifest or "landing.json" in expected:
+        require(
+            landing is not None
+            and "landing.json" in expected
+            and manifest.get("landing") == landing["summary"]
+            and read(folder / "landing.json") == landing,
+            "landing evidence does not describe this robot",
+        )
     if manifest["spec"].startswith("pair-"):
         from .insertion import screen as insertion_screen
 

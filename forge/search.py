@@ -94,6 +94,7 @@ def rank(item, objective):
     )
     return (
         m["nominal_pass"],
+        objective == "robust" and item.get("stop_screen_winner", False),
         m["passes"],
         tie,
         -len(item["constraints"]["warnings"]),
@@ -120,21 +121,45 @@ def screen(request, folder, *, engine=None, admitted=None):
     pool = [build for build in queue if build.key in profiles]
     blacklist = set(request["exclude"])
     rows = []
-    for phase in range(1 + request["budget"]):
+    # Keep the fixed study replays untouched. On the development ramp only,
+    # offer the long-horizon selection within the ordinary proposal budget.
+    from .landing import source as landing_source
+
+    picked = None
+    if (request["bench"], request["level"], request["objective"]) == ("ramp", 1, "robust"):
+        picked = landing_source()["selected"]
+    for phase in range(-1 if picked else 0, 1 + request["budget"]):
         if not pool or len(candidates) >= request["budget"]:
             break
         for build in pool:
             if len(candidates) >= request["budget"]:
                 break
-            prog, gap = propose(build, build.compile(), request, phase)
-            key = f"{build.key}-p{phase}"
-            if key in blacklist or build.key in blacklist:
-                continue
+            if phase == -1:
+                if not picked.startswith(build.key + "-"):
+                    continue
+                from .package import named_spec
+
+                key = picked
+                if key in blacklist or build.key in blacklist:
+                    continue
+                _, seed = named_spec(key, folder / "seed")
+                body = read(seed)
+                prog, gap = body["motor_program"], body.get("start_gap_mm")
+            else:
+                key = f"{build.key}-p{phase}"
+                if key in blacklist or build.key in blacklist:
+                    continue
+                prog, gap = propose(build, build.compile(), request, phase)
             fingerprint = digest([build.key, prog, gap])
             if fingerprint in seen:
                 continue
             seen.add(fingerprint)
             path = draft(build, prog, gap, folder / "candidates" / (key + ".json"))
+            if phase == -1:
+                require(
+                    sha(path) == landing_source()["screen"][key]["nominal"]["design_sha256"],
+                    "drift in the selected stopping program",
+                )
             report = inspect(path, request)
             if not report["ok"]:
                 rejected.append({"key": key, "errors": report["errors"]})
@@ -149,6 +174,7 @@ def screen(request, folder, *, engine=None, admitted=None):
                     "wheelbase_mm": build.wheelbase_mm,
                     "gears": build.gears,
                     "phase": phase,
+                    "stop_screen_winner": phase == -1,
                     "constraints": report,
                     "path": path.relative_to(folder).as_posix(),
                     "model": model,

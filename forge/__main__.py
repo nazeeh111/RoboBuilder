@@ -41,7 +41,9 @@ def parser():
     from .lab import CASES
 
     p = sub.add_parser("lab", help="test a full synthetic camera, measurement and redesign loop")
-    p.add_argument("--variant", choices=("auto", "original", "ridge96", "ridge112"), default="auto")
+    p.add_argument(
+        "--variant", choices=("auto", "original", "ridge96", "ridge96-prior", "ridge112"), default="auto"
+    )
     p.add_argument("--agreement", action="store_true", help="use the fitted two-model policy")
     p.add_argument("--no-reading", action="store_true", help="do not buy an extra sensor reading")
     p.add_argument("--scene", choices=sorted(CASES), default="overrun")

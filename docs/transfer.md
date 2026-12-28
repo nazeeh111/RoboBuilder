@@ -1,7 +1,9 @@
 # What could still fail on a bench?
 
 **Current recommendation.** Begin with an unpowered fit inspection of
-Ridge 96 if a controlled bench becomes available. Retain the original
+Ridge 96 with the 2.49 s brake if a controlled bench becomes available.
+Wheel support passed eight simulated checks, but a tyre could overhang by
+about 20 mm. Verify physical stopping margin first. Retain the original
 simulator. No real trials of the extension have been authorized or run.
 
 | Claim | What the project checked | Evidence still required |

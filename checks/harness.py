@@ -168,7 +168,7 @@ def run(root):
     )
     out = root / "generated"
     out.mkdir(parents=True)
-    named("ridge96", root / "Ridge96", root / "input")
+    named("ridge96-prior", root / "Ridge96", root / "input")
     nominal = {"first": qualify(root, "first", root / "Ridge96")}
     demo = root / "demo"
     result = run_lab(demo, scene="overrun")

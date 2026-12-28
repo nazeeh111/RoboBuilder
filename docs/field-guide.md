@@ -9,10 +9,11 @@ Use `viewer.html`, `ASSEMBLY.md` and `inventory.csv` together. The two side beam
 | Time from GO | Program | Bridge message |
 |---:|---|---|
 | 0.00 s | Full forward | `C 1 7 0` |
-| 2.24 s | Reduce to level 3 | `C 1 3 0` |
-| 3.03 s | Request brake | `C 1 brake 0` |
+| 2.49 s | Request brake | `C 1 brake 0` |
 
-The nominal task is a 460 × 304 mm board inclined at 30.02°, with a 233.6 mm rise. Set the frontmost point 25 mm before the obstacle datum. The official simulated crossing at 2.41 s occurred before the brake. The trajectory tab in the viewer projects the motion under five alternative settings. Lower grip and lower output led to stalls. Higher output plus delay ran past the deck. These are stress tests. Do not adjust hardware speed from an edited gallery clip.
+The nominal task is a 460 × 304 mm board inclined at 30.02°, with a 233.6 mm rise. Set the frontmost point 25 mm before the obstacle datum. The official simulated crossing at 2.37 s occurred before the brake. Lower grip and lower motor output stalled the C++ model. The earlier 3.03 s schedule ran past the deck in the high-output, late-command case. This kit uses the [revised program](../study/harness/README.md#which-program-held-the-platform). Check for design prefix `1da71faf124d`. An older kit with prefix `f97332b3dfeb` is the comparison program. Do not adjust hardware speed from an edited gallery clip.
+
+With the revised schedule, the smallest final wheel-centre clearance was 11.7 mm. A nominal 31.32 mm tyre radius allows about 20 mm of overhang. In the slow case, the final rear centre margin of 19.4 mm also allows tyre overhang. Wheel support and full-envelope clearance are separate tests. Hold the physical crossing if there is no demonstrated stopping margin for the entire machine. Never raise battery voltage to recreate the simulated multiplier.
 
 Before considering powered work, verify the actual build, wiring, power source, IR link, retention and local containment with a qualified operator. Use a catch area and a physical disconnect that is reachable away from moving parts. Check the controlled-bench plan in `TEST.md`. The host test verifies IR encodings. An acknowledgement from the bridge cannot establish receiver delivery, traction or braking. The C++ model cannot rule out physical failure. See [the original course and bridge details](../real_world/README.md).
 

@@ -8,6 +8,8 @@ Design a brick robot for an obstacle, check every piece, simulate the motor prog
 |:---:|:---:|
 | ![Assembled four-wheel Ridge 96 with its battery and IR receiver](docs/figures/ridge96.png) | ![Exposed two-motor frame showing the highlighted axle gear pairs](docs/figures/drive.png) |
 
+**Recommended for unpowered inspection** · Ridge 96 with the 2.49 s brake. [The five-second check](study/harness/README.md#which-program-held-the-platform) changed the timing recommendation. All 48 screening runs earned crossing credit, but 14 lost wheel support or failed the rest check. This program alone passed all four screening settings and all four further checks. Its tightest final wheel-centre clearance was only 11.7 mm. A tyre can still overhang.
+
 **No physical waste reduction has been demonstrated.** The four reserved obstacles have 35 matched gallery entries. Twelve simulated passes failed in the field. The authors also released individual recordings for 29 of these builds. Of those, 17 crossed on try zero and 20 crossed at least once.
 
 [The untouched upstream self-test](study/reference/README.md) reproduced 8 of 10 historical verdicts. Bumps and Wall failed with released joints on two clean machines. The Bumps robot crossed in three recorded tries. Excluding both designs from historical selection left every Qwen3 policy’s solution count unchanged and added one failed attempt to each.
@@ -40,7 +42,7 @@ In the workbench, open **Compare the two MuJoCo runs**. Both programs received c
 
 | Package | Robot | Official simulation | Physical status |
 |---|---|---|---|
-| [Ridge 96](builds/Ridge96.zip) | 29 stock pieces, two L motors, 379.89 g. Recommended first ramp trial. | Ramp 1, 2.41 s | Modified motor program. Untested. |
+| [Ridge 96](builds/Ridge96.zip) | 29 stock pieces, two L motors, 379.89 g. Brake at 2.49 s. | Ramp 1, 2.37 s | New motor program. Untested. |
 | [Ridge 112](builds/Ridge112.zip) | Longer wheelbase, 16-stud beams, 29 stock pieces | Ramp 1, 2.42 s | New layout and program. Untested. |
 | [Rope retest](builds/RopeRetest.zip) | 176 stock pieces including two chains. Exact author redesign. | Rope 1, 5.099 s | The authors recorded three crossings. This reproduction is dry only. |
 | [Star 8](builds/Star8.zip) | 57 stock pieces and four printed eight-spoke rotors, 739 g | Steps 3, 11.87 s | Historical design. Fit review required. Dry run only. |
