@@ -1,4 +1,5 @@
 """Manual, network-free after installation. Linux and a pinned MuJoCo installation."""
+
 from pathlib import Path
 import json
 import os
@@ -21,7 +22,7 @@ def cases(which, folder):
             build = Build("pair", spec["width"], spec["gear"])
             prog = [dict(t=t, motor="all", level=l) for t, l in spec["events"]]
             name = f"{build.key}-d{idx}"
-            path = draft(build, prog, 25, folder / "inputs" / (name+".json"))
+            path = draft(build, prog, 25, folder / "inputs" / (name + ".json"))
             yield name, path, "ramp", 1, None
     elif which == "rope":
         key = "rope-l1-sonnet"
@@ -35,7 +36,7 @@ def cases(which, folder):
                 build = Build("pair", width, "8:24")
                 prog, gap = propose(build, build.compile(), {"bench": "ramp", "level": 1}, phase)
                 name = f"{build.key}-p{phase}"
-                path = draft(build, prog, gap, folder / "inputs" / (name+".json"))
+                path = draft(build, prog, gap, folder / "inputs" / (name + ".json"))
                 yield name, path, "ramp", 1, None
     else:
         raise ValueError(which)

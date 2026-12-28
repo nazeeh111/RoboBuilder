@@ -1,4 +1,5 @@
 """Shared serialization and provenance helpers."""
+
 from __future__ import annotations
 
 import hashlib

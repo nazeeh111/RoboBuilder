@@ -1,11 +1,12 @@
 """Budgeted morphology and control search. Screen in C++, certify separately in MuJoCo."""
+
 from __future__ import annotations
 
 from collections import Counter
 from pathlib import Path
 from random import Random
 
-from .design import Build, check_input, draft, grammar, inspect, schedule
+from .design import check_input, draft, grammar, inspect, schedule
 from .io import ROOT, STUDY, digest, read, require, save, sha
 from .physics import SCREENS, Conditions, ensemble, profile, record, simulate, terrain
 
@@ -14,21 +15,26 @@ def fit_projection():
     """Fit only the cheap model to one development *simulation*. No field-data inference."""
     reference = ROOT / "examples/pair.json"
     baseline = read(STUDY / "baseline.json")["verdicts"]["pair"]
-    require(baseline["sha256"] == sha(reference),
-            "baseline changed")
+    require(baseline["sha256"] == sha(reference), "baseline changed")
     model = profile(reference)
     ramp = terrain("ramp", 1, model)
-    factors = [i/100 for i in range(55, 101)]
+    factors = [i / 100 for i in range(55, 101)]
     # Extend the command for calibration so the response is not censored at the brake.
-    runs = simulate([record({**model, "omega": model["omega"]*k}, ramp, schedule(4.0)) for k in factors])
+    runs = simulate([record({**model, "omega": model["omega"] * k}, ramp, schedule(4.0)) for k in factors])
     feasible = [(k, x["reach_s"]) for k, x in zip(factors, runs) if x["reach_s"] >= 0]
     require(feasible, "projection could not reach the reference goal")
     target = baseline["plain"]["time_s"]
-    best, time = min(feasible, key=lambda pair: abs(pair[1]-target))
-    return {"parameter": "effective wheel speed factor", "factor": best, "reach_s": time,
-            "target_s": target, "source": "ramp-l1-opus nominal MuJoCo",
-            "design_sha256": sha(reference), "simulations": len(runs),
-            "scope": "Two L motors with 8:24 gearing. Numerical alignment only."}
+    best, time = min(feasible, key=lambda pair: abs(pair[1] - target))
+    return {
+        "parameter": "effective wheel speed factor",
+        "factor": best,
+        "reach_s": time,
+        "target_s": target,
+        "source": "ramp-l1-opus nominal MuJoCo",
+        "design_sha256": sha(reference),
+        "simulations": len(runs),
+        "scope": "Two L motors with 8:24 gearing. Numerical alignment only.",
+    }
 
 
 def projected(path, build):
@@ -44,42 +50,56 @@ def propose(build, plan, request, phase):
     """Open-loop launch, cruise, landing and brake. Phase zero reproduces the template."""
     if phase == 0:
         return plan["motor_program"], plan.get("start_gap_mm")
-    base = {"pair": 2.59, "twin": 3.50, "chain": 4., "comet": 3.50}[build.family]
+    base = {"pair": 2.59, "twin": 3.50, "chain": 4.0, "comet": 3.50}[build.family]
     if build.family == "pair":
-        base *= {"8:24": 1., "12:20": .62, "16:16": .45}[build.gears]
-        base += (build.wheelbase_mm-96)*.002
+        base *= {"8:24": 1.0, "12:20": 0.62, "16:16": 0.45}[build.gears]
+        base += (build.wheelbase_mm - 96) * 0.002
     course = request["bench"]
     if course != "ramp":
-        base *= {"steps": 1.0, "bumps": 1.15, "gap": .65, "wall": .42, "gap_drop": .65,
-                 "seesaw": .85, "bridge": 1.25}[course]
+        base *= {
+            "steps": 1.0,
+            "bumps": 1.15,
+            "gap": 0.65,
+            "wall": 0.42,
+            "gap_drop": 0.65,
+            "seesaw": 0.85,
+            "bridge": 1.25,
+        }[course]
     elif request["level"] > 1:
         base *= 1.18
     # Tapering the last section trades extra approach time for less overshoot.
-    index = (phase-1) % 5
-    t = round(base*(1 + (phase//6)*.06), 2)
-    boost = min(.20, round(.2*t, 2))
+    index = (phase - 1) % 5
+    t = round(base * (1 + (phase // 6) * 0.06), 2)
+    boost = min(0.20, round(0.2 * t, 2))
     if index == 0:
-        commands = schedule(t+.12, 4, boost)
+        commands = schedule(t + 0.12, 4, boost)
     elif index == 1:
-        commands = schedule(t+.20)
-        commands.insert(-1, {"t": round(.85*t, 2), "motor": "all", "level": 4})
+        commands = schedule(t + 0.20)
+        commands.insert(-1, {"t": round(0.85 * t, 2), "motor": "all", "level": 4})
     elif index == 2:
-        commands = schedule(t+.06, 5, boost)
-        commands.insert(-1, {"t": round(.83*t, 2), "motor": "all", "level": 5})
+        commands = schedule(t + 0.06, 5, boost)
+        commands.insert(-1, {"t": round(0.83 * t, 2), "motor": "all", "level": 5})
     elif index == 3:
-        commands = schedule(t-.09)
+        commands = schedule(t - 0.09)
     else:
-        commands = schedule(t+.34)
-        commands.insert(-1, {"t": round(.75*t, 2), "motor": "all", "level": 4})
+        commands = schedule(t + 0.34)
+        commands.insert(-1, {"t": round(0.75 * t, 2), "motor": "all", "level": 4})
     return commands, (20, 30, 18, 15, 40)[index]
 
 
 def rank(item, objective):
     stat, m = item["constraints"]["stats"], item["stress"]
-    tie = (-stat["mass_g"] if objective == "light" else -m["reach_s"] if objective == "fast"
-           else -m["overruns"])
-    return (m["nominal_pass"], m["passes"], tie, -len(item["constraints"]["warnings"]),
-            m["nominal_stop_margin_m"], -stat["n_parts"])
+    tie = (
+        -stat["mass_g"] if objective == "light" else -m["reach_s"] if objective == "fast" else -m["overruns"]
+    )
+    return (
+        m["nominal_pass"],
+        m["passes"],
+        tie,
+        -len(item["constraints"]["warnings"]),
+        m["nominal_stop_margin_m"],
+        -stat["n_parts"],
+    )
 
 
 def screen(request, folder, *, engine=None, admitted=None):
@@ -91,7 +111,7 @@ def screen(request, folder, *, engine=None, admitted=None):
     queue = list(admitted if admitted is not None else grammar())
     Random(request["seed"]).shuffle(queue)
     for build in queue:
-        template = draft(build, None, None, folder / "templates" / (build.key+".json"))
+        template = draft(build, None, None, folder / "templates" / (build.key + ".json"))
         report = inspect(template, request)
         if not report["ok"]:
             rejected.append({"key": build.key, "errors": report["errors"]})
@@ -100,7 +120,7 @@ def screen(request, folder, *, engine=None, admitted=None):
     pool = [build for build in queue if build.key in profiles]
     blacklist = set(request["exclude"])
     rows = []
-    for phase in range(1+request["budget"]):
+    for phase in range(1 + request["budget"]):
         if not pool or len(candidates) >= request["budget"]:
             break
         for build in pool:
@@ -114,7 +134,7 @@ def screen(request, folder, *, engine=None, admitted=None):
             if fingerprint in seen:
                 continue
             seen.add(fingerprint)
-            path = draft(build, prog, gap, folder / "candidates" / (key+".json"))
+            path = draft(build, prog, gap, folder / "candidates" / (key + ".json"))
             report = inspect(path, request)
             if not report["ok"]:
                 rejected.append({"key": key, "errors": report["errors"]})
@@ -122,36 +142,64 @@ def screen(request, folder, *, engine=None, admitted=None):
             model = profiles[build.key]
             course = terrain(request["bench"], request["level"], model, gap)
             rows.extend(record(model, course, prog, w) for w in trials)
-            candidates.append({"key": key, "family": build.family, "wheelbase_mm": build.wheelbase_mm,
-                               "gears": build.gears, "phase": phase, "constraints": report,
-                               "path": path.relative_to(folder).as_posix(), "model": model,
-                               "course": course, "program": prog})
+            candidates.append(
+                {
+                    "key": key,
+                    "family": build.family,
+                    "wheelbase_mm": build.wheelbase_mm,
+                    "gears": build.gears,
+                    "phase": phase,
+                    "constraints": report,
+                    "path": path.relative_to(folder).as_posix(),
+                    "model": model,
+                    "course": course,
+                    "program": prog,
+                }
+            )
     results = simulate(rows, engine)
     for i, item in enumerate(candidates):
-        group = results[i*len(trials):(i+1)*len(trials)]
+        group = results[i * len(trials) : (i + 1) * len(trials)]
         counts = Counter(w["reason"] for w in group)
         m, nom = item["model"], group[0]
         extent = item["course"][0]
-        margin = min(nom["final_margin_m"], extent[5]-extent[1]-nom["final_margin_m"]-m["back"]-m["front"])
-        item["stress"] = {"passes": counts["pass"], "count": len(group), "outcomes": dict(counts),
-                          "nominal_pass": nom["passed"], "overruns": counts["overrun"],
-                          "nominal_stop_margin_m": round(margin, 6), "reach_s": nom["reach_s"],
-                          "nominal": nom, "pass_mask": "".join("1" if w["passed"] else "0" for w in group)}
+        margin = min(
+            nom["final_margin_m"], extent[5] - extent[1] - nom["final_margin_m"] - m["back"] - m["front"]
+        )
+        item["stress"] = {
+            "passes": counts["pass"],
+            "count": len(group),
+            "outcomes": dict(counts),
+            "nominal_pass": nom["passed"],
+            "overruns": counts["overrun"],
+            "nominal_stop_margin_m": round(margin, 6),
+            "reach_s": nom["reach_s"],
+            "nominal": nom,
+            "pass_mask": "".join("1" if w["passed"] else "0" for w in group),
+        }
     candidates.sort(key=lambda c: rank(c, request["objective"]), reverse=True)
     winner = next((c["key"] for c in candidates if c["stress"]["nominal_pass"]), None)
-    result = {"task": request, "source_sha256": sha(ROOT / "native/terrain.cpp"), "choice": winner,
-              "candidates": candidates, "rejected": rejected, "simulations": len(results),
-              "state": "screened" if winner else "no_feasible_pass"}
+    result = {
+        "task": request,
+        "source_sha256": sha(ROOT / "native/terrain.cpp"),
+        "choice": winner,
+        "candidates": candidates,
+        "rejected": rejected,
+        "simulations": len(results),
+        "state": "screened" if winner else "no_feasible_pass",
+    }
     save(folder / "screen.json", result)
     return result
 
 
 def verify_convergence(item, *, engine=None):
-    steps = (.002, .001, .0005, .00025)
-    rows = simulate([record(item["model"], item["course"], item["program"], Conditions(dt=dt))
-                     for dt in steps], engine)
+    steps = (0.002, 0.001, 0.0005, 0.00025)
+    rows = simulate(
+        [record(item["model"], item["course"], item["program"], Conditions(dt=dt)) for dt in steps], engine
+    )
     valid = all(row["passed"] for row in rows[-3:])
     times = [w["reach_s"] for w in rows[-3:]]
     margins = [w["final_margin_m"] for w in rows[-3:]]
-    return {"runs": [{"dt_s": dt, **r} for dt, r in zip(steps, rows)],
-            "stable": valid and max(times)-min(times) <= .05 and max(margins)-min(margins) <= .02}
+    return {
+        "runs": [{"dt_s": dt, **r} for dt, r in zip(steps, rows)],
+        "stable": valid and max(times) - min(times) <= 0.05 and max(margins) - min(margins) <= 0.02,
+    }

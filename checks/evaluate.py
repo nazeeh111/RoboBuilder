@@ -1,4 +1,5 @@
 """Recompute the locked historical comparison. Read the pinned gallery only on explicit refresh."""
+
 import argparse
 from pathlib import Path
 import sys

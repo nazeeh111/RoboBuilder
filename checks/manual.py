@@ -1,4 +1,5 @@
 """Browser regression checks for the shipped HTML in a disposable Linux checkout."""
+
 from pathlib import Path
 import shutil
 import subprocess
@@ -54,13 +55,14 @@ TESTS = {
           ok(el('#contrast').textContent.includes('interval'),'interval')
         }
         ok(!el('#contrast').textContent.includes('NaN'),'numeric')
-        """
+        """,
 }
 
 
-def inspect_file(src,tests,browser):
-    html=Path(src).read_text()
-    check="""<script>
+def inspect_file(src, tests, browser):
+    html = Path(src).read_text()
+    check = (
+        """<script>
     window.addEventListener("load", async () => {
       await document.fonts.ready
       try {
@@ -69,7 +71,9 @@ def inspect_file(src,tests,browser):
         const click=q=>el(q).click()
         const select=(q,v)=>{el(q).value=v;el(q).dispatchEvent(new Event('change'))}
         ok(document.body.scrollWidth<=innerWidth+1,'fit on entry')
-    """+tests+"""
+    """
+        + tests
+        + """
         ok(document.body.scrollWidth<=innerWidth+1,'fit after interactions')
         document.documentElement.setAttribute("data-proof","ok")
       } catch(error) {
@@ -77,22 +81,39 @@ def inspect_file(src,tests,browser):
       }
     })
     </script>"""
+    )
     with tempfile.TemporaryDirectory() as folder:
-        path=Path(folder)/"manual.html"
-        path.write_text(html.replace("</body>",check+"</body>"))
-        for width in (390,900,1440):
-            p=subprocess.run([browser,"--headless","--disable-gpu","--disable-background-networking",
-                              "--no-first-run","--no-default-browser-check","--user-data-dir="+folder+"/test",
-                              f"--window-size={width},900","--virtual-time-budget=6000","--dump-dom",path.as_uri()],
-                             capture_output=True,text=True,timeout=120)
+        path = Path(folder) / "manual.html"
+        path.write_text(html.replace("</body>", check + "</body>"))
+        for width in (390, 900, 1440):
+            p = subprocess.run(
+                [
+                    browser,
+                    "--headless",
+                    "--disable-gpu",
+                    "--disable-background-networking",
+                    "--no-first-run",
+                    "--no-default-browser-check",
+                    "--user-data-dir=" + folder + "/test",
+                    f"--window-size={width},900",
+                    "--virtual-time-budget=6000",
+                    "--dump-dom",
+                    path.as_uri(),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=120,
+            )
             if p.returncode or 'data-proof="ok"' not in p.stdout[:512]:
-                raise RuntimeError(f"Chrome {width} {src} {p.returncode}: "+p.stdout[:180]+" "+p.stderr[-250:])
-            print("Offline browser interactions passed",src,width,flush=True)
+                raise RuntimeError(
+                    f"Chrome {width} {src} {p.returncode}: " + p.stdout[:180] + " " + p.stderr[-250:]
+                )
+            print("Offline browser interactions passed", src, width, flush=True)
 
 
-if __name__=="__main__":
-    browser=shutil.which("google-chrome") or shutil.which("chromium")
+if __name__ == "__main__":
+    browser = shutil.which("google-chrome") or shutil.which("chromium")
     if not browser:
         raise RuntimeError("local Chrome missing from test image")
     for file, checks in TESTS.items():
-        inspect_file(Path("out/release")/file,checks,browser)
+        inspect_file(Path("out/release") / file, checks, browser)

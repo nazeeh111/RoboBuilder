@@ -3,7 +3,7 @@ import unittest
 
 from forge.evidence import SPLIT, dataset, records, morphology, REF, split
 from forge.evaluate import ARMS, compare_policies, execute, menus, predictions, totals, quantile
-from forge.io import STUDY, read, sha
+from forge.io import STUDY, read
 from forge.judge import check_binding
 from forge.policy import acquisition, diagnose, fit, load_model, probability, train
 from forge.videos import load_signals
@@ -32,7 +32,7 @@ class Protocol(unittest.TestCase):
         self.assertEqual(row["chains"], 3)
 
     def test_split_before_learning(self):
-        self.assertEqual(len(self.dev)+len(self.missing), 46)
+        self.assertEqual(len(self.dev) + len(self.missing), 46)
         self.assertFalse(set(SPLIT["development"]) & set(SPLIT["reserved"]))
         for key in ("all", "all_in_one", "round1", "calibration"):
             with self.assertRaises(ValueError):
@@ -44,17 +44,17 @@ class Protocol(unittest.TestCase):
         with self.assertRaises(ValueError):
             fit(self.dev + [self.dev[-1]], self.video)
         fitted = train()
-        for a,b in zip(fitted["fit"]["weights"], self.model["fit"]["weights"], strict=True):
+        for a, b in zip(fitted["fit"]["weights"], self.model["fit"]["weights"], strict=True):
             self.assertAlmostEqual(a, b, places=8)
 
     def test_duplicate_clip_and_digest(self):
         for field in ("sim_sha256", "real_sha256", "design_sha256", "id"):
-            index = read(STUDY/"development.json")
+            index = read(STUDY / "development.json")
             eligible = [r for r in index["cases"] if "crossed" in r]
             eligible[0][field] = eligible[1][field]
             with self.assertRaises(ValueError):
                 dataset("development", index)
-        d = read(REF/self.dev[0]["path"])
+        d = read(REF / self.dev[0]["path"])
         modified = copy.deepcopy(d)
         modified["motor_program"] = []
         for item in modified["parts"]:
@@ -68,7 +68,7 @@ class Protocol(unittest.TestCase):
             self.assertEqual(probability(self.model, row), probability(self.model, after))
         with self.assertRaises(ValueError):
             probability(self.model, dict(self.dev[0], sim_pass=False))
-        menu = self.menus[("rope",1)]
+        menu = self.menus[("rope", 1)]
         for arm in ARMS:
             cold = execute(arm, menu, self.video, self.model, 11)
             altered = [dict(r, crossed=True, mode="cross") for r in menu]
@@ -77,19 +77,19 @@ class Protocol(unittest.TestCase):
             self.assertLessEqual(cold["slots"], 2)
 
     def test_decisions_and_abstention(self):
-        self.assertEqual(acquisition(.06)["action"], "revise")
-        self.assertEqual(acquisition(.48)["action"], "measure")
-        self.assertEqual(acquisition(.90)["action"], "correct")
-        self.assertNotEqual(acquisition(.46, sensitivity=.50)["action"], "measure")
-        self.assertNotEqual(acquisition(.46, measurement_cost=2)["action"], "measure")
+        self.assertEqual(acquisition(0.06)["action"], "revise")
+        self.assertEqual(acquisition(0.48)["action"], "measure")
+        self.assertEqual(acquisition(0.90)["action"], "correct")
+        self.assertNotEqual(acquisition(0.46, sensitivity=0.50)["action"], "measure")
+        self.assertNotEqual(acquisition(0.46, measurement_cost=2)["action"], "measure")
         r = next(row for row in self.dev if row["id"] == "rope-l1-sonnet")
         signal = self.video[r["id"]]
         with self.assertRaises(ValueError):
-            diagnose(self.model, [(r,signal), (r,signal)])
+            diagnose(self.model, [(r, signal), (r, signal)])
         with self.assertRaises(ValueError):
-            diagnose(self.model, [(r,dict(signal,pair="other"))])
-        self.assertEqual(diagnose(self.model, [(r,signal)])["action"], "measure")
-        empty = totals([{"success":False, "experiments":0, "waste":0, "requests":1, "cost":.2}])
+            diagnose(self.model, [(r, dict(signal, pair="other"))])
+        self.assertEqual(diagnose(self.model, [(r, signal)])["action"], "measure")
+        empty = totals([{"success": False, "experiments": 0, "waste": 0, "requests": 1, "cost": 0.2}])
         self.assertEqual(empty["task_success"], 0)
         self.assertIsNone(empty["false_pass_rate"])
         self.assertIsNone(empty["experiments_per_success"])
@@ -103,9 +103,9 @@ class Protocol(unittest.TestCase):
             compare_policies(outcomes + [dict(outcomes[0])])
         with self.assertRaises(ValueError):
             compare_policies(outcomes[1:])
-        self.assertEqual(quantile([1,2,3],.5), 2)
+        self.assertEqual(quantile([1, 2, 3], 0.5), 2)
         r = predictions(task, [], self.model)["summary"]["upstream"]
-        self.assertEqual((r["n"], r["real_passes"], r["false_passes"]), (4,1,3))
+        self.assertEqual((r["n"], r["real_passes"], r["false_passes"]), (4, 1, 3))
 
 
 if __name__ == "__main__":

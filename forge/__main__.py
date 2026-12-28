@@ -1,150 +1,175 @@
 """Run from the repository root with python -m forge."""
+
 import argparse
 import json
 from pathlib import Path
 import sys
 import tempfile
 
-from .io import ROOT, STUDY, read, require, save
+from .io import ROOT, read, require, save
 from .package import PLANS, archive, design_task, motor_test, named, verify
 
 
 def parser():
     cmd = argparse.ArgumentParser(prog="python -m forge")
     sub = cmd.add_subparsers(required=True, dest="command")
-    for label in ("build","design","screen"):
+    for label in ("build", "design", "screen"):
         p = sub.add_parser(label)
         p.add_argument("--out", type=Path, required=True, help="new or empty destination")
-        if label=="build":
+        if label == "build":
             p.add_argument("--variant", choices=sorted(PLANS), default="ridge96")
-            p.add_argument("--inventory",type=Path)
+            p.add_argument("--inventory", type=Path)
         else:
             p.add_argument("task", type=Path)
-        if label!="screen":
+        if label != "screen":
             p.add_argument("--rerun", action="store_true", help="rerun the official judge on Linux")
             p.add_argument("--zip", type=Path, help="new ZIP file outside the output folder")
-    p=sub.add_parser("catalog")
-    p.add_argument("task",type=Path)
-    p.add_argument("--out",type=Path,required=True)
-    p.add_argument("--with-print",action="store_true",help="allow the inspected eight-spoke wheel")
-    p.add_argument("--screen-only",action="store_true",help="stop at current-rule static review")
-    p.add_argument("--rerun",action="store_true")
-    p=sub.add_parser("verify")
-    p.add_argument("package",type=Path)
-    p=sub.add_parser("replay")
+    p = sub.add_parser("catalog")
+    p.add_argument("task", type=Path)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--with-print", action="store_true", help="allow the inspected eight-spoke wheel")
+    p.add_argument("--screen-only", action="store_true", help="stop at current-rule static review")
+    p.add_argument("--rerun", action="store_true")
+    p = sub.add_parser("verify")
+    p.add_argument("package", type=Path)
+    p = sub.add_parser("replay")
     p.add_argument("--gallery", type=Path, help="check out or use the pinned gallery and re-decode the clips")
     p.add_argument("--out", type=Path, default=Path("out/discrepancy.json"))
-    p=sub.add_parser("report")
-    p.add_argument("--out",type=Path,default=Path("out/evidence.html"))
-    p.add_argument("--gallery",type=Path,help="optional pinned gallery checkout for local clip playback")
-    p=sub.add_parser("compare")
-    p.add_argument("--out",type=Path,default=Path("out/comparison.json"))
-    p=sub.add_parser("score-forecast")
-    p.add_argument("forecast",type=Path)
-    p.add_argument("package",type=Path)
-    p.add_argument("video",type=Path)
-    p.add_argument("record",type=Path)
-    p.add_argument("--fingerprint",required=True)
-    p.add_argument("--out",required=True,type=Path)
-    for name in ("trial","feedback"):
-        p=sub.add_parser(name)
-        p.add_argument("package",type=Path)
-        p.add_argument("video",type=Path)
-        p.add_argument("--out",type=Path,required=True)
-        if name=="feedback":
-            p.add_argument("record",type=Path)
-            p.add_argument("--calibration",type=Path,help="GO and marker line for red fiducial tracking")
-            p.add_argument("--guard",action="store_true",help="use conditional retry and measurement pricing")
-            p.add_argument("--task",type=Path,default=ROOT/"examples/task.json")
+    p = sub.add_parser("report")
+    p.add_argument("--out", type=Path, default=Path("out/evidence.html"))
+    p.add_argument("--gallery", type=Path, help="optional pinned gallery checkout for local clip playback")
+    p = sub.add_parser("compare")
+    p.add_argument("--out", type=Path, default=Path("out/comparison.json"))
+    p = sub.add_parser("score-forecast")
+    p.add_argument("forecast", type=Path)
+    p.add_argument("package", type=Path)
+    p.add_argument("video", type=Path)
+    p.add_argument("record", type=Path)
+    p.add_argument("--fingerprint", required=True)
+    p.add_argument("--out", required=True, type=Path)
+    for name in ("trial", "feedback"):
+        p = sub.add_parser(name)
+        p.add_argument("package", type=Path)
+        p.add_argument("video", type=Path)
+        p.add_argument("--out", type=Path, required=True)
+        if name == "feedback":
+            p.add_argument("record", type=Path)
+            p.add_argument("--calibration", type=Path, help="GO and marker line for red fiducial tracking")
+            p.add_argument(
+                "--guard", action="store_true", help="use conditional retry and measurement pricing"
+            )
+            p.add_argument("--task", type=Path, default=ROOT / "examples/task.json")
     return cmd
 
 
 def handle(a):
-    if a.command=="catalog":
+    if a.command == "catalog":
         from .catalog import rollout
-        run=rollout(read(a.task),a.out,with_print=a.with_print,screen_only=a.screen_only,rerun=a.rerun)
-        print(len(run["tested"]),"candidates reviewed",a.out/"search.json")
+
+        run = rollout(read(a.task), a.out, with_print=a.with_print, screen_only=a.screen_only, rerun=a.rerun)
+        print(len(run["tested"]), "candidates reviewed", a.out / "search.json")
         if not a.screen_only:
-            require(run["selection"],"no verified proposal in budget")
-            print(motor_test(a.out/"package"),end="")
+            require(run["selection"], "no verified proposal in budget")
+            print(motor_test(a.out / "package"), end="")
         return
-    if a.command in ("build","design","screen"):
+    if a.command in ("build", "design", "screen"):
         require(not a.out.exists() or not any(a.out.iterdir()), "select an empty destination")
-        if a.command=="screen":
+        if a.command == "screen":
             from .search import screen
-            result=screen(read(a.task),a.out)
-            print(result["state"],result["choice"],result["simulations"],"C++ trajectories")
+
+            result = screen(read(a.task), a.out)
+            print(result["state"], result["choice"], result["simulations"], "C++ trajectories")
             return
         if a.zip:
-            require(not a.zip.exists() and not a.zip.resolve().is_relative_to(a.out.resolve()),
-                    "ZIP must be a new path outside the package")
-        a.out.parent.mkdir(parents=True,exist_ok=True)
-        work=Path(str(a.out)+".search")
-        if a.command=="build":
+            require(
+                not a.zip.exists() and not a.zip.resolve().is_relative_to(a.out.resolve()),
+                "ZIP must be a new path outside the package",
+            )
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        work = Path(str(a.out) + ".search")
+        if a.command == "build":
             with tempfile.TemporaryDirectory(prefix="rb-inputs-") as scratch:
-                named(a.variant, a.out, scratch, rerun=a.rerun,inventory_path=a.inventory)
+                named(a.variant, a.out, scratch, rerun=a.rerun, inventory_path=a.inventory)
         else:
             require(not work.exists(), f"existing search log {work}")
-            design_task(read(a.task),a.out,work,rerun=a.rerun)
+            design_task(read(a.task), a.out, work, rerun=a.rerun)
         if a.zip:
-            archive(a.out,a.zip)
-        a.package=a.out
-    if a.command in ("verify","build","design"):
-        m=verify(a.package)
-        print(m["title"],m["variant"],m["design_sha256"])
-        print(motor_test(a.package),end="")
-        print(a.package/"viewer.html")
-    elif a.command=="replay":
+            archive(a.out, a.zip)
+        a.package = a.out
+    if a.command in ("verify", "build", "design"):
+        m = verify(a.package)
+        print(m["title"], m["variant"], m["design_sha256"])
+        print(motor_test(a.package), end="")
+        print(a.package / "viewer.html")
+    elif a.command == "replay":
         from .loop import replay
-        result=replay(a.gallery)
-        save(a.out,result)
+
+        result = replay(a.gallery)
+        save(a.out, result)
         print(result["case"], result["media"])
-        print("Upstream pass",result["historical_simulation"]["time_s"],"seconds")
-        print("Observed failure",result["physical"]["observation"])
-        print("Next decision",result["diagnosis"]["action"])
-        print("Separate historical redesign crossed",result["independent_historical_retest"]["retest_crossed"])
-    elif a.command=="report":
+        print("Upstream pass", result["historical_simulation"]["time_s"], "seconds")
+        print("Observed failure", result["physical"]["observation"])
+        print("Next decision", result["diagnosis"]["action"])
+        print(
+            "Separate historical redesign crossed", result["independent_historical_retest"]["retest_crossed"]
+        )
+    elif a.command == "report":
         from .report import create
-        print(create(a.out,a.gallery))
-    elif a.command=="compare":
+
+        print(create(a.out, a.gallery))
+    elif a.command == "compare":
         from .evaluate import evaluate
-        result=evaluate()
-        save(a.out,result)
-        print(json.dumps({"prediction":result["prediction"]["summary"],
-                          "menu":result["menu"]["summary"]},indent=2))
-    elif a.command=="score-forecast":
+
+        result = evaluate()
+        save(a.out, result)
+        print(
+            json.dumps(
+                {"prediction": result["prediction"]["summary"], "menu": result["menu"]["summary"]}, indent=2
+            )
+        )
+    elif a.command == "score-forecast":
         from .loop import _check_trial
         from .forecast import score
-        require(not a.out.exists(),"will not overwrite an independent evaluation")
-        trial=read(a.record)
-        _check_trial(a.package,a.video,trial)
-        manifest=verify(a.package)
-        result=score(read(a.forecast),a.fingerprint,trial,manifest["variant"])
-        save(a.out,result)
-        print(result["status"],"Brier change",result["change"])
-    elif a.command=="trial":
+
+        require(not a.out.exists(), "will not overwrite an independent evaluation")
+        trial = read(a.record)
+        _check_trial(a.package, a.video, trial)
+        manifest = verify(a.package)
+        result = score(read(a.forecast), a.fingerprint, trial, manifest["variant"])
+        save(a.out, result)
+        print(result["status"], "Brier change", result["change"])
+    elif a.command == "trial":
         from .loop import trial_contract
-        require(not a.out.exists(),"will not overwrite an observation")
-        save(a.out,trial_contract(a.package,a.video))
-        print("Unscored operator record",a.out)
-    elif a.command=="feedback":
+
+        require(not a.out.exists(), "will not overwrite an observation")
+        save(a.out, trial_contract(a.package, a.video))
+        print("Unscored operator record", a.out)
+    elif a.command == "feedback":
         from .loop import feedback
-        decision=feedback(a.package,a.video,read(a.record),read(a.task),a.out,
-                          calibration=read(a.calibration) if a.calibration else None,guard=a.guard)
-        print(decision["action"],a.out/"decision.json")
+
+        decision = feedback(
+            a.package,
+            a.video,
+            read(a.record),
+            read(a.task),
+            a.out,
+            calibration=read(a.calibration) if a.calibration else None,
+            guard=a.guard,
+        )
+        print(decision["action"], a.out / "decision.json")
         if "forecast_fingerprint" in decision:
-            print("Record this before the next trial",decision["forecast_fingerprint"])
+            print("Record this before the next trial", decision["forecast_fingerprint"])
 
 
 def main():
-    a=parser().parse_args()
+    a = parser().parse_args()
     try:
         handle(a)
-    except (ValueError,RuntimeError,OSError,KeyError) as exc:
-        print("RoboBuilder:",exc,file=sys.stderr)
+    except (ValueError, RuntimeError, OSError, KeyError) as exc:
+        print("RoboBuilder:", exc, file=sys.stderr)
         return 2
     return 0
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     raise SystemExit(main())

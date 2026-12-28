@@ -1,4 +1,5 @@
 """Compile stock part and motor programs. The upstream validator owns assembly legality."""
+
 from __future__ import annotations
 
 from collections import Counter
@@ -11,7 +12,6 @@ from robobuilder.core.parts import WITHDRAWN_IDS, bom_items, owned_inventory
 from robobuilder.validate import validate
 
 from .io import ROOT, digest, read, require, save, sha
-from .physics import SCREENS
 
 FAMILIES = ("pair", "twin", "comet", "chain")
 GEARS = {"8:24": ("10928", "3648"), "12:20": ("32270", "32269"), "16:16": ("94925", "94925")}
@@ -47,8 +47,10 @@ class Build:
                 p["pos_mm"][0] += offset if x > 0 else -offset
             p["part"] = {"32018": beam, "10928": pinion, "3648": wheel}.get(p["part"], p["part"])
         design["name"] = self.key
-        design["description"] = (f"Two L motors on pinned rows, {self.wheelbase_mm} mm axle spacing, "
-                                 f"{self.gears} tooth pairs, four driven tyres.")
+        design["description"] = (
+            f"Two L motors on pinned rows, {self.wheelbase_mm} mm axle spacing, "
+            f"{self.gears} tooth pairs, four driven tyres."
+        )
         return design
 
 
@@ -60,20 +62,34 @@ def grammar():
         yield Build(key, spacing, "8:24")
 
 
-def schedule(stop_s, launch=7, boost_s=.2):
-    require(launch in range(1, 8) and .11 <= stop_s <= 60, "unsafe program duration or level")
+def schedule(stop_s, launch=7, boost_s=0.2):
+    require(launch in range(1, 8) and 0.11 <= stop_s <= 60, "unsafe program duration or level")
     commands = [{"t": 0, "motor": "all", "level": launch}]
     if launch < 7:
-        require(.10 <= boost_s <= stop_s-.1, "boost overlaps brake")
+        require(0.10 <= boost_s <= stop_s - 0.1, "boost overlaps brake")
         commands.append({"t": round(boost_s, 2), "motor": "all", "level": 7})
     commands.append({"t": round(stop_s, 2), "motor": "all", "level": "brake"})
     return commands
 
 
 def check_input(request):
-    require(isinstance(request, dict) and set(request) <=
-            {"bench", "level", "inventory", "max_parts", "max_mass_g", "objective", "seed",
-             "budget", "scenarios", "exclude"}, "unknown task field")
+    require(
+        isinstance(request, dict)
+        and set(request)
+        <= {
+            "bench",
+            "level",
+            "inventory",
+            "max_parts",
+            "max_mass_g",
+            "objective",
+            "seed",
+            "budget",
+            "scenarios",
+            "exclude",
+        },
+        "unknown task field",
+    )
     require(request.get("bench") in courses.BENCHES, "unknown course")
     require(type(request.get("level")) is int, "level must be an integer")
     courses.check(request["bench"], request["level"])
@@ -84,21 +100,31 @@ def check_input(request):
         stock = catalog
     stock = dict(stock)
     for k, v in stock.items():
-        require(k in catalog and type(v) is int and 0 <= v <= catalog[k],
-                f"stock {k} must be a non-negative subset of the original inventory")
+        require(
+            k in catalog and type(v) is int and 0 <= v <= catalog[k],
+            f"stock {k} must be a non-negative subset of the original inventory",
+        )
     for k in WITHDRAWN_IDS:
         if k in stock:
             stock[k] = 0
-    out = dict(max_parts=400, max_mass_g=3000, objective="robust", seed=117,
-               budget=24, scenarios=12, exclude=[])
+    out = dict(
+        max_parts=400, max_mass_g=3000, objective="robust", seed=117, budget=24, scenarios=12, exclude=[]
+    )
     out.update(request)
     out["inventory"] = dict(stock)
-    for field, limit in (("max_parts", 400), ("max_mass_g", 10000), ("seed", 2**31-1),
-                         ("budget", 300), ("scenarios", 1024)):
+    for field, limit in (
+        ("max_parts", 400),
+        ("max_mass_g", 10000),
+        ("seed", 2**31 - 1),
+        ("budget", 300),
+        ("scenarios", 1024),
+    ):
         require(type(out[field]) is int and 1 <= out[field] <= limit, f"invalid {field}")
     require(out["objective"] in ("robust", "light", "fast"), "unknown objective")
-    require(isinstance(out["exclude"], list) and all(isinstance(k, str) for k in out["exclude"]),
-            "exclude expects candidate IDs")
+    require(
+        isinstance(out["exclude"], list) and all(isinstance(k, str) for k in out["exclude"]),
+        "exclude expects candidate IDs",
+    )
     return out
 
 
@@ -117,11 +143,15 @@ def inspect(path, request):
     d = Design.load(path)
     inventory = bill(d)
     if any(pid.startswith("p3d_") for pid in inventory):
-        from .printable import DESIGN,WHEEL
-        require(sha(path)==sha(DESIGN), "print permission applies only to the checked stair reference")
+        from .printable import DESIGN, WHEEL
+
+        require(sha(path) == sha(DESIGN), "print permission applies only to the checked stair reference")
         task["inventory"][WHEEL] = 4
-    shortage = {item: n-task["inventory"].get(item, 0) for item, n in inventory.items()
-                if n > task["inventory"].get(item, 0)}
+    shortage = {
+        item: n - task["inventory"].get(item, 0)
+        for item, n in inventory.items()
+        if n > task["inventory"].get(item, 0)
+    }
     warnings, errors = [], []
     if shortage:
         errors.append(f"shortage {shortage}")
@@ -138,11 +168,16 @@ def inspect(path, request):
         raw = read(path)
         prog = raw.get("motor_program") or []
         log = real.run_program(prog, wiring["time_limit_s"])
-        if len(log) != len(prog) or any("t" not in c or abs(c["t"]-e["t"]) > 1e-6
-                                        for c, e in zip(prog, log)):
+        if len(log) != len(prog) or any(
+            "t" not in c or abs(c["t"] - e["t"]) > 1e-6 for c, e in zip(prog, log)
+        ):
             errors.append("unreachable or retimed command")
-        if (not wiring["ir"] or wiring["box_direct"] or any(m.get("unused") for m in wiring["motors"])
-                or wiring["receivers"] > inventory.get("58123c01", 0)):
+        if (
+            not wiring["ir"]
+            or wiring["box_direct"]
+            or any(m.get("unused") for m in wiring["motors"])
+            or wiring["receivers"] > inventory.get("58123c01", 0)
+        ):
             errors.append("each motor must have an available receiver channel")
         if wiring["receivers"] != 1 or any(c["ch"] != 1 for c in wiring["ir"]):
             errors.append("standalone player supports only one receiver on channel 1")
@@ -152,9 +187,16 @@ def inspect(path, request):
             ir = [c for c in wiring["ir"] if c["ch"] == m.get("channel")]
             if not ir or ir[-1][m["output"]] != "brake":
                 errors.append(f"{m['motor']} lacks terminal brake")
-    return {"ok": not errors and v["ok"], "errors": errors, "warnings": warnings, "bom": inventory,
-            "stats": v["stats"], "schedule": wiring, "design_sha256": sha(path),
-            "stock_digest": digest(task["inventory"])}
+    return {
+        "ok": not errors and v["ok"],
+        "errors": errors,
+        "warnings": warnings,
+        "bom": inventory,
+        "stats": v["stats"],
+        "schedule": wiring,
+        "design_sha256": sha(path),
+        "stock_digest": digest(task["inventory"]),
+    }
 
 
 def draft(build, program, gap_mm, path):
@@ -163,10 +205,10 @@ def draft(build, program, gap_mm, path):
         design["motor_program"] = program
     if gap_mm is not None:
         design["start_gap_mm"] = gap_mm
-    original = ROOT / "examples" / (build.family+".json")
-    if original.exists() and read(original)==design:
-        path=Path(path)
-        path.parent.mkdir(parents=True,exist_ok=True)
+    original = ROOT / "examples" / (build.family + ".json")
+    if original.exists() and read(original) == design:
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(original.read_bytes())
         return path
     return save(path, design)

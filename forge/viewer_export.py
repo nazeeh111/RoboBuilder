@@ -1,9 +1,9 @@
 """Pack actual upstream meshes and build records in a single offline assembly manual."""
+
 from __future__ import annotations
 
 from base64 import b64encode
 import json
-from pathlib import Path
 
 import numpy as np
 
@@ -20,22 +20,27 @@ def encoded(data):
 
 
 def mesh(pid):
-    file = ROOT / "robobuilder/sim/geom" / (pid+".npz")
+    file = ROOT / "robobuilder/sim/geom" / (pid + ".npz")
     if pid.startswith("p3d_"):
-        from .printable import PART,WHEEL
-        require(pid==WHEEL, "unknown printed mesh")
-        file = PART / (pid+".npz")
+        from .printable import PART, WHEEL
+
+        require(pid == WHEEL, "unknown printed mesh")
+        file = PART / (pid + ".npz")
     with np.load(file, allow_pickle=False) as z:
-        positions = np.rint(100*z["p"])
-        require(np.abs(positions).max() <= 32767 and z["i"].max() < 65536 and
-                z["i"].max() < len(positions), f"unsupported visual geometry for {pid}")
+        positions = np.rint(100 * z["p"])
+        require(
+            np.abs(positions).max() <= 32767 and z["i"].max() < 65536 and z["i"].max() < len(positions),
+            f"unsupported visual geometry for {pid}",
+        )
         colors = z["v"] if "v" in z else np.full_like(positions, 140)
-        return {"vertices": encoded(positions.astype("<i2").tobytes()),
-                "triangles": encoded(z["i"].astype("<u2").tobytes()),
-                "colors": encoded(colors.astype("u1").tobytes())}
+        return {
+            "vertices": encoded(positions.astype("<i2").tobytes()),
+            "triangles": encoded(z["i"].astype("<u2").tobytes()),
+            "colors": encoded(colors.astype("u1").tobytes()),
+        }
 
 
-def html(meta, path, items, steps, report, verdict, stress, course,trajectory):
+def html(meta, path, items, steps, report, verdict, stress, course, trajectory):
     models = place(Design.load(str(path)))
     design = read(path)
     instances = []
@@ -45,18 +50,37 @@ def html(meta, path, items, steps, report, verdict, stress, course,trajectory):
         if pid not in geometry:
             geometry[pid] = mesh(pid)
         placed = models[part["name"]]
-        instances.append({"id":pid, "name":part["name"], "xyz":placed.p.tolist(),
-                          "R":placed.R.flatten().round(8).tolist(),
-                          "kind":placed.bp.kind, "yaw":part.get("yaw_deg",0),
-                          "spin":part.get("spin_deg",0)})
-    payload = {"trajectories":trajectory,"meta":meta, "inventory":items, "steps":steps, "parts":instances, "hardware":geometry,
-               "report":report, "verdict":verdict, "stress":stress, "course":course["description"],
-               "wires":wire_text(report["schedule"])}
-    raw = json.dumps(payload, allow_nan=False, ensure_ascii=False, separators=(",",":")).replace("<", "\\u003c")
-    out = (VIEWER/"manual.html").read_text()
-    for key, file in (("SANS","PlexSans.ttf"), ("MONO","PlexMono.ttf")):
-        out = out.replace("@"+key+"@",encoded((VIEWER/"fonts"/file).read_bytes()))
-    out = out.replace("@LICENSE@", (VIEWER/"fonts/OFL.txt").read_text())
-    for name in ("manual.css","render.js","trajectory.js","manual.js"):
-        out = out.replace("@"+name+"@",(VIEWER/name).read_text())
-    return out.replace("@BUILD@",raw)
+        instances.append(
+            {
+                "id": pid,
+                "name": part["name"],
+                "xyz": placed.p.tolist(),
+                "R": placed.R.flatten().round(8).tolist(),
+                "kind": placed.bp.kind,
+                "yaw": part.get("yaw_deg", 0),
+                "spin": part.get("spin_deg", 0),
+            }
+        )
+    payload = {
+        "trajectories": trajectory,
+        "meta": meta,
+        "inventory": items,
+        "steps": steps,
+        "parts": instances,
+        "hardware": geometry,
+        "report": report,
+        "verdict": verdict,
+        "stress": stress,
+        "course": course["description"],
+        "wires": wire_text(report["schedule"]),
+    }
+    raw = json.dumps(payload, allow_nan=False, ensure_ascii=False, separators=(",", ":")).replace(
+        "<", "\\u003c"
+    )
+    out = (VIEWER / "manual.html").read_text()
+    for key, file in (("SANS", "PlexSans.ttf"), ("MONO", "PlexMono.ttf")):
+        out = out.replace("@" + key + "@", encoded((VIEWER / "fonts" / file).read_bytes()))
+    out = out.replace("@LICENSE@", (VIEWER / "fonts/OFL.txt").read_text())
+    for name in ("manual.css", "render.js", "trajectory.js", "manual.js"):
+        out = out.replace("@" + name + "@", (VIEWER / name).read_text())
+    return out.replace("@BUILD@", raw)
