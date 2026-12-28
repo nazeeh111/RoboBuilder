@@ -1,0 +1,56 @@
+name: Archive measured wheel positions
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  archive:
+    if: github.repository == 'nazeeh111/RoboBuilder' && github.actor == 'nazeeh111' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+      - name: Verify pinned experiment and retrieve its own generated numerical report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = "06b0be9de3ec0d3827f089c8c05a178c734b3087"
+          test ! -e study/harness/containment.json
+          gh api repos/nazeeh111/RoboBuilder/actions/artifacts/18093511636/zip > "$RUNNER_TEMP/positions.zip"
+          echo "05e7f2ed04c0398b45f840e1e5fa58bac8f79e9e51516f68f28556a05ebafea4  $RUNNER_TEMP/positions.zip" | sha256sum --check
+      - name: Bind every numerical row to the submitted program and the frozen conditions
+        run: |
+          set -eu
+          python -I - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          from pathlib import Path
+          def digest(path):
+              return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+          with zipfile.ZipFile(Path(os.environ['RUNNER_TEMP'])/'positions.zip') as z:
+              assert z.namelist()==['report.json'] and z.getinfo('report.json').file_size<1_000_000
+              result=json.loads(z.read('report.json'))
+          bank=json.loads(Path('study/decision-bank.json').read_bytes())['controls']
+          assert set(result)=={'selection','selected','screen','verification'}
+          assert set(result['screen'])==set(bank) and len(bank)==12 and len(result['selection'])==12
+          assert set(result['verification'])=={k for k in (result['selected'],'pair-96-8x24-d4') if k}
+          for name,conditions in [('screen',{'nominal','medium','low','high'}),('verification',{'offset','late','slow_offset','fast_offset'})]:
+              for key,table in result[name].items():
+                  assert set(table)==conditions
+                  for condition,r in table.items():
+                      assert r['program']==key and r['condition']==condition and r['design_sha256']==bank[key]
+                      assert isinstance(r["crossed"],bool) and isinstance(r["contained"],bool)
+          raw=json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n"
+          assert all(s not in raw for s in ('/home/', '/Users/', '://', 'ghp_', 'BEGIN PRIVATE KEY'))
+          with Path('study/harness/containment.json').open('x') as f:
+              f.write(raw)
+          PY
+          git add -- study/harness/containment.json
+          test "$(git diff --cached --name-only)" = "study/harness/containment.json"
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record full-horizon wheel support on every approved stock program and the frozen verification cases'
+          git push origin HEAD:refs/heads/main
