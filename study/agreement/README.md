@@ -98,6 +98,50 @@ required 720 new trajectories plus 144 shorter-step checks. There were
 176 distinct completion keys including 21 reused responses and 155 new
 ones taking 568.667 s. See the raw ledger for logical use by arm.
 
+## What could a perfect decision have saved?
+
+This is a retrospective accounting check. Freeze the common first program
+in each setting, including the number of rejected proposals before it.
+Read the hidden outcomes for every other approved program **only after**
+the controllers have finished. Identify hardware from placed parts and
+joints. Count a different motor program on the same assembly as another
+test. Each initial failure had at least one code slot remaining.
+
+| Simulated range | First worked | Same chassis only | Either chassis | Replacement only | None worked |
+|---|---:|---:|---:|---:|---:|
+| Planar C++ | 25 | 1 | 2 | 1 | 31 |
+| 3D at 0.5 ms, paired settings | 19 | 3 | 5 | 6 | 27 |
+| Shorter landings, 3D at 0.5 ms | 10 | 3 | 5 | 3 | 39 |
+
+Of the 50 first failures on short landings, **eight could be rescued
+without replacing the chassis and three required a change**. All three
+started with `pair-96-8x24-d2`. At `deck02/283` only one of the twelve
+programs succeeded, `pair-112-8x24-d3`. At `deck00/283` all six schedules
+on the longer chassis succeeded. The longer chassis did not work
+everywhere.
+
+If the hidden answers were free, 18 tasks could be solved with zero
+replacements and 68 tests. Reaching 21 would require at least three
+replacements and 71 tests. Each additional success up to 18 costs one
+extra test. Above 18 each requires a new assembly as well. This gives
+an optimistic bound for the tested library and starting programs. No
+agent can consult these outcomes during a run.
+
+The active controller did reach 18. It bought 18 measurements, made
+12 replacements and ran 99 tests. Ten replacements were in cases where
+no approved program succeeded. It rescued one case that required a new
+chassis while missing one that could have been rescued with timing
+alone. The agreement policy missed all three required replacements
+and one timing recovery. Its four missed opportunities all followed
+a stop. It still ran 13 retries where no program succeeded.
+
+This separates the opportunity for a better decision from the need for
+more capable hardware or control programs. It does not demonstrate that
+an available sensor could identify those opportunities. Open the evidence
+viewer's **How many failures really needed new parts?** section, or run
+`python checks/opportunity.py` to reproduce the [per-case bounds](opportunity.json).
+An independent dynamic program checks the minimum across all targets.
+
 ## Numerical limits
 
 At 0.5 ms there were 135 passes, 364 stalls and 221 overruns among all

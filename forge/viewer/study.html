@@ -73,6 +73,12 @@ footer{padding:20px 0;color:var(--mute);font-size:13px}
 #repeat .cal strong{font-size:26px}
 #repeat .cal small{display:block}
 #matchedText{max-width:85ch}
+#target{width:100%;margin:16px 0 0;accent-color:var(--teal)}
+#capacity .card{margin-top:20px}
+#capacity .cal{flex-wrap:wrap;margin-top:12px;gap:12px}
+#capacity .cal div{min-width:106px}
+#capacity .lineage{margin-top:16px}
+#capacity output{font-weight:600;color:var(--teal)}
 #repeat select{max-width:100%;min-width:0}
 details{margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
 summary{cursor:pointer;font-weight:600;color:var(--teal)}
@@ -153,6 +159,28 @@ summary{cursor:pointer;font-weight:600;color:var(--teal)}
   <div class="scroll" id="matched"></div>
   <p id="matchedText"></p>
   <p class="note">Exploratory replay. Asking for an unavailable measurement consumes the last slot. Spending less can leave a solvable task unfinished.</p>
+</section>
+<section id="capacity">
+  <div class="bar"><h2>How many failures really needed new parts?</h2>
+    <select id="bank" aria-label="Hidden simulation settings">
+      <option value="short">Short landing · 3D</option>
+      <option value="spatial">Standard range · 3D</option>
+      <option value="planar">Standard range · C++</option>
+    </select>
+  </div>
+  <p id="possible"></p>
+  <div class="card">
+    <label for="target">Target crossings with perfect information &nbsp; <output for="target" id="goal"></output></label>
+    <input type="range" id="target" step="1">
+    <div id="optimistic" class="cal" aria-live="polite"></div>
+  </div>
+  <p class="note">This lower bound uses hidden simulation outcomes. It keeps the same first programs and spends one test per recovery, reprogramming before rebuilding. It assumes perfect choices at no information cost. No controller has this knowledge during a trial.</p>
+  <div id="unreachable" class="scroll"></div>
+  <p class="note">The table gives actual virtual runs. “No route” counts attempts or replacements in conditions where all 12 programs failed. It does not mean the controller could have known that in advance.</p>
+  <details>
+    <summary>Inspect cases where only the other chassis worked</summary>
+    <div class="lineage" id="swapOnly"></div>
+  </details>
 </section>
 <section id="solver">
   <div class="bar"><h2>When do the simulations disagree?</h2>
@@ -255,6 +283,34 @@ $('failure').onclick=()=>{
   showCase()
 }
 const stat=(v,k)=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>'
+function updateTarget(){
+  const bank=d.opportunity[$('bank').value]
+  const limit=bank.frontier.find(x=>x.successes===Number($('target').value))
+  $('goal').textContent=limit.successes+' of '+bank.n
+  $('optimistic').innerHTML=stat(limit.replacements,'New chassis after trial 1')+
+    stat(limit.tries,'Total tests')+stat(limit.wasted,'Unsuccessful chassis')+stat(num(limit.cost),'Cost units')
+}
+function opportunity(){
+  const b=d.opportunity[$('bank').value], n=b.counts
+  const maxSame=n.first+n.retime+n.either
+  $('possible').textContent='Of '+b.n+' simulated settings, '+n.first+' worked immediately. Another '+
+    (n.retime+n.either)+' could be solved on the same chassis and '+n.replace+
+    ' required a different one. No approved option worked in '+n.none+'.'
+  const input=$('target')
+  input.min=n.first
+  input.max=b.frontier[b.frontier.length-1].successes
+  input.value=maxSame
+  updateTarget()
+  $('unreachable').innerHTML=table(['Policy','Solved','Retried','No route','Replaced','No route','Cost'],
+    Object.entries(b.policies).filter(([key])=>key!=='agreement_no_assay').map(([key,r])=>
+      [names[key]||title(key),r.successes,r.tries-b.n,r.futile_retries,r.replacements,r.futile_rebuilds,num(r.cost)]))
+  $('swapOnly').innerHTML=Object.entries(b.cases).filter(([,row])=>row.outcome==='replace').map(([id,r])=>
+    '<p><strong>'+id+'</strong> · First program <code>'+r.initial+'</code><br>Successful alternatives · <code>'+
+    r.different_hardware_passes.join('</code>, <code>')+'</code></p>').join('')
+}
+$('bank').onchange=opportunity
+$('target').oninput=updateTarget
+opportunity()
 function followUps(){
   const endpoint=$('endpoint').value
   const tab=d.replacements.all[endpoint], loss=tab.observed

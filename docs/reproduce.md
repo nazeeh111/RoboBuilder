@@ -130,10 +130,11 @@ python checks/spatial_replay.py --refined --out out/spatial-half
 python checks/learn_agreement.py
 python checks/agreement_eval.py
 python checks/step_sensitivity.py
+python checks/opportunity.py
 python checks/ledger.py
 ```
 
-These offline checks use the recorded case banks and exact model responses. The first two reconstruct all five policies in a different, 3D engine on both time steps. The third refits only the two earlier simulation banks with whole operating cells removed. The fourth replays the new shorter landings. The fifth checks both fixed actions and adaptive replay on the finer 0.25 ms sample. The last independently re-identifies chassis from rigid parts and joints, binds each attempt to its actual program call, checks all logical quotas, recomputes costs and checks the denominators.
+These offline checks use the recorded case banks and exact model responses. The first two reconstruct all five policies in a different, 3D engine on both time steps. The third refits only the two earlier simulation banks with whole operating cells removed. The fourth replays the new shorter landings. The fifth checks both fixed actions and adaptive replay on the finer 0.25 ms sample. The sixth computes a perfect-information limit after every decision is frozen. The last independently re-identifies chassis from rigid parts and joints, binds each attempt to its actual program call, checks all logical quotas, recomputes costs and checks the denominators.
 
 Run `python checks/spatial.py --nominal` on Linux with the full physics installation to write the test scene and verify the powered and unpowered controls. Use `python checks/model_runtime.py --spatial`, `--refined`, `--short-deck` or `--fine` to regenerate that experiment with the pinned Ubuntu CPU runner. Each uses a separate ignored output tree. Within a new comparison only missing exact program replies are generated. The CLI does not write to the published ledger. Expect new calls and possible numerical differences across systems.
 

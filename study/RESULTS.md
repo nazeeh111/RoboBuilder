@@ -19,6 +19,8 @@ The unchanged decision rule recommended revision seven times and asked for a mea
 
 After the earlier comparisons, we reserved platform lengths outside either simulation training bank. On 60 new 3D scenarios the [two-model controller](agreement/README.md) solved 17 tasks and spent 80 attempts, versus 17 solves and 106 attempts with conditional retry without sensing. Both wasted 43 chassis. Direct feedback solved 14 and wasted 46. Active feedback solved 18 and wasted 54. The new policy stopped on 30 failures. Four of these were recoverable in the complete simulation bank. It did not buy an extra measurement or replace hardware. Its improvement over the simpler rule was fewer tests. There is no evidence in this comparison for superior measurement or rebuild decisions on real robots.
 
+The [hindsight check](agreement/README.md#what-could-a-perfect-decision-have-saved) puts a limit on the opportunity for redesign. Of 50 initial failures on the shorter landings, 39 had no successful program in the approved library. Eight were recoverable on the same chassis and three required a new one. The active controller made 12 replacements, ten of them in settings where no approved program worked.
+
 [CPU sensitivity](linux/README.md) · [Cross-solver and time-step disagreement](spatial/README.md) · [Physical trials required](../docs/transfer.md)
 
 ## Can the published passes be reproduced?

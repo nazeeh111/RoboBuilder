@@ -242,6 +242,7 @@ def payload(out, site):
         "attempts": filters,
         "replacements": read(STUDY / "redesign/report.json"),
         "reference": references,
+        "opportunity": read(STUDY / "agreement/opportunity.json"),
         "matched": matched,
         "hf": rev,
         "gallery": entries,

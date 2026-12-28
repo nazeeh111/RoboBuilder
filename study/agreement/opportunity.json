@@ -1,0 +1,2577 @@
+{
+  "planar": {
+    "cases": {
+      "0/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "0/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "0/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "0/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "0/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "1/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "1/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "1/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "1/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "1/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ]
+      },
+      "10/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "10/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "10/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "10/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "10/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "11/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "11/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "11/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "11/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "11/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ]
+      },
+      "2/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p1"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p1"
+        ]
+      },
+      "2/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p1"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p1"
+        ]
+      },
+      "2/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p1"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p1"
+        ]
+      },
+      "2/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p1"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p1"
+        ]
+      },
+      "2/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p1"
+        ]
+      },
+      "3/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "3/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "3/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "3/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "3/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "4/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "4/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "replace",
+        "same_hardware_passes": []
+      },
+      "4/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "4/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "4/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "5/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "5/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "5/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "5/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "5/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ]
+      },
+      "6/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "6/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "6/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "6/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "6/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ]
+      },
+      "7/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "7/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "either",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "7/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "retime",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0"
+        ]
+      },
+      "7/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "7/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p2"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "either",
+        "same_hardware_passes": [
+          "pair-112-8x24-d1"
+        ]
+      },
+      "8/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "8/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "8/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "8/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "8/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "9/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "9/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "9/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "9/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "9/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      }
+    },
+    "counts": {
+      "either": 2,
+      "first": 25,
+      "no_slot": 0,
+      "none": 31,
+      "replace": 1,
+      "retime": 1
+    },
+    "frontier": [
+      {
+        "cost": 60.0,
+        "replacements": 0,
+        "successes": 25,
+        "tries": 60,
+        "wasted": 35
+      },
+      {
+        "cost": 60.2,
+        "replacements": 0,
+        "successes": 26,
+        "tries": 61,
+        "wasted": 34
+      },
+      {
+        "cost": 60.4,
+        "replacements": 0,
+        "successes": 27,
+        "tries": 62,
+        "wasted": 33
+      },
+      {
+        "cost": 60.6,
+        "replacements": 0,
+        "successes": 28,
+        "tries": 63,
+        "wasted": 32
+      },
+      {
+        "cost": 61.6,
+        "replacements": 1,
+        "successes": 29,
+        "tries": 64,
+        "wasted": 32
+      }
+    ],
+    "n": 60,
+    "oracle": "f33abd1b61de0d36b94d4783dedb8e05cbfdddfcd07034566f7d7aea5d8efc73",
+    "policies": {
+      "direct": {
+        "cost": 67.0,
+        "futile_rebuilds": 0,
+        "futile_retries": 31,
+        "readings": 0,
+        "replacements": 0,
+        "same_available_misses": 1,
+        "stops_with_route": 0,
+        "successes": 27,
+        "swap_only_wins": 0,
+        "tries": 95,
+        "wasted": 33
+      },
+      "guard": {
+        "cost": 78.4,
+        "futile_rebuilds": 11,
+        "futile_retries": 28,
+        "readings": 24,
+        "replacements": 12,
+        "same_available_misses": 0,
+        "stops_with_route": 0,
+        "successes": 29,
+        "swap_only_wins": 1,
+        "tries": 92,
+        "wasted": 43
+      },
+      "guard_no_assay": {
+        "cost": 67.6,
+        "futile_rebuilds": 0,
+        "futile_retries": 30,
+        "readings": 0,
+        "replacements": 1,
+        "same_available_misses": 0,
+        "stops_with_route": 0,
+        "successes": 29,
+        "swap_only_wins": 1,
+        "tries": 94,
+        "wasted": 32
+      },
+      "learned": {
+        "cost": 77.4,
+        "futile_rebuilds": 11,
+        "futile_retries": 26,
+        "readings": 18,
+        "replacements": 12,
+        "same_available_misses": 0,
+        "stops_with_route": 0,
+        "successes": 29,
+        "swap_only_wins": 1,
+        "tries": 90,
+        "wasted": 43
+      },
+      "upstream": {
+        "cost": 67.0,
+        "futile_rebuilds": 0,
+        "futile_retries": 31,
+        "readings": 0,
+        "replacements": 0,
+        "same_available_misses": 1,
+        "stops_with_route": 0,
+        "successes": 27,
+        "swap_only_wins": 0,
+        "tries": 95,
+        "wasted": 33
+      }
+    }
+  },
+  "short": {
+    "cases": {
+      "deck00/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck00/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "replace",
+        "same_hardware_passes": []
+      },
+      "deck00/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck00/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "replace",
+        "same_hardware_passes": []
+      },
+      "deck00/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "retime",
+        "same_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-p2"
+        ]
+      },
+      "deck01/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "retime",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0"
+        ]
+      },
+      "deck01/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "retime",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0"
+        ]
+      },
+      "deck01/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck01/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck01/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck02/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck02/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "replace",
+        "same_hardware_passes": []
+      },
+      "deck02/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck02/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck02/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck03/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "either",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "deck03/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "either",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "deck03/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "either",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "deck03/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "either",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "deck03/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d0"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "either",
+        "same_hardware_passes": [
+          "pair-112-8x24-d1"
+        ]
+      },
+      "deck04/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "deck04/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "deck04/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "deck04/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "deck04/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ]
+      },
+      "deck05/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck05/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck05/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck05/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck05/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck06/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck06/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck06/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck06/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck06/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck07/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck07/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck07/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck07/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck07/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck08/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck08/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck08/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck08/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck08/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck09/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck09/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck09/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck09/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck09/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck10/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck10/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck10/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck10/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck10/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "deck11/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p1"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p1"
+        ]
+      },
+      "deck11/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "deck11/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "deck11/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p1"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d2",
+          "pair-96-8x24-p1"
+        ]
+      },
+      "deck11/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ]
+      }
+    },
+    "counts": {
+      "either": 5,
+      "first": 10,
+      "no_slot": 0,
+      "none": 39,
+      "replace": 3,
+      "retime": 3
+    },
+    "frontier": [
+      {
+        "cost": 60.0,
+        "replacements": 0,
+        "successes": 10,
+        "tries": 60,
+        "wasted": 50
+      },
+      {
+        "cost": 60.2,
+        "replacements": 0,
+        "successes": 11,
+        "tries": 61,
+        "wasted": 49
+      },
+      {
+        "cost": 60.4,
+        "replacements": 0,
+        "successes": 12,
+        "tries": 62,
+        "wasted": 48
+      },
+      {
+        "cost": 60.6,
+        "replacements": 0,
+        "successes": 13,
+        "tries": 63,
+        "wasted": 47
+      },
+      {
+        "cost": 60.8,
+        "replacements": 0,
+        "successes": 14,
+        "tries": 64,
+        "wasted": 46
+      },
+      {
+        "cost": 61.0,
+        "replacements": 0,
+        "successes": 15,
+        "tries": 65,
+        "wasted": 45
+      },
+      {
+        "cost": 61.2,
+        "replacements": 0,
+        "successes": 16,
+        "tries": 66,
+        "wasted": 44
+      },
+      {
+        "cost": 61.4,
+        "replacements": 0,
+        "successes": 17,
+        "tries": 67,
+        "wasted": 43
+      },
+      {
+        "cost": 61.6,
+        "replacements": 0,
+        "successes": 18,
+        "tries": 68,
+        "wasted": 42
+      },
+      {
+        "cost": 62.6,
+        "replacements": 1,
+        "successes": 19,
+        "tries": 69,
+        "wasted": 42
+      },
+      {
+        "cost": 63.6,
+        "replacements": 2,
+        "successes": 20,
+        "tries": 70,
+        "wasted": 42
+      },
+      {
+        "cost": 64.6,
+        "replacements": 3,
+        "successes": 21,
+        "tries": 71,
+        "wasted": 42
+      }
+    ],
+    "n": 60,
+    "oracle": "5c5919be3d64166d6fdc5cf14ad1f631c22505e46048eff337d766e1c95ee7d8",
+    "policies": {
+      "agreement": {
+        "cost": 64.0,
+        "futile_rebuilds": 0,
+        "futile_retries": 13,
+        "readings": 0,
+        "replacements": 0,
+        "same_available_misses": 1,
+        "stops_with_route": 4,
+        "successes": 17,
+        "swap_only_wins": 0,
+        "tries": 80,
+        "wasted": 43
+      },
+      "agreement_no_assay": {
+        "cost": 64.0,
+        "futile_rebuilds": 0,
+        "futile_retries": 13,
+        "readings": 0,
+        "replacements": 0,
+        "same_available_misses": 1,
+        "stops_with_route": 4,
+        "successes": 17,
+        "swap_only_wins": 0,
+        "tries": 80,
+        "wasted": 43
+      },
+      "direct": {
+        "cost": 70.0,
+        "futile_rebuilds": 0,
+        "futile_retries": 39,
+        "readings": 0,
+        "replacements": 0,
+        "same_available_misses": 4,
+        "stops_with_route": 0,
+        "successes": 14,
+        "swap_only_wins": 0,
+        "tries": 110,
+        "wasted": 46
+      },
+      "guard": {
+        "cost": 76.4,
+        "futile_rebuilds": 7,
+        "futile_retries": 31,
+        "readings": 28,
+        "replacements": 7,
+        "same_available_misses": 1,
+        "stops_with_route": 2,
+        "successes": 17,
+        "swap_only_wins": 0,
+        "tries": 100,
+        "wasted": 50
+      },
+      "guard_no_assay": {
+        "cost": 69.2,
+        "futile_rebuilds": 0,
+        "futile_retries": 35,
+        "readings": 0,
+        "replacements": 0,
+        "same_available_misses": 1,
+        "stops_with_route": 0,
+        "successes": 17,
+        "swap_only_wins": 0,
+        "tries": 106,
+        "wasted": 43
+      },
+      "learned": {
+        "cost": 79.2,
+        "futile_rebuilds": 10,
+        "futile_retries": 28,
+        "readings": 18,
+        "replacements": 12,
+        "same_available_misses": 1,
+        "stops_with_route": 0,
+        "successes": 18,
+        "swap_only_wins": 1,
+        "tries": 99,
+        "wasted": 54
+      },
+      "upstream": {
+        "cost": 70.0,
+        "futile_rebuilds": 0,
+        "futile_retries": 39,
+        "readings": 0,
+        "replacements": 0,
+        "same_available_misses": 3,
+        "stops_with_route": 0,
+        "successes": 15,
+        "swap_only_wins": 0,
+        "tries": 110,
+        "wasted": 45
+      }
+    }
+  },
+  "spatial": {
+    "cases": {
+      "0/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "0/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "0/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "0/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "0/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "1/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "1/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "1/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "1/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "1/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ]
+      },
+      "10/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "10/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "10/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "10/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "10/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "11/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "11/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "11/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "11/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "11/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ]
+      },
+      "2/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p1"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "replace",
+        "same_hardware_passes": []
+      },
+      "2/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "replace",
+        "same_hardware_passes": []
+      },
+      "2/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "replace",
+        "same_hardware_passes": []
+      },
+      "2/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p1"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "replace",
+        "same_hardware_passes": []
+      },
+      "2/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-p1"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p1"
+        ]
+      },
+      "3/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "3/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "3/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "3/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "3/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "4/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "4/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "4/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "4/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "4/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "5/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "5/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "5/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "5/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "5/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ]
+      },
+      "6/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "either",
+        "same_hardware_passes": [
+          "pair-96-8x24-d2"
+        ]
+      },
+      "6/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d2",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "6/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "6/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "replace",
+        "same_hardware_passes": []
+      },
+      "6/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p1",
+          "pair-96-8x24-p2"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "first",
+        "same_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-d5",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p1",
+          "pair-112-8x24-p2"
+        ]
+      },
+      "7/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "retime",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0"
+        ]
+      },
+      "7/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0"
+        ],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "either",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ]
+      },
+      "7/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1"
+        ],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "either",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0"
+        ]
+      },
+      "7/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "retime",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0"
+        ]
+      },
+      "7/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "either",
+        "same_hardware_passes": [
+          "pair-112-8x24-d1"
+        ]
+      },
+      "8/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "8/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "8/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "8/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "8/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "9/117": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-112-8x24-d1"
+        ],
+        "initial": "pair-96-8x24-d4",
+        "outcome": "either",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0"
+        ]
+      },
+      "9/283": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "9/419": {
+        "calls_used": 1,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-p1",
+        "outcome": "retime",
+        "same_hardware_passes": [
+          "pair-96-8x24-d0"
+        ]
+      },
+      "9/631": {
+        "calls_used": 3,
+        "different_hardware_passes": [],
+        "initial": "pair-96-8x24-d2",
+        "outcome": "none",
+        "same_hardware_passes": []
+      },
+      "9/809": {
+        "calls_used": 3,
+        "different_hardware_passes": [
+          "pair-96-8x24-d0"
+        ],
+        "initial": "pair-112-8x24-d5",
+        "outcome": "replace",
+        "same_hardware_passes": []
+      }
+    },
+    "counts": {
+      "either": 5,
+      "first": 19,
+      "no_slot": 0,
+      "none": 27,
+      "replace": 6,
+      "retime": 3
+    },
+    "frontier": [
+      {
+        "cost": 60.0,
+        "replacements": 0,
+        "successes": 19,
+        "tries": 60,
+        "wasted": 41
+      },
+      {
+        "cost": 60.2,
+        "replacements": 0,
+        "successes": 20,
+        "tries": 61,
+        "wasted": 40
+      },
+      {
+        "cost": 60.4,
+        "replacements": 0,
+        "successes": 21,
+        "tries": 62,
+        "wasted": 39
+      },
+      {
+        "cost": 60.6,
+        "replacements": 0,
+        "successes": 22,
+        "tries": 63,
+        "wasted": 38
+      },
+      {
+        "cost": 60.8,
+        "replacements": 0,
+        "successes": 23,
+        "tries": 64,
+        "wasted": 37
+      },
+      {
+        "cost": 61.0,
+        "replacements": 0,
+        "successes": 24,
+        "tries": 65,
+        "wasted": 36
+      },
+      {
+        "cost": 61.2,
+        "replacements": 0,
+        "successes": 25,
+        "tries": 66,
+        "wasted": 35
+      },
+      {
+        "cost": 61.4,
+        "replacements": 0,
+        "successes": 26,
+        "tries": 67,
+        "wasted": 34
+      },
+      {
+        "cost": 61.6,
+        "replacements": 0,
+        "successes": 27,
+        "tries": 68,
+        "wasted": 33
+      },
+      {
+        "cost": 62.6,
+        "replacements": 1,
+        "successes": 28,
+        "tries": 69,
+        "wasted": 33
+      },
+      {
+        "cost": 63.6,
+        "replacements": 2,
+        "successes": 29,
+        "tries": 70,
+        "wasted": 33
+      },
+      {
+        "cost": 64.6,
+        "replacements": 3,
+        "successes": 30,
+        "tries": 71,
+        "wasted": 33
+      },
+      {
+        "cost": 65.6,
+        "replacements": 4,
+        "successes": 31,
+        "tries": 72,
+        "wasted": 33
+      },
+      {
+        "cost": 66.6,
+        "replacements": 5,
+        "successes": 32,
+        "tries": 73,
+        "wasted": 33
+      },
+      {
+        "cost": 67.6,
+        "replacements": 6,
+        "successes": 33,
+        "tries": 74,
+        "wasted": 33
+      }
+    ],
+    "n": 60,
+    "oracle": "597782e284c6480d6c55dffd9dea1a47c46f05db9b9d4e2b5de5da51ec514d42",
+    "policies": {
+      "direct": {
+        "cost": 68.2,
+        "futile_rebuilds": 0,
+        "futile_retries": 27,
+        "readings": 0,
+        "replacements": 0,
+        "same_available_misses": 5,
+        "stops_with_route": 0,
+        "successes": 22,
+        "swap_only_wins": 0,
+        "tries": 101,
+        "wasted": 38
+      },
+      "guard": {
+        "cost": 78.4,
+        "futile_rebuilds": 11,
+        "futile_retries": 23,
+        "readings": 30,
+        "replacements": 11,
+        "same_available_misses": 1,
+        "stops_with_route": 4,
+        "successes": 26,
+        "swap_only_wins": 0,
+        "tries": 93,
+        "wasted": 45
+      },
+      "guard_no_assay": {
+        "cost": 68.4,
+        "futile_rebuilds": 0,
+        "futile_retries": 24,
+        "readings": 0,
+        "replacements": 1,
+        "same_available_misses": 1,
+        "stops_with_route": 0,
+        "successes": 27,
+        "swap_only_wins": 1,
+        "tries": 98,
+        "wasted": 34
+      },
+      "learned": {
+        "cost": 78.7,
+        "futile_rebuilds": 11,
+        "futile_retries": 20,
+        "readings": 23,
+        "replacements": 12,
+        "same_available_misses": 1,
+        "stops_with_route": 0,
+        "successes": 27,
+        "swap_only_wins": 1,
+        "tries": 94,
+        "wasted": 45
+      },
+      "upstream": {
+        "cost": 68.2,
+        "futile_rebuilds": 0,
+        "futile_retries": 27,
+        "readings": 0,
+        "replacements": 0,
+        "same_available_misses": 4,
+        "stops_with_route": 0,
+        "successes": 23,
+        "swap_only_wins": 0,
+        "tries": 101,
+        "wasted": 37
+      }
+    }
+  }
+}
