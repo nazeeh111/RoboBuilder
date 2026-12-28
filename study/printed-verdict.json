@@ -1,0 +1,78 @@
+{
+  "revision": "ef472c7a13d385f510cac2b53b705241e2f35beb",
+  "run": 52235855785,
+  "job": 161533922339,
+  "cad_volume_mm3": 39863.3487057013,
+  "verdicts": {
+    "star8": {
+      "id": "star8",
+      "print": {
+        "dimensions_mm": [
+          246.583,
+          246.583,
+          8
+        ],
+        "watertight_edges": true,
+        "triangles": 1152,
+        "volume_mm3": 39863.341,
+        "bore_mm": [
+          5,
+          2
+        ],
+        "copies": 4,
+        "support_required": true,
+        "physical_fit_tested": false,
+        "nominal_mesh_sha256": "613710ae45e65cda311c50e9280740d8d7e396b2f5aa6461fb566b6216e21045",
+        "cad_sha256": "b825253f71b7d53c6867a7c2d411d9ac628c247f55332e975480d4709115c03e"
+      },
+      "passed": true,
+      "validate": {
+        "ok": true,
+        "errors": [],
+        "stats": {
+          "n_parts": 61,
+          "mass_g": 739,
+          "length_mm": 480,
+          "width_mm": 263.2,
+          "height_mm": 243.2,
+          "ground_clearance_mm": 0,
+          "wheel_radius_mm": 0,
+          "expected_speed_m_s": 0,
+          "drive": "none",
+          "n_motors": 2
+        }
+      },
+      "review_critical": [],
+      "plain": {
+        "passed": true,
+        "failure": null,
+        "max_progress": 1.323,
+        "time_s": 11.87,
+        "error": null
+      },
+      "nudges": [
+        {
+          "nudge": "offset_1mm",
+          "passed": true,
+          "failure": null,
+          "max_progress": 1.326,
+          "time_s": 11.88,
+          "error": null
+        },
+        {
+          "nudge": "commands_50ms_late",
+          "passed": true,
+          "failure": null,
+          "max_progress": 1.322,
+          "time_s": 11.87,
+          "error": null
+        }
+      ],
+      "sha256": "3511852695162e01143c82c0bfaa75734c77b83eea43733ec06de0bd54c8ac0e",
+      "mujoco": "3.12.0",
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "course": "steps_L3",
+      "historical": null
+    }
+  }
+}

@@ -7,7 +7,7 @@ from random import Random
 
 from .design import Build, check_input, draft, grammar, inspect, schedule
 from .io import ROOT, STUDY, digest, read, require, save, sha
-from .physics import Conditions, ensemble, profile, record, simulate, terrain
+from .physics import SCREENS, Conditions, ensemble, profile, record, simulate, terrain
 
 
 def fit_projection():
@@ -84,6 +84,7 @@ def rank(item, objective):
 
 def screen(request, folder, *, engine=None, admitted=None):
     request = check_input(request)
+    require(request["bench"] in SCREENS, "use the catalog command for non-planar courses")
     folder = Path(folder)
     trials = list(ensemble(request["seed"], request["scenarios"]))
     candidates, rejected, seen, profiles = [], [], set(), {}

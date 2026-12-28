@@ -143,7 +143,8 @@ three. This is a candidate print, with no physical fit or strength test.
 * The frozen submission's prose refers to four spokes and L motors. Its
   CAD and identifiers specify eight spokes and XL motors. Follow the
   geometry and inventory. The two AAA boxes include one ballast mass.
-  Confirm the as-built weight and keep the ballast electrically isolated.
+  The electrical mapping powers the receiver from the nearer unit named
+  ballast. Keep the farther box named battery electrically isolated.
 
 The nominal CAD and specification are provided for traceability. Run the
 upstream CadQuery exporter only from a trusted checkout. Course fixtures

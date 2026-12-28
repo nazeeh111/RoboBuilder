@@ -1,0 +1,9 @@
+{
+  "bench": "wall",
+  "level": 1,
+  "inventory": "upstream",
+  "max_parts": 28,
+  "max_mass_g": 400,
+  "budget": 2,
+  "objective": "light"
+}

@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 import csv
-import io
-import json
 import shutil
 import subprocess
 import sys
@@ -11,21 +9,27 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from robobuilder import courses
-from robobuilder.core.design import Design, place
+from robobuilder.core.design import Design, ir_mapping
 
 from .assembly import sequence
 from .design import Build, check_input, draft, inspect
 from .io import ROOT, STUDY, digest, read, require, save, sha
 from .judge import check_binding, official
-from .physics import Conditions, ensemble, record, simulate, terrain
+from .physics import record, simulate, terrain
 from .search import projected, propose, screen, verify_convergence
 
 CATALOG = ROOT/"robobuilder/core/data/inventory.json"
-PLANS = {"ridge96":"pair-96-8x24-d4", "ridge112":"pair-112-8x24-p2", "original":"pair-96-8x24-p0"}
+PLANS = {"ridge96":"pair-96-8x24-d4", "ridge112":"pair-112-8x24-p2", "original":"pair-96-8x24-p0", "star8":"star8"}
 
 
 def named_spec(key, folder):
     Path(folder).mkdir(parents=True,exist_ok=True)
+    if key=="star8":
+        from .printable import DESIGN,register
+        register()
+        path = Path(folder)/"design.json"
+        shutil.copyfile(DESIGN,path)
+        return Build("star",240,"15:1"),path
     family, span, gears, phase = key.split("-")
     build = Build(family, int(span), gears.replace("x", ":"))
     if phase.startswith("d"):
@@ -47,7 +51,7 @@ def exact_verdict(path, task, *, rerun=False):
     """Cache is keyed by entire file and course. Do not approve a neighboring program."""
     bench, level = task["bench"], task["level"]
     if not rerun:
-        for filename in ("baseline", "shortlist", "diversity-verdicts"):
+        for filename in ("baseline", "shortlist", "diversity-verdicts", "printed-verdict"):
             frozen = read(STUDY / f"{filename}.json")
             for name, v in frozen["verdicts"].items():
                 if v["course"] != f"{bench}_L{level}" or v["sha256"] != sha(path):
@@ -71,6 +75,10 @@ def table(path, rows):
 
 def inventory(report, task):
     parts = read(CATALOG)["parts"]
+    if any(pid.startswith("p3d_") for pid in report["bom"]):
+        from .printable import SPEC,WHEEL
+        parts[WHEEL] = {"name":"Print allowance · eight-spoke wheel", "unit_mass_g":read(SPEC)["mass_g"]}
+        task = {**task,"inventory":{**task["inventory"],WHEEL:4}}
     return [{"id":pid, "item":parts[pid]["name"], "used":n, "available":task["inventory"][pid],
              "left":task["inventory"][pid]-n, "unit_g":parts[pid]["unit_mass_g"]}
             for pid,n in report["bom"].items()]
@@ -89,10 +97,14 @@ def wire_text(schedule):
 def guide(meta, d, steps, report):
     schedule = report["schedule"]
     xyz = {p["name"]:p for p in d["parts"]}
+    picking = ("Pick 57 stock pieces and print four matching wheels. See print/PRINT.md. "
+               "Resolve the retention and lead warnings before considering a powered trial."
+               if meta["print_required"] else
+               f"Pick {sum(report['bom'].values())} pieces from inventory.csv. No printing is required for the robot.")
     out = [f"# {meta['title']} · {meta['task']}", "",
            f"**{meta['state']}**  ", f"Design SHA-256 `{meta['design_sha256']}`", "",
            "Use viewer.html offline to rotate the actual parts, isolate a step or inspect wiring.",
-           f"Pick {sum(report['bom'].values())} pieces from inventory.csv. No printing is required for the robot.",
+           picking,
            "This check uses the supplied counts. Confirm the physical stock, electrical condition and fit separately.",
            "", "## Orientation and preparation", "",
            "X points forward, Y points left and Z points up. Dimensions are in millimetres. "
@@ -117,6 +129,18 @@ def guide(meta, d, steps, report):
                 spec = f", {j['studs']} studs" if "studs" in j else ""
                 out += [f"- {j['child']} to {j['parent']} ({j['kind']}{spec})"]
         out += ["", "**Check**  ", s["check"], ""]
+    if meta["spec"].startswith("designs/"):
+        out += ["## Assembly review", "", "This library-derived sequence follows the joint graph. "
+                "Resolve the insertion order and physical access on a bench before powering the robot. "
+                "The motors are disabled in this package.", ""]
+    if d.get("chains") or d.get("gear_meshes"):
+        out += ["## Transmission", ""]
+        for g in d.get("gear_meshes",[]):
+            out += [f"- Mesh {g['gear_a']} with {g['gear_b']} and verify clearance by hand."]
+        for c in d.get("chains",[]):
+            out += [f"- Close {c['links']} links of 3711 around the sprockets in this order — "
+                    + " → ".join(c["gears"])+". The viewer omits the flexible links."]
+        out += [""]
     out += ["## Wiring and program", "", *["- "+s for s in wire_text(schedule)], "",
             "Use the receiver’s channel selector. Keep the sensor in sight of the emitter. "
             "Output signs include shaft orientation. Do not invert them a second time.", "",
@@ -137,9 +161,13 @@ def guide(meta, d, steps, report):
 def test_plan(meta, course, report):
     gap = report["schedule"].get("start_gap_mm")
     if gap is None:
-        gap = -course["start"]["front_x"]*1000
+        gap = -(course["start"]["front_x"] or 0)*1000
     dimensions = course["description"]
     extra = ""
+    if meta["print_required"]:
+        extra = ("**Hold powered work.** Resolve every retention and wiring finding in ASSEMBLY.md. "
+                 "Check the print fit and assembly by hand. Only the dry player is enabled for this version. "
+                 "Use the separate course-parts guide. Record any change as a new design requiring simulation.")
     if course["bench"] == "ramp":
         p = course["params"]
         top = next(s for s in course["shapes"] if s["name"] == "plateau")
@@ -220,10 +248,21 @@ def bundle(path, task, build, folder, *, key, verdict, stress=None, convergence=
     items = inventory(report,task)
     steps = sequence(d,build.family,report)
     controls = report["schedule"]
-    title = f"Ridge {build.wheelbase_mm}" if build.family == "pair" else build.family.title()
+    has_print = build.family == "star"
+    if has_print:
+        from .printable import export
+        export(folder)
+    from .printable import course_files
+    course_files(task["bench"], task["level"],folder)
+    report["receiver_power"] = ir_mapping(Design.load(str(target)))["receivers"]
+    title = ("Star 8" if has_print else task["bench"].replace("_"," ").title()+" reference"
+             if build.family=="catalog" else f"Ridge {build.wheelbase_mm}"
+             if build.family == "pair" else build.family.title())
     meta = {"title": title, "state":"Simulation verified · bench trial pending", "task":course["id"],
             "variant":key, "design_sha256":sha(target), "official_pass":True, "physical_pass":None,
-            "stock_sha256":report["stock_digest"],"spec":build.key, "print_required":False}
+            "stock_sha256":report["stock_digest"],"spec":build.key, "print_required":has_print, "dry_only":bool(report["warnings"]) or has_print or build.family=="catalog"}
+    if meta["dry_only"]:
+        meta["state"]="Simulation verified · fit review required · dry run only"
     table(folder/"inventory.csv", items)
     table(folder/"trials.csv", [{"design_sha256":meta["design_sha256"], **dict.fromkeys(
         "build_id program_id trial condition start_gap_mm lateral_mm delay_ms mass_g voltage_V surface angle_deg "
@@ -263,6 +302,10 @@ def verify(folder):
     c = read(folder/"course.json")
     require(checks["judge"]["passed"] and checks["mechanical"]["ok"],"invalid verification")
     check_binding(checks["judge"],design,c["bench"],c["level"])
+    if manifest.get("print_required"):
+        from .printable import register
+        register()
+        require("print/wheel.stl" in expected,"missing printable mesh")
     from robobuilder.real import schedule
     require(schedule(str(design),c["bench"],c["level"]) == read(folder/"program.json"), "IR schedule drift")
     return manifest
@@ -284,13 +327,16 @@ def named(which, folder, work, *, rerun=False, inventory_path=None):
     key = PLANS[which]
     work = Path(work)
     work.mkdir(exist_ok=True,parents=True)
-    task = read(ROOT/"examples/task.json")
+    task = read(ROOT/"examples"/("stairs.json" if which=="star8" else "task.json"))
     if inventory_path:
         task["inventory"] = read(inventory_path)
     task = check_input(task)
     build,path = named_spec(key,work)
     check = inspect(path,task)
     require(check["ok"], str(check["errors"]))
+    if which=="star8":
+        verdict=exact_verdict(path,task,rerun=rerun)
+        return bundle(path,task,build,folder,key=key,verdict=verdict)
     model = projected(path,build)
     d = read(path)
     course = terrain(task["bench"],task["level"],model,d.get("start_gap_mm"))
@@ -327,6 +373,8 @@ def design_task(request, folder, work, *, rerun=False):
 
 
 def motor_test(folder):
+    require(sha(Path(folder)/"control.py")==sha(ROOT/"forge/control.py"),
+            "refuse to execute an unknown or outdated controller")
     from .control import load, command
     manifest, data = load(Path(folder))
     expected = [command(ev) for ev in data["ir"]]

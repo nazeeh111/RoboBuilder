@@ -73,7 +73,7 @@ def check_input(request):
     require(isinstance(request, dict) and set(request) <=
             {"bench", "level", "inventory", "max_parts", "max_mass_g", "objective", "seed",
              "budget", "scenarios", "exclude"}, "unknown task field")
-    require(request.get("bench") in SCREENS, "this wheeled grammar does not model rope or U-turn")
+    require(request.get("bench") in courses.BENCHES, "unknown course")
     require(type(request.get("level")) is int, "level must be an integer")
     courses.check(request["bench"], request["level"])
     catalog = owned_inventory()
@@ -115,6 +115,10 @@ def inspect(path, request):
     task = check_input(request)
     d = Design.load(path)
     inventory = bill(d)
+    if any(pid.startswith("p3d_") for pid in inventory):
+        from .printable import DESIGN,WHEEL
+        require(sha(path)==sha(DESIGN), "print permission applies only to the checked stair reference")
+        task["inventory"][WHEEL] = 4
     shortage = {item: n-task["inventory"].get(item, 0) for item, n in inventory.items()
                 if n > task["inventory"].get(item, 0)}
     warnings, errors = [], []
@@ -139,6 +143,10 @@ def inspect(path, request):
         if (not wiring["ir"] or wiring["box_direct"] or any(m.get("unused") for m in wiring["motors"])
                 or wiring["receivers"] > inventory.get("58123c01", 0)):
             errors.append("each motor must have an available receiver channel")
+        if wiring["receivers"] != 1 or any(c["ch"] != 1 for c in wiring["ir"]):
+            errors.append("standalone player supports only one receiver on channel 1")
+        if wiring["ir"] and (wiring["ir"][0]["t"] != 0 or wiring["ir"][-1]["t"] > 60):
+            errors.append("player requires a launch at zero and braking within 60 seconds")
         for m in wiring["motors"]:
             ir = [c for c in wiring["ir"] if c["ch"] == m.get("channel")]
             if not ir or ir[-1][m["output"]] != "brake":

@@ -6,6 +6,9 @@ const stats=report.stats, program=report.schedule
 const pick=id=>inventory.find(item=>item.id===id)
 const fmt=n=>Number(n.toFixed(2)).toString()
 const stageCount=steps.length
+const prints=inventory.reduce((s,p)=>s+(p.id.startsWith('p3d_')?p.used:0),0)
+const printInfo=prints?prints+' × wheel.stl':'None'
+if(meta.dry_only)$('status').textContent='Fit review required · dry run only'
 const titles=['Completed robot',...steps.map(s=>s.title)]
 const total=inventory.reduce((n,item)=>n+item.used,0)
 const mark=n=>String(n).padStart(2,'0')
@@ -92,7 +95,8 @@ function render() {
   if(page==='parts'){
     a=head('Pick list',total+' pieces')
     a+='<p>Choose a part number below to isolate that part in the model.</p>'
-    a+=row('Distinct items',inventory.length)+row('Stock shortfall',inventory.filter(i=>i.left<0).length)+row('Robot prints','None')
+    a+=row('Distinct items',inventory.length)+row('Stock shortfall',inventory.filter(i=>i.left<0).length)+row('Robot prints',printInfo)
+    if(prints)a+='<p class="notice">The wheel count is print allowance. See print/PRINT.md for its support and bore settings.</p>'
     a+='<h3>Off the parts list</h3><p>Check the AAA cells, IR bridge, emitter, host, camera and course separately.</p>'
     a+='<div class="actions">'+button('clear','Show all')+button('start','Begin build','primary')+'</div>'
     b=partTable()
@@ -100,6 +104,7 @@ function render() {
     a=head('Receiver · channel 1','Motor wiring')
     a+=data.wires.map(line=>'<p>'+esc(line)+'</p>').join('')
     a+='<p class="sub">Keep the receiver window clear. Verify both directions with the wheels supported before a trial.</p>'
+    if(prints)a+='<p class="notice">Use the nearer box named ballast for receiver power.</p>'
     a+='<h3>Dry run</h3><code>python3 control.py --dry-run</code>'
     b='<h3>Output A from the start signal</h3>'+timeline()+driveTable()
   }else if(page==='verification'){
@@ -108,16 +113,16 @@ function render() {
     a+=row('Critical findings',verdict.review_critical.length)
     a+=row('Plain run',verdict.plain.time_s.toFixed(2)+' s')
     verdict.nudges.forEach(c=>{a+=row(c.nudge==='offset_1mm'?'1 mm lateral offset':'50 ms late commands',c.time_s.toFixed(2)+' s')})
-    a+='<h3>Independent stress screen</h3>'
+    if(stress)a+='<h3>Independent stress screen</h3>'
     if(stress)a+='<p>'+stress.passes+' of '+stress.count+' C++ simulations passed. These are synthetic conditions.</p>'
     a+='<p class="notice">No physical trial of this package. Follow TEST.md before operating.</p>'
     b='<h3>Course</h3><p>'+esc(data.course)+'</p><h3>Robot identity</h3><code>'+meta.design_sha256+'</code>'
     if(report.warnings.length)b+='<h3>Fit warnings</h3>'+report.warnings.map(w=>'<p>'+esc(w)+'</p>').join('')
   }else if(step===0){
     a=head(program.bench.replace('_',' ')+' · level '+program.level,'Build overview')
-    a+='<p>'+total+' stock pieces in '+stageCount+' steps. Keep the battery off while fitting the drive and receiver.</p>'
-    a+=row('Drive',stats.n_motors+' motors · '+stats.drive)+row('Mass',stats.mass_g.toFixed(2)+' g')+
-       row('Clearance',fmt(stats.ground_clearance_mm)+' mm')+row('Robot prints','None')
+    a+='<p>'+(total-prints)+' stock pieces'+(prints?' and '+prints+' printed wheels':'')+' in '+stageCount+' steps. Keep the battery off while fitting the drive and receiver.</p>'
+    a+=row('Drive',stats.n_motors+' motors · '+(prints?'15:1':stats.drive))+row('Mass',stats.mass_g.toFixed(2)+' g')+
+       row('Clearance',fmt(stats.ground_clearance_mm)+' mm')+row('Robot prints',printInfo)
     a+='<h3>Before you start</h3><p>Lay out the parts on a flat surface. Identify the socket side of each motor.</p>'
     a+='<div class="actions">'+button('list','Pick list')+button('start','Begin build','primary')+'</div>'
     b='<div class="summary">'+info('Length',fmt(stats.length_mm)+' mm')+info('Width',fmt(stats.width_mm)+' mm')+

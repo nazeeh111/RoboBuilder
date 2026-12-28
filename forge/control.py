@@ -86,6 +86,8 @@ def main():
     if args.dry_run or not (args.arm or args.port):
         print("Dry run. No device opened.")
         return
+    if manifest.get("dry_only",True):
+        parser.error("mechanical review pending, dry run only")
     if (not args.port or args.arm != manifest["files"]["design.json"][:12] or
             not manifest["official_pass"]):
         parser.error("live mode requires a verified package, port and matching design prefix")

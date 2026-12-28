@@ -1,0 +1,8 @@
+{
+  "bench": "steps",
+  "level": 3,
+  "inventory": "upstream",
+  "max_parts": 64,
+  "max_mass_g": 780,
+  "budget": 3
+}

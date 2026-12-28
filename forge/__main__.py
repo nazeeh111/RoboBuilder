@@ -23,6 +23,12 @@ def parser():
         if label!="screen":
             p.add_argument("--rerun", action="store_true", help="rerun the official judge on Linux")
             p.add_argument("--zip", type=Path, help="new ZIP file outside the output folder")
+    p=sub.add_parser("catalog")
+    p.add_argument("task",type=Path)
+    p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--with-print",action="store_true",help="allow the inspected eight-spoke wheel")
+    p.add_argument("--screen-only",action="store_true",help="stop at current-rule static review")
+    p.add_argument("--rerun",action="store_true")
     p=sub.add_parser("verify")
     p.add_argument("package",type=Path)
     p=sub.add_parser("replay")
@@ -42,6 +48,14 @@ def parser():
 
 
 def handle(a):
+    if a.command=="catalog":
+        from .catalog import rollout
+        run=rollout(read(a.task),a.out,with_print=a.with_print,screen_only=a.screen_only,rerun=a.rerun)
+        print(len(run["tested"]),"candidates reviewed",a.out/"search.json")
+        if not a.screen_only:
+            require(run["selection"],"no verified proposal in budget")
+            print(motor_test(a.out/"package"),end="")
+        return
     if a.command in ("build","design","screen"):
         require(not a.out.exists() or not any(a.out.iterdir()), "select an empty destination")
         if a.command=="screen":

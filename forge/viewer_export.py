@@ -21,6 +21,10 @@ def encoded(data):
 
 def mesh(pid):
     file = ROOT / "robobuilder/sim/geom" / (pid+".npz")
+    if pid.startswith("p3d_"):
+        from .printable import PART,WHEEL
+        require(pid==WHEEL, "unknown printed mesh")
+        file = PART / (pid+".npz")
     with np.load(file, allow_pickle=False) as z:
         positions = np.rint(100*z["p"])
         require(np.abs(positions).max() <= 32767 and z["i"].max() < 65536 and
