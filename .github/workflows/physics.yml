@@ -27,7 +27,7 @@ jobs:
       - if: inputs.suite == 'index'
         run: |
           python -m pip install --only-binary=:all: pyarrow==22.0.0
-          python checks/trial_index.py
+          python checks/acquire_trials.py --record
       - if: inputs.suite != 'index'
         run: python -m pip install -e '.[test]'
       - if: inputs.suite != 'index'
