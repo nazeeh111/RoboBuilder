@@ -185,10 +185,15 @@ def next_action(controls, bank, name, observation, scale=None):
     }
 
 
-def guarded_action(controls, bank, first, event):
+def guarded_action(controls, bank, first, event, *, agreement=False, measure=True):
     from .rescue import bin_reading, decide
 
-    advice = decide(sorted(controls), first, event, bank)
+    if agreement:
+        from .agreement import Policy
+
+        advice = Policy().decide(sorted(controls), first, event, measure=measure)
+    else:
+        advice = decide(sorted(controls), first, event, bank, measure=measure)
     candidates = advice["choices"]
     scores = advice.get("success", {})
     if advice["action"] == "unknown":
@@ -301,9 +306,13 @@ def materialize(result, task, folder, *, destination="next", stress=None):
             result.update(action="measure", request="The numerical step test disagrees. Withhold this build.")
 
 
-def feedback(package, video, event, task, folder, *, calibration=None, guard=False):
+def feedback(
+    package, video, event, task, folder, *, calibration=None, guard=False, agreement=False, measure=True
+):
     """Process a new, explicitly adjudicated trial without touching the historical experiment."""
     package, folder = Path(package), Path(folder)
+    require(guard or agreement or measure, "disable extra readings with the conditional or agreement policy")
+    require(not (guard and agreement), "select one feedback method")
     signal = _check_trial(package, video, event)
     meta = read(package / "manifest.json")
     require(not folder.exists() or not any(folder.iterdir()), "feedback output must be empty")
@@ -317,7 +326,8 @@ def feedback(package, video, event, task, folder, *, calibration=None, guard=Fal
         "trial": dict(event),
         "signals": signal,
         "program_sha256": meta["files"]["program.json"],
-        "policy": "guard" if guard else "active",
+        "policy": "agreement" if agreement else "guard" if guard else "active",
+        "extra_readings": measure,
     }
     if calibration is not None:
         from .tracker import red_track, timing
@@ -348,8 +358,8 @@ def feedback(package, video, event, task, folder, *, calibration=None, guard=Fal
     else:
         current, allowed, bank = workspace(meta, task, folder)
         advice = (
-            guarded_action(allowed, bank["prior"], current, event)
-            if guard
+            guarded_action(allowed, bank["prior"], current, event, agreement=agreement, measure=measure)
+            if guard or agreement
             else next_action(allowed, bank["prior"], current, event, event["motor_scale"])
         )
         result.update(advice)
@@ -364,7 +374,9 @@ def feedback(package, video, event, task, folder, *, calibration=None, guard=Fal
 
             actual = ["speed", bin_reading("speed", event["motor_scale"])]
         if detail.get("support", 1) > 0:
-            candidate = propose(bank, current, event, allowed, guard=guard, reading=actual)
+            candidate = propose(
+                bank, current, event, allowed, guard=guard, reading=actual, agreement=agreement
+            )
             save(folder / "forecast.json", candidate)
             result["forecast_fingerprint"] = candidate["fingerprint"]
         result["decision_basis"] = (

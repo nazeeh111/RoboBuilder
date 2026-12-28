@@ -132,6 +132,18 @@ footer{padding:20px 0;color:var(--mute);font-size:13px}
   <p id="matchedText"></p>
   <p class="note">Exploratory replay. Asking for an unavailable measurement consumes the last slot. Spending less can leave a solvable task unfinished.</p>
 </section>
+<section id="solver">
+  <div class="bar"><h2>When do the simulations disagree?</h2>
+    <select id="solverPair" aria-label="Simulations to compare">
+      <option value="pairs">Planar to 3D, 0.5 ms</option>
+      <option value="half_step_against_previous">3D, 1 ms to 0.5 ms</option>
+    </select>
+  </div>
+  <div id="solverTotals" class="cal"></div>
+  <div id="solverBreakdown" class="scroll"></div>
+  <p id="solverNote"></p>
+  <p class="note">Each comparison keeps the same program and operating condition. The 3D model adds yaw, lateral offset, hinged wheelsets and different contact dynamics. An engine disagreement is a reason to measure, without implying which model is right.</p>
+</section>
 <section id="checks">
   <h2>Predictive checks</h2>
   <div class="cal" id="brier"></div>
@@ -153,7 +165,7 @@ const d=JSON.parse($('evidence').textContent), p=d.prediction
 const pct=x=>(100*x).toFixed(1)+'%'
 const num=x=>x==null?'—':x.toFixed(2)
 const title=s=>s.replaceAll('_',' ').replace(/^./,s=>s.toUpperCase())
-const names={prior_only:'Pre-build hint',upstream:'Upstream order',direct:'Direct feedback',learned:'Active',guard:'Conditional retry',guard_no_assay:'Retry without assay',no_assay:'No measurement',no_update:'No update'}
+const names={agreement:'Two-model agreement',agreement_no_assay:'Agreement without reading',prior_only:'Pre-build hint',upstream:'Upstream order',direct:'Direct feedback',learned:'Active',guard:'Conditional retry',guard_no_assay:'Retry without assay',no_assay:'No measurement',no_update:'No update'}
 const label=s=>names[s]||s
 const setOptions=(id,pairs)=>{$(id).replaceChildren(...pairs.map(([value,name])=>new Option(name,value)))}
 const table=(heading,rows)=>'<table><thead><tr>'+heading.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+
@@ -243,7 +255,25 @@ $('subset').onchange=showRepeats
 $('cohortChoice').onchange=showMatched
 showRepeats()
 showMatched()
-const order=['upstream','direct','learned','prior_only','guard','guard_no_assay','no_assay','no_update']
+function solvers(){
+  const step=$('solverPair').value!=='pairs'
+  const a=step?d.spatial.half_step_against_previous:d.spatial
+  const p=a.pairs
+  $('solverTotals').innerHTML=stat(p.pass_to_fail+p.fail_to_pass+' / 720','Changed verdict')+
+    stat(p.pass_to_fail,'Pass to failure')+stat(p.fail_to_pass,'Failure to pass')
+  const rate=(k)=>Object.values(k).reduce((a,b)=>a+b,0)
+  const rows=Object.entries(a.by_program).map(([name,b])=>{
+    const both=b.pass_to_pass||0, lost=b.pass_to_fail||0, gained=b.fail_to_pass||0
+    return [name,(both+lost)+' / '+rate(b),(both+gained)+' / '+rate(b),lost,gained]
+  })
+  $('solverBreakdown').innerHTML=table(['Exact program',step?'1 ms':'Planar','3D · 0.5 ms','Lost','Gained'],rows)
+  const ci=a.intervals.changed_share
+  $('solverNote').textContent='Paired 95% interval for the share of changed verdicts — '+pct(ci.lo)+' to '+pct(ci.hi)+
+    (step?'. The finer 0.25 ms spot check changed no further verdicts in 144 cases, but 15 timing readings changed.':'. The same operating cells were used in both engines.')
+}
+$('solverPair').onchange=solvers
+solvers()
+const order=['upstream','direct','learned','prior_only','guard','guard_no_assay','agreement','agreement_no_assay','no_assay','no_update']
 setOptions('study',d.experiments.map((e,i)=>[String(i),e.title]))
 function showEpisode(){
   const rows=d.experiments[+$('study').value].pairs[$('episode').value]
@@ -260,10 +290,10 @@ function showExperiment(){
       const x=s[k]
       return [label(k),x.successes+' / '+x.episodes,x.failed_builds,x.wasted_chassis??'—',num(x.experiments_per_success),x.requests,num(x.cost_per_success)]
     }))
-  const active=s.guard||s.learned, base=s.direct
+  const active=s.agreement||s.guard||s.learned, base=s.direct
   const diff=active.task_success-base.task_success
   const range=exp.intervals['learned_minus_direct/task_success']||exp.intervals['learned_minus_direct/success']||exp.intervals['direct/success']
-  $('contrast').textContent=(s.guard?'Conditional retry':'Active policy')+' versus direct feedback · '+(diff>0?'+':'')+(diff*100).toFixed(1)+' percentage points in success. Paired 95% cluster interval '+(range.lo*100).toFixed(1)+' to '+(range.hi*100).toFixed(1)+' points.'
+  $('contrast').textContent=(s.agreement?'Two-model agreement':s.guard?'Conditional retry':'Active policy')+' versus direct feedback · '+(diff>0?'+':'')+(diff*100).toFixed(1)+' percentage points in success. Paired 95% cluster interval '+(range.lo*100).toFixed(1)+' to '+(range.hi*100).toFixed(1)+' points.'
   if(i===1)$('contrast').textContent+=' With all possible orders, success averaged '+pct(d.permutations.direct.task_success)+' for direct feedback and '+pct(d.permutations.learned.task_success)+' for the active policy.'
   setOptions('episode',Object.keys(exp.pairs).map(s=>[s,s]))
   showEpisode()

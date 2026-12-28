@@ -112,6 +112,12 @@ if(lab.forecast){
     Object.entries(lab.forecast).map(([key,q])=>'<tr><td>'+labels[key]+'</td><td>'+q.prior_mean.toFixed(3)+'</td><td>'+q.posterior_mean.toFixed(3)+'</td></tr>').join('')+
     '</tbody></table><p class="muted">These averages show how the controller reweighted the same simulations. They are estimates, not measured causes. <a href="forecast.json">Inspect the full forecast</a>.</p>'
 }
+if(lab.by_program){
+ const pct=v=>(100*v).toFixed(0)+'%'
+ $('posterior').innerHTML='<table><caption>Estimated chance of recovery by program</caption><thead><tr><th>Program</th><th>2D</th><th>3D</th><th>Lower</th></tr></thead><tbody>'+
+    Object.entries(lab.by_program).sort((a,b)=>b[1].posterior-a[1].posterior).map(([key,q])=>'<tr><td>'+key+'</td><td>'+pct(q.posterior_by_engine.planar)+'</td><td>'+pct(q.posterior_by_engine.spatial)+'</td><td>'+pct(q.posterior)+'</td></tr>').join('')+
+    '</tbody></table><p class="muted">This policy uses the lower estimate from two simulation models. Rates are conditional on simulated failures. <a href="forecast.json">See both forecasts</a>.</p>'
+}
 const vids=[...document.querySelectorAll('video')]
 const clock=$('clock')
 clock.max=Math.round(stop*8)

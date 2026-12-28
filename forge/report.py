@@ -168,6 +168,42 @@ def payload(out, site):
                 ),
             )
         )
+    for filename, title, note in (
+        (
+            "linux/coder.json",
+            "Qwen3 · 10 cells · Linux",
+            "Second-CPU check of the 50-case experiment. The candidate library, hidden outcomes and coding limits are identical.",
+        ),
+        (
+            "linux/rescue.json",
+            "Qwen3 · 12 cells · Linux",
+            "Conditional retry on the planar engine. Each row uses the same first program. Recovery may require new beams or just a timing change.",
+        ),
+        (
+            "spatial/report.json",
+            "Qwen3 · 3D at 1 ms",
+            "Same settings and first choices as the Linux planar experiment, evaluated in three dimensions with a free chassis and lateral offsets.",
+        ),
+        (
+            "spatial/refined/report.json",
+            "Qwen3 · 3D at 0.5 ms",
+            "The full 720 outcomes repeated at half the step. 14 verdicts changed, including 13 in one operating cell.",
+        ),
+    ):
+        tests.append(
+            _comparison(
+                filename, title, note, "intervals" if filename == "linux/coder.json" else "guard_minus_others"
+            )
+        )
+    if (STUDY / "agreement/report.json").exists():
+        tests.append(
+            _comparison(
+                "agreement/report.json",
+                "Qwen3 · shorter decks",
+                "A new test of 12 held-out platform lengths. The agreement policy uses the lower of forecasts from the planar and spatial models. The adjustment must pay for a reading in both.",
+                "agreement_minus_others",
+            )
+        )
     filters = {}
     for k, subset in secondary["reserved"].items():
         filters[k] = {key: subset[key] for key in ("total", "intervals")}
@@ -187,6 +223,7 @@ def payload(out, site):
             )
         )
     return {
+        "spatial": read(STUDY / "spatial/refined/sensitivity.json"),
         "attempts": filters,
         "matched": matched,
         "hf": rev,

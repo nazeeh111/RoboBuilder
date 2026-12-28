@@ -63,6 +63,13 @@ TESTS = {
         click('[data-page="verification"]')
         ok(el('#bottom').textContent.includes('short of pitch path'),'tight loops')
         """,
+    "agreement/index.html": """
+        ok(el('#posterior').querySelectorAll('tbody tr').length===11,'agreement predictions')
+        ok(el('#posterior').textContent.includes('3D'),'spatial source')
+        ok(el('#stats').textContent.includes('Physical trials0'),'synthetic only')
+        click('#finish')
+        ok(el('#time').textContent!=='0.000 s','end of trace')
+        """,
     "overrun/index.html": """
         ok(el('#title').textContent.includes('Change the motor timing'),'lab decision')
         ok(document.querySelectorAll('video').length===2,'both camera clips')
@@ -94,11 +101,19 @@ TESTS = {
         ok(el('#matched').textContent.includes('90.6%'),'common first')
         click('#failure')
         ok(el('#case').value!=='rope-l1-sonnet','next')
-        ok(el('#study').options.length>=8,'comparison selector')
+        ok(el('#solverTotals').textContent.includes('48 / 720'),'matched configurations')
+        select('#solverPair','half_step_against_previous')
+        ok(el('#solverTotals').textContent.includes('14 / 720'),'bidirectional changes')
+        ok(el('#solverBreakdown').querySelectorAll('tbody tr').length===12,'all programs')
+        ok(el('#study').options.length>=13,'comparison selector')
         for(const opt of el('#study').options) {
           select('#study',opt.value)
           ok(el('#trial').querySelectorAll('tbody tr').length>=3,'paired ledger')
           ok(el('#contrast').textContent.includes('interval'),'interval')
+          if(opt.text.includes('shorter decks')){
+            ok(el('#trial').querySelectorAll('tbody tr').length===7,'all short-deck arms')
+            ok(el('#totals').textContent.includes('Two-model agreement'),'agreement policy')
+          }
           if(opt.text.includes('Qwen3 · real')){
             ok(el('#trial').querySelectorAll('tbody tr').length===4,'real archive arms')
             ok(el('#totals').textContent.includes('39 / 40'),'simple hint arm')

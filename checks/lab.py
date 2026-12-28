@@ -41,7 +41,7 @@ def check(folder):
             and proposal["next"] == record["stages"][1]["variant"],
             "changed proposed program",
         )
-    if record["forecast"]:
+    if record["forecast_fingerprint"]:
         forecast = read(folder / "forecast.json")
         try:
             score(forecast, record["forecast_fingerprint"], {}, "untested")
@@ -75,6 +75,14 @@ def main():
         if scene == "load":
             require(not record["stages"][-1]["projection"]["passed"], "lost unsuccessful revision fixture")
         print("Virtual lab", scene, actual, chassis, record["proxy_cost"], flush=True)
+    dest = folder / "agreement"
+    run(dest, "load", agreement=True, measure=False)
+    report = check(dest)
+    require(
+        report["reading"] is None and report["by_program"] and len(report["by_program"]) == 11,
+        "agreement mode must use both models, no extra reading",
+    )
+    print("Virtual agreement", report["decisions"][-1]["action"], flush=True)
     dest = folder / "restricted"
     run(dest, "overrun", task_path=ROOT / "examples/limited.json")
     result = check(dest)

@@ -73,6 +73,7 @@ jobs:
           python checks/coder_replay.py
           python checks/results.py
           python checks/archive_coder.py
+          python checks/ledger.py
           python checks/learn_agreement.py
           if test -f study/agreement/report.json; then python checks/agreement_eval.py; fi
           python checks/spatial_replay.py

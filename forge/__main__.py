@@ -37,6 +37,8 @@ def parser():
 
     p = sub.add_parser("lab", help="test a full synthetic camera, measurement and redesign loop")
     p.add_argument("--variant", choices=("auto", "original", "ridge96", "ridge112"), default="auto")
+    p.add_argument("--agreement", action="store_true", help="use the fitted two-model policy")
+    p.add_argument("--no-reading", action="store_true", help="do not buy an extra sensor reading")
     p.add_argument("--scene", choices=sorted(CASES), default="overrun")
     p.add_argument("--task", type=Path, help="original ramp level one task with stock limits")
     p.add_argument("--out", type=Path, required=True)
@@ -78,7 +80,12 @@ def parser():
         if name == "feedback":
             p.add_argument("record", type=Path)
             p.add_argument("--calibration", type=Path, help="GO and marker line for red fiducial tracking")
+            methods = p.add_mutually_exclusive_group()
+            methods.add_argument("--agreement", action="store_true", help="use the fitted two-model policy")
             p.add_argument(
+                "--no-reading", action="store_true", help="disable extra readings with --guard or --agreement"
+            )
+            methods.add_argument(
                 "--guard", action="store_true", help="use conditional retry and measurement pricing"
             )
             p.add_argument("--task", type=Path, default=ROOT / "examples/task.json")
@@ -89,7 +96,7 @@ def handle(a):
     if a.command == "lab":
         from .lab import run
 
-        result = run(a.out, a.scene, a.variant, a.task)
+        result = run(a.out, a.scene, a.variant, a.task, agreement=a.agreement, measure=not a.no_reading)
         print(result["scope"])
         for event in result["stages"]:
             print(
@@ -226,6 +233,8 @@ def handle(a):
             a.out,
             calibration=read(a.calibration) if a.calibration else None,
             guard=a.guard,
+            agreement=a.agreement,
+            measure=not a.no_reading,
         )
         print(decision["action"], a.out / "decision.json")
         if "forecast_fingerprint" in decision:

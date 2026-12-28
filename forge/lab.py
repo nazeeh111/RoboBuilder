@@ -177,12 +177,12 @@ def run_camera(package, scene, folder):
     }
 
 
-def choose(controls, bank, first, cue, read_sensor):
+def choose(controls, bank, first, cue, read_sensor, *, agreement=False, measure=True):
     """Allow one reading and one possible follow-up. No private oracle arguments reach the policy."""
     from .loop import guarded_action
 
     observation = {**cue, "motor_scale": None, "grip": None}
-    first_answer = guarded_action(controls, bank, first, observation)
+    first_answer = guarded_action(controls, bank, first, observation, agreement=agreement, measure=measure)
     history = [first_answer]
     reading = None
     if first_answer["action"] == "measure":
@@ -191,7 +191,9 @@ def choose(controls, bank, first, cue, read_sensor):
             value = read_sensor(key)
             reading = {"sensor": key, "value": value, "synthetic": True}
             observation["grip" if key == "grip" else "motor_scale"] = value
-            history.append(guarded_action(controls, bank, first, observation))
+            history.append(
+                guarded_action(controls, bank, first, observation, agreement=agreement, measure=measure)
+            )
     return history, reading
 
 
@@ -212,7 +214,7 @@ def pick(options, objective):
     return min(options, key=order)
 
 
-def run(out, scene="overrun", variant="auto", task_path=None):
+def run(out, scene="overrun", variant="auto", task_path=None, *, agreement=False, measure=True):
     from .loop import feasible, materialize
 
     out = Path(out)
@@ -255,6 +257,8 @@ def run(out, scene="overrun", variant="auto", task_path=None):
             name,
             entry["cue"],
             lambda k: physical_model.grip if k == "grip" else physical_model.power,
+            agreement=agreement,
+            measure=measure,
         )
         decision = history[-1]
         if decision["decision"].get("support", 0):
@@ -271,7 +275,9 @@ def run(out, scene="overrun", variant="auto", task_path=None):
                 "synthetic": True,
                 **entry["cue"],
             }
-            forecast = propose(bank, name, observation, allowed, guard=True, reading=tag)
+            forecast = propose(
+                bank, name, observation, allowed, guard=not agreement, reading=tag, agreement=agreement
+            )
             save(out / "forecast.json", forecast)
         if "variant" in decision:
             # This precommits the second choice before the second simulated test.
@@ -291,6 +297,9 @@ def run(out, scene="overrun", variant="auto", task_path=None):
     chassis_count = len({chassis(r["variant"]) for r in stages})
     price = 0.8 * chassis_count + 0.2 * len(stages) + 0.1 * int(bool(reading))
     report = {
+        "policy": "agreement" if agreement else "conditional",
+        "extra_readings": measure,
+        "by_program": forecast["model"]["predictions"] if forecast and agreement else None,
         "forecast_fingerprint": forecast["fingerprint"] if forecast else None,
         "forecast": forecast["model"]["assumed_parameter_means"] if forecast else None,
         "proposal_count": len(allowed),
