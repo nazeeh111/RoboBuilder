@@ -1,0 +1,58 @@
+{
+  "2516fa255b2b7efe46457dbab8553a90ae9bedb921279afbd3cd9ead1eb1679e": {
+    "source": "rail(14) gear(8,24) gap(25) motor(0=7 2490=B)",
+    "seed": 420,
+    "prompt_tokens": 305,
+    "eval_runs": 30,
+    "wall_s": 3.84
+  },
+  "4912658327945fdcc23f1a84cf2911bf8afc63c39f59eb6f988f01305f96cc6d": {
+    "source": "rail(14) gear(8,24) gap(25) motor(0=7 2490=B)",
+    "seed": 420,
+    "prompt_tokens": 291,
+    "eval_runs": 30,
+    "wall_s": 3.81
+  },
+  "7c0c8ba2b983acf0abf84053f28e18c96574ab145915a74663d27fbd52d9c5c9": {
+    "source": "rail(14) gear(8,24) gap(25) motor(0=7 2490=B)",
+    "seed": 420,
+    "prompt_tokens": 323,
+    "eval_runs": 29,
+    "wall_s": 3.793
+  },
+  "f92cccd1c67ec23f43c90d406745b9feab9f626862bf17bf1c47f1eb3a79735e": {
+    "source": "rail(14) gear(8,24) gap(25) motor(0=7 2490=B)",
+    "seed": 420,
+    "prompt_tokens": 280,
+    "eval_runs": 30,
+    "wall_s": 3.586
+  },
+  "4ec529d0f2a7489d285592ac4e0da9fb81920bfb346dbfec3c1a902651d4a37c": {
+    "source": "rail(14) gear(8,24) gap(25) motor(0=7 2490=B)",
+    "seed": 420,
+    "prompt_tokens": 303,
+    "eval_runs": 30,
+    "wall_s": 3.827
+  },
+  "9b8b7e14be0602f257a818df6b24ef03dbeea1e5840044944528ab70e74e4556": {
+    "source": "rail(14) gear(8,24) gap(25) motor(0=7 2490=B)",
+    "seed": 420,
+    "prompt_tokens": 291,
+    "eval_runs": 30,
+    "wall_s": 3.755
+  },
+  "c734846c1bc88828c5248df5916c0223604e0c5c7bf6939a346229be35f5ab7b": {
+    "source": "rail(14) gear(8,24) gap(25) motor(0=7 2490=B)",
+    "seed": 420,
+    "prompt_tokens": 323,
+    "eval_runs": 29,
+    "wall_s": 3.83
+  },
+  "c5ba4cb51f09bc07a09ef2e4102601d8353bcd25f8ecd189e219be014615e6fd": {
+    "source": "rail(14) gear(8,24) gap(25) motor(0=7 2490=B)",
+    "seed": 420,
+    "prompt_tokens": 280,
+    "eval_runs": 30,
+    "wall_s": 3.58
+  }
+}

@@ -108,6 +108,26 @@ overrun in deck01. Retain this uncertainty when interpreting small
 policy contrasts. The new platform lengths test numerical transfer only.
 The spatial development and evaluation data come from related approximations.
 
+### Could a smaller time step change the decision?
+
+We ran every policy again on one seed from each of the twelve cells.
+Keeping the original programs fixed changed **four solves to three**
+for every policy. Each chose the same second program,
+`pair-96-8x24-d0`, on `deck01/117`. This changed from a stop on the
+platform to an overrun. None of the three newly successful programs
+were selected. This is one shared reversal across seven policies.
+
+For an adaptive replay we recomputed the camera cue and let every
+controller choose again. Nine first-try tracks changed per policy.
+We retrieved existing responses only for identical model requests and
+[ran the model](https://github.com/nazeeh111/RoboBuilder/actions/runs/52339495367)
+for [eight new ones](fine-calls.json). All 84 policy episodes could
+then be replayed. The programs chosen were unchanged, leaving all seven
+policies at **3 of 12**. This checks a numerical sensitivity on a
+subset. It cannot establish convergence for the other 48 cases.
+[Bounds before additional calls](step-sensitivity.json) ·
+[Adaptive replay](fine-replay.json)
+
 [Run](https://github.com/nazeeh111/RoboBuilder/actions/runs/52323838938) ·
 [Fit and all folds](fit.json) · [Program outcomes](oracle.json) ·
 [Spot checks](half.json) · [Paired ledger](report.json) ·
