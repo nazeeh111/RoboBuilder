@@ -174,7 +174,7 @@ def sequence(design, family, report):
             # Beam holes are indexed inward from the end closest to each module.
             forward = parts["axle_f"]["pos_mm"][0]
             rear = parts["axle_r"]["pos_mm"][0]
-            require((forward, rear) in ((56, -48), (48, -56), (48, -40)), "unknown offset frame")
+            require((forward, rear) in ((56, -48), (48, -56), (48, -40), (40, -48)), "unknown offset frame")
             code, length = ("3703", 16) if spacing == 104 else ("32018", 14)
             require(all(parts[n]["part"] == code for n in ("row_f", "row_b")), "mismatched rails")
             f, r = (1, 2) if forward > -rear else (2, 1)
@@ -213,7 +213,7 @@ def sequence(design, family, report):
             "sp_row_f sp_row_b deck",
         )
         if "sp_row_top_f" in parts:
-            require(spacing in (80, 88), "unsupported deck lift")
+            require(spacing in (80, 88, 96), "unsupported deck lift")
             steps[-1].parts = "sp_row_f sp_row_b sp_row_top_f sp_row_top_b deck".split()
             steps[-1].action = (
                 "Centre a 3701 four-stud beam on each rail. Press a 3710 plate on each beam, covering all four studs. "
