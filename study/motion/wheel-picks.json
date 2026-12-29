@@ -1,0 +1,1304 @@
+{
+  "code": "74cc307bd54e0e6ef2634350a110ce2e4c80c745b329922af3dd4387d9f5f1f3",
+  "inputs": "58ab9f8302a5059df0e0c608b0af993589625eedec85b8c7d51c1571b2b77b00",
+  "pool": "2e7636375c86b1ef871ce0ae34abe4c6b4e48a267ccae165baa318ac52451ebc",
+  "proposals": {
+    "bench/00/117/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "bench/00/117/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "bench/00/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-0",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "bench/00/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-0",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "bench/00/419/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "bench/00/419/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "bench/01/117/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-0",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "bench/01/117/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-0",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "bench/01/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "bench/01/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "bench/01/419/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "bench/01/419/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "bench/02/117/SF104": {
+      "clearance": "SF104-small-3",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-3",
+      "wheels": null
+    },
+    "bench/02/117/SR104": {
+      "clearance": "SR104-small-3",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-3",
+      "wheels": null
+    },
+    "bench/02/283/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "bench/02/283/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "bench/02/419/SF104": {
+      "clearance": "SF104-small-3",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-3",
+      "wheels": null
+    },
+    "bench/02/419/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "bench/03/117/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "bench/03/117/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "bench/03/283/SF104": {
+      "clearance": "SF104-small-2",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-2",
+      "wheels": null
+    },
+    "bench/03/283/SR104": {
+      "clearance": "SR104-small-2",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-2",
+      "wheels": null
+    },
+    "bench/03/419/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "bench/03/419/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "bench/04/117/SF104": {
+      "clearance": "SF104-small-2",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-2",
+      "wheels": null
+    },
+    "bench/04/117/SR104": {
+      "clearance": "SR104-small-2",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-2",
+      "wheels": null
+    },
+    "bench/04/283/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "bench/04/283/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "bench/04/419/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "bench/04/419/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "bench/05/117/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "bench/05/117/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "bench/05/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-0",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "bench/05/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-0",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "bench/05/419/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "bench/05/419/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "bench/06/117/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "bench/06/117/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "bench/06/283/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-4",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "bench/06/283/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-4",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "bench/06/419/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "bench/06/419/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "bench/07/117/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "bench/07/117/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "bench/07/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "bench/07/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "bench/07/419/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "bench/07/419/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "bench/08/117/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "bench/08/117/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "bench/08/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "bench/08/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "bench/08/419/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "bench/08/419/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "bench/09/117/SF104": {
+      "clearance": "SF104-small-3",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-3",
+      "wheels": null
+    },
+    "bench/09/117/SR104": {
+      "clearance": "SR104-small-3",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-3",
+      "wheels": null
+    },
+    "bench/09/283/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "bench/09/283/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "bench/09/419/SF104": {
+      "clearance": "SF104-small-3",
+      "direct": "SF104-small-0",
+      "timing": "SF104-small-3",
+      "wheels": null
+    },
+    "bench/09/419/SR104": {
+      "clearance": "SR104-small-3",
+      "direct": "SR104-small-0",
+      "timing": "SR104-small-3",
+      "wheels": null
+    },
+    "bench/10/117/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "bench/10/117/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "bench/10/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-0",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "bench/10/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-0",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "bench/10/419/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "bench/10/419/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "bench/11/117/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "bench/11/117/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "bench/11/283/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-4",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "bench/11/283/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-4",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "bench/11/419/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "bench/11/419/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "crown/00/117/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "crown/00/117/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "crown/00/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-0",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "crown/00/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-0",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "crown/00/419/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "crown/00/419/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "crown/01/117/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-0",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "crown/01/117/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-0",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "crown/01/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "crown/01/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "crown/01/419/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "crown/01/419/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "crown/02/117/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "crown/02/117/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "crown/02/283/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "crown/02/283/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "crown/02/419/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "crown/02/419/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "crown/03/117/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "crown/03/117/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "crown/03/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "crown/03/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "crown/03/419/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "crown/03/419/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "crown/04/117/SF104": {
+      "clearance": "SF104-small-2",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-2",
+      "wheels": null
+    },
+    "crown/04/117/SR104": {
+      "clearance": "SR104-small-2",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-2",
+      "wheels": null
+    },
+    "crown/04/283/SF104": {
+      "clearance": "SF104-small-2",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-2",
+      "wheels": null
+    },
+    "crown/04/283/SR104": {
+      "clearance": "SR104-small-2",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-2",
+      "wheels": null
+    },
+    "crown/04/419/SF104": {
+      "clearance": "SF104-small-2",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-2",
+      "wheels": null
+    },
+    "crown/04/419/SR104": {
+      "clearance": "SR104-small-2",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-2",
+      "wheels": null
+    },
+    "crown/05/117/SF104": {
+      "clearance": "SF104-small-2",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-2",
+      "wheels": null
+    },
+    "crown/05/117/SR104": {
+      "clearance": "SR104-small-2",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-2",
+      "wheels": null
+    },
+    "crown/05/283/SF104": {
+      "clearance": "SF104-small-2",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-2",
+      "wheels": null
+    },
+    "crown/05/283/SR104": {
+      "clearance": "SR104-small-2",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-2",
+      "wheels": null
+    },
+    "crown/05/419/SF104": {
+      "clearance": "SF104-small-3",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-3",
+      "wheels": null
+    },
+    "crown/05/419/SR104": {
+      "clearance": "SR104-small-3",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-3",
+      "wheels": null
+    },
+    "crown/06/117/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-0",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "crown/06/117/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-0",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "crown/06/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "crown/06/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "crown/06/419/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "crown/06/419/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "crown/07/117/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-4",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "crown/07/117/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-4",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "crown/07/283/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "crown/07/283/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "crown/07/419/SF104": {
+      "clearance": "SF104-small-2",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-2",
+      "wheels": null
+    },
+    "crown/07/419/SR104": {
+      "clearance": "SR104-small-2",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-2",
+      "wheels": null
+    },
+    "crown/08/117/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "crown/08/117/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "crown/08/283/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-2",
+      "wheels": null
+    },
+    "crown/08/283/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-2",
+      "wheels": null
+    },
+    "crown/08/419/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "crown/08/419/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "crown/09/117/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "crown/09/117/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "crown/09/283/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "crown/09/283/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "crown/09/419/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-0",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "crown/09/419/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-0",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "crown/10/117/SF104": {
+      "clearance": null,
+      "direct": null,
+      "timing": null,
+      "wheels": null
+    },
+    "crown/10/117/SR104": {
+      "clearance": null,
+      "direct": null,
+      "timing": null,
+      "wheels": null
+    },
+    "crown/10/283/SF104": {
+      "clearance": null,
+      "direct": null,
+      "timing": null,
+      "wheels": null
+    },
+    "crown/10/283/SR104": {
+      "clearance": null,
+      "direct": null,
+      "timing": null,
+      "wheels": null
+    },
+    "crown/10/419/SF104": {
+      "clearance": null,
+      "direct": null,
+      "timing": null,
+      "wheels": null
+    },
+    "crown/10/419/SR104": {
+      "clearance": null,
+      "direct": null,
+      "timing": null,
+      "wheels": null
+    },
+    "crown/11/117/SF104": {
+      "clearance": "SF104-small-3",
+      "direct": "SF104-small-0",
+      "timing": "SF104-small-3",
+      "wheels": null
+    },
+    "crown/11/117/SR104": {
+      "clearance": "SR104-small-3",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-3",
+      "wheels": null
+    },
+    "crown/11/283/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "crown/11/283/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "crown/11/419/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "crown/11/419/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "sill/00/117/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "sill/00/117/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "sill/00/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/00/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "sill/00/419/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-4",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/00/419/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-4",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "sill/01/117/SF104": {
+      "clearance": "SF104-small-3",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-3",
+      "wheels": null
+    },
+    "sill/01/117/SR104": {
+      "clearance": "SR104-small-3",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-3",
+      "wheels": null
+    },
+    "sill/01/283/SF104": {
+      "clearance": "SF104-small-3",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-3",
+      "wheels": null
+    },
+    "sill/01/283/SR104": {
+      "clearance": "SR104-small-3",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-3",
+      "wheels": null
+    },
+    "sill/01/419/SF104": {
+      "clearance": "SF104-small-2",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-2",
+      "wheels": null
+    },
+    "sill/01/419/SR104": {
+      "clearance": "SR104-small-2",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-2",
+      "wheels": null
+    },
+    "sill/02/117/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "sill/02/117/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "sill/02/283/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "sill/02/283/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "sill/02/419/SF104": {
+      "clearance": "SF104-small-3",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-3",
+      "wheels": null
+    },
+    "sill/02/419/SR104": {
+      "clearance": "SR104-small-3",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-3",
+      "wheels": null
+    },
+    "sill/03/117/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/03/117/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "sill/03/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/03/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "sill/03/419/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "sill/03/419/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "sill/04/117/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "sill/04/117/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "sill/04/283/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "sill/04/283/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "sill/04/419/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-0",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/04/419/SR104": {
+      "clearance": "SR104-small-3",
+      "direct": "SR104-small-0",
+      "timing": "SR104-small-3",
+      "wheels": null
+    },
+    "sill/05/117/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "sill/05/117/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "sill/05/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-0",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/05/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-0",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "sill/05/419/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/05/419/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "sill/06/117/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "sill/06/117/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "sill/06/283/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-4",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "sill/06/283/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-4",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "sill/06/419/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "sill/06/419/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "sill/07/117/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-4",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "sill/07/117/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-4",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "sill/07/283/SF104": {
+      "clearance": "SF104-small-4",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "sill/07/283/SR104": {
+      "clearance": "SR104-small-4",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "sill/07/419/SF104": {
+      "clearance": "SF104-small-2",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-2",
+      "wheels": null
+    },
+    "sill/07/419/SR104": {
+      "clearance": "SR104-small-2",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-2",
+      "wheels": null
+    },
+    "sill/08/117/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/08/117/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "sill/08/283/SF104": {
+      "clearance": "SF104-small-0",
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/08/283/SR104": {
+      "clearance": "SR104-small-0",
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "sill/08/419/SF104": {
+      "clearance": "SF104-small-1",
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "sill/08/419/SR104": {
+      "clearance": "SR104-small-1",
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "sill/09/117/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-2",
+      "wheels": null
+    },
+    "sill/09/117/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-2",
+      "wheels": null
+    },
+    "sill/09/283/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "sill/09/283/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "sill/09/419/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-4",
+      "wheels": null
+    },
+    "sill/09/419/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-4",
+      "wheels": null
+    },
+    "sill/10/117/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-1",
+      "timing": "SF104-small-1",
+      "wheels": null
+    },
+    "sill/10/117/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-1",
+      "timing": "SR104-small-1",
+      "wheels": null
+    },
+    "sill/10/283/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/10/283/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "sill/10/419/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-4",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/10/419/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-4",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "sill/11/117/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-3",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/11/117/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-3",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "sill/11/283/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-4",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/11/283/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-4",
+      "timing": "SR104-small-0",
+      "wheels": null
+    },
+    "sill/11/419/SF104": {
+      "clearance": null,
+      "direct": "SF104-small-2",
+      "timing": "SF104-small-0",
+      "wheels": null
+    },
+    "sill/11/419/SR104": {
+      "clearance": null,
+      "direct": "SR104-small-2",
+      "timing": "SR104-small-0",
+      "wheels": null
+    }
+  },
+  "sections": "20c628c907bc1e584d6ac589ab5f195d0ed8e95dc2303b5265e63b84eed34527"
+}
