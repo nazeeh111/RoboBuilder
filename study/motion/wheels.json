@@ -1,0 +1,1017 @@
+{
+  "job": 162593773996,
+  "revision": "fb8b4d93866355c4d9222aa9123e4762d0624db9",
+  "run": 52551217352,
+  "verdicts": {
+    "SF104-large-0": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.286,
+          "nudge": "offset_1mm",
+          "passed": false,
+          "time_s": 0.759
+        },
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.286,
+          "nudge": "commands_50ms_late",
+          "passed": false,
+          "time_s": 0.759
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": false,
+      "plain": {
+        "error": null,
+        "failure": "broke (stud joint released: rear_motor/rail_l)",
+        "max_progress": 0.286,
+        "passed": false,
+        "time_s": 0.759
+      },
+      "reason": "fails the plain run (broke (stud joint released: rear_motor/rail_l))",
+      "review_critical": [],
+      "sha256": "39e46217454436d25f78014e15546f6a33f500aaf4d4f35218f9e108209bbcdd",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.4373,
+          "ground_clearance_mm": 18.36,
+          "height_mm": 108.92,
+          "length_mm": 166.64,
+          "mass_g": 364.3,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 31.32,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SF104-large-1": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.286,
+          "nudge": "offset_1mm",
+          "passed": false,
+          "time_s": 0.759
+        },
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.286,
+          "nudge": "commands_50ms_late",
+          "passed": false,
+          "time_s": 0.759
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": false,
+      "plain": {
+        "error": null,
+        "failure": "broke (stud joint released: rear_motor/rail_l)",
+        "max_progress": 0.286,
+        "passed": false,
+        "time_s": 0.759
+      },
+      "reason": "fails the plain run (broke (stud joint released: rear_motor/rail_l))",
+      "review_critical": [],
+      "sha256": "95abbdfc28ac40cc3c240b31330cce76e4b29e3b24bafe7de316e2d1792c5946",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.4373,
+          "ground_clearance_mm": 18.36,
+          "height_mm": 108.92,
+          "length_mm": 166.64,
+          "mass_g": 364.3,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 31.32,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SF104-large-2": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.286,
+          "nudge": "offset_1mm",
+          "passed": false,
+          "time_s": 0.759
+        },
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.286,
+          "nudge": "commands_50ms_late",
+          "passed": false,
+          "time_s": 0.759
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": false,
+      "plain": {
+        "error": null,
+        "failure": "broke (stud joint released: rear_motor/rail_l)",
+        "max_progress": 0.286,
+        "passed": false,
+        "time_s": 0.759
+      },
+      "reason": "fails the plain run (broke (stud joint released: rear_motor/rail_l))",
+      "review_critical": [],
+      "sha256": "ac0b98e6f7424826a2d835175fa73bfbe5d34cc4d71304754381fde0e90e5de7",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.4373,
+          "ground_clearance_mm": 18.36,
+          "height_mm": 108.92,
+          "length_mm": 166.64,
+          "mass_g": 364.3,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 31.32,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SF104-large-3": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.238,
+          "nudge": "offset_1mm",
+          "passed": false,
+          "time_s": 0.689
+        },
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.238,
+          "nudge": "commands_50ms_late",
+          "passed": false,
+          "time_s": 0.689
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": false,
+      "plain": {
+        "error": null,
+        "failure": "broke (stud joint released: rear_motor/rail_l)",
+        "max_progress": 0.238,
+        "passed": false,
+        "time_s": 0.689
+      },
+      "reason": "fails the plain run (broke (stud joint released: rear_motor/rail_l))",
+      "review_critical": [],
+      "sha256": "e4b55389b691f096790dba5d1fdb84ef8f85a99007cc14c6e6cccb357a2083f3",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.4373,
+          "ground_clearance_mm": 18.36,
+          "height_mm": 108.92,
+          "length_mm": 166.64,
+          "mass_g": 364.3,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 31.32,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SF104-large-4": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.238,
+          "nudge": "offset_1mm",
+          "passed": false,
+          "time_s": 0.689
+        },
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.238,
+          "nudge": "commands_50ms_late",
+          "passed": false,
+          "time_s": 0.689
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": false,
+      "plain": {
+        "error": null,
+        "failure": "broke (stud joint released: rear_motor/rail_l)",
+        "max_progress": 0.238,
+        "passed": false,
+        "time_s": 0.689
+      },
+      "reason": "fails the plain run (broke (stud joint released: rear_motor/rail_l))",
+      "review_critical": [],
+      "sha256": "cf22e4c08199d22334b36d917f2e3ff6a2ca0c9eac8fd112cdbc6f2d1f1ea2fa",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.4373,
+          "ground_clearance_mm": 18.36,
+          "height_mm": 108.92,
+          "length_mm": 166.64,
+          "mass_g": 364.3,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 31.32,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SF104-small-0": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.005,
+          "nudge": "offset_1mm",
+          "passed": true,
+          "time_s": 3.19
+        },
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.028,
+          "nudge": "commands_50ms_late",
+          "passed": true,
+          "time_s": 3.18
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": true,
+      "plain": {
+        "error": null,
+        "failure": null,
+        "max_progress": 1.005,
+        "passed": true,
+        "time_s": 3.19
+      },
+      "review_critical": [],
+      "sha256": "004e9f8223af156816f437eee178ccbd5229a31cc284b9ccd62b909102b8de19",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.3016,
+          "ground_clearance_mm": 8.64,
+          "height_mm": 99.2,
+          "length_mm": 147.2,
+          "mass_g": 292.7,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 21.6,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SF104-small-1": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.111,
+          "nudge": "offset_1mm",
+          "passed": true,
+          "time_s": 3.18
+        },
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.134,
+          "nudge": "commands_50ms_late",
+          "passed": true,
+          "time_s": 3.18
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": true,
+      "plain": {
+        "error": null,
+        "failure": null,
+        "max_progress": 1.111,
+        "passed": true,
+        "time_s": 3.18
+      },
+      "review_critical": [],
+      "sha256": "9b0c4374b83554cefccf56a4d5f946d5f79ffbedf1b73e15ee99ba310bda7da7",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.3016,
+          "ground_clearance_mm": 8.64,
+          "height_mm": 99.2,
+          "length_mm": 147.2,
+          "mass_g": 292.7,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 21.6,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SF104-small-2": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.255,
+          "nudge": "offset_1mm",
+          "passed": true,
+          "time_s": 3.18
+        },
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.278,
+          "nudge": "commands_50ms_late",
+          "passed": true,
+          "time_s": 3.18
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": true,
+      "plain": {
+        "error": null,
+        "failure": null,
+        "max_progress": 1.255,
+        "passed": true,
+        "time_s": 3.18
+      },
+      "review_critical": [],
+      "sha256": "6552809a8a756e893c55daa2bd24d1a71ed12b2a5a1ea2bc2dc9c2274127622d",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.3016,
+          "ground_clearance_mm": 8.64,
+          "height_mm": 99.2,
+          "length_mm": 147.2,
+          "mass_g": 292.7,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 21.6,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SF104-small-3": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.188,
+          "nudge": "offset_1mm",
+          "passed": true,
+          "time_s": 3.67
+        },
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.209,
+          "nudge": "commands_50ms_late",
+          "passed": true,
+          "time_s": 3.67
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": true,
+      "plain": {
+        "error": null,
+        "failure": null,
+        "max_progress": 1.188,
+        "passed": true,
+        "time_s": 3.67
+      },
+      "review_critical": [],
+      "sha256": "623317f85477669b405e711712d57c87c06790dc214ead52e1d205ec8f8395ed",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.3016,
+          "ground_clearance_mm": 8.64,
+          "height_mm": 99.2,
+          "length_mm": 147.2,
+          "mass_g": 292.7,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 21.6,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SF104-small-4": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.313,
+          "nudge": "offset_1mm",
+          "passed": true,
+          "time_s": 3.67
+        },
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.334,
+          "nudge": "commands_50ms_late",
+          "passed": true,
+          "time_s": 3.67
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": true,
+      "plain": {
+        "error": null,
+        "failure": null,
+        "max_progress": 1.313,
+        "passed": true,
+        "time_s": 3.67
+      },
+      "review_critical": [],
+      "sha256": "7f7010368df4a886acb3206696fd30764fa5048126f25a1455d0c05b39c68734",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.3016,
+          "ground_clearance_mm": 8.64,
+          "height_mm": 99.2,
+          "length_mm": 147.2,
+          "mass_g": 292.7,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 21.6,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SR104-large-0": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.247,
+          "nudge": "offset_1mm",
+          "passed": false,
+          "time_s": 0.649
+        },
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.247,
+          "nudge": "commands_50ms_late",
+          "passed": false,
+          "time_s": 0.649
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": false,
+      "plain": {
+        "error": null,
+        "failure": "broke (stud joint released: rear_motor/rail_l)",
+        "max_progress": 0.247,
+        "passed": false,
+        "time_s": 0.649
+      },
+      "reason": "fails the plain run (broke (stud joint released: rear_motor/rail_l))",
+      "review_critical": [],
+      "sha256": "b7ca30cd3dafa1b8aec763f128aee591c32009a1fd2c84369596ef907044588f",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.4373,
+          "ground_clearance_mm": 18.36,
+          "height_mm": 108.92,
+          "length_mm": 166.64,
+          "mass_g": 364.3,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 31.32,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SR104-large-1": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.247,
+          "nudge": "offset_1mm",
+          "passed": false,
+          "time_s": 0.649
+        },
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.247,
+          "nudge": "commands_50ms_late",
+          "passed": false,
+          "time_s": 0.649
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": false,
+      "plain": {
+        "error": null,
+        "failure": "broke (stud joint released: rear_motor/rail_l)",
+        "max_progress": 0.247,
+        "passed": false,
+        "time_s": 0.649
+      },
+      "reason": "fails the plain run (broke (stud joint released: rear_motor/rail_l))",
+      "review_critical": [],
+      "sha256": "a5b1636fbb2b10379d3b75330cd834d518a8d9d0b94710ef282da3c7ffb7976b",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.4373,
+          "ground_clearance_mm": 18.36,
+          "height_mm": 108.92,
+          "length_mm": 166.64,
+          "mass_g": 364.3,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 31.32,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SR104-large-2": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.247,
+          "nudge": "offset_1mm",
+          "passed": false,
+          "time_s": 0.649
+        },
+        {
+          "error": null,
+          "failure": "broke (stud joint released: rear_motor/rail_l)",
+          "max_progress": 0.247,
+          "nudge": "commands_50ms_late",
+          "passed": false,
+          "time_s": 0.649
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": false,
+      "plain": {
+        "error": null,
+        "failure": "broke (stud joint released: rear_motor/rail_l)",
+        "max_progress": 0.247,
+        "passed": false,
+        "time_s": 0.649
+      },
+      "reason": "fails the plain run (broke (stud joint released: rear_motor/rail_l))",
+      "review_critical": [],
+      "sha256": "c3d71033715a497e9c5e8e90e886a64f1a147a45979899a468b25c59dcbdc9ba",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.4373,
+          "ground_clearance_mm": 18.36,
+          "height_mm": 108.92,
+          "length_mm": 166.64,
+          "mass_g": 364.3,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 31.32,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SR104-large-3": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": "stuck",
+          "max_progress": 0.952,
+          "nudge": "offset_1mm",
+          "passed": false,
+          "time_s": 7.029
+        },
+        {
+          "error": null,
+          "failure": "broke (stud joint released: front_motor/rail_l)",
+          "max_progress": 0.322,
+          "nudge": "commands_50ms_late",
+          "passed": false,
+          "time_s": 1.159
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": false,
+      "plain": {
+        "error": null,
+        "failure": "broke (stud joint released: front_motor/rail_l)",
+        "max_progress": 0.322,
+        "passed": false,
+        "time_s": 1.159
+      },
+      "reason": "fails the plain run (broke (stud joint released: front_motor/rail_l))",
+      "review_critical": [],
+      "sha256": "8bac031b671046b21be82259cbccbff3603b621ff7b2040219bad737537401d5",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.4373,
+          "ground_clearance_mm": 18.36,
+          "height_mm": 108.92,
+          "length_mm": 166.64,
+          "mass_g": 364.3,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 31.32,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SR104-large-4": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.118,
+          "nudge": "offset_1mm",
+          "passed": true,
+          "time_s": 3.12
+        },
+        {
+          "error": null,
+          "failure": "broke (stud joint released: front_motor/rail_l)",
+          "max_progress": 0.322,
+          "nudge": "commands_50ms_late",
+          "passed": false,
+          "time_s": 1.159
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": false,
+      "plain": {
+        "error": null,
+        "failure": "broke (stud joint released: front_motor/rail_l)",
+        "max_progress": 0.322,
+        "passed": false,
+        "time_s": 1.159
+      },
+      "reason": "fails the plain run (broke (stud joint released: front_motor/rail_l))",
+      "review_critical": [],
+      "sha256": "ba4df75ac6a90a166815c8cf86f99fa9f9ee51c7e15794ba009de660550389d7",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.4373,
+          "ground_clearance_mm": 18.36,
+          "height_mm": 108.92,
+          "length_mm": 166.64,
+          "mass_g": 364.3,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 31.32,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SR104-small-0": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.022,
+          "nudge": "offset_1mm",
+          "passed": true,
+          "time_s": 3.14
+        },
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.045,
+          "nudge": "commands_50ms_late",
+          "passed": true,
+          "time_s": 3.14
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": true,
+      "plain": {
+        "error": null,
+        "failure": null,
+        "max_progress": 1.022,
+        "passed": true,
+        "time_s": 3.14
+      },
+      "review_critical": [],
+      "sha256": "a7a74b6357bf377122eec3c870cfd471ec029ae9dc203f6cb2f3a70654803a47",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.3016,
+          "ground_clearance_mm": 8.64,
+          "height_mm": 99.2,
+          "length_mm": 147.2,
+          "mass_g": 292.7,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 21.6,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SR104-small-1": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.129,
+          "nudge": "offset_1mm",
+          "passed": true,
+          "time_s": 3.14
+        },
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.152,
+          "nudge": "commands_50ms_late",
+          "passed": true,
+          "time_s": 3.14
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": true,
+      "plain": {
+        "error": null,
+        "failure": null,
+        "max_progress": 1.129,
+        "passed": true,
+        "time_s": 3.14
+      },
+      "review_critical": [],
+      "sha256": "076ae08d426a6fc30a85e3dcc3dee154579465f75ff15773a5001127c36918b7",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.3016,
+          "ground_clearance_mm": 8.64,
+          "height_mm": 99.2,
+          "length_mm": 147.2,
+          "mass_g": 292.7,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 21.6,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SR104-small-2": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.273,
+          "nudge": "offset_1mm",
+          "passed": true,
+          "time_s": 3.14
+        },
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.297,
+          "nudge": "commands_50ms_late",
+          "passed": true,
+          "time_s": 3.14
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": true,
+      "plain": {
+        "error": null,
+        "failure": null,
+        "max_progress": 1.273,
+        "passed": true,
+        "time_s": 3.14
+      },
+      "review_critical": [],
+      "sha256": "e4a50b10c1e5d6bb9b103df8da8ce3fc08775cc449f6505a51e0775c164e098d",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.3016,
+          "ground_clearance_mm": 8.64,
+          "height_mm": 99.2,
+          "length_mm": 147.2,
+          "mass_g": 292.7,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 21.6,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SR104-small-3": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.211,
+          "nudge": "offset_1mm",
+          "passed": true,
+          "time_s": 3.61
+        },
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.232,
+          "nudge": "commands_50ms_late",
+          "passed": true,
+          "time_s": 3.61
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": true,
+      "plain": {
+        "error": null,
+        "failure": null,
+        "max_progress": 1.211,
+        "passed": true,
+        "time_s": 3.61
+      },
+      "review_critical": [],
+      "sha256": "a3ab596173863ceb609b64924790c4db7c09c4e1dbcea8bf2dc83609f387bef4",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.3016,
+          "ground_clearance_mm": 8.64,
+          "height_mm": 99.2,
+          "length_mm": 147.2,
+          "mass_g": 292.7,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 21.6,
+          "width_mm": 127.6
+        }
+      }
+    },
+    "SR104-small-4": {
+      "course": "ramp_L1",
+      "historical": null,
+      "mujoco": "3.12.0",
+      "nudges": [
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.336,
+          "nudge": "offset_1mm",
+          "passed": true,
+          "time_s": 3.61
+        },
+        {
+          "error": null,
+          "failure": null,
+          "max_progress": 1.357,
+          "nudge": "commands_50ms_late",
+          "passed": true,
+          "time_s": 3.61
+        }
+      ],
+      "params_sha256": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+      "passed": true,
+      "plain": {
+        "error": null,
+        "failure": null,
+        "max_progress": 1.336,
+        "passed": true,
+        "time_s": 3.61
+      },
+      "review_critical": [],
+      "sha256": "934734c7ea34bc251fc4e936c0c1ad886e4c3f1c27c258091a3152a838ff8363",
+      "validate": {
+        "errors": [],
+        "ok": true,
+        "stats": {
+          "drive": "4WD",
+          "expected_speed_m_s": 0.3016,
+          "ground_clearance_mm": 8.64,
+          "height_mm": 99.2,
+          "length_mm": 147.2,
+          "mass_g": 292.7,
+          "n_motors": 2,
+          "n_parts": 31,
+          "wheel_radius_mm": 21.6,
+          "width_mm": 127.6
+        }
+      }
+    }
+  }
+}
