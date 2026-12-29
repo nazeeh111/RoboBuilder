@@ -76,6 +76,8 @@ To test the player without a device, run `python checks/bridge.py`. The [host te
 
 For the complete recorded comparison suite run `python checks/reproduce.py --out out/verified`. It checks the matched builds, calls, motion measurements, costs and intervals. Open `out/verified/evidence.html` for the results or read `out/verified/verified.json` for the verification receipt.
 
+From a full clone, `python checks/history.py` also [recomputes ten comparisons with the earlier decision code](docs/reproduce.md#recompute-with-the-original-decision-code). The code for each comparison receives only its recorded inputs and runs without its final report.
+
 For a fresh three-trajectory simulation, install the full dependencies on Linux with `python -m pip install -e '.[test]'`, then add `--rerun` and choose a new output folder. The compact route verifies the exact recorded verdict against the submitted design bytes. It also compiles and runs the independent C++ stress test.
 
 ### Start with a task and a parts bin

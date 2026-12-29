@@ -24,6 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: ${{ inputs.suite == 'release' && '0' || '1' }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
@@ -133,6 +134,7 @@ jobs:
           python checks/workbench.py
           python checks/clip_index.py out/release/gallery
           python checks/reproduce.py --gallery out/release/gallery --out out/replayed
+          python checks/history.py
           python checks/catalog_matrix.py
           cmp out/catalog-survey/coverage.json study/catalog-coverage.json
           node checks/render.cjs out/release/Ridge96/viewer.html out/projections

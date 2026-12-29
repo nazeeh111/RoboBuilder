@@ -263,6 +263,49 @@ Run `python checks/spatial.py --nominal` on Linux with the full physics installa
 
 [CPU reproduction](../study/linux/README.md) · [Spatial comparison](../study/spatial/README.md) · [Reserved landing lengths](../study/agreement/README.md)
 
+## Recompute with the original decision code
+
+Run `python checks/history.py` from a full clone. The CI release job
+also does this. A downloaded source ZIP or a shallow Git checkout can
+run the ordinary recorded checks but cannot establish commit order.
+
+The checker compares the split and protocol to the initial commit.
+For each study it extracts the fixed version of the project that
+preceded the result into a temporary directory. It checks when the
+necessary observations and responses first entered the repository and
+that their bytes are unchanged. It copies only the named JSON inputs
+into that version. The older code recomputes the decisions, with the
+comparison report withheld. A separate process compares the result
+with the published one and rejects numerical differences after
+rounding floating-point values to ten decimal places.
+
+On the primary machine, all ten reports also matched exactly without
+rounding. The [receipt](../study/chronology.json) lists the program
+revision, first appearance of every supplied input, first appearance of
+the report, and an output digest. Read `out/chronology.json` for the
+same checks on the current machine.
+
+| Comparison | Earlier code | Deposited result |
+|---|---|---|
+| Held-out gallery | `0acfca6` | `f2b9ef0` |
+| Initial ramp on Mac | `b9f24f4` | `c7c6871` |
+| Initial ramp on Linux | `b9f24f4` | `5d95c21` |
+| First-take archive on both subsets | `98b060e` | `fa3b8cc` |
+| Conditional retry on Linux | `f0a7168` | `5d95c21` |
+| Conditional retry on Mac | `f0a7168` | `544a670` |
+| Spatial rig | `8c49a96` | `7adda81` |
+| Spatial rig at half step | `7adda81` | `75cba73` |
+| New short landing interval | `848bb40` | `6e93c26` |
+| Flat displacement and braking | `2c38637` | `39686b9` |
+
+This checks version history and numerical replay. An earlier commit
+cannot establish what people knew, identify every upstream calibration
+take or prove that the coding model had no prior exposure. In particular,
+the archive coding comparison was planned after the original trial
+records were available. Its held-out status applies to fitting the
+earlier prediction model. The follow-up is a retrospective comparison.
+See [evidence boundaries](../study/EVIDENCE.md).
+
 ## Verification artifacts
 
 [The manual Linux check](../.github/workflows/physics.yml) has no schedule. It uses a clean Ubuntu runner, read-only repository permissions and pinned checkout, Python and artifact actions. The release path tests the original smoke checks, the extension, a new three-run simulation, video replay, generated guides, the firmware header and headless browser behavior. The print path exercises a real CadQuery export separately. Committed JSON and the digest-bound design files remain usable after remote log retention expires.

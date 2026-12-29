@@ -6,6 +6,11 @@
 * The [authors’ project site](https://github.com/ghadinehme/robobuilder.github.io/tree/ce606cd11281edab7dc90966fa21b02cc3a639a4) supplies the gallery outcomes and clips. `assets/js/data.js` provides the build-level fields. `static/js/site.js` defines the displayed verdict and the selected redesign examples. The [media index](media.json) records 237 file paths and 234 distinct byte digests. No footage or site scripts are republished.
 * The [DeCoDELab release](https://huggingface.co/datasets/DeCoDELab/RoboBuilder/tree/55b80cf4a125ba760c37f1a4894f7ce37fb64ce1) provides two small licensed tables, original trial videos and the redesign program. The initial analysis used the gallery. The later [individual-trial audit](trials/README.md) recovered file hashes, identified repeated attempts and checked full submitted programs. The gallery analysis remains frozen.
 
+[The version audit](../docs/reproduce.md#recompute-with-the-original-decision-code)
+replayed ten reports with the decision code committed before their
+results. They matched exactly on the primary machine. Commit order
+alone cannot resolve exposure to historical footage.
+
 ## Did the simulator see these observations?
 
 [Section 3 and Appendix G of the paper](https://arxiv.org/html/2611.23855v1) describe fitting before the benchmark, using measurements and five calibration rounds. Table 25 reports 38 labelled calibration runs and ten validation examples. The initial 15 simulated successes failed across 44 physical tries. The paper explicitly describes the benchmark designs as excluded from fitting. The later table audit found 21 byte-identical video files listed as both early and benchmark footage, including nine on the reserved obstacles. Early rows do not specify whether they were used for calibration. We keep the published interpretation separate from our file-overlap evidence and report [an analysis excluding all affected builds](trials/README.md#prior-exposure). The authors also used failure videos in redesign and sometimes modified simulation in that loop. Their learned default in [learned.json](../robobuilder/sim/params/learned.json) is explicitly fitted.
