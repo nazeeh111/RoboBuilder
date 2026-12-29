@@ -12,13 +12,17 @@ from forge.repair.wheels import AXLES, WHEELS, draft
 from robobuilder.core.design import Design, compute_stats, place
 
 
-def sections():
+def sections(*, compact=False):
+    from forge.repair.compact import FRAMES
+    from forge.repair.compact import draft as small_frame
+
+    frames, writer = (FRAMES, small_frame) if compact else (AXLES, draft)
     result = {}
     with tempfile.TemporaryDirectory() as tmp:
-        for frame in AXLES:
+        for frame in frames:
             for size in WHEELS:
                 k = f"{frame}-{size}"
-                _, p = draft(k + "-0", Path(tmp) / k)
+                _, p = writer(k + "-0", Path(tmp) / k)
                 d = Design.load(str(p))
                 s = compute_stats(d, place(d))
                 solids = dimensions(p)
@@ -31,6 +35,9 @@ def sections():
                     h, name = min((body.clearance(lo + u - x), body.name) for body in solids)
                     if math.isfinite(h):
                         samples.append([u, round(h + z - r - s["ground_z_mm"], 4), name])
-                require(len(samples) > 100 and span == 104, "unknown section")
+                require(
+                    len(samples) > span - 4 and span == (int(frame[1:]) if compact else 104),
+                    "unknown section",
+                )
                 result[k] = {"radius": r, "span": span, "rear_distance": round(x - lo, 4), "points": samples}
     return result

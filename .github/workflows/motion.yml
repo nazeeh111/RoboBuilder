@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade]
         required: true
 permissions:
   contents: read
@@ -41,6 +41,10 @@ jobs:
         run: python -m checks.motion.resolved grade
       - if: inputs.stage == 'contact'
         run: python -m checks.motion.contact
+      - if: inputs.stage == 'compact-first'
+        run: python -m checks.motion.short_test first
+      - if: inputs.stage == 'compact-grade'
+        run: python -m checks.motion.short_test grade
       - if: inputs.stage == 'compact-gate'
         run: python -m checks.motion.short_gate --simulate
       - if: inputs.stage == 'gentle-gate'
