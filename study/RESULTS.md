@@ -149,6 +149,23 @@ The 554 logical completions came from 87 distinct model invocations, with 3,859.
 
 [Locked coding plan](CODER_PLAN.md) · [Emitted source](coder/completions.json) · [All episodes and paired intervals](coder/report.json) · [Hidden virtual outcomes](coder/oracle.json)
 
+## Conditional retry with and without measurement
+
+On [twelve new operating configurations](rescue/README.md), conditional
+retry solved 28 of 60 assignments with readings and 28 without. Paid
+measurements changed 23 retry or stop choices. They added 11 unsuccessful
+chassis, all after correct readings in settings where every program
+failed. Cost per solve rose from 2.40 to 2.79. The paired 95% interval
+for the extra waste was 0 to 0.383 chassis per task. The earlier active
+controller solved 29, direct feedback and the upstream control each
+solved 26. All started with the same first program per assignment.
+
+The [independent Linux repeat](linux/README.md) solved 29 in both
+conditional arms, again with 11 more unsuccessful chassis after sensing.
+The [native broker replay](coder/README.md) matched every program decision
+across the two studies on both processors. No evidence supports a
+general rule that paying for a measurement reduces physical waste.
+
 ## Earlier virtual experiments
 
 These studies use the program compiler directly without a language model. Neither uses a historical video to score a new assembly.

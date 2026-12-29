@@ -34,5 +34,13 @@ even on the same named model. The source cache contains only programs,
 timings and counts. These CPU runs are sensitivity checks on the same
 simulated scenes and must not be pooled as additional observations.
 
+In the [completed Mac follow-up](../rescue/README.md) both conditional
+arms solved 28 cases and differed by the same 11 unsuccessful chassis.
+Of 91 shared inference keys in this study, 88 produced the same source.
+First accepted programs were identical for 36 of 60 assignments.
+Task outcomes agreed on 59 of 60 assignments for each conditional arm,
+the control and direct feedback, and all 60 for the earlier active
+controller. See the [paired CPU audit](comparison.json).
+
 [Initial study](coder.json) · [Conditional study](rescue.json) ·
 [Recount](../../checks/portability.py)

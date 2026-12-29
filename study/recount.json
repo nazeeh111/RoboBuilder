@@ -1,0 +1,298 @@
+{
+  "coder": {
+    "cluster_intervals": {
+      "learned_minus_direct/cost": {
+        "defined": 4096,
+        "hi": 0.3920000000000001,
+        "lo": 0.09600000000000003,
+        "total": 4096
+      },
+      "learned_minus_direct/experiments": {
+        "defined": 4096,
+        "hi": -0.04,
+        "lo": -0.26,
+        "total": 4096
+      },
+      "learned_minus_direct/success": {
+        "defined": 4096,
+        "hi": 0.0,
+        "lo": 0.0,
+        "total": 4096
+      },
+      "learned_minus_direct/utility": {
+        "defined": 4096,
+        "hi": -0.09600000000000003,
+        "lo": -0.3920000000000001,
+        "total": 4096
+      },
+      "learned_minus_direct/wasted_chassis": {
+        "defined": 4096,
+        "hi": 0.4600000000000001,
+        "lo": 0.12,
+        "total": 4096
+      },
+      "learned_minus_upstream/cost": {
+        "defined": 4096,
+        "hi": 0.3920000000000001,
+        "lo": 0.09600000000000003,
+        "total": 4096
+      },
+      "learned_minus_upstream/experiments": {
+        "defined": 4096,
+        "hi": -0.04,
+        "lo": -0.26,
+        "total": 4096
+      },
+      "learned_minus_upstream/success": {
+        "defined": 4096,
+        "hi": 0.0,
+        "lo": 0.0,
+        "total": 4096
+      },
+      "learned_minus_upstream/utility": {
+        "defined": 4096,
+        "hi": -0.09600000000000003,
+        "lo": -0.3920000000000001,
+        "total": 4096
+      },
+      "learned_minus_upstream/wasted_chassis": {
+        "defined": 4096,
+        "hi": 0.4600000000000001,
+        "lo": 0.12,
+        "total": 4096
+      }
+    },
+    "counts": {
+      "direct": {
+        "experiments": 87,
+        "failed_builds": 72,
+        "missed": 0,
+        "new_chassis": 50,
+        "requests": 0,
+        "successes": 15,
+        "total_cost": 57.40000000000002,
+        "wasted_chassis": 35
+      },
+      "learned": {
+        "experiments": 80,
+        "failed_builds": 65,
+        "missed": 0,
+        "new_chassis": 64,
+        "requests": 20,
+        "successes": 15,
+        "total_cost": 69.20000000000002,
+        "wasted_chassis": 49
+      },
+      "upstream": {
+        "experiments": 87,
+        "failed_builds": 72,
+        "missed": 0,
+        "new_chassis": 50,
+        "requests": 0,
+        "successes": 15,
+        "total_cost": 57.40000000000002,
+        "wasted_chassis": 35
+      }
+    },
+    "episodes": 50,
+    "recoverable_count": {
+      "0": 35,
+      "6": 1,
+      "7": 3,
+      "9": 1,
+      "11": 2,
+      "12": 8
+    },
+    "unique_completions": 87
+  },
+  "rescue": {
+    "cluster_intervals": {
+      "guard_minus_direct/cost": {
+        "defined": 4096,
+        "hi": 0.3616666666666667,
+        "lo": 0.02666666666666669,
+        "total": 4096
+      },
+      "guard_minus_direct/experiments": {
+        "defined": 4096,
+        "hi": 0.0,
+        "lo": -0.15,
+        "total": 4096
+      },
+      "guard_minus_direct/success": {
+        "defined": 4096,
+        "hi": 0.1,
+        "lo": 0.0,
+        "total": 4096
+      },
+      "guard_minus_direct/utility": {
+        "defined": 4096,
+        "hi": 0.41604166666666664,
+        "lo": -0.34333333333333343,
+        "total": 4096
+      },
+      "guard_minus_direct/wasted_chassis": {
+        "defined": 4096,
+        "hi": 0.36666666666666664,
+        "lo": -0.03333333333333333,
+        "total": 4096
+      },
+      "guard_minus_guard_no_assay/cost": {
+        "defined": 4096,
+        "hi": 0.3616666666666667,
+        "lo": 0.02666666666666669,
+        "total": 4096
+      },
+      "guard_minus_guard_no_assay/experiments": {
+        "defined": 4096,
+        "hi": 0.0,
+        "lo": -0.15,
+        "total": 4096
+      },
+      "guard_minus_guard_no_assay/success": {
+        "defined": 4096,
+        "hi": 0.0,
+        "lo": 0.0,
+        "total": 4096
+      },
+      "guard_minus_guard_no_assay/utility": {
+        "defined": 4096,
+        "hi": -0.026666666666666672,
+        "lo": -0.3616666666666667,
+        "total": 4096
+      },
+      "guard_minus_guard_no_assay/wasted_chassis": {
+        "defined": 4096,
+        "hi": 0.38333333333333336,
+        "lo": 0.0,
+        "total": 4096
+      },
+      "guard_minus_learned/cost": {
+        "defined": 4096,
+        "hi": 0.12666666666666668,
+        "lo": -0.13666666666666666,
+        "total": 4096
+      },
+      "guard_minus_learned/experiments": {
+        "defined": 4096,
+        "hi": 0.06666666666666667,
+        "lo": -0.03333333333333333,
+        "total": 4096
+      },
+      "guard_minus_learned/success": {
+        "defined": 4096,
+        "hi": 0.0,
+        "lo": -0.05,
+        "total": 4096
+      },
+      "guard_minus_learned/utility": {
+        "defined": 4096,
+        "hi": -0.018333333333333344,
+        "lo": -0.1866666666666667,
+        "total": 4096
+      },
+      "guard_minus_learned/wasted_chassis": {
+        "defined": 4096,
+        "hi": 0.13333333333333333,
+        "lo": -0.13333333333333333,
+        "total": 4096
+      },
+      "guard_minus_upstream/cost": {
+        "defined": 4096,
+        "hi": 0.3616666666666667,
+        "lo": 0.02666666666666669,
+        "total": 4096
+      },
+      "guard_minus_upstream/experiments": {
+        "defined": 4096,
+        "hi": 0.0,
+        "lo": -0.15,
+        "total": 4096
+      },
+      "guard_minus_upstream/success": {
+        "defined": 4096,
+        "hi": 0.1,
+        "lo": 0.0,
+        "total": 4096
+      },
+      "guard_minus_upstream/utility": {
+        "defined": 4096,
+        "hi": 0.41604166666666664,
+        "lo": -0.34333333333333343,
+        "total": 4096
+      },
+      "guard_minus_upstream/wasted_chassis": {
+        "defined": 4096,
+        "hi": 0.36666666666666664,
+        "lo": -0.03333333333333333,
+        "total": 4096
+      }
+    },
+    "counts": {
+      "direct": {
+        "experiments": 96,
+        "failed_builds": 70,
+        "missed": 3,
+        "new_chassis": 60,
+        "requests": 0,
+        "successes": 26,
+        "total_cost": 67.20000000000005,
+        "wasted_chassis": 34
+      },
+      "guard": {
+        "experiments": 93,
+        "failed_builds": 65,
+        "missed": 1,
+        "new_chassis": 71,
+        "requests": 27,
+        "successes": 28,
+        "total_cost": 78.1,
+        "wasted_chassis": 43
+      },
+      "guard_no_assay": {
+        "experiments": 96,
+        "failed_builds": 68,
+        "missed": 1,
+        "new_chassis": 60,
+        "requests": 0,
+        "successes": 28,
+        "total_cost": 67.20000000000005,
+        "wasted_chassis": 32
+      },
+      "learned": {
+        "experiments": 92,
+        "failed_builds": 63,
+        "missed": 0,
+        "new_chassis": 71,
+        "requests": 20,
+        "successes": 29,
+        "total_cost": 77.20000000000002,
+        "wasted_chassis": 42
+      },
+      "upstream": {
+        "experiments": 96,
+        "failed_builds": 70,
+        "missed": 3,
+        "new_chassis": 60,
+        "requests": 0,
+        "successes": 26,
+        "total_cost": 67.20000000000005,
+        "wasted_chassis": 34
+      }
+    },
+    "episodes": 60,
+    "recoverable_count": {
+      "0": 31,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "5": 1,
+      "6": 4,
+      "7": 1,
+      "10": 1,
+      "11": 2,
+      "12": 17
+    },
+    "unique_completions": 146
+  }
+}

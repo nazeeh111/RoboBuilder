@@ -7,15 +7,15 @@ comes from placed inventory and joints, so changing a timing token is not a rebu
 from __future__ import annotations
 
 import argparse
+import sys
+import tempfile
 from collections import Counter, defaultdict
 from math import isclose
 from pathlib import Path
-import sys
-import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from forge.io import ROOT, STUDY, digest, read, require, save
 from forge.evidence import records
+from forge.io import ROOT, STUDY, digest, read, require, save
 
 
 def equal(a, b):
@@ -197,9 +197,6 @@ def audit():
     for platform in ("mac", "linux"):
         for name in ("coder", "rescue"):
             p = (STUDY / name / "report.json") if platform == "mac" else STUDY / "linux" / (name + ".json")
-            if not p.exists():
-                require(platform == "mac" and name == "rescue", "missing primary")
-                continue
             cache = read(STUDY / name / "completions.json") if platform == "mac" else linux
             result[platform + "/" + name] = virtual(
                 read(p), read(STUDY / name / "oracle.json"), cache, layouts, accepted

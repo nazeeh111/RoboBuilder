@@ -1,0 +1,4805 @@
+{
+  "linux": {
+    "counts": {
+      "changed_attempt": 20,
+      "changed_choices": 22,
+      "changed_result": 0,
+      "first": 25,
+      "futile_correct": 11,
+      "futile_rebuilds": 11,
+      "incorrect": 1,
+      "no_solution": 31,
+      "readings": 24,
+      "rebuilds": 12,
+      "removed_all_winners": 0,
+      "replacement": 1,
+      "same": 3
+    },
+    "failures": {
+      "0/117": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21734866970612607,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.00895252022392136,
+          "pair-112-8x24-d3": 0.3002366999818704,
+          "pair-112-8x24-d5": 0.177426864862196,
+          "pair-112-8x24-p0": 0.00895252022392136,
+          "pair-112-8x24-p1": 0.10923405948504314,
+          "pair-112-8x24-p2": 0.00895252022392136,
+          "pair-96-8x24-d0": 0.026857560671764077,
+          "pair-96-8x24-d2": 0.05461702974252157,
+          "pair-96-8x24-p0": 0.00895252022392136,
+          "pair-96-8x24-p1": 0.10923405948504314,
+          "pair-96-8x24-p2": 0.00895252022392136
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.016052836514689632,
+          "pair-112-8x24-d3": 0.35336996353053346,
+          "pair-112-8x24-d5": 0.13315865361309048,
+          "pair-112-8x24-p0": 0.016052836514689632,
+          "pair-112-8x24-p1": 0.010881582038044063,
+          "pair-112-8x24-p2": 0.016052836514689632,
+          "pair-96-8x24-d0": 0.032997497280195354,
+          "pair-96-8x24-d2": 0.005440791019022032,
+          "pair-96-8x24-p0": 0.016052836514689632,
+          "pair-96-8x24-p1": 0.010881582038044063,
+          "pair-96-8x24-p2": 0.016052836514689632
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 27,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "0/283": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21625046596682027,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.03365789315447975,
+          "pair-112-8x24-d3": 0.2519347278066749,
+          "pair-112-8x24-d5": 0.11859761744846611,
+          "pair-112-8x24-p0": 0.03365789315447975,
+          "pair-112-8x24-p1": 0.05929880872423306,
+          "pair-112-8x24-p2": 0.03365789315447975,
+          "pair-96-8x24-d0": 0.0496165342998539,
+          "pair-96-8x24-d4": 0.025678572581792673,
+          "pair-96-8x24-p0": 0.03365789315447975,
+          "pair-96-8x24-p1": 0.05929880872423306,
+          "pair-96-8x24-p2": 0.03365789315447975
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.029438786037501965,
+          "pair-112-8x24-d3": 0.34045407497430447,
+          "pair-112-8x24-d5": 0.10876370762473168,
+          "pair-112-8x24-p0": 0.029438786037501965,
+          "pair-112-8x24-p1": 0.005724405664459563,
+          "pair-112-8x24-p2": 0.029438786037501965,
+          "pair-96-8x24-d0": 0.044074164192359974,
+          "pair-96-8x24-d4": 0.01557369094342596,
+          "pair-96-8x24-p0": 0.029438786037501965,
+          "pair-96-8x24-p1": 0.005724405664459563,
+          "pair-96-8x24-p2": 0.029438786037501965
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 29,
+        "visible": {
+          "approach_frame": 15,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "0/419": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.35601688273650056,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.04016125197861843,
+          "pair-112-8x24-d3": 0.2169639947205293,
+          "pair-112-8x24-d5": 0.07232133157350977,
+          "pair-112-8x24-p0": 0.04016125197861843,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.04016125197861843,
+          "pair-96-8x24-d0": 0.06133345724030295,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.030666728620151476,
+          "pair-96-8x24-p0": 0.04016125197861843,
+          "pair-96-8x24-p2": 0.04016125197861843
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.035074185611579635,
+          "pair-112-8x24-d3": 0.3773731528932891,
+          "pair-112-8x24-d5": 0.1257910509644297,
+          "pair-112-8x24-p0": 0.035074185611579635,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.035074185611579635,
+          "pair-96-8x24-d0": 0.052716757442479854,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.018560025187778082,
+          "pair-96-8x24-p0": 0.035074185611579635,
+          "pair-96-8x24-p2": 0.035074185611579635
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 28,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "0/631": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21625046596682027,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.03365789315447975,
+          "pair-112-8x24-d3": 0.2519347278066749,
+          "pair-112-8x24-d5": 0.11859761744846611,
+          "pair-112-8x24-p0": 0.03365789315447975,
+          "pair-112-8x24-p1": 0.05929880872423306,
+          "pair-112-8x24-p2": 0.03365789315447975,
+          "pair-96-8x24-d0": 0.0496165342998539,
+          "pair-96-8x24-d4": 0.025678572581792673,
+          "pair-96-8x24-p0": 0.03365789315447975,
+          "pair-96-8x24-p1": 0.05929880872423306,
+          "pair-96-8x24-p2": 0.03365789315447975
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.029438786037501965,
+          "pair-112-8x24-d3": 0.34045407497430447,
+          "pair-112-8x24-d5": 0.10876370762473168,
+          "pair-112-8x24-p0": 0.029438786037501965,
+          "pair-112-8x24-p1": 0.005724405664459563,
+          "pair-112-8x24-p2": 0.029438786037501965,
+          "pair-96-8x24-d0": 0.044074164192359974,
+          "pair-96-8x24-d4": 0.01557369094342596,
+          "pair-96-8x24-p0": 0.029438786037501965,
+          "pair-96-8x24-p1": 0.005724405664459563,
+          "pair-96-8x24-p2": 0.029438786037501965
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 29,
+        "visible": {
+          "approach_frame": 15,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "0/809": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.17904527507947512,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.06833830060858202,
+          "pair-112-8x24-d3": 0.11390831063657633,
+          "pair-112-8x24-p0": 0.06833830060858202,
+          "pair-112-8x24-p1": 0.018516568318838213,
+          "pair-112-8x24-p2": 0.06833830060858202,
+          "pair-96-8x24-d0": 0.0849455447051633,
+          "pair-96-8x24-d2": 0.03512381241541948,
+          "pair-96-8x24-d4": 0.06003467856029139,
+          "pair-96-8x24-p0": 0.06833830060858202,
+          "pair-96-8x24-p1": 0.03512381241541948,
+          "pair-96-8x24-p2": 0.06833830060858202
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.004745660422985058,
+          "pair-112-8x24-d3": 0.1423837412229365,
+          "pair-112-8x24-p0": 0.004745660422985058,
+          "pair-112-8x24-p1": 0.0012858579253165422,
+          "pair-112-8x24-p2": 0.004745660422985058,
+          "pair-96-8x24-d0": 0.005898927922207897,
+          "pair-96-8x24-d2": 0.0024391254245393805,
+          "pair-96-8x24-d4": 0.004169026673373638,
+          "pair-96-8x24-p0": 0.004745660422985058,
+          "pair-96-8x24-p1": 0.0024391254245393805,
+          "pair-96-8x24-p2": 0.004745660422985058
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "speed",
+        "signal": "weak",
+        "support": 31,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      },
+      "10/117": {
+        "after": [],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": 0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.23715679041694457,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.008152082144082765,
+          "pair-112-8x24-d3": 0.2677304892074182,
+          "pair-112-8x24-d5": 0.1582927605031423,
+          "pair-112-8x24-p0": 0.008152082144082765,
+          "pair-112-8x24-p1": 0.09771006359773282,
+          "pair-112-8x24-p2": 0.008152082144082765,
+          "pair-96-8x24-d0": 0.024456246432248294,
+          "pair-96-8x24-d2": 0.04885503179886641,
+          "pair-96-8x24-p0": 0.008152082144082765,
+          "pair-96-8x24-p1": 0.09771006359773282,
+          "pair-96-8x24-p2": 0.008152082144082765
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0017995945530949052,
+          "pair-112-8x24-d3": 0.05910224180270632,
+          "pair-112-8x24-d5": 0.03494356221650447,
+          "pair-112-8x24-p0": 0.0017995945530949052,
+          "pair-112-8x24-p1": 0.02156976526060525,
+          "pair-112-8x24-p2": 0.0017995945530949052,
+          "pair-96-8x24-d0": 0.005398783659284716,
+          "pair-96-8x24-d2": 0.010784882630302625,
+          "pair-96-8x24-p0": 0.0017995945530949052,
+          "pair-96-8x24-p1": 0.02156976526060525,
+          "pair-96-8x24-p2": 0.0017995945530949052
+        },
+        "selected": null,
+        "sensor": "grip",
+        "signal": "low",
+        "support": 27,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "10/283": {
+        "after": [],
+        "before": [],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.009841375348165288,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.02156833477544274,
+          "pair-112-8x24-d3": 0.02156833477544274,
+          "pair-112-8x24-d5": 0.01078416738772137,
+          "pair-112-8x24-p0": 0.02156833477544274,
+          "pair-112-8x24-p1": 0.005392083693860685,
+          "pair-112-8x24-p2": 0.02156833477544274,
+          "pair-96-8x24-d0": 0.03235250216316411,
+          "pair-96-8x24-d4": 0.016176251081582056,
+          "pair-96-8x24-p0": 0.02156833477544274,
+          "pair-96-8x24-p1": 0.005392083693860685,
+          "pair-96-8x24-p2": 0.02156833477544274
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0013811071574948012,
+          "pair-112-8x24-d3": 0.0013811071574948012,
+          "pair-112-8x24-d5": 0.0006905535787474006,
+          "pair-112-8x24-p0": 0.0013811071574948012,
+          "pair-112-8x24-p1": 0.0003452767893737003,
+          "pair-112-8x24-p2": 0.0013811071574948012,
+          "pair-96-8x24-d0": 0.0020716607362422017,
+          "pair-96-8x24-d4": 0.0010358303681211008,
+          "pair-96-8x24-p0": 0.0013811071574948012,
+          "pair-96-8x24-p1": 0.0003452767893737003,
+          "pair-96-8x24-p2": 0.0013811071574948012
+        },
+        "selected": null,
+        "sensor": "grip",
+        "signal": "low",
+        "support": 29,
+        "visible": {
+          "approach_frame": 80,
+          "camera": "blocked"
+        },
+        "without_sensor": null
+      },
+      "10/419": {
+        "after": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ],
+        "before": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.06330726966808088,
+          "pair-112-8x24-d3": 0.07651696944462007,
+          "pair-112-8x24-d5": 0.02550565648154002,
+          "pair-112-8x24-p0": 0.06330726966808088,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.06330726966808088,
+          "pair-96-8x24-d0": 0.09627498335224513,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.048137491676122565,
+          "pair-96-8x24-p0": 0.06330726966808088,
+          "pair-96-8x24-p2": 0.06330726966808088
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.06330726966808088,
+          "pair-112-8x24-d3": 0.07651696944462007,
+          "pair-112-8x24-d5": 0.02550565648154002,
+          "pair-112-8x24-p0": 0.06330726966808088,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.06330726966808088,
+          "pair-96-8x24-d0": 0.09627498335224513,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.048137491676122565,
+          "pair-96-8x24-p0": 0.06330726966808088,
+          "pair-96-8x24-p2": 0.06330726966808088
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 28,
+        "visible": {
+          "approach_frame": 17,
+          "camera": "blocked"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "10/631": {
+        "after": [],
+        "before": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": 0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.018630700775982084,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.0471510658102624,
+          "pair-112-8x24-d3": 0.0769645490614495,
+          "pair-112-8x24-d5": 0.03660919778232656,
+          "pair-112-8x24-p0": 0.0471510658102624,
+          "pair-112-8x24-p1": 0.01830459889116328,
+          "pair-112-8x24-p2": 0.0471510658102624,
+          "pair-96-8x24-d0": 0.0698418199087334,
+          "pair-96-8x24-d4": 0.035805688761026896,
+          "pair-96-8x24-p0": 0.0471510658102624,
+          "pair-96-8x24-p1": 0.01830459889116328,
+          "pair-96-8x24-p2": 0.0471510658102624
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.003763468643209009,
+          "pair-112-8x24-d3": 0.11057578268850043,
+          "pair-112-8x24-d5": 0.05259682214400847,
+          "pair-112-8x24-p0": 0.003763468643209009,
+          "pair-112-8x24-p1": 0.026298411072004237,
+          "pair-112-8x24-p2": 0.003763468643209009,
+          "pair-96-8x24-d0": 0.005574582349185418,
+          "pair-96-8x24-d4": 0.002857911790220804,
+          "pair-96-8x24-p0": 0.003763468643209009,
+          "pair-96-8x24-p1": 0.026298411072004237,
+          "pair-96-8x24-p2": 0.003763468643209009
+        },
+        "selected": null,
+        "sensor": "speed",
+        "signal": "weak",
+        "support": 29,
+        "visible": {
+          "approach_frame": 19,
+          "camera": "blocked"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "10/809": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.13793922532795003,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.058152823028047224,
+          "pair-112-8x24-d3": 0.09499391319304973,
+          "pair-112-8x24-p0": 0.058152823028047224,
+          "pair-112-8x24-p1": 0.015695901121515445,
+          "pair-112-8x24-p2": 0.058152823028047224,
+          "pair-96-8x24-d0": 0.07230513033022448,
+          "pair-96-8x24-d2": 0.029848208423692707,
+          "pair-96-8x24-d4": 0.051076669376958594,
+          "pair-96-8x24-p0": 0.058152823028047224,
+          "pair-96-8x24-p1": 0.029848208423692707,
+          "pair-96-8x24-p2": 0.058152823028047224
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.03070408471001821,
+          "pair-112-8x24-d3": 0.05015579649862887,
+          "pair-112-8x24-p0": 0.03070408471001821,
+          "pair-112-8x24-p1": 0.008287272268839727,
+          "pair-112-8x24-p2": 0.03070408471001821,
+          "pair-96-8x24-d0": 0.03817635552374437,
+          "pair-96-8x24-d2": 0.01575954308256589,
+          "pair-96-8x24-d4": 0.02696794930315513,
+          "pair-96-8x24-p0": 0.03070408471001821,
+          "pair-96-8x24-p1": 0.01575954308256589,
+          "pair-96-8x24-p2": 0.03070408471001821
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "speed",
+        "signal": "normal",
+        "support": 31,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      },
+      "3/117": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21734866970612607,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.00895252022392136,
+          "pair-112-8x24-d3": 0.3002366999818704,
+          "pair-112-8x24-d5": 0.177426864862196,
+          "pair-112-8x24-p0": 0.00895252022392136,
+          "pair-112-8x24-p1": 0.10923405948504314,
+          "pair-112-8x24-p2": 0.00895252022392136,
+          "pair-96-8x24-d0": 0.026857560671764077,
+          "pair-96-8x24-d2": 0.05461702974252157,
+          "pair-96-8x24-p0": 0.00895252022392136,
+          "pair-96-8x24-p1": 0.10923405948504314,
+          "pair-96-8x24-p2": 0.00895252022392136
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.016052836514689632,
+          "pair-112-8x24-d3": 0.35336996353053346,
+          "pair-112-8x24-d5": 0.13315865361309048,
+          "pair-112-8x24-p0": 0.016052836514689632,
+          "pair-112-8x24-p1": 0.010881582038044063,
+          "pair-112-8x24-p2": 0.016052836514689632,
+          "pair-96-8x24-d0": 0.032997497280195354,
+          "pair-96-8x24-d2": 0.005440791019022032,
+          "pair-96-8x24-p0": 0.016052836514689632,
+          "pair-96-8x24-p1": 0.010881582038044063,
+          "pair-96-8x24-p2": 0.016052836514689632
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 27,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "3/283": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21625046596682027,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.03365789315447975,
+          "pair-112-8x24-d3": 0.2519347278066749,
+          "pair-112-8x24-d5": 0.11859761744846611,
+          "pair-112-8x24-p0": 0.03365789315447975,
+          "pair-112-8x24-p1": 0.05929880872423306,
+          "pair-112-8x24-p2": 0.03365789315447975,
+          "pair-96-8x24-d0": 0.0496165342998539,
+          "pair-96-8x24-d4": 0.025678572581792673,
+          "pair-96-8x24-p0": 0.03365789315447975,
+          "pair-96-8x24-p1": 0.05929880872423306,
+          "pair-96-8x24-p2": 0.03365789315447975
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.029438786037501965,
+          "pair-112-8x24-d3": 0.34045407497430447,
+          "pair-112-8x24-d5": 0.10876370762473168,
+          "pair-112-8x24-p0": 0.029438786037501965,
+          "pair-112-8x24-p1": 0.005724405664459563,
+          "pair-112-8x24-p2": 0.029438786037501965,
+          "pair-96-8x24-d0": 0.044074164192359974,
+          "pair-96-8x24-d4": 0.01557369094342596,
+          "pair-96-8x24-p0": 0.029438786037501965,
+          "pair-96-8x24-p1": 0.005724405664459563,
+          "pair-96-8x24-p2": 0.029438786037501965
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 29,
+        "visible": {
+          "approach_frame": 15,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "3/419": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.18058491488124764,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.030786633253869385,
+          "pair-112-8x24-d3": 0.16272058398355194,
+          "pair-112-8x24-d5": 0.05424019466118398,
+          "pair-112-8x24-p0": 0.030786633253869385,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.030786633253869385,
+          "pair-96-8x24-d0": 0.04697601201180927,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.023488006005904637,
+          "pair-96-8x24-p0": 0.030786633253869385,
+          "pair-96-8x24-p2": 0.030786633253869385
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.029093744104722468,
+          "pair-112-8x24-d3": 0.30549484073247796,
+          "pair-112-8x24-d5": 0.10183161357749265,
+          "pair-112-8x24-p0": 0.029093744104722468,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.029093744104722468,
+          "pair-96-8x24-d0": 0.04372364631151947,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.015391157043529922,
+          "pair-96-8x24-p0": 0.029093744104722468,
+          "pair-96-8x24-p2": 0.029093744104722468
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 28,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "3/631": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21625046596682027,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.03365789315447975,
+          "pair-112-8x24-d3": 0.2519347278066749,
+          "pair-112-8x24-d5": 0.11859761744846611,
+          "pair-112-8x24-p0": 0.03365789315447975,
+          "pair-112-8x24-p1": 0.05929880872423306,
+          "pair-112-8x24-p2": 0.03365789315447975,
+          "pair-96-8x24-d0": 0.0496165342998539,
+          "pair-96-8x24-d4": 0.025678572581792673,
+          "pair-96-8x24-p0": 0.03365789315447975,
+          "pair-96-8x24-p1": 0.05929880872423306,
+          "pair-96-8x24-p2": 0.03365789315447975
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.029438786037501965,
+          "pair-112-8x24-d3": 0.34045407497430447,
+          "pair-112-8x24-d5": 0.10876370762473168,
+          "pair-112-8x24-p0": 0.029438786037501965,
+          "pair-112-8x24-p1": 0.005724405664459563,
+          "pair-112-8x24-p2": 0.029438786037501965,
+          "pair-96-8x24-d0": 0.044074164192359974,
+          "pair-96-8x24-d4": 0.01557369094342596,
+          "pair-96-8x24-p0": 0.029438786037501965,
+          "pair-96-8x24-p1": 0.005724405664459563,
+          "pair-96-8x24-p2": 0.029438786037501965
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 29,
+        "visible": {
+          "approach_frame": 15,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "3/809": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.17904527507947512,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.06833830060858202,
+          "pair-112-8x24-d3": 0.11390831063657633,
+          "pair-112-8x24-p0": 0.06833830060858202,
+          "pair-112-8x24-p1": 0.018516568318838213,
+          "pair-112-8x24-p2": 0.06833830060858202,
+          "pair-96-8x24-d0": 0.0849455447051633,
+          "pair-96-8x24-d2": 0.03512381241541948,
+          "pair-96-8x24-d4": 0.06003467856029139,
+          "pair-96-8x24-p0": 0.06833830060858202,
+          "pair-96-8x24-p1": 0.03512381241541948,
+          "pair-96-8x24-p2": 0.06833830060858202
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.004745660422985058,
+          "pair-112-8x24-d3": 0.1423837412229365,
+          "pair-112-8x24-p0": 0.004745660422985058,
+          "pair-112-8x24-p1": 0.0012858579253165422,
+          "pair-112-8x24-p2": 0.004745660422985058,
+          "pair-96-8x24-d0": 0.005898927922207897,
+          "pair-96-8x24-d2": 0.0024391254245393805,
+          "pair-96-8x24-d4": 0.004169026673373638,
+          "pair-96-8x24-p0": 0.004745660422985058,
+          "pair-96-8x24-p1": 0.0024391254245393805,
+          "pair-96-8x24-p2": 0.004745660422985058
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "speed",
+        "signal": "weak",
+        "support": 31,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      },
+      "4/117": {
+        "after": [
+          "pair-96-8x24-p1"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21734866970612607,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.00895252022392136,
+          "pair-112-8x24-d3": 0.3002366999818704,
+          "pair-112-8x24-d5": 0.177426864862196,
+          "pair-112-8x24-p0": 0.00895252022392136,
+          "pair-112-8x24-p1": 0.10923405948504314,
+          "pair-112-8x24-p2": 0.00895252022392136,
+          "pair-96-8x24-d0": 0.026857560671764077,
+          "pair-96-8x24-d2": 0.05461702974252157,
+          "pair-96-8x24-p0": 0.00895252022392136,
+          "pair-96-8x24-p1": 0.10923405948504314,
+          "pair-96-8x24-p2": 0.00895252022392136
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0015456774028459064,
+          "pair-112-8x24-d3": 0.3724492650683073,
+          "pair-112-8x24-d5": 0.3512458070203157,
+          "pair-112-8x24-p0": 0.0015456774028459064,
+          "pair-112-8x24-p1": 0.33947213037153345,
+          "pair-112-8x24-p2": 0.0015456774028459064,
+          "pair-96-8x24-d0": 0.03091354805691813,
+          "pair-96-8x24-d2": 0.16973606518576673,
+          "pair-96-8x24-p0": 0.0015456774028459064,
+          "pair-96-8x24-p1": 0.33947213037153345,
+          "pair-96-8x24-p2": 0.0015456774028459064
+        },
+        "selected": "pair-96-8x24-p1",
+        "sensor": "grip",
+        "signal": "mid",
+        "support": 27,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "4/283": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "replacement",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "pass",
+            "pair-112-8x24-d5": "pass",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": [
+            "pair-112-8x24-d3",
+            "pair-112-8x24-d5"
+          ]
+        },
+        "predicted_gain": 0.22127736464484457,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.04400905457949931,
+          "pair-112-8x24-d3": 0.30122431063006755,
+          "pair-112-8x24-d5": 0.15850070760618495,
+          "pair-112-8x24-p0": 0.04400905457949931,
+          "pair-112-8x24-p1": 0.07925035380309248,
+          "pair-112-8x24-p2": 0.04400905457949931,
+          "pair-96-8x24-d0": 0.06481741966291658,
+          "pair-96-8x24-d4": 0.033604872037790674,
+          "pair-96-8x24-p0": 0.04400905457949931,
+          "pair-96-8x24-p1": 0.07925035380309248,
+          "pair-96-8x24-p2": 0.04400905457949931
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0027233607228896277,
+          "pair-112-8x24-d3": 0.3355255947981272,
+          "pair-112-8x24-d5": 0.1765496419736211,
+          "pair-112-8x24-p0": 0.0027233607228896277,
+          "pair-112-8x24-p1": 0.08827482098681055,
+          "pair-112-8x24-p2": 0.0027233607228896277,
+          "pair-96-8x24-d0": 0.004011020381048348,
+          "pair-96-8x24-d4": 0.0020795308938102676,
+          "pair-96-8x24-p0": 0.0027233607228896277,
+          "pair-96-8x24-p1": 0.08827482098681055,
+          "pair-96-8x24-p2": 0.0027233607228896277
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "speed",
+        "signal": "weak",
+        "support": 29,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-112-8x24-d3"
+      },
+      "4/419": {
+        "after": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.18058491488124764,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.030786633253869385,
+          "pair-112-8x24-d3": 0.16272058398355194,
+          "pair-112-8x24-d5": 0.05424019466118398,
+          "pair-112-8x24-p0": 0.030786633253869385,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.030786633253869385,
+          "pair-96-8x24-d0": 0.04697601201180927,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.023488006005904637,
+          "pair-96-8x24-p0": 0.030786633253869385,
+          "pair-96-8x24-p2": 0.030786633253869385
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.054907821229304904,
+          "pair-112-8x24-d3": 0.029197566810513997,
+          "pair-112-8x24-d5": 0.009732522270171332,
+          "pair-112-8x24-p0": 0.054907821229304904,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.054907821229304904,
+          "pair-96-8x24-d0": 0.08493285948100228,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.05359820107258872,
+          "pair-96-8x24-p0": 0.054907821229304904,
+          "pair-96-8x24-p2": 0.054907821229304904
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": "grip",
+        "signal": "mid",
+        "support": 28,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "4/631": {
+        "after": [
+          "pair-96-8x24-p1"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21625046596682027,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.03365789315447975,
+          "pair-112-8x24-d3": 0.2519347278066749,
+          "pair-112-8x24-d5": 0.11859761744846611,
+          "pair-112-8x24-p0": 0.03365789315447975,
+          "pair-112-8x24-p1": 0.05929880872423306,
+          "pair-112-8x24-p2": 0.03365789315447975,
+          "pair-96-8x24-d0": 0.0496165342998539,
+          "pair-96-8x24-d4": 0.025678572581792673,
+          "pair-96-8x24-p0": 0.03365789315447975,
+          "pair-96-8x24-p1": 0.05929880872423306,
+          "pair-96-8x24-p2": 0.03365789315447975
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.061205227164605275,
+          "pair-112-8x24-d3": 0.23052035262262388,
+          "pair-112-8x24-d5": 0.206126253761047,
+          "pair-112-8x24-p0": 0.061205227164605275,
+          "pair-112-8x24-p1": 0.19527750356309717,
+          "pair-112-8x24-p2": 0.061205227164605275,
+          "pair-96-8x24-d0": 0.08894182917385098,
+          "pair-96-8x24-d4": 0.05974540600622392,
+          "pair-96-8x24-p0": 0.061205227164605275,
+          "pair-96-8x24-p1": 0.19527750356309717,
+          "pair-96-8x24-p2": 0.061205227164605275
+        },
+        "selected": "pair-96-8x24-p1",
+        "sensor": "grip",
+        "signal": "mid",
+        "support": 29,
+        "visible": {
+          "approach_frame": 15,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "4/809": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.17904527507947512,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.06833830060858202,
+          "pair-112-8x24-d3": 0.11390831063657633,
+          "pair-112-8x24-p0": 0.06833830060858202,
+          "pair-112-8x24-p1": 0.018516568318838213,
+          "pair-112-8x24-p2": 0.06833830060858202,
+          "pair-96-8x24-d0": 0.0849455447051633,
+          "pair-96-8x24-d2": 0.03512381241541948,
+          "pair-96-8x24-d4": 0.06003467856029139,
+          "pair-96-8x24-p0": 0.06833830060858202,
+          "pair-96-8x24-p1": 0.03512381241541948,
+          "pair-96-8x24-p2": 0.06833830060858202
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.004745660422985058,
+          "pair-112-8x24-d3": 0.1423837412229365,
+          "pair-112-8x24-p0": 0.004745660422985058,
+          "pair-112-8x24-p1": 0.0012858579253165422,
+          "pair-112-8x24-p2": 0.004745660422985058,
+          "pair-96-8x24-d0": 0.005898927922207897,
+          "pair-96-8x24-d2": 0.0024391254245393805,
+          "pair-96-8x24-d4": 0.004169026673373638,
+          "pair-96-8x24-p0": 0.004745660422985058,
+          "pair-96-8x24-p1": 0.0024391254245393805,
+          "pair-96-8x24-p2": 0.004745660422985058
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "speed",
+        "signal": "weak",
+        "support": 31,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      },
+      "7/117": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.15005262595691937,
+          "pair-112-8x24-d3": 0.11208528178242078,
+          "pair-112-8x24-d5": 0.06815709451466401,
+          "pair-112-8x24-p0": 0.15005262595691937,
+          "pair-112-8x24-p1": 0.04845781449381447,
+          "pair-112-8x24-p2": 0.15005262595691937,
+          "pair-96-8x24-d0": 0.4501578778707581,
+          "pair-96-8x24-d2": 0.024228907246907235,
+          "pair-96-8x24-p0": 0.15005262595691937,
+          "pair-96-8x24-p1": 0.04845781449381447,
+          "pair-96-8x24-p2": 0.15005262595691937
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.15005262595691937,
+          "pair-112-8x24-d3": 0.11208528178242078,
+          "pair-112-8x24-d5": 0.06815709451466401,
+          "pair-112-8x24-p0": 0.15005262595691937,
+          "pair-112-8x24-p1": 0.04845781449381447,
+          "pair-112-8x24-p2": 0.15005262595691937,
+          "pair-96-8x24-d0": 0.4501578778707581,
+          "pair-96-8x24-d2": 0.024228907246907235,
+          "pair-96-8x24-p0": 0.15005262595691937,
+          "pair-96-8x24-p1": 0.04845781449381447,
+          "pair-96-8x24-p2": 0.15005262595691937
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 27,
+        "visible": {
+          "approach_frame": 10,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "7/283": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "same",
+          "outcomes": {
+            "pair-112-8x24-d1": "pass",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "pass",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "pass",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "pass",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "pass"
+          },
+          "utility_change": 0.0,
+          "winning_programs": [
+            "pair-112-8x24-d1",
+            "pair-112-8x24-p0",
+            "pair-96-8x24-d0",
+            "pair-96-8x24-p0",
+            "pair-96-8x24-p2"
+          ]
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.4318028554333865,
+          "pair-112-8x24-d3": 0.056986476059213,
+          "pair-112-8x24-d5": 0.029828639797119617,
+          "pair-112-8x24-p0": 0.4318028554333865,
+          "pair-112-8x24-p1": 0.014914319898559809,
+          "pair-112-8x24-p2": 0.4318028554333865,
+          "pair-96-8x24-d0": 0.6590124654061192,
+          "pair-96-8x24-d4": 0.3181980504470201,
+          "pair-96-8x24-p0": 0.4318028554333865,
+          "pair-96-8x24-p1": 0.014914319898559809,
+          "pair-96-8x24-p2": 0.4318028554333865
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.4318028554333865,
+          "pair-112-8x24-d3": 0.056986476059213,
+          "pair-112-8x24-d5": 0.029828639797119617,
+          "pair-112-8x24-p0": 0.4318028554333865,
+          "pair-112-8x24-p1": 0.014914319898559809,
+          "pair-112-8x24-p2": 0.4318028554333865,
+          "pair-96-8x24-d0": 0.6590124654061192,
+          "pair-96-8x24-d4": 0.3181980504470201,
+          "pair-96-8x24-p0": 0.4318028554333865,
+          "pair-96-8x24-p1": 0.014914319898559809,
+          "pair-96-8x24-p2": 0.4318028554333865
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 29,
+        "visible": {
+          "approach_frame": 11,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "7/419": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "same",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "pass",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": [
+            "pair-96-8x24-d0"
+          ]
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.39054571409952843,
+          "pair-112-8x24-d3": 0.055597052687526766,
+          "pair-112-8x24-d5": 0.018532350895842254,
+          "pair-112-8x24-p0": 0.39054571409952843,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.39054571409952843,
+          "pair-96-8x24-d0": 0.5972430496918413,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.29862152484592064,
+          "pair-96-8x24-p0": 0.39054571409952843,
+          "pair-96-8x24-p2": 0.39054571409952843
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.39054571409952843,
+          "pair-112-8x24-d3": 0.055597052687526766,
+          "pair-112-8x24-d5": 0.018532350895842254,
+          "pair-112-8x24-p0": 0.39054571409952843,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.39054571409952843,
+          "pair-96-8x24-d0": 0.5972430496918413,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.29862152484592064,
+          "pair-96-8x24-p0": 0.39054571409952843,
+          "pair-96-8x24-p2": 0.39054571409952843
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 28,
+        "visible": {
+          "approach_frame": 11,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "7/631": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.4318028554333865,
+          "pair-112-8x24-d3": 0.056986476059213,
+          "pair-112-8x24-d5": 0.029828639797119617,
+          "pair-112-8x24-p0": 0.4318028554333865,
+          "pair-112-8x24-p1": 0.014914319898559809,
+          "pair-112-8x24-p2": 0.4318028554333865,
+          "pair-96-8x24-d0": 0.6590124654061192,
+          "pair-96-8x24-d4": 0.3181980504470201,
+          "pair-96-8x24-p0": 0.4318028554333865,
+          "pair-96-8x24-p1": 0.014914319898559809,
+          "pair-96-8x24-p2": 0.4318028554333865
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.4318028554333865,
+          "pair-112-8x24-d3": 0.056986476059213,
+          "pair-112-8x24-d5": 0.029828639797119617,
+          "pair-112-8x24-p0": 0.4318028554333865,
+          "pair-112-8x24-p1": 0.014914319898559809,
+          "pair-112-8x24-p2": 0.4318028554333865,
+          "pair-96-8x24-d0": 0.6590124654061192,
+          "pair-96-8x24-d4": 0.3181980504470201,
+          "pair-96-8x24-p0": 0.4318028554333865,
+          "pair-96-8x24-p1": 0.014914319898559809,
+          "pair-96-8x24-p2": 0.4318028554333865
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 29,
+        "visible": {
+          "approach_frame": 11,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "7/809": {
+        "after": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2",
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2",
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "same",
+          "outcomes": {
+            "pair-112-8x24-d1": "pass",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "pass",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "pass"
+          },
+          "utility_change": 0.0,
+          "winning_programs": [
+            "pair-112-8x24-d1",
+            "pair-96-8x24-d0",
+            "pair-96-8x24-p2"
+          ]
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.596401773910838,
+          "pair-112-8x24-d3": 0.022381683247753414,
+          "pair-112-8x24-p0": 0.596401773910838,
+          "pair-112-8x24-p1": 0.13768532505889908,
+          "pair-112-8x24-p2": 0.596401773910838,
+          "pair-96-8x24-d0": 0.7493072568614844,
+          "pair-96-8x24-d2": 0.2905908080095454,
+          "pair-96-8x24-d4": 0.5199490324355149,
+          "pair-96-8x24-p0": 0.596401773910838,
+          "pair-96-8x24-p1": 0.2905908080095454,
+          "pair-96-8x24-p2": 0.596401773910838
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.596401773910838,
+          "pair-112-8x24-d3": 0.022381683247753414,
+          "pair-112-8x24-p0": 0.596401773910838,
+          "pair-112-8x24-p1": 0.13768532505889908,
+          "pair-112-8x24-p2": 0.596401773910838,
+          "pair-96-8x24-d0": 0.7493072568614844,
+          "pair-96-8x24-d2": 0.2905908080095454,
+          "pair-96-8x24-d4": 0.5199490324355149,
+          "pair-96-8x24-p0": 0.596401773910838,
+          "pair-96-8x24-p1": 0.2905908080095454,
+          "pair-96-8x24-p2": 0.596401773910838
+        },
+        "selected": "pair-112-8x24-d1",
+        "sensor": null,
+        "signal": null,
+        "support": 31,
+        "visible": {
+          "approach_frame": 10,
+          "camera": "long"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      },
+      "8/117": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.23715679041694457,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.008152082144082765,
+          "pair-112-8x24-d3": 0.2677304892074182,
+          "pair-112-8x24-d5": 0.1582927605031423,
+          "pair-112-8x24-p0": 0.008152082144082765,
+          "pair-112-8x24-p1": 0.09771006359773282,
+          "pair-112-8x24-p2": 0.008152082144082765,
+          "pair-96-8x24-d0": 0.024456246432248294,
+          "pair-96-8x24-d2": 0.04885503179886641,
+          "pair-96-8x24-p0": 0.008152082144082765,
+          "pair-96-8x24-p1": 0.09771006359773282,
+          "pair-96-8x24-p2": 0.008152082144082765
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.014721407319936578,
+          "pair-112-8x24-d3": 0.3168334973251106,
+          "pair-112-8x24-d5": 0.11920578063266168,
+          "pair-112-8x24-p0": 0.014721407319936578,
+          "pair-112-8x24-p1": 0.009802742007473412,
+          "pair-112-8x24-p2": 0.014721407319936578,
+          "pair-96-8x24-d0": 0.030260670602091855,
+          "pair-96-8x24-d2": 0.004901371003736706,
+          "pair-96-8x24-p0": 0.014721407319936578,
+          "pair-96-8x24-p1": 0.009802742007473412,
+          "pair-96-8x24-p2": 0.014721407319936578
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 27,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "8/283": {
+        "after": [
+          "pair-96-8x24-p1"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": false,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.23668604093946602,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.030597215043861942,
+          "pair-112-8x24-d3": 0.22275442710227447,
+          "pair-112-8x24-d5": 0.10507159645277435,
+          "pair-112-8x24-p0": 0.030597215043861942,
+          "pair-112-8x24-p1": 0.052535798226387175,
+          "pair-112-8x24-p2": 0.030597215043861942,
+          "pair-96-8x24-d0": 0.04515118191287829,
+          "pair-96-8x24-d4": 0.023320231609353766,
+          "pair-96-8x24-p0": 0.030597215043861942,
+          "pair-96-8x24-p1": 0.052535798226387175,
+          "pair-96-8x24-p2": 0.030597215043861942
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.05837870566023887,
+          "pair-112-8x24-d3": 0.214756584364002,
+          "pair-112-8x24-d5": 0.19210760073641156,
+          "pair-112-8x24-p0": 0.05837870566023887,
+          "pair-112-8x24-p1": 0.1819966743818636,
+          "pair-112-8x24-p2": 0.05837870566023887,
+          "pair-96-8x24-d0": 0.08498844369406247,
+          "pair-96-8x24-d4": 0.05697819313214289,
+          "pair-96-8x24-p0": 0.05837870566023887,
+          "pair-96-8x24-p1": 0.1819966743818636,
+          "pair-96-8x24-p2": 0.05837870566023887
+        },
+        "selected": "pair-96-8x24-p1",
+        "sensor": "grip",
+        "signal": "mid",
+        "support": 29,
+        "visible": {
+          "approach_frame": 16,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "8/419": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.12919001725039794,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.027505633803290234,
+          "pair-112-8x24-d3": 0.14168254452312665,
+          "pair-112-8x24-d5": 0.04722751484104221,
+          "pair-112-8x24-p0": 0.027505633803290234,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.027505633803290234,
+          "pair-96-8x24-d0": 0.041927851926084114,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.020963925963042057,
+          "pair-96-8x24-p0": 0.027505633803290234,
+          "pair-96-8x24-p2": 0.027505633803290234
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.028053195712260743,
+          "pair-112-8x24-d3": 0.28626203358432567,
+          "pair-112-8x24-d5": 0.09542067786144189,
+          "pair-112-8x24-p0": 0.028053195712260743,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.028053195712260743,
+          "pair-96-8x24-d0": 0.04215493187435802,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.014836023506842724,
+          "pair-96-8x24-p0": 0.028053195712260743,
+          "pair-96-8x24-p2": 0.028053195712260743
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 28,
+        "visible": {
+          "approach_frame": 15,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "8/631": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.23668604093946602,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.030597215043861942,
+          "pair-112-8x24-d3": 0.22275442710227447,
+          "pair-112-8x24-d5": 0.10507159645277435,
+          "pair-112-8x24-p0": 0.030597215043861942,
+          "pair-112-8x24-p1": 0.052535798226387175,
+          "pair-112-8x24-p2": 0.030597215043861942,
+          "pair-96-8x24-d0": 0.04515118191287829,
+          "pair-96-8x24-d4": 0.023320231609353766,
+          "pair-96-8x24-p0": 0.030597215043861942,
+          "pair-96-8x24-p1": 0.052535798226387175,
+          "pair-96-8x24-p2": 0.030597215043861942
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.02709106887667998,
+          "pair-112-8x24-d3": 0.30368375608220277,
+          "pair-112-8x24-d5": 0.09726741903657743,
+          "pair-112-8x24-p0": 0.02709106887667998,
+          "pair-112-8x24-p1": 0.005119337844030391,
+          "pair-112-8x24-p2": 0.02709106887667998,
+          "pair-96-8x24-d0": 0.04056404199105869,
+          "pair-96-8x24-d4": 0.014327199610426465,
+          "pair-96-8x24-p0": 0.02709106887667998,
+          "pair-96-8x24-p1": 0.005119337844030391,
+          "pair-96-8x24-p2": 0.02709106887667998
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 29,
+        "visible": {
+          "approach_frame": 16,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "8/809": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.13793922532795003,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.058152823028047224,
+          "pair-112-8x24-d3": 0.09499391319304973,
+          "pair-112-8x24-p0": 0.058152823028047224,
+          "pair-112-8x24-p1": 0.015695901121515445,
+          "pair-112-8x24-p2": 0.058152823028047224,
+          "pair-96-8x24-d0": 0.07230513033022448,
+          "pair-96-8x24-d2": 0.029848208423692707,
+          "pair-96-8x24-d4": 0.051076669376958594,
+          "pair-96-8x24-p0": 0.058152823028047224,
+          "pair-96-8x24-p1": 0.029848208423692707,
+          "pair-96-8x24-p2": 0.058152823028047224
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0038873574598980165,
+          "pair-112-8x24-d3": 0.11430150767608438,
+          "pair-112-8x24-p0": 0.0038873574598980165,
+          "pair-112-8x24-p1": 0.0010492281395370398,
+          "pair-112-8x24-p2": 0.0038873574598980165,
+          "pair-96-8x24-d0": 0.004833400566685009,
+          "pair-96-8x24-d2": 0.001995271246324032,
+          "pair-96-8x24-d4": 0.0034143359065045204,
+          "pair-96-8x24-p0": 0.0038873574598980165,
+          "pair-96-8x24-p1": 0.001995271246324032,
+          "pair-96-8x24-p2": 0.0038873574598980165
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "speed",
+        "signal": "weak",
+        "support": 31,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      },
+      "9/117": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.15005262595691937,
+          "pair-112-8x24-d3": 0.11208528178242078,
+          "pair-112-8x24-d5": 0.06815709451466401,
+          "pair-112-8x24-p0": 0.15005262595691937,
+          "pair-112-8x24-p1": 0.04845781449381447,
+          "pair-112-8x24-p2": 0.15005262595691937,
+          "pair-96-8x24-d0": 0.4501578778707581,
+          "pair-96-8x24-d2": 0.024228907246907235,
+          "pair-96-8x24-p0": 0.15005262595691937,
+          "pair-96-8x24-p1": 0.04845781449381447,
+          "pair-96-8x24-p2": 0.15005262595691937
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.15005262595691937,
+          "pair-112-8x24-d3": 0.11208528178242078,
+          "pair-112-8x24-d5": 0.06815709451466401,
+          "pair-112-8x24-p0": 0.15005262595691937,
+          "pair-112-8x24-p1": 0.04845781449381447,
+          "pair-112-8x24-p2": 0.15005262595691937,
+          "pair-96-8x24-d0": 0.4501578778707581,
+          "pair-96-8x24-d2": 0.024228907246907235,
+          "pair-96-8x24-p0": 0.15005262595691937,
+          "pair-96-8x24-p1": 0.04845781449381447,
+          "pair-96-8x24-p2": 0.15005262595691937
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 27,
+        "visible": {
+          "approach_frame": 10,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "9/283": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.4318028554333865,
+          "pair-112-8x24-d3": 0.056986476059213,
+          "pair-112-8x24-d5": 0.029828639797119617,
+          "pair-112-8x24-p0": 0.4318028554333865,
+          "pair-112-8x24-p1": 0.014914319898559809,
+          "pair-112-8x24-p2": 0.4318028554333865,
+          "pair-96-8x24-d0": 0.6590124654061192,
+          "pair-96-8x24-d4": 0.3181980504470201,
+          "pair-96-8x24-p0": 0.4318028554333865,
+          "pair-96-8x24-p1": 0.014914319898559809,
+          "pair-96-8x24-p2": 0.4318028554333865
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.4318028554333865,
+          "pair-112-8x24-d3": 0.056986476059213,
+          "pair-112-8x24-d5": 0.029828639797119617,
+          "pair-112-8x24-p0": 0.4318028554333865,
+          "pair-112-8x24-p1": 0.014914319898559809,
+          "pair-112-8x24-p2": 0.4318028554333865,
+          "pair-96-8x24-d0": 0.6590124654061192,
+          "pair-96-8x24-d4": 0.3181980504470201,
+          "pair-96-8x24-p0": 0.4318028554333865,
+          "pair-96-8x24-p1": 0.014914319898559809,
+          "pair-96-8x24-p2": 0.4318028554333865
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 29,
+        "visible": {
+          "approach_frame": 11,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "9/419": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.44850296563608255,
+          "pair-112-8x24-d3": 0.04647340762651278,
+          "pair-112-8x24-d5": 0.01549113587550426,
+          "pair-112-8x24-p0": 0.44850296563608255,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.44850296563608255,
+          "pair-96-8x24-d0": 0.6610089187199661,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.33050445935998307,
+          "pair-96-8x24-p0": 0.44850296563608255,
+          "pair-96-8x24-p2": 0.44850296563608255
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.44850296563608255,
+          "pair-112-8x24-d3": 0.04647340762651278,
+          "pair-112-8x24-d5": 0.01549113587550426,
+          "pair-112-8x24-p0": 0.44850296563608255,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.44850296563608255,
+          "pair-96-8x24-d0": 0.6610089187199661,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.33050445935998307,
+          "pair-96-8x24-p0": 0.44850296563608255,
+          "pair-96-8x24-p2": 0.44850296563608255
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 28,
+        "visible": {
+          "approach_frame": 10,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "9/631": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.4318028554333865,
+          "pair-112-8x24-d3": 0.056986476059213,
+          "pair-112-8x24-d5": 0.029828639797119617,
+          "pair-112-8x24-p0": 0.4318028554333865,
+          "pair-112-8x24-p1": 0.014914319898559809,
+          "pair-112-8x24-p2": 0.4318028554333865,
+          "pair-96-8x24-d0": 0.6590124654061192,
+          "pair-96-8x24-d4": 0.3181980504470201,
+          "pair-96-8x24-p0": 0.4318028554333865,
+          "pair-96-8x24-p1": 0.014914319898559809,
+          "pair-96-8x24-p2": 0.4318028554333865
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.4318028554333865,
+          "pair-112-8x24-d3": 0.056986476059213,
+          "pair-112-8x24-d5": 0.029828639797119617,
+          "pair-112-8x24-p0": 0.4318028554333865,
+          "pair-112-8x24-p1": 0.014914319898559809,
+          "pair-112-8x24-p2": 0.4318028554333865,
+          "pair-96-8x24-d0": 0.6590124654061192,
+          "pair-96-8x24-d4": 0.3181980504470201,
+          "pair-96-8x24-p0": 0.4318028554333865,
+          "pair-96-8x24-p1": 0.014914319898559809,
+          "pair-96-8x24-p2": 0.4318028554333865
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 29,
+        "visible": {
+          "approach_frame": 11,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "9/809": {
+        "after": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2",
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2",
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.596401773910838,
+          "pair-112-8x24-d3": 0.022381683247753414,
+          "pair-112-8x24-p0": 0.596401773910838,
+          "pair-112-8x24-p1": 0.13768532505889908,
+          "pair-112-8x24-p2": 0.596401773910838,
+          "pair-96-8x24-d0": 0.7493072568614844,
+          "pair-96-8x24-d2": 0.2905908080095454,
+          "pair-96-8x24-d4": 0.5199490324355149,
+          "pair-96-8x24-p0": 0.596401773910838,
+          "pair-96-8x24-p1": 0.2905908080095454,
+          "pair-96-8x24-p2": 0.596401773910838
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.596401773910838,
+          "pair-112-8x24-d3": 0.022381683247753414,
+          "pair-112-8x24-p0": 0.596401773910838,
+          "pair-112-8x24-p1": 0.13768532505889908,
+          "pair-112-8x24-p2": 0.596401773910838,
+          "pair-96-8x24-d0": 0.7493072568614844,
+          "pair-96-8x24-d2": 0.2905908080095454,
+          "pair-96-8x24-d4": 0.5199490324355149,
+          "pair-96-8x24-p0": 0.596401773910838,
+          "pair-96-8x24-p1": 0.2905908080095454,
+          "pair-96-8x24-p2": 0.596401773910838
+        },
+        "selected": "pair-112-8x24-d1",
+        "sensor": null,
+        "signal": null,
+        "support": 31,
+        "visible": {
+          "approach_frame": 10,
+          "camera": "long"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      }
+    },
+    "oracle": "f33abd1b61de0d36b94d4783dedb8e05cbfdddfcd07034566f7d7aea5d8efc73",
+    "report": "a5d5fa1f1c13bbb4ff326bad85800a0dc7fed7aa3b1e4effb5fec40f7ab485f4"
+  },
+  "mac": {
+    "counts": {
+      "changed_attempt": 23,
+      "changed_choices": 25,
+      "changed_result": 0,
+      "first": 24,
+      "futile_correct": 11,
+      "futile_rebuilds": 11,
+      "incorrect": 1,
+      "no_solution": 31,
+      "readings": 27,
+      "rebuilds": 11,
+      "removed_all_winners": 1,
+      "replacement": 1,
+      "same": 4
+    },
+    "failures": {
+      "0/117": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21734866970612607,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.00895252022392136,
+          "pair-112-8x24-d3": 0.3002366999818704,
+          "pair-112-8x24-d5": 0.177426864862196,
+          "pair-112-8x24-p0": 0.00895252022392136,
+          "pair-112-8x24-p1": 0.10923405948504314,
+          "pair-112-8x24-p2": 0.00895252022392136,
+          "pair-96-8x24-d0": 0.026857560671764077,
+          "pair-96-8x24-d2": 0.05461702974252157,
+          "pair-96-8x24-p0": 0.00895252022392136,
+          "pair-96-8x24-p1": 0.10923405948504314,
+          "pair-96-8x24-p2": 0.00895252022392136
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.016052836514689632,
+          "pair-112-8x24-d3": 0.35336996353053346,
+          "pair-112-8x24-d5": 0.13315865361309048,
+          "pair-112-8x24-p0": 0.016052836514689632,
+          "pair-112-8x24-p1": 0.010881582038044063,
+          "pair-112-8x24-p2": 0.016052836514689632,
+          "pair-96-8x24-d0": 0.032997497280195354,
+          "pair-96-8x24-d2": 0.005440791019022032,
+          "pair-96-8x24-p0": 0.016052836514689632,
+          "pair-96-8x24-p1": 0.010881582038044063,
+          "pair-96-8x24-p2": 0.016052836514689632
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 27,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "0/283": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.18058491488124764,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.030786633253869385,
+          "pair-112-8x24-d3": 0.16272058398355194,
+          "pair-112-8x24-d5": 0.05424019466118398,
+          "pair-112-8x24-p0": 0.030786633253869385,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.030786633253869385,
+          "pair-96-8x24-d0": 0.04697601201180927,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.023488006005904637,
+          "pair-96-8x24-p0": 0.030786633253869385,
+          "pair-96-8x24-p2": 0.030786633253869385
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.029093744104722468,
+          "pair-112-8x24-d3": 0.30549484073247796,
+          "pair-112-8x24-d5": 0.10183161357749265,
+          "pair-112-8x24-p0": 0.029093744104722468,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.029093744104722468,
+          "pair-96-8x24-d0": 0.04372364631151947,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.015391157043529922,
+          "pair-96-8x24-p0": 0.029093744104722468,
+          "pair-96-8x24-p2": 0.029093744104722468
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 28,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "0/419": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-p2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.24174060038822884,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.42175995158518664,
+          "pair-112-8x24-d5": 0.3101511755764651,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.2481779994596794,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.016271983809953313,
+          "pair-96-8x24-d2": 0.1985423995677435,
+          "pair-96-8x24-d4": 0.1489067996758076,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.2481779994596794
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.454031413555702,
+          "pair-112-8x24-d5": 0.237705304438447,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.11758557426655612,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.016645705141520115,
+          "pair-96-8x24-d2": 0.11224077543625811,
+          "pair-96-8x24-d4": 0.10689597660596012,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.11758557426655612
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 29,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "0/631": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21625046596682027,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.03365789315447975,
+          "pair-112-8x24-d3": 0.2519347278066749,
+          "pair-112-8x24-d5": 0.11859761744846611,
+          "pair-112-8x24-p0": 0.03365789315447975,
+          "pair-112-8x24-p1": 0.05929880872423306,
+          "pair-112-8x24-p2": 0.03365789315447975,
+          "pair-96-8x24-d0": 0.0496165342998539,
+          "pair-96-8x24-d4": 0.025678572581792673,
+          "pair-96-8x24-p0": 0.03365789315447975,
+          "pair-96-8x24-p1": 0.05929880872423306,
+          "pair-96-8x24-p2": 0.03365789315447975
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.029438786037501965,
+          "pair-112-8x24-d3": 0.34045407497430447,
+          "pair-112-8x24-d5": 0.10876370762473168,
+          "pair-112-8x24-p0": 0.029438786037501965,
+          "pair-112-8x24-p1": 0.005724405664459563,
+          "pair-112-8x24-p2": 0.029438786037501965,
+          "pair-96-8x24-d0": 0.044074164192359974,
+          "pair-96-8x24-d4": 0.01557369094342596,
+          "pair-96-8x24-p0": 0.029438786037501965,
+          "pair-96-8x24-p1": 0.005724405664459563,
+          "pair-96-8x24-p2": 0.029438786037501965
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 29,
+        "visible": {
+          "approach_frame": 15,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "0/809": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.17904527507947512,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.06833830060858202,
+          "pair-112-8x24-d3": 0.11390831063657633,
+          "pair-112-8x24-p0": 0.06833830060858202,
+          "pair-112-8x24-p1": 0.018516568318838213,
+          "pair-112-8x24-p2": 0.06833830060858202,
+          "pair-96-8x24-d0": 0.0849455447051633,
+          "pair-96-8x24-d2": 0.03512381241541948,
+          "pair-96-8x24-d4": 0.06003467856029139,
+          "pair-96-8x24-p0": 0.06833830060858202,
+          "pair-96-8x24-p1": 0.03512381241541948,
+          "pair-96-8x24-p2": 0.06833830060858202
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.004745660422985058,
+          "pair-112-8x24-d3": 0.1423837412229365,
+          "pair-112-8x24-p0": 0.004745660422985058,
+          "pair-112-8x24-p1": 0.0012858579253165422,
+          "pair-112-8x24-p2": 0.004745660422985058,
+          "pair-96-8x24-d0": 0.005898927922207897,
+          "pair-96-8x24-d2": 0.0024391254245393805,
+          "pair-96-8x24-d4": 0.004169026673373638,
+          "pair-96-8x24-p0": 0.004745660422985058,
+          "pair-96-8x24-p1": 0.0024391254245393805,
+          "pair-96-8x24-p2": 0.004745660422985058
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "speed",
+        "signal": "weak",
+        "support": 31,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      },
+      "10/117": {
+        "after": [],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": 0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.23715679041694457,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.008152082144082765,
+          "pair-112-8x24-d3": 0.2677304892074182,
+          "pair-112-8x24-d5": 0.1582927605031423,
+          "pair-112-8x24-p0": 0.008152082144082765,
+          "pair-112-8x24-p1": 0.09771006359773282,
+          "pair-112-8x24-p2": 0.008152082144082765,
+          "pair-96-8x24-d0": 0.024456246432248294,
+          "pair-96-8x24-d2": 0.04885503179886641,
+          "pair-96-8x24-p0": 0.008152082144082765,
+          "pair-96-8x24-p1": 0.09771006359773282,
+          "pair-96-8x24-p2": 0.008152082144082765
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0017995945530949052,
+          "pair-112-8x24-d3": 0.05910224180270632,
+          "pair-112-8x24-d5": 0.03494356221650447,
+          "pair-112-8x24-p0": 0.0017995945530949052,
+          "pair-112-8x24-p1": 0.02156976526060525,
+          "pair-112-8x24-p2": 0.0017995945530949052,
+          "pair-96-8x24-d0": 0.005398783659284716,
+          "pair-96-8x24-d2": 0.010784882630302625,
+          "pair-96-8x24-p0": 0.0017995945530949052,
+          "pair-96-8x24-p1": 0.02156976526060525,
+          "pair-96-8x24-p2": 0.0017995945530949052
+        },
+        "selected": null,
+        "sensor": "grip",
+        "signal": "low",
+        "support": 27,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "10/283": {
+        "after": [],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": 0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.04694452750010289,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.02795388794917301,
+          "pair-112-8x24-d3": 0.020965415961879758,
+          "pair-112-8x24-d5": 0.006988471987293253,
+          "pair-112-8x24-p0": 0.02795388794917301,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.02795388794917301,
+          "pair-96-8x24-d0": 0.041930831923759515,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.020965415961879758,
+          "pair-96-8x24-p0": 0.02795388794917301,
+          "pair-96-8x24-p2": 0.02795388794917301
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0017756703828124573,
+          "pair-112-8x24-d3": 0.001331752787109343,
+          "pair-112-8x24-d5": 0.00044391759570311433,
+          "pair-112-8x24-p0": 0.0017756703828124573,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.0017756703828124573,
+          "pair-96-8x24-d0": 0.002663505574218686,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.001331752787109343,
+          "pair-96-8x24-p0": 0.0017756703828124573,
+          "pair-96-8x24-p2": 0.0017756703828124573
+        },
+        "selected": null,
+        "sensor": "grip",
+        "signal": "low",
+        "support": 28,
+        "visible": {
+          "approach_frame": 80,
+          "camera": "blocked"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "10/419": {
+        "after": [
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p1"
+        ],
+        "before": [
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-p2",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.1338201928029211,
+          "pair-112-8x24-d5": 0.09873676182946003,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.07956666356999874,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.02280326600419232,
+          "pair-96-8x24-d2": 0.06365333085599899,
+          "pair-96-8x24-d4": 0.04773999814199924,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.07956666356999874
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.1338201928029211,
+          "pair-112-8x24-d5": 0.09873676182946003,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.07956666356999874,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.02280326600419232,
+          "pair-96-8x24-d2": 0.06365333085599899,
+          "pair-96-8x24-d4": 0.04773999814199924,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.07956666356999874
+        },
+        "selected": "pair-96-8x24-d2",
+        "sensor": null,
+        "signal": null,
+        "support": 29,
+        "visible": {
+          "approach_frame": 17,
+          "camera": "blocked"
+        },
+        "without_sensor": "pair-96-8x24-d2"
+      },
+      "10/631": {
+        "after": [],
+        "before": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": 0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.018630700775982084,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.0471510658102624,
+          "pair-112-8x24-d3": 0.0769645490614495,
+          "pair-112-8x24-d5": 0.03660919778232656,
+          "pair-112-8x24-p0": 0.0471510658102624,
+          "pair-112-8x24-p1": 0.01830459889116328,
+          "pair-112-8x24-p2": 0.0471510658102624,
+          "pair-96-8x24-d0": 0.0698418199087334,
+          "pair-96-8x24-d4": 0.035805688761026896,
+          "pair-96-8x24-p0": 0.0471510658102624,
+          "pair-96-8x24-p1": 0.01830459889116328,
+          "pair-96-8x24-p2": 0.0471510658102624
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.003763468643209009,
+          "pair-112-8x24-d3": 0.11057578268850043,
+          "pair-112-8x24-d5": 0.05259682214400847,
+          "pair-112-8x24-p0": 0.003763468643209009,
+          "pair-112-8x24-p1": 0.026298411072004237,
+          "pair-112-8x24-p2": 0.003763468643209009,
+          "pair-96-8x24-d0": 0.005574582349185418,
+          "pair-96-8x24-d4": 0.002857911790220804,
+          "pair-96-8x24-p0": 0.003763468643209009,
+          "pair-96-8x24-p1": 0.026298411072004237,
+          "pair-96-8x24-p2": 0.003763468643209009
+        },
+        "selected": null,
+        "sensor": "speed",
+        "signal": "weak",
+        "support": 29,
+        "visible": {
+          "approach_frame": 19,
+          "camera": "blocked"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "10/809": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.13793922532795003,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.058152823028047224,
+          "pair-112-8x24-d3": 0.09499391319304973,
+          "pair-112-8x24-p0": 0.058152823028047224,
+          "pair-112-8x24-p1": 0.015695901121515445,
+          "pair-112-8x24-p2": 0.058152823028047224,
+          "pair-96-8x24-d0": 0.07230513033022448,
+          "pair-96-8x24-d2": 0.029848208423692707,
+          "pair-96-8x24-d4": 0.051076669376958594,
+          "pair-96-8x24-p0": 0.058152823028047224,
+          "pair-96-8x24-p1": 0.029848208423692707,
+          "pair-96-8x24-p2": 0.058152823028047224
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.03070408471001821,
+          "pair-112-8x24-d3": 0.05015579649862887,
+          "pair-112-8x24-p0": 0.03070408471001821,
+          "pair-112-8x24-p1": 0.008287272268839727,
+          "pair-112-8x24-p2": 0.03070408471001821,
+          "pair-96-8x24-d0": 0.03817635552374437,
+          "pair-96-8x24-d2": 0.01575954308256589,
+          "pair-96-8x24-d4": 0.02696794930315513,
+          "pair-96-8x24-p0": 0.03070408471001821,
+          "pair-96-8x24-p1": 0.01575954308256589,
+          "pair-96-8x24-p2": 0.03070408471001821
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "speed",
+        "signal": "normal",
+        "support": 31,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      },
+      "2/419": {
+        "after": [
+          "pair-96-8x24-d2",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p1"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-p2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "same",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "pass",
+            "pair-112-8x24-d5": "pass",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "pass",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "pass",
+            "pair-96-8x24-d4": "pass",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "pass",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": [
+            "pair-112-8x24-d3",
+            "pair-112-8x24-d5",
+            "pair-112-8x24-p1",
+            "pair-96-8x24-d2",
+            "pair-96-8x24-d4",
+            "pair-96-8x24-p1"
+          ]
+        },
+        "predicted_gain": 0.2596602950055348,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.49463584050351744,
+          "pair-112-8x24-d5": 0.37745371600343436,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.32533948937918916,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.021012948654927675,
+          "pair-96-8x24-d2": 0.26027159150335133,
+          "pair-96-8x24-d4": 0.1952036936275135,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.32533948937918916
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.13945650945794175,
+          "pair-112-8x24-d5": 0.10641844647202406,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.09172547935763298,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.00592434318922817,
+          "pair-96-8x24-d2": 0.07338038348610638,
+          "pair-96-8x24-d4": 0.05503528761457979,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.09172547935763298
+        },
+        "selected": "pair-96-8x24-d2",
+        "sensor": "grip",
+        "signal": "low",
+        "support": 29,
+        "visible": {
+          "approach_frame": 12,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "3/117": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21734866970612607,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.00895252022392136,
+          "pair-112-8x24-d3": 0.3002366999818704,
+          "pair-112-8x24-d5": 0.177426864862196,
+          "pair-112-8x24-p0": 0.00895252022392136,
+          "pair-112-8x24-p1": 0.10923405948504314,
+          "pair-112-8x24-p2": 0.00895252022392136,
+          "pair-96-8x24-d0": 0.026857560671764077,
+          "pair-96-8x24-d2": 0.05461702974252157,
+          "pair-96-8x24-p0": 0.00895252022392136,
+          "pair-96-8x24-p1": 0.10923405948504314,
+          "pair-96-8x24-p2": 0.00895252022392136
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.016052836514689632,
+          "pair-112-8x24-d3": 0.35336996353053346,
+          "pair-112-8x24-d5": 0.13315865361309048,
+          "pair-112-8x24-p0": 0.016052836514689632,
+          "pair-112-8x24-p1": 0.010881582038044063,
+          "pair-112-8x24-p2": 0.016052836514689632,
+          "pair-96-8x24-d0": 0.032997497280195354,
+          "pair-96-8x24-d2": 0.005440791019022032,
+          "pair-96-8x24-p0": 0.016052836514689632,
+          "pair-96-8x24-p1": 0.010881582038044063,
+          "pair-96-8x24-p2": 0.016052836514689632
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 27,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "3/283": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.18058491488124764,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.030786633253869385,
+          "pair-112-8x24-d3": 0.16272058398355194,
+          "pair-112-8x24-d5": 0.05424019466118398,
+          "pair-112-8x24-p0": 0.030786633253869385,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.030786633253869385,
+          "pair-96-8x24-d0": 0.04697601201180927,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.023488006005904637,
+          "pair-96-8x24-p0": 0.030786633253869385,
+          "pair-96-8x24-p2": 0.030786633253869385
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.029093744104722468,
+          "pair-112-8x24-d3": 0.30549484073247796,
+          "pair-112-8x24-d5": 0.10183161357749265,
+          "pair-112-8x24-p0": 0.029093744104722468,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.029093744104722468,
+          "pair-96-8x24-d0": 0.04372364631151947,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.015391157043529922,
+          "pair-96-8x24-p0": 0.029093744104722468,
+          "pair-96-8x24-p2": 0.029093744104722468
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 28,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "3/419": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-p2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.24174060038822884,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.42175995158518664,
+          "pair-112-8x24-d5": 0.3101511755764651,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.2481779994596794,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.016271983809953313,
+          "pair-96-8x24-d2": 0.1985423995677435,
+          "pair-96-8x24-d4": 0.1489067996758076,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.2481779994596794
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.454031413555702,
+          "pair-112-8x24-d5": 0.237705304438447,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.11758557426655612,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.016645705141520115,
+          "pair-96-8x24-d2": 0.11224077543625811,
+          "pair-96-8x24-d4": 0.10689597660596012,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.11758557426655612
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 29,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "3/631": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21625046596682027,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.03365789315447975,
+          "pair-112-8x24-d3": 0.2519347278066749,
+          "pair-112-8x24-d5": 0.11859761744846611,
+          "pair-112-8x24-p0": 0.03365789315447975,
+          "pair-112-8x24-p1": 0.05929880872423306,
+          "pair-112-8x24-p2": 0.03365789315447975,
+          "pair-96-8x24-d0": 0.0496165342998539,
+          "pair-96-8x24-d4": 0.025678572581792673,
+          "pair-96-8x24-p0": 0.03365789315447975,
+          "pair-96-8x24-p1": 0.05929880872423306,
+          "pair-96-8x24-p2": 0.03365789315447975
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.029438786037501965,
+          "pair-112-8x24-d3": 0.34045407497430447,
+          "pair-112-8x24-d5": 0.10876370762473168,
+          "pair-112-8x24-p0": 0.029438786037501965,
+          "pair-112-8x24-p1": 0.005724405664459563,
+          "pair-112-8x24-p2": 0.029438786037501965,
+          "pair-96-8x24-d0": 0.044074164192359974,
+          "pair-96-8x24-d4": 0.01557369094342596,
+          "pair-96-8x24-p0": 0.029438786037501965,
+          "pair-96-8x24-p1": 0.005724405664459563,
+          "pair-96-8x24-p2": 0.029438786037501965
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 29,
+        "visible": {
+          "approach_frame": 15,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "3/809": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.17904527507947512,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.06833830060858202,
+          "pair-112-8x24-d3": 0.11390831063657633,
+          "pair-112-8x24-p0": 0.06833830060858202,
+          "pair-112-8x24-p1": 0.018516568318838213,
+          "pair-112-8x24-p2": 0.06833830060858202,
+          "pair-96-8x24-d0": 0.0849455447051633,
+          "pair-96-8x24-d2": 0.03512381241541948,
+          "pair-96-8x24-d4": 0.06003467856029139,
+          "pair-96-8x24-p0": 0.06833830060858202,
+          "pair-96-8x24-p1": 0.03512381241541948,
+          "pair-96-8x24-p2": 0.06833830060858202
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.004745660422985058,
+          "pair-112-8x24-d3": 0.1423837412229365,
+          "pair-112-8x24-p0": 0.004745660422985058,
+          "pair-112-8x24-p1": 0.0012858579253165422,
+          "pair-112-8x24-p2": 0.004745660422985058,
+          "pair-96-8x24-d0": 0.005898927922207897,
+          "pair-96-8x24-d2": 0.0024391254245393805,
+          "pair-96-8x24-d4": 0.004169026673373638,
+          "pair-96-8x24-p0": 0.004745660422985058,
+          "pair-96-8x24-p1": 0.0024391254245393805,
+          "pair-96-8x24-p2": 0.004745660422985058
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "speed",
+        "signal": "weak",
+        "support": 31,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      },
+      "4/117": {
+        "after": [
+          "pair-96-8x24-p1"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21734866970612607,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.00895252022392136,
+          "pair-112-8x24-d3": 0.3002366999818704,
+          "pair-112-8x24-d5": 0.177426864862196,
+          "pair-112-8x24-p0": 0.00895252022392136,
+          "pair-112-8x24-p1": 0.10923405948504314,
+          "pair-112-8x24-p2": 0.00895252022392136,
+          "pair-96-8x24-d0": 0.026857560671764077,
+          "pair-96-8x24-d2": 0.05461702974252157,
+          "pair-96-8x24-p0": 0.00895252022392136,
+          "pair-96-8x24-p1": 0.10923405948504314,
+          "pair-96-8x24-p2": 0.00895252022392136
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0015456774028459064,
+          "pair-112-8x24-d3": 0.3724492650683073,
+          "pair-112-8x24-d5": 0.3512458070203157,
+          "pair-112-8x24-p0": 0.0015456774028459064,
+          "pair-112-8x24-p1": 0.33947213037153345,
+          "pair-112-8x24-p2": 0.0015456774028459064,
+          "pair-96-8x24-d0": 0.03091354805691813,
+          "pair-96-8x24-d2": 0.16973606518576673,
+          "pair-96-8x24-p0": 0.0015456774028459064,
+          "pair-96-8x24-p1": 0.33947213037153345,
+          "pair-96-8x24-p2": 0.0015456774028459064
+        },
+        "selected": "pair-96-8x24-p1",
+        "sensor": "grip",
+        "signal": "mid",
+        "support": 27,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "4/283": {
+        "after": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "replacement",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "pass",
+            "pair-112-8x24-d5": "pass",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": [
+            "pair-112-8x24-d3",
+            "pair-112-8x24-d5"
+          ]
+        },
+        "predicted_gain": 0.35601688273650056,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.04016125197861843,
+          "pair-112-8x24-d3": 0.2169639947205293,
+          "pair-112-8x24-d5": 0.07232133157350977,
+          "pair-112-8x24-p0": 0.04016125197861843,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.04016125197861843,
+          "pair-96-8x24-d0": 0.06133345724030295,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.030666728620151476,
+          "pair-96-8x24-p0": 0.04016125197861843,
+          "pair-96-8x24-p2": 0.04016125197861843
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.07820316912659042,
+          "pair-112-8x24-d3": 0.04240877139652088,
+          "pair-112-8x24-d5": 0.014136257132173629,
+          "pair-112-8x24-p0": 0.07820316912659042,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.07820316912659042,
+          "pair-96-8x24-d0": 0.12114532477585561,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.07634732631199435,
+          "pair-96-8x24-p0": 0.07820316912659042,
+          "pair-96-8x24-p2": 0.07820316912659042
+        },
+        "selected": "pair-96-8x24-d4",
+        "sensor": "grip",
+        "signal": "mid",
+        "support": 28,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "4/419": {
+        "after": [
+          "pair-96-8x24-p1"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-p2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.24174060038822884,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.42175995158518664,
+          "pair-112-8x24-d5": 0.3101511755764651,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.2481779994596794,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.016271983809953313,
+          "pair-96-8x24-d2": 0.1985423995677435,
+          "pair-96-8x24-d4": 0.1489067996758076,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.2481779994596794
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.555700355264658,
+          "pair-112-8x24-d5": 0.539366051601718,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.5302960777712611,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.022623843531173405,
+          "pair-96-8x24-d2": 0.3995381407865666,
+          "pair-96-8x24-d4": 0.26878020380187206,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.5302960777712611
+        },
+        "selected": "pair-96-8x24-p1",
+        "sensor": "grip",
+        "signal": "mid",
+        "support": 29,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "4/631": {
+        "after": [
+          "pair-96-8x24-p1"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.21625046596682027,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.03365789315447975,
+          "pair-112-8x24-d3": 0.2519347278066749,
+          "pair-112-8x24-d5": 0.11859761744846611,
+          "pair-112-8x24-p0": 0.03365789315447975,
+          "pair-112-8x24-p1": 0.05929880872423306,
+          "pair-112-8x24-p2": 0.03365789315447975,
+          "pair-96-8x24-d0": 0.0496165342998539,
+          "pair-96-8x24-d4": 0.025678572581792673,
+          "pair-96-8x24-p0": 0.03365789315447975,
+          "pair-96-8x24-p1": 0.05929880872423306,
+          "pair-96-8x24-p2": 0.03365789315447975
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.061205227164605275,
+          "pair-112-8x24-d3": 0.23052035262262388,
+          "pair-112-8x24-d5": 0.206126253761047,
+          "pair-112-8x24-p0": 0.061205227164605275,
+          "pair-112-8x24-p1": 0.19527750356309717,
+          "pair-112-8x24-p2": 0.061205227164605275,
+          "pair-96-8x24-d0": 0.08894182917385098,
+          "pair-96-8x24-d4": 0.05974540600622392,
+          "pair-96-8x24-p0": 0.061205227164605275,
+          "pair-96-8x24-p1": 0.19527750356309717,
+          "pair-96-8x24-p2": 0.061205227164605275
+        },
+        "selected": "pair-96-8x24-p1",
+        "sensor": "grip",
+        "signal": "mid",
+        "support": 29,
+        "visible": {
+          "approach_frame": 15,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "4/809": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.17904527507947512,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.06833830060858202,
+          "pair-112-8x24-d3": 0.11390831063657633,
+          "pair-112-8x24-p0": 0.06833830060858202,
+          "pair-112-8x24-p1": 0.018516568318838213,
+          "pair-112-8x24-p2": 0.06833830060858202,
+          "pair-96-8x24-d0": 0.0849455447051633,
+          "pair-96-8x24-d2": 0.03512381241541948,
+          "pair-96-8x24-d4": 0.06003467856029139,
+          "pair-96-8x24-p0": 0.06833830060858202,
+          "pair-96-8x24-p1": 0.03512381241541948,
+          "pair-96-8x24-p2": 0.06833830060858202
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.004745660422985058,
+          "pair-112-8x24-d3": 0.1423837412229365,
+          "pair-112-8x24-p0": 0.004745660422985058,
+          "pair-112-8x24-p1": 0.0012858579253165422,
+          "pair-112-8x24-p2": 0.004745660422985058,
+          "pair-96-8x24-d0": 0.005898927922207897,
+          "pair-96-8x24-d2": 0.0024391254245393805,
+          "pair-96-8x24-d4": 0.004169026673373638,
+          "pair-96-8x24-p0": 0.004745660422985058,
+          "pair-96-8x24-p1": 0.0024391254245393805,
+          "pair-96-8x24-p2": 0.004745660422985058
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "speed",
+        "signal": "weak",
+        "support": 31,
+        "visible": {
+          "approach_frame": 13,
+          "camera": "short"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      },
+      "7/117": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.15005262595691937,
+          "pair-112-8x24-d3": 0.11208528178242078,
+          "pair-112-8x24-d5": 0.06815709451466401,
+          "pair-112-8x24-p0": 0.15005262595691937,
+          "pair-112-8x24-p1": 0.04845781449381447,
+          "pair-112-8x24-p2": 0.15005262595691937,
+          "pair-96-8x24-d0": 0.4501578778707581,
+          "pair-96-8x24-d2": 0.024228907246907235,
+          "pair-96-8x24-p0": 0.15005262595691937,
+          "pair-96-8x24-p1": 0.04845781449381447,
+          "pair-96-8x24-p2": 0.15005262595691937
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.15005262595691937,
+          "pair-112-8x24-d3": 0.11208528178242078,
+          "pair-112-8x24-d5": 0.06815709451466401,
+          "pair-112-8x24-p0": 0.15005262595691937,
+          "pair-112-8x24-p1": 0.04845781449381447,
+          "pair-112-8x24-p2": 0.15005262595691937,
+          "pair-96-8x24-d0": 0.4501578778707581,
+          "pair-96-8x24-d2": 0.024228907246907235,
+          "pair-96-8x24-p0": 0.15005262595691937,
+          "pair-96-8x24-p1": 0.04845781449381447,
+          "pair-96-8x24-p2": 0.15005262595691937
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 27,
+        "visible": {
+          "approach_frame": 10,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "7/283": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "same",
+          "outcomes": {
+            "pair-112-8x24-d1": "pass",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "pass",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "pass",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "pass",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "pass"
+          },
+          "utility_change": 0.0,
+          "winning_programs": [
+            "pair-112-8x24-d1",
+            "pair-112-8x24-p0",
+            "pair-96-8x24-d0",
+            "pair-96-8x24-p0",
+            "pair-96-8x24-p2"
+          ]
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.39054571409952843,
+          "pair-112-8x24-d3": 0.055597052687526766,
+          "pair-112-8x24-d5": 0.018532350895842254,
+          "pair-112-8x24-p0": 0.39054571409952843,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.39054571409952843,
+          "pair-96-8x24-d0": 0.5972430496918413,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.29862152484592064,
+          "pair-96-8x24-p0": 0.39054571409952843,
+          "pair-96-8x24-p2": 0.39054571409952843
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.39054571409952843,
+          "pair-112-8x24-d3": 0.055597052687526766,
+          "pair-112-8x24-d5": 0.018532350895842254,
+          "pair-112-8x24-p0": 0.39054571409952843,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.39054571409952843,
+          "pair-96-8x24-d0": 0.5972430496918413,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.29862152484592064,
+          "pair-96-8x24-p0": 0.39054571409952843,
+          "pair-96-8x24-p2": 0.39054571409952843
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 28,
+        "visible": {
+          "approach_frame": 11,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "7/419": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-p2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "same",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "pass",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": -0.1,
+          "winning_programs": [
+            "pair-96-8x24-d0"
+          ]
+        },
+        "predicted_gain": 0.3707652535872451,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.2010343957928329,
+          "pair-112-8x24-d5": 0.15323994415913714,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.1318068656568017,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.3265185030328365,
+          "pair-96-8x24-d2": 0.10544549252544136,
+          "pair-96-8x24-d4": 0.07908411939408103,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.1318068656568017
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.01968021674506623,
+          "pair-112-8x24-d5": 0.015001389703289677,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.012903203326891401,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.5753601911808659,
+          "pair-96-8x24-d2": 0.01032256266151312,
+          "pair-96-8x24-d4": 0.00774192199613484,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.012903203326891401
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": "speed",
+        "signal": "strong",
+        "support": 29,
+        "visible": {
+          "approach_frame": 10,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "7/631": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.4318028554333865,
+          "pair-112-8x24-d3": 0.056986476059213,
+          "pair-112-8x24-d5": 0.029828639797119617,
+          "pair-112-8x24-p0": 0.4318028554333865,
+          "pair-112-8x24-p1": 0.014914319898559809,
+          "pair-112-8x24-p2": 0.4318028554333865,
+          "pair-96-8x24-d0": 0.6590124654061192,
+          "pair-96-8x24-d4": 0.3181980504470201,
+          "pair-96-8x24-p0": 0.4318028554333865,
+          "pair-96-8x24-p1": 0.014914319898559809,
+          "pair-96-8x24-p2": 0.4318028554333865
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.4318028554333865,
+          "pair-112-8x24-d3": 0.056986476059213,
+          "pair-112-8x24-d5": 0.029828639797119617,
+          "pair-112-8x24-p0": 0.4318028554333865,
+          "pair-112-8x24-p1": 0.014914319898559809,
+          "pair-112-8x24-p2": 0.4318028554333865,
+          "pair-96-8x24-d0": 0.6590124654061192,
+          "pair-96-8x24-d4": 0.3181980504470201,
+          "pair-96-8x24-p0": 0.4318028554333865,
+          "pair-96-8x24-p1": 0.014914319898559809,
+          "pair-96-8x24-p2": 0.4318028554333865
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 29,
+        "visible": {
+          "approach_frame": 11,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "7/809": {
+        "after": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2",
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2",
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "same",
+          "outcomes": {
+            "pair-112-8x24-d1": "pass",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "pass",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "pass"
+          },
+          "utility_change": 0.0,
+          "winning_programs": [
+            "pair-112-8x24-d1",
+            "pair-96-8x24-d0",
+            "pair-96-8x24-p2"
+          ]
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.596401773910838,
+          "pair-112-8x24-d3": 0.022381683247753414,
+          "pair-112-8x24-p0": 0.596401773910838,
+          "pair-112-8x24-p1": 0.13768532505889908,
+          "pair-112-8x24-p2": 0.596401773910838,
+          "pair-96-8x24-d0": 0.7493072568614844,
+          "pair-96-8x24-d2": 0.2905908080095454,
+          "pair-96-8x24-d4": 0.5199490324355149,
+          "pair-96-8x24-p0": 0.596401773910838,
+          "pair-96-8x24-p1": 0.2905908080095454,
+          "pair-96-8x24-p2": 0.596401773910838
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.596401773910838,
+          "pair-112-8x24-d3": 0.022381683247753414,
+          "pair-112-8x24-p0": 0.596401773910838,
+          "pair-112-8x24-p1": 0.13768532505889908,
+          "pair-112-8x24-p2": 0.596401773910838,
+          "pair-96-8x24-d0": 0.7493072568614844,
+          "pair-96-8x24-d2": 0.2905908080095454,
+          "pair-96-8x24-d4": 0.5199490324355149,
+          "pair-96-8x24-p0": 0.596401773910838,
+          "pair-96-8x24-p1": 0.2905908080095454,
+          "pair-96-8x24-p2": 0.596401773910838
+        },
+        "selected": "pair-112-8x24-d1",
+        "sensor": null,
+        "signal": null,
+        "support": 31,
+        "visible": {
+          "approach_frame": 10,
+          "camera": "long"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      },
+      "8/117": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.23715679041694457,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.008152082144082765,
+          "pair-112-8x24-d3": 0.2677304892074182,
+          "pair-112-8x24-d5": 0.1582927605031423,
+          "pair-112-8x24-p0": 0.008152082144082765,
+          "pair-112-8x24-p1": 0.09771006359773282,
+          "pair-112-8x24-p2": 0.008152082144082765,
+          "pair-96-8x24-d0": 0.024456246432248294,
+          "pair-96-8x24-d2": 0.04885503179886641,
+          "pair-96-8x24-p0": 0.008152082144082765,
+          "pair-96-8x24-p1": 0.09771006359773282,
+          "pair-96-8x24-p2": 0.008152082144082765
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.014721407319936578,
+          "pair-112-8x24-d3": 0.3168334973251106,
+          "pair-112-8x24-d5": 0.11920578063266168,
+          "pair-112-8x24-p0": 0.014721407319936578,
+          "pair-112-8x24-p1": 0.009802742007473412,
+          "pair-112-8x24-p2": 0.014721407319936578,
+          "pair-96-8x24-d0": 0.030260670602091855,
+          "pair-96-8x24-d2": 0.004901371003736706,
+          "pair-96-8x24-p0": 0.014721407319936578,
+          "pair-96-8x24-p1": 0.009802742007473412,
+          "pair-96-8x24-p2": 0.014721407319936578
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 27,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-p1"
+      },
+      "8/283": {
+        "after": [
+          "pair-96-8x24-d0",
+          "pair-96-8x24-d4",
+          "pair-96-8x24-p0",
+          "pair-96-8x24-p2"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": false,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.12919001725039794,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.027505633803290234,
+          "pair-112-8x24-d3": 0.14168254452312665,
+          "pair-112-8x24-d5": 0.04722751484104221,
+          "pair-112-8x24-p0": 0.027505633803290234,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.027505633803290234,
+          "pair-96-8x24-d0": 0.041927851926084114,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.020963925963042057,
+          "pair-96-8x24-p0": 0.027505633803290234,
+          "pair-96-8x24-p2": 0.027505633803290234
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.04656104982369068,
+          "pair-112-8x24-d3": 0.02419248630644525,
+          "pair-112-8x24-d5": 0.008064162102148416,
+          "pair-112-8x24-p0": 0.04656104982369068,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.04656104982369068,
+          "pair-96-8x24-d0": 0.07189899570261417,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.04544404435291346,
+          "pair-96-8x24-p0": 0.04656104982369068,
+          "pair-96-8x24-p2": 0.04656104982369068
+        },
+        "selected": "pair-96-8x24-d4",
+        "sensor": "grip",
+        "signal": "mid",
+        "support": 28,
+        "visible": {
+          "approach_frame": 15,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "8/419": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d2",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-p2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.24047824072747667,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.37775164645264897,
+          "pair-112-8x24-d5": 0.2779671357352792,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.22272828127238684,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.01486601627621905,
+          "pair-96-8x24-d2": 0.17818262501790946,
+          "pair-96-8x24-d4": 0.1336369687634321,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.22272828127238684
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.42230646681225753,
+          "pair-112-8x24-d5": 0.22113190618204193,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.10976540053504485,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.015818147958313544,
+          "pair-96-8x24-d2": 0.10477606414708827,
+          "pair-96-8x24-d4": 0.0997867277591317,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.10976540053504485
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 29,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d2"
+      },
+      "8/631": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d3",
+          "pair-96-8x24-d0",
+          "pair-96-8x24-p1"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.9,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.23668604093946602,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.030597215043861942,
+          "pair-112-8x24-d3": 0.22275442710227447,
+          "pair-112-8x24-d5": 0.10507159645277435,
+          "pair-112-8x24-p0": 0.030597215043861942,
+          "pair-112-8x24-p1": 0.052535798226387175,
+          "pair-112-8x24-p2": 0.030597215043861942,
+          "pair-96-8x24-d0": 0.04515118191287829,
+          "pair-96-8x24-d4": 0.023320231609353766,
+          "pair-96-8x24-p0": 0.030597215043861942,
+          "pair-96-8x24-p1": 0.052535798226387175,
+          "pair-96-8x24-p2": 0.030597215043861942
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.02709106887667998,
+          "pair-112-8x24-d3": 0.30368375608220277,
+          "pair-112-8x24-d5": 0.09726741903657743,
+          "pair-112-8x24-p0": 0.02709106887667998,
+          "pair-112-8x24-p1": 0.005119337844030391,
+          "pair-112-8x24-p2": 0.02709106887667998,
+          "pair-96-8x24-d0": 0.04056404199105869,
+          "pair-96-8x24-d4": 0.014327199610426465,
+          "pair-96-8x24-p0": 0.02709106887667998,
+          "pair-96-8x24-p1": 0.005119337844030391,
+          "pair-96-8x24-p2": 0.02709106887667998
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "grip",
+        "signal": "high",
+        "support": 29,
+        "visible": {
+          "approach_frame": 16,
+          "camera": "short"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "8/809": {
+        "after": [
+          "pair-112-8x24-d3"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-d3",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "stall",
+            "pair-112-8x24-d3": "stall",
+            "pair-112-8x24-d5": "stall",
+            "pair-112-8x24-p0": "stall",
+            "pair-112-8x24-p1": "stall",
+            "pair-112-8x24-p2": "stall",
+            "pair-96-8x24-d0": "stall",
+            "pair-96-8x24-d2": "stall",
+            "pair-96-8x24-d4": "stall",
+            "pair-96-8x24-p0": "stall",
+            "pair-96-8x24-p1": "stall",
+            "pair-96-8x24-p2": "stall"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.13793922532795003,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.058152823028047224,
+          "pair-112-8x24-d3": 0.09499391319304973,
+          "pair-112-8x24-p0": 0.058152823028047224,
+          "pair-112-8x24-p1": 0.015695901121515445,
+          "pair-112-8x24-p2": 0.058152823028047224,
+          "pair-96-8x24-d0": 0.07230513033022448,
+          "pair-96-8x24-d2": 0.029848208423692707,
+          "pair-96-8x24-d4": 0.051076669376958594,
+          "pair-96-8x24-p0": 0.058152823028047224,
+          "pair-96-8x24-p1": 0.029848208423692707,
+          "pair-96-8x24-p2": 0.058152823028047224
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0038873574598980165,
+          "pair-112-8x24-d3": 0.11430150767608438,
+          "pair-112-8x24-p0": 0.0038873574598980165,
+          "pair-112-8x24-p1": 0.0010492281395370398,
+          "pair-112-8x24-p2": 0.0038873574598980165,
+          "pair-96-8x24-d0": 0.004833400566685009,
+          "pair-96-8x24-d2": 0.001995271246324032,
+          "pair-96-8x24-d4": 0.0034143359065045204,
+          "pair-96-8x24-p0": 0.0038873574598980165,
+          "pair-96-8x24-p1": 0.001995271246324032,
+          "pair-96-8x24-p2": 0.0038873574598980165
+        },
+        "selected": "pair-112-8x24-d3",
+        "sensor": "speed",
+        "signal": "weak",
+        "support": 31,
+        "visible": {
+          "approach_frame": 14,
+          "camera": "short"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      },
+      "9/117": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-d4",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.15005262595691937,
+          "pair-112-8x24-d3": 0.11208528178242078,
+          "pair-112-8x24-d5": 0.06815709451466401,
+          "pair-112-8x24-p0": 0.15005262595691937,
+          "pair-112-8x24-p1": 0.04845781449381447,
+          "pair-112-8x24-p2": 0.15005262595691937,
+          "pair-96-8x24-d0": 0.4501578778707581,
+          "pair-96-8x24-d2": 0.024228907246907235,
+          "pair-96-8x24-p0": 0.15005262595691937,
+          "pair-96-8x24-p1": 0.04845781449381447,
+          "pair-96-8x24-p2": 0.15005262595691937
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.15005262595691937,
+          "pair-112-8x24-d3": 0.11208528178242078,
+          "pair-112-8x24-d5": 0.06815709451466401,
+          "pair-112-8x24-p0": 0.15005262595691937,
+          "pair-112-8x24-p1": 0.04845781449381447,
+          "pair-112-8x24-p2": 0.15005262595691937,
+          "pair-96-8x24-d0": 0.4501578778707581,
+          "pair-96-8x24-d2": 0.024228907246907235,
+          "pair-96-8x24-p0": 0.15005262595691937,
+          "pair-96-8x24-p1": 0.04845781449381447,
+          "pair-96-8x24-p2": 0.15005262595691937
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 27,
+        "visible": {
+          "approach_frame": 10,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "9/283": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-p1",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.44850296563608255,
+          "pair-112-8x24-d3": 0.04647340762651278,
+          "pair-112-8x24-d5": 0.01549113587550426,
+          "pair-112-8x24-p0": 0.44850296563608255,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.44850296563608255,
+          "pair-96-8x24-d0": 0.6610089187199661,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.33050445935998307,
+          "pair-96-8x24-p0": 0.44850296563608255,
+          "pair-96-8x24-p2": 0.44850296563608255
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.44850296563608255,
+          "pair-112-8x24-d3": 0.04647340762651278,
+          "pair-112-8x24-d5": 0.01549113587550426,
+          "pair-112-8x24-p0": 0.44850296563608255,
+          "pair-112-8x24-p1": 0.0,
+          "pair-112-8x24-p2": 0.44850296563608255,
+          "pair-96-8x24-d0": 0.6610089187199661,
+          "pair-96-8x24-d2": 0.0,
+          "pair-96-8x24-d4": 0.33050445935998307,
+          "pair-96-8x24-p0": 0.44850296563608255,
+          "pair-96-8x24-p2": 0.44850296563608255
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 28,
+        "visible": {
+          "approach_frame": 10,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "9/419": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-p2",
+        "hindsight": {
+          "correct_reading": true,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": -0.1,
+          "winning_programs": []
+        },
+        "predicted_gain": 0.3707652535872451,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.2010343957928329,
+          "pair-112-8x24-d5": 0.15323994415913714,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.1318068656568017,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.3265185030328365,
+          "pair-96-8x24-d2": 0.10544549252544136,
+          "pair-96-8x24-d4": 0.07908411939408103,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.1318068656568017
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.0,
+          "pair-112-8x24-d3": 0.01968021674506623,
+          "pair-112-8x24-d5": 0.015001389703289677,
+          "pair-112-8x24-p0": 0.0,
+          "pair-112-8x24-p1": 0.012903203326891401,
+          "pair-112-8x24-p2": 0.0,
+          "pair-96-8x24-d0": 0.5753601911808659,
+          "pair-96-8x24-d2": 0.01032256266151312,
+          "pair-96-8x24-d4": 0.00774192199613484,
+          "pair-96-8x24-p0": 0.0,
+          "pair-96-8x24-p1": 0.012903203326891401
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": "speed",
+        "signal": "strong",
+        "support": 29,
+        "visible": {
+          "approach_frame": 10,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "9/631": {
+        "after": [
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-96-8x24-d2",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.4318028554333865,
+          "pair-112-8x24-d3": 0.056986476059213,
+          "pair-112-8x24-d5": 0.029828639797119617,
+          "pair-112-8x24-p0": 0.4318028554333865,
+          "pair-112-8x24-p1": 0.014914319898559809,
+          "pair-112-8x24-p2": 0.4318028554333865,
+          "pair-96-8x24-d0": 0.6590124654061192,
+          "pair-96-8x24-d4": 0.3181980504470201,
+          "pair-96-8x24-p0": 0.4318028554333865,
+          "pair-96-8x24-p1": 0.014914319898559809,
+          "pair-96-8x24-p2": 0.4318028554333865
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.4318028554333865,
+          "pair-112-8x24-d3": 0.056986476059213,
+          "pair-112-8x24-d5": 0.029828639797119617,
+          "pair-112-8x24-p0": 0.4318028554333865,
+          "pair-112-8x24-p1": 0.014914319898559809,
+          "pair-112-8x24-p2": 0.4318028554333865,
+          "pair-96-8x24-d0": 0.6590124654061192,
+          "pair-96-8x24-d4": 0.3181980504470201,
+          "pair-96-8x24-p0": 0.4318028554333865,
+          "pair-96-8x24-p1": 0.014914319898559809,
+          "pair-96-8x24-p2": 0.4318028554333865
+        },
+        "selected": "pair-96-8x24-d0",
+        "sensor": null,
+        "signal": null,
+        "support": 29,
+        "visible": {
+          "approach_frame": 11,
+          "camera": "long"
+        },
+        "without_sensor": "pair-96-8x24-d0"
+      },
+      "9/809": {
+        "after": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2",
+          "pair-96-8x24-d0"
+        ],
+        "before": [
+          "pair-112-8x24-d1",
+          "pair-112-8x24-p0",
+          "pair-112-8x24-p2",
+          "pair-96-8x24-d0"
+        ],
+        "first": "pair-112-8x24-d5",
+        "hindsight": {
+          "correct_reading": null,
+          "kind": "no_solution",
+          "outcomes": {
+            "pair-112-8x24-d1": "overrun",
+            "pair-112-8x24-d3": "overrun",
+            "pair-112-8x24-d5": "overrun",
+            "pair-112-8x24-p0": "overrun",
+            "pair-112-8x24-p1": "overrun",
+            "pair-112-8x24-p2": "overrun",
+            "pair-96-8x24-d0": "overrun",
+            "pair-96-8x24-d2": "overrun",
+            "pair-96-8x24-d4": "overrun",
+            "pair-96-8x24-p0": "overrun",
+            "pair-96-8x24-p1": "overrun",
+            "pair-96-8x24-p2": "overrun"
+          },
+          "utility_change": 0.0,
+          "winning_programs": []
+        },
+        "predicted_gain": null,
+        "prior_scores": {
+          "pair-112-8x24-d1": 0.596401773910838,
+          "pair-112-8x24-d3": 0.022381683247753414,
+          "pair-112-8x24-p0": 0.596401773910838,
+          "pair-112-8x24-p1": 0.13768532505889908,
+          "pair-112-8x24-p2": 0.596401773910838,
+          "pair-96-8x24-d0": 0.7493072568614844,
+          "pair-96-8x24-d2": 0.2905908080095454,
+          "pair-96-8x24-d4": 0.5199490324355149,
+          "pair-96-8x24-p0": 0.596401773910838,
+          "pair-96-8x24-p1": 0.2905908080095454,
+          "pair-96-8x24-p2": 0.596401773910838
+        },
+        "scores": {
+          "pair-112-8x24-d1": 0.596401773910838,
+          "pair-112-8x24-d3": 0.022381683247753414,
+          "pair-112-8x24-p0": 0.596401773910838,
+          "pair-112-8x24-p1": 0.13768532505889908,
+          "pair-112-8x24-p2": 0.596401773910838,
+          "pair-96-8x24-d0": 0.7493072568614844,
+          "pair-96-8x24-d2": 0.2905908080095454,
+          "pair-96-8x24-d4": 0.5199490324355149,
+          "pair-96-8x24-p0": 0.596401773910838,
+          "pair-96-8x24-p1": 0.2905908080095454,
+          "pair-96-8x24-p2": 0.596401773910838
+        },
+        "selected": "pair-112-8x24-d1",
+        "sensor": null,
+        "signal": null,
+        "support": 31,
+        "visible": {
+          "approach_frame": 10,
+          "camera": "long"
+        },
+        "without_sensor": "pair-112-8x24-d1"
+      }
+    },
+    "oracle": "f33abd1b61de0d36b94d4783dedb8e05cbfdddfcd07034566f7d7aea5d8efc73",
+    "report": "4471c06f229efbbc778a59775e2af83f4ba2aa9a0fa2bc12af70f87760dfd194"
+  }
+}

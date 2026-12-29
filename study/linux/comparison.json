@@ -1,0 +1,210 @@
+{
+  "coder": {
+    "Linux_calls": 90,
+    "Mac_calls": 87,
+    "arms": {
+      "direct": {
+        "Linux": {
+          "experiments": 88,
+          "failed_builds": 74,
+          "new_chassis": 50,
+          "requests": 0,
+          "successes": 14,
+          "total_cost": 57.6,
+          "wasted_chassis": 36
+        },
+        "Mac": {
+          "experiments": 87,
+          "failed_builds": 72,
+          "new_chassis": 50,
+          "requests": 0,
+          "successes": 15,
+          "total_cost": 57.4,
+          "wasted_chassis": 35
+        },
+        "episodes": 50,
+        "same_first": 30,
+        "same_outcome": 49,
+        "same_sequence": 30
+      },
+      "learned": {
+        "Linux": {
+          "experiments": 84,
+          "failed_builds": 69,
+          "new_chassis": 70,
+          "requests": 22,
+          "successes": 15,
+          "total_cost": 75.0,
+          "wasted_chassis": 55
+        },
+        "Mac": {
+          "experiments": 80,
+          "failed_builds": 65,
+          "new_chassis": 64,
+          "requests": 20,
+          "successes": 15,
+          "total_cost": 69.2,
+          "wasted_chassis": 49
+        },
+        "episodes": 50,
+        "same_first": 30,
+        "same_outcome": 50,
+        "same_sequence": 28
+      },
+      "upstream": {
+        "Linux": {
+          "experiments": 88,
+          "failed_builds": 74,
+          "new_chassis": 50,
+          "requests": 0,
+          "successes": 14,
+          "total_cost": 57.6,
+          "wasted_chassis": 36
+        },
+        "Mac": {
+          "experiments": 87,
+          "failed_builds": 72,
+          "new_chassis": 50,
+          "requests": 0,
+          "successes": 15,
+          "total_cost": 57.4,
+          "wasted_chassis": 35
+        },
+        "episodes": 50,
+        "same_first": 30,
+        "same_outcome": 49,
+        "same_sequence": 30
+      }
+    },
+    "common": 60,
+    "identical": 56
+  },
+  "rescue": {
+    "Linux_calls": 137,
+    "Mac_calls": 146,
+    "arms": {
+      "direct": {
+        "Linux": {
+          "experiments": 95,
+          "failed_builds": 68,
+          "new_chassis": 60,
+          "requests": 0,
+          "successes": 27,
+          "total_cost": 67.0,
+          "wasted_chassis": 33
+        },
+        "Mac": {
+          "experiments": 96,
+          "failed_builds": 70,
+          "new_chassis": 60,
+          "requests": 0,
+          "successes": 26,
+          "total_cost": 67.2,
+          "wasted_chassis": 34
+        },
+        "episodes": 60,
+        "same_first": 36,
+        "same_outcome": 59,
+        "same_sequence": 36
+      },
+      "guard": {
+        "Linux": {
+          "experiments": 92,
+          "failed_builds": 63,
+          "new_chassis": 72,
+          "requests": 24,
+          "successes": 29,
+          "total_cost": 78.4,
+          "wasted_chassis": 43
+        },
+        "Mac": {
+          "experiments": 93,
+          "failed_builds": 65,
+          "new_chassis": 71,
+          "requests": 27,
+          "successes": 28,
+          "total_cost": 78.1,
+          "wasted_chassis": 43
+        },
+        "episodes": 60,
+        "same_first": 36,
+        "same_outcome": 59,
+        "same_sequence": 36
+      },
+      "guard_no_assay": {
+        "Linux": {
+          "experiments": 94,
+          "failed_builds": 65,
+          "new_chassis": 61,
+          "requests": 0,
+          "successes": 29,
+          "total_cost": 67.6,
+          "wasted_chassis": 32
+        },
+        "Mac": {
+          "experiments": 96,
+          "failed_builds": 68,
+          "new_chassis": 60,
+          "requests": 0,
+          "successes": 28,
+          "total_cost": 67.2,
+          "wasted_chassis": 32
+        },
+        "episodes": 60,
+        "same_first": 36,
+        "same_outcome": 59,
+        "same_sequence": 36
+      },
+      "learned": {
+        "Linux": {
+          "experiments": 90,
+          "failed_builds": 61,
+          "new_chassis": 72,
+          "requests": 18,
+          "successes": 29,
+          "total_cost": 77.4,
+          "wasted_chassis": 43
+        },
+        "Mac": {
+          "experiments": 92,
+          "failed_builds": 63,
+          "new_chassis": 71,
+          "requests": 20,
+          "successes": 29,
+          "total_cost": 77.2,
+          "wasted_chassis": 42
+        },
+        "episodes": 60,
+        "same_first": 36,
+        "same_outcome": 60,
+        "same_sequence": 35
+      },
+      "upstream": {
+        "Linux": {
+          "experiments": 95,
+          "failed_builds": 68,
+          "new_chassis": 60,
+          "requests": 0,
+          "successes": 27,
+          "total_cost": 67.0,
+          "wasted_chassis": 33
+        },
+        "Mac": {
+          "experiments": 96,
+          "failed_builds": 70,
+          "new_chassis": 60,
+          "requests": 0,
+          "successes": 26,
+          "total_cost": 67.2,
+          "wasted_chassis": 34
+        },
+        "episodes": 60,
+        "same_first": 36,
+        "same_outcome": 59,
+        "same_sequence": 36
+      }
+    },
+    "common": 91,
+    "identical": 88
+  }
+}

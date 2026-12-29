@@ -182,16 +182,15 @@ def payload(out, site):
             "paired_intervals",
         ),
     ]
-    if (STUDY / "rescue/report.json").is_file():
-        tests.append(
-            _comparison(
-                "rescue/report.json",
-                "Qwen3 · conditional retry",
-                "Twelve fresh simulated cells, each with five seeds. The same code language and prices as the first Qwen3 "
-                "study. The guard can condition on the first failure, buy one sensor reading, narrow the grammar or stop.",
-                "guard_minus_others",
-            )
+    tests.append(
+        _comparison(
+            "rescue/report.json",
+            "Qwen3 · conditional retry",
+            "Twelve fresh simulated cells, each with five seeds. The same code language and prices as the first Qwen3 "
+            "study. The guard can condition on the first failure, buy one sensor reading, narrow the grammar or stop.",
+            "guard_minus_others",
         )
+    )
     coding = read(STUDY / "archive-coder/report.json")
     for k, title in (("all", "Qwen3 · real try 0"), ("strict", "Qwen3 · strict try 0")):
         tests.append(
@@ -238,15 +237,14 @@ def payload(out, site):
                 "intervals" if filename == "linux/coder.json" else "guard_minus_others",
             )
         )
-    if (STUDY / "agreement/report.json").exists():
-        tests.append(
-            _comparison(
-                "agreement/report.json",
-                "Qwen3 · shorter decks",
-                "A new test of 12 held-out platform lengths. The agreement policy uses the lower of forecasts from the planar and spatial models. The adjustment must pay for a reading in both.",
-                "agreement_minus_others",
-            )
+    tests.append(
+        _comparison(
+            "agreement/report.json",
+            "Qwen3 · shorter decks",
+            "A new test of 12 held-out platform lengths. The agreement policy uses the lower of forecasts from the planar and spatial models. The adjustment must pay for a reading in both.",
+            "agreement_minus_others",
         )
+    )
     filters = {}
     for k, subset in secondary["reserved"].items():
         filters[k] = {key: subset[key] for key in ("total", "intervals")}
@@ -272,6 +270,7 @@ def payload(out, site):
         "reference": references,
         "landing": {**landing_source(), "conditions": SCENES},
         "preflight": _preflight(),
+        "retry": read(STUDY / "rescue/diagnosis.json"),
         "opportunity": read(STUDY / "agreement/opportunity.json"),
         "matched": matched,
         "hf": rev,

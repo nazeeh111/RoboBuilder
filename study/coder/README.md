@@ -35,7 +35,14 @@ response. The live verifier needs Linux and a renderer.
 `python checks/broker_replay.py` reconstructs the decisions using those
 responses and the recorded Qwen3 calls. It requires matching prompts,
 programs, accepted attempts, actions, paid sensors, outcomes, cost and
-wasted chassis for every assigned arm. The model receives the same
+wasted chassis for every assigned arm. The [replay ledger](broker-replay.json) checks all 900 arm episodes
+across the two studies and both processors. Of 3,073 logical program
+checks, 1,620 were rejected and 1,453 led to virtual attempts.
+The initial Linux verification covered the first 600 arm episodes.
+The completed Mac follow-up adds 300 offline replays of the very same
+broker decisions. No additional recordings were made.
+
+The model receives the same
 measured camera values as before. It has no image encoder. A matching
 replay verifies the bounded control and simulator interface. It does
 not reproduce an unconstrained proprietary coding session or add a

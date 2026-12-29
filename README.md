@@ -20,6 +20,8 @@ In [seven selected hardware-loop pairs](study/redesign/README.md), six authorsâ€
 
 On the same first choices, the [Qwen3 historical replay](study/archive-coder/README.md) solved 36 of 40 cases with fitted feedback, 35 with direct feedback, 37 with the upstream control and 39 with a simpler score hint. Eight tasks are repeated across five order seeds. In a [separate virtual coding study](study/RESULTS.md#matched-local-coding-model), the active controller saved seven failed attempts but wasted 14 more chassis. No parameter change was promoted.
 
+[The follow-up](study/rescue/README.md) isolated the cost of asking for another measurement. Conditional retry solved 28 of 60 simulated cases with readings and 28 without. Sensing added 11 unsuccessful chassis. The viewer shows how a correct reading removed a working design from consideration.
+
 ## Run the full loop without hardware
 
 Use Python 3.12 with NumPy, imageio-ffmpeg and a C++17 compiler as described [below](#rebuild-and-replay). Run one command, then open **out/overrun/index.html**.

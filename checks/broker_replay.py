@@ -187,8 +187,6 @@ def run(folder, simulate=False):
     totals = {}
     for platform in ("mac", "linux"):
         for name in ("coder", "rescue"):
-            if platform == "mac" and name == "rescue" and not (STUDY / "rescue/report.json").exists():
-                continue
             totals[platform + "/" + name] = replay(codes, cases, name, platform)
     save(folder / "report.json", {"record_digest": digest(records), "paired": totals})
     print("CROSS_CHECK", digest(records), sum(t["tasks"] for x in totals.values() for t in x.values()))

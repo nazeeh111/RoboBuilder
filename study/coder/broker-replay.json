@@ -1,0 +1,157 @@
+{
+  "paired": {
+    "linux/coder": {
+      "direct": {
+        "accepted": 88,
+        "charged": 168,
+        "physical_trials": 0,
+        "rejected": 80,
+        "solved": 14,
+        "tasks": 50,
+        "wasted_chassis": 36
+      },
+      "learned": {
+        "accepted": 84,
+        "charged": 164,
+        "physical_trials": 0,
+        "rejected": 80,
+        "solved": 15,
+        "tasks": 50,
+        "wasted_chassis": 55
+      },
+      "upstream": {
+        "accepted": 88,
+        "charged": 168,
+        "physical_trials": 0,
+        "rejected": 80,
+        "solved": 14,
+        "tasks": 50,
+        "wasted_chassis": 36
+      }
+    },
+    "linux/rescue": {
+      "direct": {
+        "accepted": 95,
+        "charged": 191,
+        "physical_trials": 0,
+        "rejected": 96,
+        "solved": 27,
+        "tasks": 60,
+        "wasted_chassis": 33
+      },
+      "guard": {
+        "accepted": 92,
+        "charged": 188,
+        "physical_trials": 0,
+        "rejected": 96,
+        "solved": 29,
+        "tasks": 60,
+        "wasted_chassis": 43
+      },
+      "guard_no_assay": {
+        "accepted": 94,
+        "charged": 190,
+        "physical_trials": 0,
+        "rejected": 96,
+        "solved": 29,
+        "tasks": 60,
+        "wasted_chassis": 32
+      },
+      "learned": {
+        "accepted": 90,
+        "charged": 186,
+        "physical_trials": 0,
+        "rejected": 96,
+        "solved": 29,
+        "tasks": 60,
+        "wasted_chassis": 43
+      },
+      "upstream": {
+        "accepted": 95,
+        "charged": 191,
+        "physical_trials": 0,
+        "rejected": 96,
+        "solved": 27,
+        "tasks": 60,
+        "wasted_chassis": 33
+      }
+    },
+    "mac/coder": {
+      "direct": {
+        "accepted": 87,
+        "charged": 187,
+        "physical_trials": 0,
+        "rejected": 100,
+        "solved": 15,
+        "tasks": 50,
+        "wasted_chassis": 35
+      },
+      "learned": {
+        "accepted": 80,
+        "charged": 180,
+        "physical_trials": 0,
+        "rejected": 100,
+        "solved": 15,
+        "tasks": 50,
+        "wasted_chassis": 49
+      },
+      "upstream": {
+        "accepted": 87,
+        "charged": 187,
+        "physical_trials": 0,
+        "rejected": 100,
+        "solved": 15,
+        "tasks": 50,
+        "wasted_chassis": 35
+      }
+    },
+    "mac/rescue": {
+      "direct": {
+        "accepted": 96,
+        "charged": 216,
+        "physical_trials": 0,
+        "rejected": 120,
+        "solved": 26,
+        "tasks": 60,
+        "wasted_chassis": 34
+      },
+      "guard": {
+        "accepted": 93,
+        "charged": 213,
+        "physical_trials": 0,
+        "rejected": 120,
+        "solved": 28,
+        "tasks": 60,
+        "wasted_chassis": 43
+      },
+      "guard_no_assay": {
+        "accepted": 96,
+        "charged": 216,
+        "physical_trials": 0,
+        "rejected": 120,
+        "solved": 28,
+        "tasks": 60,
+        "wasted_chassis": 32
+      },
+      "learned": {
+        "accepted": 92,
+        "charged": 212,
+        "physical_trials": 0,
+        "rejected": 120,
+        "solved": 29,
+        "tasks": 60,
+        "wasted_chassis": 42
+      },
+      "upstream": {
+        "accepted": 96,
+        "charged": 216,
+        "physical_trials": 0,
+        "rejected": 120,
+        "solved": 26,
+        "tasks": 60,
+        "wasted_chassis": 34
+      }
+    }
+  },
+  "record_digest": "4630ed7707e82b9a1a3ea9cf911979becede65178c4417aec26ddba9d5a65255"
+}

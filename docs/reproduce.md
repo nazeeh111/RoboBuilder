@@ -207,6 +207,8 @@ There are 29 held-out try-zero recordings and six development rope videos. The p
 python checks/virtual.py out/virtual
 python -m forge.active
 python checks/coder_replay.py
+python checks/rescue.py --out out/conditional
+python checks/diagnosis.py
 python checks/results.py
 python checks/portability.py
 ```
@@ -221,6 +223,14 @@ python -m forge.coder --out out/new-coder
 ```
 
 The first command generates virtual trials and local completions. The second replays them. New inference can differ with hardware and runtime, while stored responses make the ledger replay exact. The CPU runtime uses two threads. One timed-out local invocation during the conditional follow-up produced no complete program. Its process deadline was extended from 240 to 1200 seconds, leaving the token, model, seed, grammar and resource protocol unchanged. A timeout is not a successful trial.
+
+Use `python checks/rescue.py --live --out out/new-conditional` for a
+fresh [conditional comparison](../study/rescue/README.md). It seeds
+the response store with identical recorded calls from the first Mac
+study and computes the missing calls locally. For a fully independent
+CPU replay from an empty response store, use
+`python checks/portability.py --live --out out/fresh-cpu`.
+The diagnostic script is an after-the-fact audit of both saved experiments.
 
 A fresh run of the [physical menu study](../study/archive-coder/README.md) uses the same local runtime variables with `python checks/archive_coder.py --live --out out/new-retrieval`. It generates only anonymous calls to whole archived designs. The Linux-only helper `python checks/model_runtime.py` can fetch the pinned public GGUF and Ubuntu CPU binary into `out/dependencies`, hash both, and run this comparison offline. Add `--replicate` to repeat the two virtual studies with an isolated cache. These two optional operations are also available as manual workflow inputs `retrieval` and `replicate`. No weights or executables are distributed. [Runtime source](https://github.com/ggml-org/llama.cpp/releases/tag/b13741) · [Ollama model](https://ollama.com/library/qwen3:0.6b)
 

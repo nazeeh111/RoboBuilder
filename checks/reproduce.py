@@ -72,10 +72,10 @@ def run(folder, gallery=None):
         ("bound", "opportunity", "agreement/opportunity.json"),
         ("independent", "ledger", "independent.json"),
         ("recount", "results", "recount.json"),
+        ("decisions", "diagnosis", "rescue/diagnosis.json"),
     ):
         step(label, f"checks/{file}.py", "--out", folder / (label + ".json"))
-        if (STUDY / ref).exists():
-            compare(label + ".json", ref)
+        compare(label + ".json", ref)
     for label, file, extra in (
         ("model", "coder_replay", []),
         ("retrieval", "archive_coder", []),
@@ -87,10 +87,11 @@ def run(folder, gallery=None):
         ("fine", "step_sensitivity", []),
     ):
         step(label, f"checks/{file}.py", *extra, "--out", folder / label)
-    if (STUDY / "rescue/report.json").exists():
-        step("conditional", "checks/rescue.py", "--out", folder / "conditional")
-        compare("conditional/report.json", "rescue/report.json")
-        compare("cpu/comparison.json", "linux/comparison.json")
+    step("conditional", "checks/rescue.py", "--out", folder / "conditional")
+    compare("conditional/report.json", "rescue/report.json")
+    compare("cpu/comparison.json", "linux/comparison.json")
+    step("broker", "checks/broker_replay.py", "--out", folder / "broker")
+    compare("broker/report.json", "coder/broker-replay.json")
     step("camera-hashes", "checks/camera_bundle.py")
     step("camera-decode", "checks/cameras.py")
     step("wheel-support", "checks/containment.py")

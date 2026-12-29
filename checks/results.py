@@ -1,14 +1,14 @@
 """Independently recount the model ledger and uncertainty in the hardware denominator."""
 
 import argparse
-from collections import Counter, defaultdict
 import sys
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from forge.io import STUDY, ROOT, read, require, save
-from forge.evaluate import resample, intervals
 from forge.active import chassis
+from forge.evaluate import intervals, resample
+from forge.io import ROOT, STUDY, read, require, save
 
 
 def compute(directory):
@@ -84,7 +84,7 @@ def compute(directory):
 
 
 if __name__ == "__main__":
-    result = {k: compute(k) for k in ("coder", "rescue") if (STUDY / k / "report.json").exists()}
+    result = {k: compute(k) for k in ("coder", "rescue")}
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=ROOT / "out/recount.json")
     save(parser.parse_args().out, result)

@@ -80,6 +80,12 @@ footer{padding:20px 0;color:var(--mute);font-size:13px}
 #afterGoal{width:100%;accent-color:var(--teal);margin:0}
 #goalTime{text-align:right;font-weight:600}
 #landing .cal{margin:15px 0 0}
+#retry .cal{margin:16px 0;gap:14px}
+#retry .card{margin:16px 0}
+#retry .card p{font-size:15px}
+#retry .choiceBar{margin-top:20px}
+#decisionTruth{color:var(--teal);font-weight:500}
+#reveal{color:white;background:var(--teal);border-color:var(--teal)}
 #target{width:100%;margin:16px 0 0;accent-color:var(--teal)}
 #capacity .card{margin-top:20px}
 #capacity .cal{flex-wrap:wrap;margin-top:12px;gap:12px}
@@ -196,6 +202,32 @@ summary{cursor:pointer;font-weight:600;color:var(--teal)}
   <div class="bar"><h3>Paired trial ledger</h3><select id="episode" aria-label="Matched episode"></select></div>
   <div id="trial" class="scroll"></div>
   <p class="note">Costs are assumptions in experimental units. An unbuilt chassis has no physical label. Repeated orders of a historical menu reuse the same robots.</p>
+</section>
+<section id="retry">
+  <div class="bar"><h2>Why did a correct reading lead to a failed build?</h2>
+    <select id="decisionHost" aria-label="Conditional retry study">
+      <option value="mac">Mac · primary</option>
+      <option value="linux">Linux · repeat</option>
+    </select>
+  </div>
+  <p>Both studies gave the controller the same hidden ramp settings. In each study, eleven replacements followed an accurate sensor reading in a setting where none of the twelve approved programs worked. Inspect what the controller knew when it acted.</p>
+  <div class="cal" id="decisionCounts"></div>
+  <div class="bar choiceBar">
+    <label for="failureCase">First attempt failed</label>
+    <select id="failureCase" aria-label="Operating setting and seed"></select>
+  </div>
+  <p id="decisionCue"></p>
+  <div class="card">
+    <h3>Before seeing the next trial</h3>
+    <p id="decisionPlan" aria-live="polite"></p>
+    <div class="scroll" id="decisionOptions"></div>
+    <p class="note">Percentages are the controller’s estimated chance of a successful retry. It keeps affordable options close to the best expected return. The coding model chooses among those remaining.</p>
+  </div>
+  <button id="reveal" type="button" aria-controls="decisionAnswer" aria-expanded="false">Reveal all simulated outcomes</button>
+  <div id="decisionAnswer" hidden>
+    <p id="decisionTruth"></p>
+    <p class="note">These outcomes come from the separate C++ tests. Only a retrospective simulation can show what every unselected robot would have done. The two computers shared settings and can choose different first programs.</p>
+  </div>
 </section>
 <section id="common">
   <div class="bar"><h2>What if everyone starts with the same robot?</h2>
@@ -517,6 +549,54 @@ $('solverPair').onchange=solvers
 solvers()
 const order=['upstream','direct','learned','prior_only','guard','guard_no_assay','agreement','agreement_no_assay','no_assay','no_update']
 setOptions('study',d.experiments.map((e,i)=>[String(i),e.title]))
+const retryData=()=>d.retry[$('decisionHost').value]
+function currentDecision(){
+  return retryData().failures[$('failureCase').value]
+}
+function showOptions(reveal){
+  const f=currentDecision(), h=f.hindsight
+  const head=['Retry program','Before reading','After reading','In final menu','Chosen']
+  if(reveal)head.push('Hidden test')
+  const options=Object.keys(f.scores).sort((a,b)=>f.prior_scores[b]-f.prior_scores[a]||a.localeCompare(b))
+  $('decisionOptions').innerHTML=table(head,options.map(k=>{
+    const retained=f.after.includes(k), old=f.before.includes(k)
+    const status=retained?(old?'Yes':'Added'):(old?'<span class="bad">Removed</span>':'No')
+    const cells=[k,pct(f.prior_scores[k]),f.sensor?pct(f.scores[k]):'—',status,k===f.selected?'Yes':'']
+    if(reveal)cells.push(h.outcomes[k]==='pass'?'<b class="ok">Pass</b>':title(h.outcomes[k]))
+    return cells
+  }))
+  $('reveal').textContent=reveal?'Hide simulated outcomes':'Reveal all simulated outcomes'
+  $('reveal').setAttribute('aria-expanded',String(reveal))
+  $('decisionAnswer').hidden=!reveal
+  const signal=f.sensor?'The '+f.sensor+' bin was '+(h.correct_reading?'correct. ':'incorrect. '):''
+  const conclusion={no_solution:'No approved program passed.',same:'Retiming the original chassis could succeed.',replacement:'Only a different chassis could succeed.'}
+  const won=h.winning_programs.length?' Successful programs were '+h.winning_programs.join(', ')+'.':''
+  $('decisionTruth').textContent=reveal?signal+conclusion[h.kind]+won+' The conditional policy '+
+    (f.selected?(h.outcomes[f.selected]==='pass'?'solved the task.':'failed on its second attempt.'):'stopped after the first failure.'):''
+}
+function showDecision(){
+  const f=currentDecision()
+  $('decisionCue').textContent='First program '+f.first+'. Camera cue “'+f.visible.camera+'”, approach frame '+f.visible.approach_frame+
+    ' at 8 Hz. The first failure left '+f.support+' of 64 simulated settings for the forecast.'
+  const sensor=f.sensor?'It requested a '+f.sensor+' reading and received “'+f.signal+'”. ':'It declined another reading. '
+  const pick=k=>k?'chose '+k:'stopped'
+  $('decisionPlan').textContent=sensor+'The conditional policy '+pick(f.selected)+'. The same policy without a measurement '+pick(f.without_sensor)+'.'
+  showOptions(false)
+}
+function showHost(){
+  const data=retryData(), c=data.counts, old=$('failureCase').value
+  $('decisionCounts').innerHTML=stat(c.readings,'Readings')+stat(c.changed_attempt,'Changed retries or stops')+stat(c.changed_result,'Changed task outcomes')
+  setOptions('failureCase',Object.keys(data.failures).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).map(k=>{
+    const [cell,seed]=k.split('/')
+    return [k,'Setting '+cell+' · seed '+seed]
+  }))
+  $('failureCase').value=data.failures[old]?old:'4/283'
+  showDecision()
+}
+$('failureCase').onchange=showDecision
+$('decisionHost').onchange=showHost
+$('reveal').onclick=()=>showOptions($('decisionAnswer').hidden)
+showHost()
 function showEpisode(){
   const rows=d.experiments[+$('study').value].pairs[$('episode').value]
   $('trial').innerHTML=table(['Policy','First program','Second program','Actions','Result'],order.filter(k=>k in rows).map(k=>{

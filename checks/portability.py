@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from checks.rescue import evaluate
@@ -110,5 +110,5 @@ if __name__ == "__main__":
     if not args.live:
         save(
             args.out / "comparison.json",
-            {k: difference(k) for k in ("coder", "rescue") if (STUDY / k / "report.json").exists()},
+            {k: difference(k) for k in ("coder", "rescue")},
         )
