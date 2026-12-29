@@ -65,7 +65,7 @@ def custom_scene(item, drawing, condition, side, yaw, dt):
     return ET.tostring(root, encoding="unicode")
 
 
-def run(item, drawing, condition, dt=0.001, *, legacy=None, placement=None):
+def run(item, drawing, condition, dt=0.001, *, legacy=None, placement=None, transform=None, contact=None):
     """Sample the trajectory every 25 ms and form an 8 Hz camera with no text telemetry."""
     import mujoco as mj
     import numpy as np
@@ -76,6 +76,8 @@ def run(item, drawing, condition, dt=0.001, *, legacy=None, placement=None):
         if legacy is not None
         else custom_scene(item, drawing, condition, *placement, dt)
     )
+    if transform is not None:
+        xml = transform(xml)
     model = mj.MjModel.from_xml_string(xml)
     data = mj.MjData(model)
     m = item["model"]
@@ -102,6 +104,8 @@ def run(item, drawing, condition, dt=0.001, *, legacy=None, placement=None):
     while step * dt <= 15.01:
         now = step * dt
         if step % stride == 0:
+            if contact is not None:
+                contact(model, data, now)
             x, y, z = data.qpos[:3]
             require(
                 np.isfinite(data.qpos).all()
