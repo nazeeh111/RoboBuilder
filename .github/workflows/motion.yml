@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade]
         required: true
 permissions:
   contents: read
@@ -35,6 +35,10 @@ jobs:
         run: python -m checks.motion.clearance grade --export
       - if: inputs.stage == 'wheel-camera'
         run: python -m checks.motion.clearance camera --export
+      - if: inputs.stage == 'parts-camera'
+        run: python -m checks.motion.resolved camera
+      - if: inputs.stage == 'parts-grade'
+        run: python -m checks.motion.resolved grade
       - if: inputs.stage == 'contact'
         run: python -m checks.motion.contact
       - if: inputs.stage == 'wheel-gate'
