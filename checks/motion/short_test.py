@@ -25,16 +25,19 @@ from forge.repair.compact import FRAMES, catalogue, draft
 from forge.repair.section import sections
 from forge.repair.solids import dimensions
 
-SOURCES = ("io.py", *(f"repair/{k}.py" for k in ("board", "board_worker", "policy", "geometry", "video")))
+SOURCES = (
+    "io.py",
+    *(f"repair/{k}.py" for k in ("board", "board_worker", "salvage", "policy", "geometry", "video")),
+)
 
 
 def version():
     return digest({k: sha(ROOT / "forge" / k) for k in SOURCES})
 
 
-def settings():
+def settings(certified=False):
     for surface, limits in SHAPES.items():
-        rng = Random("compact-v1/" + surface)
+        rng = Random(("compact-certified-v1/" if certified else "compact-v1/") + surface)
         cols = []
         for a, b in (limits, (0.60, 1.04), (0.74, 1.16), (0, 0.11), (0.018, 0.06), (265, 350)):
             col = [a + (b - a) * (i + rng.random()) / 16 for i in range(16)]
@@ -44,20 +47,36 @@ def settings():
             draw = parse({"surface": surface, "dimension": h, "landing_mm": length})
             for j, seed in enumerate(SEEDS):
                 key = f"{surface}/{i:02d}/{seed}"
-                start = Random("compact-placement/" + key)
+                start = Random(("compact-certified-placement/" if certified else "compact-placement/") + key)
                 c = Conditions(
                     grip=grip, power=power, delay=delay, drag=drag, shift=start.uniform(-0.005, 0.005)
                 )
                 place = (start.uniform(-0.008, 0.008), math.radians(start.uniform(-3, 3)))
-                yield key, draw, c, place, i + j
+                yield f"{surface}/{i + (16 if certified else 0):02d}/{seed}", draw, c, place, i + j
 
 
-def schedule(menu):
+def strict_starts():
+    return list(strict_schedule(catalogue()))
+
+
+def strict_schedule(menu):
     possible = {f: sorted(k for k in menu if k.startswith(f + "-small-")) for f in FRAMES}
     for name, draw, c, place, n in settings():
         for f, options in possible.items():
             if len(options) >= 2:
                 yield name + "/" + f, options[n % len(options)], draw, c, place
+
+
+def schedule(menu):
+    require(
+        all(v["approved"] == ("-large-" in k) for k, v in menu.items()) and len(menu) == 24,
+        "eligibility changed",
+    )
+    for certified, size in [(False, "small"), (True, "large")]:
+        for name, d, c, p, i in settings(certified):
+            for frame in FRAMES:
+                key = f"{frame}-{size}-{i % 6}"
+                yield name + "/" + frame, key, d, c, p
 
 
 def bodies(menu):
@@ -198,7 +217,7 @@ def grade(menu, clips):
                 continue
             row = {}
             for k in sorted(menu):
-                if not k.startswith(frame + "-"):
+                if not k.startswith(frame + "-") or (k != first and not menu[k]["approved"]):
                     continue
                 v, poses = simulate(k, d, c, p, step)
                 row[k] = v["reason"]
@@ -218,7 +237,8 @@ if __name__ == "__main__":
     p.add_argument("stage", choices=("first", "grade", "repeat"))
     p.add_argument("--out", type=Path, default=ROOT / "out/compact-test")
     args = p.parse_args()
-    m = catalogue()
+    require(not strict_starts(), "strict protocol now eligible")
+    m = catalogue(sources=True)
     if args.stage == "first":
         clips = camera(m, args.out / "films")
         emit("compact-camera", clips)

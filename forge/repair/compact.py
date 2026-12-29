@@ -84,19 +84,21 @@ def reference(key, path):
     }
 
 
-def catalogue():
+def catalogue(*, sources=False):
     import tempfile
 
     result = {}
     with tempfile.TemporaryDirectory() as tmp:
         for key in tokens():
             build, path = draft(key, Path(tmp) / key)
-            if not reference(key, path)["passed"]:
+            approved = reference(key, path)["passed"]
+            if not approved and not sources:
                 continue
             doc = read(path)
             m = projected(path, build)
             result[key] = {
                 "key": key,
+                "approved": approved,
                 "model": m,
                 "course": terrain("ramp", 1, m, 25),
                 "hardware": digest(

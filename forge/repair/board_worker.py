@@ -4,8 +4,8 @@ import json
 import sys
 
 from forge.io import require
-from forge.repair.board import action, parse
-from forge.repair.geometry import RULES
+from forge.repair.board import parse
+from forge.repair.salvage import METHODS, repair
 from forge.repair.video import Observation
 
 
@@ -24,8 +24,8 @@ def main():
         board = parse(ticket["drawing"])
         answers.append(
             {
-                mode: action(ticket["first"], obs, board, data["menu"], data["shapes"], mode)["chosen"]
-                for mode in RULES
+                mode: repair(ticket["first"], obs, board, data["menu"], data["shapes"], mode)["chosen"]
+                for mode in METHODS
             }
         )
     print(json.dumps(answers, sort_keys=True, allow_nan=False))
