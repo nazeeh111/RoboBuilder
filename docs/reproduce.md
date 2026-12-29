@@ -102,6 +102,24 @@ program gets four selection cases. The selected one and original program
 each get four separate checks. `--workers` accepts 1 to 4, default 2.
 The upstream judge, parameter file and reported crossing remain intact.
 
+## Replay the measurement choice
+
+`python checks/preflight.py` regenerates the fitted table from the four
+prior operating points and all conditional decisions without consulting
+the new ramp outcomes. It verifies the saved decision digest, then scores
+the chosen programs and rechecks every count and interval. Open “Is one more
+measurement worth it?” in `out/verified/evidence.html` to vary the reading
+noise and see the margins in each setting.
+
+With Linux and the full simulator, run
+`python checks/preflight.py --simulate --out out/new-preflight` on a
+new path. This checks the extra program, generates 20 level-ground rolls,
+writes `decisions.json` before running the 48 test trajectories and
+writes `record.json` and `report.json` afterward. The corresponding
+manual workflow input is `preflight`. The prior screen on the original
+two programs is reused. This is a [simulator study](../study/harness/README.md#can-a-short-roll-predict-when-to-brake).
+It neither launches a robot nor requires coding model weights.
+
 ## Historical evidence
 
 ```sh

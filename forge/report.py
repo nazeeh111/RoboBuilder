@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from base64 import b64encode
 import json
 import os
+from base64 import b64encode
 from pathlib import Path
 from urllib.parse import quote
 
@@ -39,6 +39,29 @@ def _comparison(filename, title, note, interval_key="intervals"):
     }
 
 
+def _preflight():
+    from .preflight import cleared
+
+    report = read(STUDY / "harness/value.json")
+    runs = read(STUDY / "harness/preflight.json")["test_runs"]
+    settings = {}
+    for row in report["episodes"]:
+        policy = row["arm"]
+        if policy not in ("fixed", "value"):
+            continue
+        cell = settings.setdefault(row["cell"], {"fixed": 0, "value": 0, "readings": [], "programs": {}})
+        cell[policy] += row["success"]
+        if policy == "value":
+            key = row["program"]
+            cell["programs"][key] = cell["programs"].get(key, 0) + 1
+            if row["read_mm"] is not None:
+                cell["readings"].append(row["read_mm"])
+    for name, cell in settings.items():
+        cell["margins"] = {k: cleared(v[name])["margin_mm"] for k, v in runs.items()}
+    keys = ("main", "forecast", "by_regime", "noise_mm", "value_minus_other")
+    return {**{k: report[k] for k in keys}, "settings": settings}
+
+
 def payload(out, site):
     local = gallery(site) if site else None
     protected = read(STUDY / "media.json")
@@ -55,7 +78,7 @@ def payload(out, site):
 
     entries = {}
     for subset in ("reserved", "development"):
-        rows, missing = dataset(subset)
+        rows, _ = dataset(subset)
         audio_free = load_signals(subset, rows)
         for r in rows:
             name = r["id"]
@@ -80,8 +103,9 @@ def payload(out, site):
                 },
             }
     entries[ROPE]["retest"] = source("loop/" + ROPE + "-real")
+    from .landing import SCENES
+    from .landing import source as landing_source
     from .trials import source as trial_source
-    from .landing import SCENES, source as landing_source
 
     published = trial_source()
     secondary = read(STUDY / "trials/report.json")
@@ -208,7 +232,10 @@ def payload(out, site):
     ):
         tests.append(
             _comparison(
-                filename, title, note, "intervals" if filename == "linux/coder.json" else "guard_minus_others"
+                filename,
+                title,
+                note,
+                "intervals" if filename == "linux/coder.json" else "guard_minus_others",
             )
         )
     if (STUDY / "agreement/report.json").exists():
@@ -244,6 +271,7 @@ def payload(out, site):
         "replacements": read(STUDY / "redesign/report.json"),
         "reference": references,
         "landing": {**landing_source(), "conditions": SCENES},
+        "preflight": _preflight(),
         "opportunity": read(STUDY / "agreement/opportunity.json"),
         "matched": matched,
         "hf": rev,
@@ -265,7 +293,8 @@ def create(out, site=None):
     html = html.replace("@font@", b64encode((STATIC / "fonts/PlexSans.ttf").read_bytes()).decode())
     html = html.replace("@license@", (STATIC / "fonts/OFL.txt").read_text())
     html = html.replace(
-        "@data@", json.dumps(body, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
+        "@data@",
+        json.dumps(body, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c"),
     )
     out.write_text(html)
     return out

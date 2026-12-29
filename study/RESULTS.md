@@ -23,6 +23,16 @@ original. We prioritize the additional stopping evidence for the
 recommended first kit. This decision remains specific to the modeled
 conditions. Even the revised tyres may overhang a real board.
 
+A [separate displacement test](harness/README.md#can-a-short-roll-predict-when-to-brake)
+used a stricter tyre-clearance endpoint. In 16 new simulator settings
+with five repeated sensor draws each, conditional measurement produced
+80 of 80 strict stops, matching always measuring with 40 fewer readings.
+The fixed 2.49 s program achieved 75. All five differences came from one
+setting. The paired 95% interval for added success was 0 to 18.75 points.
+The conditional choice cost 84 units and used 120 tests, compared with
+80 units and 80 tests for the fixed brake. A noisier sensor at 6 mm
+standard deviation caused a missed stop. Physical savings remain unknown.
+
 ## The same robot or the authors’ replacement?
 
 [Follow the nine hardware changes](redesign/README.md) on the reserved courses. The authors changed both hardware and control. In seven cases with paired recordings, six replacements crossed on try zero. Zero original robots crossed on try one. Two first-take outcomes for the redesigns are unavailable. Even in the seven cases with known results, more crossings went along with one additional unsuccessful design geometry and 3.425 additional cost units. The authors may have observed repeated failures before selecting these cases. This comparison of recordings provides no causal estimate for a new controller.

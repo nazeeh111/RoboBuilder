@@ -1,9 +1,9 @@
 """Browser regression checks for the shipped HTML in a disposable Linux checkout."""
 
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+from pathlib import Path
 
 TESTS = {
     "Ridge96/viewer.html": """
@@ -124,6 +124,23 @@ TESTS = {
         ok(el('#margins').textContent.includes('11.7 mm'),'edge clearance')
         select('#surface','fast_offset')
         ok(el('#landingProfile').textContent.includes('3.06 s'),'verification condition')
+        ok(el('#sensorNoise').value==='1.5','registered sensor noise')
+        ok(el('#sensorScores').querySelectorAll('tbody tr').length===4,'all sensing policies')
+        const evidence=JSON.parse(el('#evidence').textContent).preflight
+        for(const option of el('#sensorNoise').options) {
+          select('#sensorNoise',option.value)
+          const v=option.value==='1.5'?evidence.main:evidence.noise_mm[option.value]
+          const row=el('#sensorScores').querySelector('tbody tr:last-child')
+          ok(row.cells[2].textContent===String(v.value.success),'stops at selected noise')
+          ok(row.cells[4].textContent===String(v.value.tests),'paid measurements')
+        }
+        click('#sensorDetail summary')
+        ok(el('#sensorForecast').querySelectorAll('tbody tr').length===2,'two supply ranges')
+        ok(el('#sensorCells').querySelectorAll('tbody tr').length===16,'all operating settings')
+        ok(el('#sensorCells').querySelectorAll('tbody .bad').length===6,'all six missed stops')
+        ok(el('#sensorCells').textContent.includes('-21.33 mm'),'fixed tyre overhang')
+        ok(el('#sensorInterval').textContent.includes('95% interval'),'paired test')
+        click('#sensorDetail summary')
         click('#reference summary')
         ok(el('#stable').textContent.includes('8 of 10'),'repeat acceptance sample')
         ok(el('#reproduction').querySelectorAll('tbody .bad').length===2,'repeat failures')
@@ -238,6 +255,7 @@ def inspect_file(src, tests, browser):
                     path.as_uri(),
                 ],
                 capture_output=True,
+                check=False,
                 text=True,
                 timeout=120,
             )

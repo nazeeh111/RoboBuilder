@@ -152,6 +152,28 @@ summary{cursor:pointer;font-weight:600;color:var(--teal)}
     <p class="note">The four separate checks were run on the original and selected programs only, after the choice was fixed. Supply factors change simulated motor parameters. They are not battery instructions.</p>
   </details>
 </section>
+<section id="preflight">
+  <div class="bar"><h2>Is one more measurement worth it?</h2>
+    <select id="sensorNoise" aria-label="Standard deviation of displacement error">
+      <option value="1.5">1.5 mm · planned</option>
+      <option value="0.0">0 mm · exact</option>
+      <option value="3.0">3 mm · noisy</option>
+      <option value="6.0">6 mm · noisy</option>
+    </select>
+  </div>
+  <p>A half-second roll on flat ground gives an estimate of speed before the ramp. The decision uses only that displacement and a known supply range. It cannot see the later command delay. Switch the reading error to test how well the decision travels.</p>
+  <div id="sensorStats" class="cal" aria-live="polite"></div>
+  <div id="sensorScores" class="scroll"></div>
+  <p class="note">The stricter simulated stop requires five seconds of wheel support and rest at the end, with at least 3 mm of estimated clearance beyond the tyres. Each ramp trial costs one unit. Each extra flat test costs 0.1. Sixteen reserved operating settings each contribute five noise draws. All five gains over the fixed brake at the planned error come from one setting. No physical stops were observed.</p>
+  <details id="sensorDetail">
+    <summary>When the controller paid for a reading · planned error</summary>
+    <p id="sensorInterval"></p>
+    <div id="sensorForecast" class="scroll"></div>
+    <p class="note">The forecast used four earlier settings. It priced an extra success at five units, then subtracted the sensor cost. Hold the assumed 1.5 mm error fixed when reading these estimates.</p>
+    <div id="sensorCells" class="scroll"></div>
+    <p class="note">Each row is a single setting. A change of program shifts only the motor commands on the same Ridge 96 robot. Counts are out of five repeated readings. A dash means no reading was taken. The final columns give simulated clearance for each available program. Below 3 mm fails. “Lost support” means the earlier wheel check already failed.</p>
+  </details>
+</section>
 <section id="replacements">
   <div class="bar"><h2>Retry the same robot or change it?</h2>
     <select id="endpoint" aria-label="Redesign outcome">
@@ -377,6 +399,39 @@ $('surface').onchange=showLanding
 $('afterGoal').oninput=showLanding
 window.addEventListener('resize',showLanding)
 showLanding()
+const flight=d.preflight
+const strategies={fixed:'Brake at 2.49 s',blind:'Choose without reading',always:'Always measure',value:'Pay on expected gain'}
+function showSensing(){
+  const sd=$('sensorNoise').value
+  const result=sd==='1.5'?flight.main:flight.noise_mm[sd]
+  const r=result.value, delta=r.success-result.fixed.success
+  $('sensorStats').innerHTML=stat(r.reading+' / '+r.n,'Readings purchased')+
+    stat(r.success+' / '+r.n,'Strict stops')+stat((delta>0?'+':'')+delta,'Stops vs fixed brake')
+  $('sensorScores').innerHTML=table(['Policy','Crossings','Strict stops','Failed chassis','Tests','Tests / stop','Cost / stop'],
+    Object.entries(strategies).map(([k,name])=>{
+      const x=result[k]
+      return [name,x.crossed,x.success,x.waste,x.tests,num(x.tests_per_success),num(x.cost_per_success)]
+    }))
+}
+$('sensorNoise').onchange=showSensing
+showSensing()
+const effect=flight.value_minus_other['fixed/success']
+$('sensorInterval').textContent='Change in strict stop rate against the fixed brake at 1.5 mm error. The paired 95% interval spans '+
+  (100*effect.lo).toFixed(1)+' to '+(100*effect.hi).toFixed(1)+' percentage points, resampling whole settings.'
+$('sensorForecast').innerHTML=table(['Supply range','Predicted without','Predicted with','Net value','Decision','Observed strict stops'],
+  Object.entries(flight.forecast).map(([k,f])=>{
+    const x=flight.by_regime[k].value
+    return [title(k),pct(f.before),pct(f.after),num(f.net_value),f.ask?'Measure':'Skip',x.success+' / '+x.n]
+  }))
+const brakeTimes={early:'2.39 s',d0:'2.49 s',d4:'3.03 s'}
+const clearanceCell=mm=>mm==null?'<span class="bad">Lost support</span>':
+  '<span class="'+(mm<3?'bad':'ok')+'">'+num(mm)+' mm</span>'
+$('sensorCells').innerHTML=table(['Supply range','Travel read','Brake selections','Fixed stops','Conditional stops',...Object.values(brakeTimes)],
+  Object.entries(flight.settings).map(([k,f])=>{
+    const readings=f.readings.length?num(Math.min(...f.readings))+'–'+num(Math.max(...f.readings))+' mm':'—'
+    const choices=Object.entries(f.programs).map(([key,count])=>brakeTimes[key]+' × '+count).join(' · ')
+    return [title(k),readings,choices,f.fixed,f.value,...Object.keys(brakeTimes).map(t=>clearanceCell(f.margins[t]))]
+  }))
 function followUps(){
   const endpoint=$('endpoint').value
   const tab=d.replacements.all[endpoint], loss=tab.observed

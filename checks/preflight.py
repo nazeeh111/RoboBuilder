@@ -297,5 +297,5 @@ if __name__ == "__main__":
     result = compute(data)
     save(args.out / "report.json", result)
     print("PREFLIGHT", result["record"], result["forecast"], result["main"], flush=True)
-    if not args.simulate and (STUDY / "harness/value.json").is_file():
+    if not args.simulate:
         require(result == read(STUDY / "harness/value.json"), "different value-of-information replay")

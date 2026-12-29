@@ -92,8 +92,9 @@ def run(folder, gallery=None):
         compare("cpu/comparison.json", "linux/comparison.json")
     step("camera-hashes", "checks/camera_bundle.py")
     step("camera-decode", "checks/cameras.py")
-    if (STUDY / "harness/containment.json").exists():
-        step("wheel-support", "checks/containment.py")
+    step("wheel-support", "checks/containment.py")
+    step("preflight", "checks/preflight.py", "--out", folder / "preflight")
+    compare("preflight/report.json", "harness/value.json")
     step("report", "-m", "forge", "report", *sources, "--out", folder / "evidence.html")
     summary = {
         "completed": completed,

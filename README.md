@@ -10,6 +10,8 @@ Design a brick robot for an obstacle, check every piece, simulate the motor prog
 
 **Recommended for unpowered inspection** · Ridge 96 with the 2.49 s brake. [The five-second check](study/harness/README.md#which-program-held-the-platform) changed the timing recommendation. All 48 screening runs earned crossing credit, but 14 lost wheel support or failed the rest check. This program alone passed all four screening settings and all four further checks. Its tightest final wheel-centre clearance was only 11.7 mm. A tyre can still overhang.
 
+In a [separate simulation](study/harness/README.md#can-a-short-roll-predict-when-to-brake), measuring a half-second roll only when it was expected to help matched the strict stops of always measuring with half as many readings. One of 16 settings accounted for the entire gain over the fixed brake.
+
 **No physical waste reduction has been demonstrated.** The four reserved obstacles have 35 matched gallery entries. Twelve simulated passes failed in the field. The authors also released individual recordings for 29 of these builds. Of those, 17 crossed on try zero and 20 crossed at least once.
 
 [The untouched upstream self-test](study/reference/README.md) reproduced 8 of 10 historical verdicts. Bumps and Wall failed with released joints on two clean machines. The Bumps robot crossed in three recorded tries. Excluding both designs from historical selection left every Qwen3 policy’s solution count unchanged and added one failed attempt to each.
