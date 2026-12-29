@@ -6,7 +6,7 @@ on:
         description: "Physics test cases"
         type: choice
         default: baseline
-        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest, retrieval, replicate, spatial-smoke, spatial, refined, short-deck, reference, fine, redesign, drift, unstable, harness, stop, preflight]
+        options: [print, release, baseline, shortlist, diversity, rope, development, reserved, index, takes, retest, retrieval, replicate, spatial-smoke, spatial, refined, short-deck, reference, fine, redesign, drift, unstable, harness, stop, preflight, broker]
       take:
         description: "Optional trial ID for a single file retry in the takes suite"
         required: false
@@ -16,7 +16,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ (inputs.suite == 'reference' || inputs.suite == 'drift' || inputs.suite == 'harness' || inputs.suite == 'stop' || inputs.suite == 'preflight') && 180 || 50 }}
+    timeout-minutes: ${{ (inputs.suite == 'reference' || inputs.suite == 'drift' || inputs.suite == 'harness' || inputs.suite == 'stop' || inputs.suite == 'preflight' || inputs.suite == 'broker') && 180 || 50 }}
     env:
       OPENBLAS_NUM_THREADS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -56,6 +56,18 @@ jobs:
         with:
           name: wheel-positions
           path: out/containment/report.json
+          if-no-files-found: error
+          retention-days: 7
+      - if: inputs.suite == 'broker'
+        run: xvfb-run -a python checks/broker_replay.py --simulate
+        env:
+          MUJOCO_GL: glfw
+          LIBGL_ALWAYS_SOFTWARE: '1'
+      - if: always() && inputs.suite == 'broker'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: cross-verification
+          path: out/cross/decisions.json
           if-no-files-found: error
           retention-days: 7
       - if: inputs.suite == 'harness'
