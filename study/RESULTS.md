@@ -125,7 +125,7 @@ Against direct feedback the fitted controller changed success by +2.5 points, pa
 
 ## Matched local coding model
 
-The generative ramp study ran the same Qwen3 0.6B model offline in every arm. It generated executable robot programs in a finite language. Each program specifies rail length, gear pair, start gap and both motors' timed levels. There are 16 complete legal programs, of which 12 passed the independent three-run official judge. A failing proposal returns its real simulator reason to the model. The grammar never marks success in advance.
+The generative ramp study ran the same Qwen3 0.6B model offline in every arm. It generated executable robot programs in a finite language. Each program specifies rail length, gear pair, start gap and both motors' timed levels. There are 16 complete legal programs, of which 12 passed the independent three-run official judge. A failing proposal returns its real simulator reason to the model. The grammar never marks success in advance. A [native Cross verification](coder/README.md) with the original client, renderer, task and broker independently reproduced all 16 acceptance decisions, including all four stuck programs.
 
 After an accepted proposal, the independent planar engine produces a hidden virtual trial. The direct arm sees a failure class and positions extracted from a virtual 8 Hz view. The active arm also uses a bank of simulated operating conditions, possibly buys a speed observation and recommends a revision or reprogramming. The small text model receives camera measurements, not raw video tokens. It followed 28 of 30 recommendations. The controls have no knowledge of the next candidate's virtual result.
 

@@ -92,6 +92,20 @@ upstream CLI tool commands run. This path requires no paid agent, device
 or model downloads. New renderer bytes can vary. The [pinned
 evidence](../study/harness/README.md) remains unchanged.
 
+To check all 16 coding programs against the original command-line
+client, run `python checks/broker_replay.py`. This uses the
+[recorded native checks](../study/coder/README.md). For fresh rendering
+in a separate Linux directory, run the following.
+
+```sh
+LIBGL_ALWAYS_SOFTWARE=1 MUJOCO_GL=glfw xvfb-run -a python checks/broker_replay.py --simulate --out out/new-cross
+```
+
+The manual workflow input is `broker`. It records only numerical
+decisions and contact sheet hashes. The 40 trajectories and 16 actual
+simulation charges are independent of the number of logical reuses in
+the comparison. Re-rendered image bytes can depend on the renderer.
+
 ## Check wheel support after goal credit
 
 `python checks/containment.py` replays the selection and acceptance

@@ -1,0 +1,334 @@
+{
+  "pair-112-12x20-d7": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": "stuck",
+    "nudges": {},
+    "passed": false,
+    "plain": false,
+    "s": 5.979,
+    "sha256": "8a76a2bdfbc615550949dd9bf6971a6fd68ff1eccf7d34fd72b6b0a058129ee9",
+    "sheets": {
+      "follow": "00ad07c9acc4211acbcca09bf645b3ec885198a910857d79594fd1313b7c6c6e",
+      "overview": "075cd5c395ce202a9a57623f8a9bd9afd7376b2da046e92fca2507159985d787"
+    }
+  },
+  "pair-112-12x20-d9": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": "stuck",
+    "nudges": {},
+    "passed": false,
+    "plain": false,
+    "s": 5.439,
+    "sha256": "48f06a99cc5eb7cfacc1f014c0aee80d21c5354aa4ca8ae8f4684b63d4136651",
+    "sheets": {
+      "follow": "521a9abe59d4bc39d5285a2cd94fe29cae479317709fd535c1e2c9c9e4d8e0b7",
+      "overview": "47b16fb9ca9c8e36b62dc9e6961f24f9d77c09be06930dcb491facdfe641009a"
+    }
+  },
+  "pair-112-8x24-d1": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": null,
+    "nudges": {
+      "commands_50ms_late": [
+        true,
+        2.38
+      ],
+      "offset_1mm": [
+        true,
+        2.38
+      ]
+    },
+    "passed": true,
+    "plain": true,
+    "s": 2.38,
+    "sha256": "d526c8cd1fa27ad7ef735629e5eed1fda8647a268f28177626a6c489ecd0a8d0",
+    "sheets": {
+      "follow": "75980153b9fb302efefd126354c242107ae777b14b2a71faca7c4a9b9a68b718",
+      "overview": "2de5210f757eca9ec2d03ef3aed62ed592f717040b311ebe92f8e865cffb978c"
+    }
+  },
+  "pair-112-8x24-d3": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": null,
+    "nudges": {
+      "commands_50ms_late": [
+        true,
+        2.75
+      ],
+      "offset_1mm": [
+        true,
+        2.75
+      ]
+    },
+    "passed": true,
+    "plain": true,
+    "s": 2.75,
+    "sha256": "bc2f5b7aeb3b850a4f655a2c7457bc7080a5aa1f5633a42ed3fdb1f90210485c",
+    "sheets": {
+      "follow": "4d030969800f1ceffd20377b3982383a381bc8ec822f13f571cc601e17c2abcc",
+      "overview": "d8fdeee69a238111f195047284bfaa65441ba5e65eaee3106652ef776f25c8df"
+    }
+  },
+  "pair-112-8x24-d5": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": null,
+    "nudges": {
+      "commands_50ms_late": [
+        true,
+        2.38
+      ],
+      "offset_1mm": [
+        true,
+        2.39
+      ]
+    },
+    "passed": true,
+    "plain": true,
+    "s": 2.39,
+    "sha256": "2cb8608a36b90d7d115483d66c5ab88a82e71e690a7807d9d7bcf3353a71164b",
+    "sheets": {
+      "follow": "a87685eda2ba9895d9062df8d99825b57a02fba4c5209b50e344280ad3540f30",
+      "overview": "4c1926aceb7a75d2908e0117229908052fb09d84a79b5f10d697d321fe72cba7"
+    }
+  },
+  "pair-112-8x24-p0": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": null,
+    "nudges": {
+      "commands_50ms_late": [
+        true,
+        2.41
+      ],
+      "offset_1mm": [
+        true,
+        2.41
+      ]
+    },
+    "passed": true,
+    "plain": true,
+    "s": 2.41,
+    "sha256": "80f2c7e05338fd18700e548afda1e2339e8b6052762129b632b57590841b367b",
+    "sheets": {
+      "follow": "f598863ade455fc68b2b7a2438f95b2c98fcac8b9b087ac666bb98715af0d453",
+      "overview": "17ddf99d8754c95914d1e76b3c3ea6ae0038ce59cc4e894904353e015ce7eee9"
+    }
+  },
+  "pair-112-8x24-p1": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": null,
+    "nudges": {
+      "commands_50ms_late": [
+        true,
+        2.45
+      ],
+      "offset_1mm": [
+        true,
+        2.43
+      ]
+    },
+    "passed": true,
+    "plain": true,
+    "s": 2.43,
+    "sha256": "3f5ccc58fe0fbdd5762f3da72d2d33c819c4ef0f2d6b4dea573a0f3fc4473b01",
+    "sheets": {
+      "follow": "8f07652dd25b61719d45c95693828363ccc4bad95e2b9e1673033280c02b6621",
+      "overview": "dd6bd9a1f5d272191c5c5d09f9c08906a0f090731171f5bb92dc479bb9762b52"
+    }
+  },
+  "pair-112-8x24-p2": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": null,
+    "nudges": {
+      "commands_50ms_late": [
+        true,
+        2.4
+      ],
+      "offset_1mm": [
+        true,
+        2.42
+      ]
+    },
+    "passed": true,
+    "plain": true,
+    "s": 2.42,
+    "sha256": "6d2fe7f01601d12c51900af9df169b63ef689a2b208baadc5b9b55a1e4c81f59",
+    "sheets": {
+      "follow": "8038f4a993aa082cafff3be4c0d7c5884ef0b9f03d5aed03e47a74fe656f406a",
+      "overview": "4bfcbbbb2c1752733c966452b21cd95f8ac362fb55c03a739df4b4dc5c269a62"
+    }
+  },
+  "pair-96-12x20-d6": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": "stuck",
+    "nudges": {},
+    "passed": false,
+    "plain": false,
+    "s": 5.849,
+    "sha256": "37f6e763d1e9d8643cad9d97bfc09c55054608ad40db2f017fc794fff12760cd",
+    "sheets": {
+      "follow": "b79b58b0396f416d3a0acc2ea8ad718e68eef329b7479ee02dc3f43b917877c8",
+      "overview": "66e9c7c01a99e5fc07fed87d9351ff1871579e1b956361b7125793fcbe65267d"
+    }
+  },
+  "pair-96-12x20-d8": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": "stuck",
+    "nudges": {},
+    "passed": false,
+    "plain": false,
+    "s": 4.849,
+    "sha256": "5b8ad9855d48e56e65df59cebe5e7c28a299a74b638b2d8fcd4e9e6b04ebac4a",
+    "sheets": {
+      "follow": "b159ef29b2c8428a958c226783f203a5fd3c799e134ae8ef77b784f3074a0b46",
+      "overview": "63081d413bb829ae199208b170dbf6ee5baf3392b00c59c076ee031b28cc4bd7"
+    }
+  },
+  "pair-96-8x24-d0": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": null,
+    "nudges": {
+      "commands_50ms_late": [
+        true,
+        2.37
+      ],
+      "offset_1mm": [
+        true,
+        2.37
+      ]
+    },
+    "passed": true,
+    "plain": true,
+    "s": 2.37,
+    "sha256": "1da71faf124d01f3e4bdcae5bd64a9888b39913e38507293d9cdb8b7e5e3dd75",
+    "sheets": {
+      "follow": "594e87218f6d59c20a48ae82ad19e95d351573775e5fc91a00d219bb003bfd4b",
+      "overview": "c81f87f634ab41681eea1aef6d3266a2910effee6f96c3158f631cb4545d2061"
+    }
+  },
+  "pair-96-8x24-d2": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": null,
+    "nudges": {
+      "commands_50ms_late": [
+        true,
+        2.75
+      ],
+      "offset_1mm": [
+        true,
+        2.75
+      ]
+    },
+    "passed": true,
+    "plain": true,
+    "s": 2.75,
+    "sha256": "69d0fa9433c80480d33d5840bb6016047dcc85a215641514a7f1f526216da2d6",
+    "sheets": {
+      "follow": "183d9ffa9e2bd7999f83223b56d4970d8deaaa39d443a87f0c7d80c27ddea432",
+      "overview": "5fc40080868c87326a90bcf460e105a7d8b71b4840ada6eeab655f9f65cd036c"
+    }
+  },
+  "pair-96-8x24-d4": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": null,
+    "nudges": {
+      "commands_50ms_late": [
+        true,
+        2.38
+      ],
+      "offset_1mm": [
+        true,
+        2.41
+      ]
+    },
+    "passed": true,
+    "plain": true,
+    "s": 2.41,
+    "sha256": "f97332b3dfeb1e12da8de463a437b26e8d1961fa761c7c54e83ffb27a35e5ad3",
+    "sheets": {
+      "follow": "afcf97fc1382de0e0100fcd5e0f0cc5f22fb9de43da4c0c186d13560bd3ea27b",
+      "overview": "e8e7ee45b389ce34cb0d172c89a07da9c87d6c5360a54dd6fbbcaabfaa58873f"
+    }
+  },
+  "pair-96-8x24-p0": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": null,
+    "nudges": {
+      "commands_50ms_late": [
+        true,
+        2.41
+      ],
+      "offset_1mm": [
+        true,
+        2.41
+      ]
+    },
+    "passed": true,
+    "plain": true,
+    "s": 2.41,
+    "sha256": "9aab2b6e1e2d1b5e3725636beb5fb0c34d9c11fb08d6fe07e69f88ccdc2910cd",
+    "sheets": {
+      "follow": "daaac7347da6fed25c5b66864117edcf9a23f2c065b1c339ca8da6c95f29bb17",
+      "overview": "ca5a5b0e3e9acbfd1282adb964e8dd91311d03a44adcd35de1465d8b7dbce88e"
+    }
+  },
+  "pair-96-8x24-p1": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": null,
+    "nudges": {
+      "commands_50ms_late": [
+        true,
+        2.45
+      ],
+      "offset_1mm": [
+        true,
+        2.43
+      ]
+    },
+    "passed": true,
+    "plain": true,
+    "s": 2.43,
+    "sha256": "99c4168cfa156f7b63e9566548e525d082fa08c875611a22a8ce9f80fe49f1d5",
+    "sheets": {
+      "follow": "eb86dd7ae46f1c394136e7661233dc66bf6b368b6eca8f90bf4360e8018a5d5e",
+      "overview": "6dc49bada6e7f69c53f0820783b6d6d4e8fcaf55720326f9e74bbe63f52563d1"
+    }
+  },
+  "pair-96-8x24-p2": {
+    "charged": 1,
+    "course": "9a98aaceb6af65292f56321933529974d22d28779d9c59db46d635d99626e152",
+    "failure": null,
+    "nudges": {
+      "commands_50ms_late": [
+        true,
+        2.41
+      ],
+      "offset_1mm": [
+        true,
+        2.43
+      ]
+    },
+    "passed": true,
+    "plain": true,
+    "s": 2.43,
+    "sha256": "7cde668d20407027d30ba54290a14acf723dc2f912e9908ff51fbea48b1d0fe9",
+    "sheets": {
+      "follow": "f1b3e86263282cf7f91fbf319fe63fb2e762ffde5401af45e27f5436fb4dacb9",
+      "overview": "483f18827252461c0cf942f14e72c7f52044fadd38b70f16cf13baa43e0a955f"
+    }
+  }
+}

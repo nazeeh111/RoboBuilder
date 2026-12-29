@@ -169,11 +169,20 @@ def replay(codes, cases, name, platform):
     return totals
 
 
+def recorded():
+    data = read(STUDY / "coder/cross.json")
+    require(
+        digest(data) == "4630ed7707e82b9a1a3ea9cf911979becede65178c4417aec26ddba9d5a65255",
+        "native submission receipts changed",
+    )
+    return data
+
+
 def run(folder, simulate=False):
     require(not folder.exists(), "choose a new output path")
     programs = folder / "programs"
     codes, prior = library(programs)
-    records = measure(folder, programs, prior) if simulate else read(STUDY / "coder/cross.json")
+    records = measure(folder, programs, prior) if simulate else recorded()
     cases = verified_cases(records, programs, prior)
     totals = {}
     for platform in ("mac", "linux"):
