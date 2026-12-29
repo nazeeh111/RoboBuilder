@@ -7,7 +7,9 @@ from dataclasses import dataclass
 from itertools import pairwise
 
 from forge.io import require
-from forge.tracker import FPS, SIZE, red_track
+
+FPS = 8
+SIZE = (320, 180)
 
 CALIBRATION = {"go_s": 0, "pixels_per_m": 200, "origin_fraction": 60 / 320, "direction": "right"}
 HORIZON = 6 * FPS + 1
@@ -68,6 +70,8 @@ def sample(points, calibration):
 
 
 def decode(clip, calibration):
+    from forge.tracker import red_track
+
     return sample(red_track(clip), calibration)
 
 

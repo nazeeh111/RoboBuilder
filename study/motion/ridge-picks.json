@@ -1,0 +1,610 @@
+{
+  "code": "f9c877b6bbde39eb274d0ba1b322deaaa5fdbf8a228767e7d5f6476875935dd4",
+  "fit": "19f73b75e1b3852058983497607ccb2ddc4a6c884208e0de1391ad96800d5827",
+  "group": "ridge",
+  "inputs": "cace6af713422a596f49a1777ebfea7ee31e6bd3ad3ce6c046e24fa4116ec2e8",
+  "models": "e0259e2d31ac135864731197fbfdc752597ea1b15acb906160e646d8d24913dd",
+  "pool": "7e0504a5adb4e32b91081812a9f761aedd484d966d807d37e37dc3eb9f05ab85",
+  "proposals": {
+    "deck00/117": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": null,
+      "unguided": "pair-96-8x24-p1"
+    },
+    "deck00/283": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": 4100,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck00/419": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": null,
+      "fixed_time": null,
+      "motion": null,
+      "retime": null,
+      "unguided": null
+    },
+    "deck00/631": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": 4100,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck00/809": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-112-8x24-d3",
+      "fixed_time": 3450,
+      "motion": null,
+      "retime": 4250,
+      "unguided": "pair-112-8x24-d3"
+    },
+    "deck01/117": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p0",
+      "fixed_time": 2750,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2450,
+      "unguided": "pair-96-8x24-p1"
+    },
+    "deck01/283": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 2750,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2750,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck01/419": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-d4",
+      "fixed_time": 2400,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2450,
+      "unguided": "pair-96-8x24-d2"
+    },
+    "deck01/631": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 2750,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2700,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck01/809": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-112-8x24-p1",
+      "fixed_time": 2850,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2300,
+      "unguided": "pair-112-8x24-d3"
+    },
+    "deck02/117": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": 3700,
+      "unguided": "pair-96-8x24-p1"
+    },
+    "deck02/283": {
+      "after": "pair-112-8x24-d3",
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": "pair-112-8x24-d3",
+      "retime": 3500,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck02/419": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-d2",
+      "fixed_time": 3000,
+      "motion": null,
+      "retime": 3150,
+      "unguided": "pair-96-8x24-d2"
+    },
+    "deck02/631": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": 3650,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck02/809": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-112-8x24-d3",
+      "fixed_time": 3450,
+      "motion": null,
+      "retime": 3600,
+      "unguided": "pair-112-8x24-d3"
+    },
+    "deck03/117": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p0",
+      "fixed_time": 2750,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2600,
+      "unguided": "pair-96-8x24-p1"
+    },
+    "deck03/283": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 2750,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2750,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck03/419": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-d4",
+      "fixed_time": 2400,
+      "motion": null,
+      "retime": 2450,
+      "unguided": "pair-96-8x24-d2"
+    },
+    "deck03/631": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 2750,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2750,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck03/809": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-112-8x24-d1",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-112-8x24-p1",
+      "fixed_time": 2850,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2500,
+      "unguided": "pair-112-8x24-d3"
+    },
+    "deck04/117": {
+      "after": null,
+      "before": "pair-112-8x24-d3",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p0",
+      "fixed_time": 2750,
+      "motion": null,
+      "retime": 3150,
+      "unguided": "pair-96-8x24-p1"
+    },
+    "deck04/283": {
+      "after": null,
+      "before": "pair-96-8x24-p1",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 2750,
+      "motion": null,
+      "retime": null,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck04/419": {
+      "after": null,
+      "before": "pair-112-8x24-d3",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-d4",
+      "fixed_time": 2400,
+      "motion": null,
+      "retime": 2750,
+      "unguided": "pair-96-8x24-d2"
+    },
+    "deck04/631": {
+      "after": null,
+      "before": "pair-112-8x24-d3",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 2750,
+      "motion": null,
+      "retime": 3150,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck04/809": {
+      "after": null,
+      "before": "pair-112-8x24-p2",
+      "coarse": "pair-112-8x24-d1",
+      "direct": "pair-112-8x24-p1",
+      "fixed_time": 2850,
+      "motion": null,
+      "retime": 3050,
+      "unguided": "pair-112-8x24-d3"
+    },
+    "deck05/117": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": null,
+      "fixed_time": null,
+      "motion": null,
+      "retime": null,
+      "unguided": null
+    },
+    "deck05/283": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": null,
+      "fixed_time": null,
+      "motion": null,
+      "retime": null,
+      "unguided": null
+    },
+    "deck05/419": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-d2",
+      "fixed_time": 3000,
+      "motion": null,
+      "retime": null,
+      "unguided": "pair-96-8x24-d2"
+    },
+    "deck05/631": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": null,
+      "fixed_time": null,
+      "motion": null,
+      "retime": null,
+      "unguided": null
+    },
+    "deck05/809": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-112-8x24-d3",
+      "fixed_time": 3450,
+      "motion": null,
+      "retime": null,
+      "unguided": "pair-112-8x24-d3"
+    },
+    "deck06/117": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p0",
+      "fixed_time": 2750,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2350,
+      "unguided": "pair-96-8x24-p1"
+    },
+    "deck06/283": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 2750,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2600,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck06/419": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-d4",
+      "fixed_time": 2400,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2350,
+      "unguided": "pair-96-8x24-d2"
+    },
+    "deck06/631": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 2750,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2650,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck06/809": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-112-8x24-p1",
+      "fixed_time": 2850,
+      "motion": "pair-112-8x24-d1",
+      "retime": 2300,
+      "unguided": "pair-112-8x24-d3"
+    },
+    "deck07/117": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": 4050,
+      "unguided": "pair-96-8x24-p1"
+    },
+    "deck07/283": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": 3850,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck07/419": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-d2",
+      "fixed_time": 3000,
+      "motion": null,
+      "retime": 3500,
+      "unguided": "pair-96-8x24-d2"
+    },
+    "deck07/631": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": 3900,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck07/809": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-112-8x24-d3",
+      "fixed_time": 3450,
+      "motion": null,
+      "retime": 4250,
+      "unguided": "pair-112-8x24-d3"
+    },
+    "deck08/117": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p0",
+      "fixed_time": 2750,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2300,
+      "unguided": "pair-96-8x24-p1"
+    },
+    "deck08/283": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 2750,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2550,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck08/419": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-d4",
+      "fixed_time": 2400,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2350,
+      "unguided": "pair-96-8x24-d2"
+    },
+    "deck08/631": {
+      "after": "pair-96-8x24-d0",
+      "before": "pair-96-8x24-d0",
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 2750,
+      "motion": "pair-96-8x24-d0",
+      "retime": 2550,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck08/809": {
+      "after": "pair-96-8x24-d0",
+      "before": null,
+      "coarse": "pair-96-8x24-d0",
+      "direct": "pair-112-8x24-p1",
+      "fixed_time": 2850,
+      "motion": "pair-112-8x24-d1",
+      "retime": 2200,
+      "unguided": "pair-112-8x24-d3"
+    },
+    "deck09/117": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": 4050,
+      "unguided": "pair-96-8x24-p1"
+    },
+    "deck09/283": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": 4100,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck09/419": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-d2",
+      "fixed_time": 3000,
+      "motion": null,
+      "retime": 3650,
+      "unguided": "pair-96-8x24-d2"
+    },
+    "deck09/631": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": 4100,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck09/809": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-112-8x24-d3",
+      "fixed_time": 3450,
+      "motion": null,
+      "retime": 4250,
+      "unguided": "pair-112-8x24-d3"
+    },
+    "deck10/117": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": 4050,
+      "unguided": "pair-96-8x24-p1"
+    },
+    "deck10/283": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": 3950,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck10/419": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-d2",
+      "fixed_time": 3000,
+      "motion": null,
+      "retime": 3550,
+      "unguided": "pair-96-8x24-d2"
+    },
+    "deck10/631": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": null,
+      "retime": 3900,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck10/809": {
+      "after": null,
+      "before": null,
+      "coarse": null,
+      "direct": "pair-112-8x24-d3",
+      "fixed_time": 3450,
+      "motion": null,
+      "retime": 4250,
+      "unguided": "pair-112-8x24-d3"
+    },
+    "deck11/117": {
+      "after": "pair-112-8x24-d3",
+      "before": null,
+      "coarse": null,
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": "pair-112-8x24-d3",
+      "retime": 3450,
+      "unguided": "pair-96-8x24-p1"
+    },
+    "deck11/283": {
+      "after": null,
+      "before": "pair-112-8x24-d3",
+      "coarse": "pair-112-8x24-d3",
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": "pair-112-8x24-d3",
+      "retime": 3200,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck11/419": {
+      "after": "pair-112-8x24-d3",
+      "before": "pair-112-8x24-d3",
+      "coarse": null,
+      "direct": "pair-96-8x24-d2",
+      "fixed_time": 3000,
+      "motion": "pair-112-8x24-d3",
+      "retime": 2900,
+      "unguided": "pair-96-8x24-d2"
+    },
+    "deck11/631": {
+      "after": "pair-112-8x24-d3",
+      "before": "pair-112-8x24-d3",
+      "coarse": "pair-112-8x24-d3",
+      "direct": "pair-96-8x24-p1",
+      "fixed_time": 3350,
+      "motion": "pair-112-8x24-d3",
+      "retime": 3400,
+      "unguided": "pair-96-8x24-d0"
+    },
+    "deck11/809": {
+      "after": null,
+      "before": null,
+      "coarse": "pair-112-8x24-d1",
+      "direct": "pair-112-8x24-p1",
+      "fixed_time": 2850,
+      "motion": null,
+      "retime": 3200,
+      "unguided": "pair-112-8x24-d3"
+    }
+  }
+}
