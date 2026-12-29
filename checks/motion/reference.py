@@ -11,10 +11,13 @@ from forge.judge import check_binding, official
 from forge.repair.chassis import HERE, submissions
 
 
-def check(folder, simulate):
-    stored = {} if simulate else read(HERE / "qualification.json")["verdicts"]
+def check(folder, simulate, wheels=False):
+    from forge.repair.wheels import cases
+
+    name = "wheels.json" if wheels else "qualification.json"
+    stored = {} if simulate else read(HERE / name)["verdicts"]
     results = {}
-    for key, path in submissions(folder / "programs"):
+    for key, path in (cases if wheels else submissions)(folder / "programs"):
         v = official(path, "ramp", 1) if simulate else stored[key]
         check_binding(v, path, "ramp", 1)
         require(v["params_sha256"] == sha(ROOT / "robobuilder/sim/params/learned.json"), "unexpected engine")
@@ -25,8 +28,11 @@ def check(folder, simulate):
         )
         results[key] = v
         print("QUALIFIED", json.dumps([key, v], separators=(",", ":"), allow_nan=False), flush=True)
-    require(len(results) == 15 and (simulate or results == stored), "incomplete reference study")
-    save(folder / "qualification.json", results)
+    require(
+        len(results) == (20 if wheels else 15) and (simulate or results == stored),
+        "incomplete reference study",
+    )
+    save(folder / name, results)
     print("REFERENCE_PROOF", digest(results), sum(int(v["passed"]) for v in results.values()), flush=True)
 
 
@@ -34,5 +40,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--simulate", action="store_true")
     parser.add_argument("--out", type=Path, default=ROOT / "out/motion-gate")
+    parser.add_argument("--wheels", action="store_true")
     opts = parser.parse_args()
-    check(opts.out, opts.simulate)
+    check(opts.out, opts.simulate, opts.wheels)
