@@ -1,0 +1,65 @@
+name: Archive displacement and matched braking tests
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  archive:
+    if: github.repository == 'nazeeh111/RoboBuilder' && github.actor == 'nazeeh111' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+      - name: Verify pinned experiment and retrieve its own generated numerical report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD^)" = "2c386378c1f02a06c799b8c05368e58d205404e0"
+          test ! -e study/harness/preflight.json
+          gh api repos/nazeeh111/RoboBuilder/actions/artifacts/18100050263/zip > "$RUNNER_TEMP/preflight.zip"
+          echo "4ba8d161e151ce2c4e5da986ef20d87ba9bc1dc6fcbcb30bb8c4c7166787aeb9  $RUNNER_TEMP/preflight.zip" | sha256sum --check
+      - name: Verify the three candidate files and all preassigned operating cells
+        run: |
+          set -eu
+          python -I - <<'PY'
+          import hashlib, json, os, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile(Path(os.environ['RUNNER_TEMP'])/'preflight.zip') as z:
+              assert z.namelist()==['record.json'] and z.getinfo('record.json').file_size<1_000_000
+              result=json.loads(z.read('record.json'))
+          assert set(result)=={'training_runs','diagnostic','freeze','test_runs','conditions','programs','qualification'}
+          bank=json.loads(Path('study/decision-bank.json').read_bytes())['controls']
+          keys={'d0':'pair-96-8x24-d0','d4':'pair-96-8x24-d4'}
+          expected={k:bank[s] for k,s in keys.items()}
+          q=result['qualification']
+          assert q['sha256']=='1f3306b52428a2fed5fadd0c72dd38e85cd0ad5cb03af888fab31c61b1d24dcc'
+          assert q['params_sha256']==hashlib.sha256(Path('robobuilder/sim/params/learned.json').read_bytes()).hexdigest()
+          if q['passed']:
+              expected['early']=q['sha256']
+          assert result['programs']==expected
+          train={'nominal','medium','low','high'}
+          test={f'{k}-{i}' for k in ('controlled','uncertain') for i in range(8)}
+          assert set(result['conditions'])==test and set(result['diagnostic'])==train|test
+          assert len(result['freeze'])==64
+          for name,conditions in [('training_runs',train),('test_runs',test)]:
+              assert set(result[name])==set(expected)
+              for key,table in result[name].items():
+                  assert set(table)==conditions
+                  for condition,r in table.items():
+                      assert r['program']==keys.get(key,key) and r['condition']==condition and r['design_sha256']==expected[key]
+                      assert isinstance(r['crossed'],bool) and isinstance(r['contained'],bool)
+          raw=json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n"
+          assert all(s not in raw for s in ('/home/', '/Users/', '://', 'ghp_', 'BEGIN PRIVATE KEY'))
+          with Path('study/harness/preflight.json').open('x') as f:
+              f.write(raw)
+          PY
+          git add -- study/harness/preflight.json
+          test "$(git diff --cached --name-only)" = "study/harness/preflight.json"
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record the frozen displacement decisions and the matched MuJoCo ramp outcomes'
+          git push origin HEAD:refs/heads/main
