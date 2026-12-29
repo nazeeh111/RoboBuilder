@@ -4,12 +4,16 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress]
         required: true
 permissions:
   contents: read
 jobs:
   verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        frame: ${{ inputs.stage == 'new-edits' && fromJSON('["F104","R104","M112"]') || fromJSON('["other"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 210
     env:
@@ -33,5 +37,15 @@ jobs:
         run: python -m checks.motion.first --simulate --export
       - if: inputs.stage == 'ridge-edits'
         run: python -m checks.motion.edits ridge --simulate
+      - if: inputs.stage == 'new-edits'
+        run: python -m checks.motion.edits "$FRAME" --simulate
+        env:
+          FRAME: ${{ matrix.frame }}
+      - if: inputs.stage == 'regular'
+        run: python -m checks.motion.grade regular
+      - if: inputs.stage == 'ridge-stress'
+        run: python -m checks.motion.grade ridge
+      - if: inputs.stage == 'new-stress'
+        run: python -m checks.motion.grade new
       - if: inputs.stage == 'deck'
         run: python -m checks.motion.deck
