@@ -161,6 +161,13 @@ def guide(meta, d, steps, report):
         "Inspect the actual battery box and use the cells specified for it.",
         "",
     ]
+    if "repair" in meta:
+        out += [
+            "**Dry fit only.** Follow CHANGE.md in the parent directory for the exchange order. "
+            "The reference course and forecasts in this kit describe Ramp 1. "
+            "The actual target drawing is in repair.json. Do not transfer reference results to it.",
+            "",
+        ]
     if "landing" in meta:
         out += [
             "## Stopping check",
@@ -281,6 +288,10 @@ def guide(meta, d, steps, report):
 
 
 def test_plan(meta, course, report):
+    if "repair" in meta:
+        from .repair.kit import trial_plan
+
+        return trial_plan(meta, report)
     gap = report["schedule"].get("start_gap_mm")
     if gap is None:
         gap = -(course["start"]["front_x"] or 0) * 1000
@@ -410,7 +421,7 @@ and a typed confirmation. The help screen lists the options. This guide authoriz
 """
 
 
-def bundle(path, task, build, folder, *, key, verdict, stress=None, convergence=None):
+def bundle(path, task, build, folder, *, key, verdict, stress=None, convergence=None, repair=None):
     from .viewer_export import html
 
     task = check_input(task)
@@ -429,7 +440,7 @@ def bundle(path, task, build, folder, *, key, verdict, stress=None, convergence=
     course = courses.task(task["bench"], task["level"])
     items = inventory(report, task)
     steps = sequence(d, build.family, report)
-    if build.family == "pair":
+    if build.family == "pair" or (repair is not None and build.family == "twin"):
         from .insertion import screen as insertion_screen
 
         report["insertion"] = insertion_screen(target, steps)
@@ -479,6 +490,14 @@ def bundle(path, task, build, folder, *, key, verdict, stress=None, convergence=
         save(folder / "landing.json", evidence)
     if meta["dry_only"]:
         meta["state"] = "Simulation verified · fit review required · dry run only"
+    if repair is not None:
+        meta.update(
+            repair=repair,
+            dry_only=True,
+            title=key,
+            state="Dry repair · reference Ramp 1 simulation only · custom course unverified",
+        )
+        save(folder / "repair.json", repair)
     table(folder / "inventory.csv", items)
     table(
         folder / "trials.csv",
@@ -576,11 +595,14 @@ def verify(folder):
             and read(folder / "landing.json") == landing,
             "landing evidence does not describe this robot",
         )
-    if manifest["spec"].startswith("pair-"):
+    if manifest["spec"].startswith("pair-") or "repair" in manifest:
         from .insertion import screen as insertion_screen
 
         steps = read(folder / "assembly.json")
-        require(steps == sequence(read(design), "pair", checks["mechanical"]), "wrong assembly sequence")
+        require(
+            steps == sequence(read(design), manifest["spec"].split("-")[0], checks["mechanical"]),
+            "wrong assembly sequence",
+        )
         require(
             checks["mechanical"].get("insertion") == insertion_screen(design, steps),
             "missing or changed insertion checks",
@@ -602,7 +624,11 @@ def verify(folder):
         or manifest["spec"].startswith("designs/")
     ):
         require(manifest.get("dry_only") is True, "fit review required")
-    if checks["judge"]["verification"]["origin"] == "recorded":
+    if "repair" in manifest or "repair.json" in expected or (folder / "repair.json").exists():
+        from .repair.kit import verify_target
+
+        verify_target(folder, manifest, checks)
+    elif checks["judge"]["verification"]["origin"] == "recorded":
         require(checks["judge"] == exact_verdict(design, c), "recorded judge drift")
     if manifest.get("print_required"):
         from .printable import register

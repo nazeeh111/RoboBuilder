@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; media-src blob: data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>RoboBuilder · Repair desk</title>
+<style>
+@font-face{font-family:Plex;src:url(data:font/ttf;base64,@SANS@)}
+@font-face{font-family:Mono;src:url(data:font/ttf;base64,@MONO@)}
+@desk.css@
+</style>
+</head>
+<body>
+<a class="skip" href="#answer">Skip to recommendation</a>
+<header><div class="bar wrap">
+ <div class="brand"><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path d="M3 23h31L24 6H13Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M14 6h10" stroke="#a9f29e" stroke-width="6" stroke-linecap="round"/><g stroke="currentColor" stroke-width="3" fill="#0a302e"><circle cx="7" cy="23" r="5.4"/><circle cx="30" cy="23" r="5.4"/></g></svg>
+  RoboBuilder<span class="divider"></span><span class="subbrand">Repair desk</span></div>
+ <div class="barActions"><span class="offline"><i></i> All processing stays here</span><button class="strong" id="upload"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 11V2m-4 4 4-4 4 4M2 10v4h12v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> Use my video</button></div>
+</div></header>
+<main class="wrap">
+ <div id="boot" role="status">Opening the local repair desk…</div>
+ <div id="workspace" hidden>
+ <nav aria-label="First attempts" class="options">
+  <div><span class="eyebrow">First attempt</span><div class="tabs" id="cases"></div></div>
+  <label class="mode"><span class="eyebrow">Available change</span><select id="strategy"><option value="auto">Timing first</option><option value="motion">Checked menu only</option><option value="retime">Brake time only</option></select></label>
+ </nav>
+ <section class="hero" aria-labelledby="title">
+  <div class="observation">
+   <div class="videoWrap" id="videoWrap">
+    <video id="clip" muted playsinline preload="auto" aria-label="Side view of the first attempt"></video>
+    <div class="source"><span id="sim">SIMULATION</span><span id="robot"></span></div>
+    <div class="clock" id="clock"></div>
+   </div>
+   <div class="transport">
+    <button id="play" class="play" aria-label="Play recording"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path id="playShape" d="M5 2L18 10 5 18Z" fill="currentColor"/></svg></button>
+    <label for="scrub" class="sr">Position in the recording</label><input id="scrub" type="range" min="0" max="48" value="15" step="1">
+    <output id="time"></output>
+    <button id="stepBack" class="arrow" aria-label="Previous sample">‹</button><button id="stepNext" class="arrow" aria-label="Next sample">›</button>
+   </div>
+   <div class="graphPane">
+    <div class="graphHeader"><h2>Marker travel</h2><label id="compareLabel"><input id="compare" type="checkbox" checked> <span id="compareName">Overlay the other run</span></label></div>
+    <svg id="plot" role="img" aria-label="Position against time in seconds with the previous brake marked" viewBox="0 0 610 157"></svg>
+    <div class="chartActions"><button id="cross">200 mm</button><button id="peak">Peak</button><button id="end">Last sample</button><output id="position"></output></div>
+   </div>
+  </div>
+  <article id="answer" aria-live="polite">
+   <div class="tagrow"><span id="status" class="tag">MOTOR PATCH</span><span class="eyebrow" id="frameTag"></span></div>
+   <h1 id="title"></h1>
+   <p class="reason" id="reason"></p>
+   <div id="timeline"></div>
+   <div id="metrics"></div>
+   <div id="equation"></div>
+   <div class="primaryAction"><button id="download" class="strong dark">Save repair files <span aria-hidden="true">↓</span></button>
+    <a id="toSteps" href="#work">View the steps <span aria-hidden="true">↘</span></a></div>
+   <div class="dry" id="dry"></div>
+  </article>
+ </section>
+ <div class="rationale">
+  <details id="analysis" open>
+    <summary>Why this change?</summary>
+    <div id="mechanism"></div>
+  </details>
+  <details id="stockPanel">
+    <summary>Check my inventory <span id="stockHint"></span></summary>
+    <p>Enter total counts, including installed parts. A missing piece removes dependent candidates.</p>
+    <div id="inventory"></div><button id="resetStock">Restore reference stock</button>
+  </details>
+ </div>
+ <section id="work">
+  <div class="sectionHead"><div><span class="eyebrow">Dry fit · power isolated</span><h2 id="workTitle">Parts and assembly</h2></div><button id="orig">Show original</button></div>
+  <div class="construction">
+   <div class="viewer">
+    <div id="stage"><canvas id="model" tabindex="0" aria-label="Assembled robot. Drag or use the arrow keys to rotate."></canvas></div>
+    <div class="modelLabel"><span id="picked">Drag to rotate. Select a piece to inspect.</span><span id="modelLabel"></span></div>
+    <div id="sweepRow" hidden><label for="slide">Approach</label><input id="slide" type="range" min="0" max="100" value="100"><span>Seated</span></div>
+   </div>
+   <div class="instructions">
+    <div class="subtabs" id="views"><button data-view="changes">Changes</button><button data-view="steps">Assembly</button><button data-view="program">Program</button></div>
+    <div id="task"></div>
+   </div>
+  </div>
+ </section>
+ <section class="boundary"><h2>What this can tell you</h2>
+  <p>Motion comes from a single horizontal red marker sampled at 8 Hz. A stall can have several causes. A short trace cannot certify an unassisted five-second hold.</p>
+  <p>Every proposed target cleared stock Ramp 1 in simulation, including the two perturbations. The target obstacle, the physical fit and the change in real performance remain unverified. No hardware is controlled here.</p>
+  <details><summary>Data and licenses</summary><p>Robot geometry and stock designs are from RoboBuilder. The examples are generated simulations. No physical footage is included.</p><pre id="notices"></pre><pre>@OFL@</pre></details>
+ </section>
+ </div>
+</main>
+<dialog id="importer" aria-labelledby="importTitle">
+ <div class="dialogHead"><h2 id="importTitle">Read a failed run</h2><button id="cancel" aria-label="Close">×</button></div>
+ <p>Choose a local side-view MP4 with one red marker at the robot’s centre of mass. The camera must be fixed and perpendicular to travel. Keep the six seconds from GO.</p>
+ <div id="drop"><label for="file">Drop the MP4 here or choose a file</label><input type="file" accept=".mp4,video/mp4" id="file"></div>
+ <div class="importGrid">
+ <div>
+ <div class="measure"><video id="preview" playsinline muted preload="auto" aria-label="First frame for calibration"></video><div id="ruler"></div></div>
+ <label>Set GO <output id="goTime"></output><input type="range" id="go" min="0" max="0" step="0.125" value="0"></label>
+ <div class="buttonRow"><button id="points">Mark two positions</button><button id="calReset">Reset</button></div>
+ <p id="calHelp">Click Mark two positions, then click the obstacle origin and a point a known distance down the board. Use a ruler in the marker plane.</p>
+ <div class="fields">
+  <label>Known distance (mm)<input type="number" id="span" value="200" min="50" max="1500"></label>
+  <label>Motion<select id="sign"><option value="right">To the right</option><option value="left">To the left</option></select></label>
+  <label>Origin (% of width)<input type="number" id="origin" min=".1" max="99.9" value="18.75" step=".01"></label>
+  <label>Pixels/m at 320 px wide<input type="number" id="ppm" min="100" max="400" value="200" step=".01"></label>
+ </div></div>
+ <div class="form">
+ <label>Original design and timeline<select id="first"></select></label>
+ <label>Obstacle<select id="surface"></select></label>
+ <div id="custom" hidden><label>Section points in mm · X, height<textarea id="section" rows="4">0,0
+130,40
+250,40
+420,0</textarea></label>
+ <label>Optional rounded ribs · X, radius<textarea id="ribs" rows="2"></textarea></label>
+ <p>One pair per line. Place rib centres on the zero-height datum.</p></div>
+ <label id="dimensionLabel">Height or radius (mm)<input type="number" id="dimension" value="60"></label>
+ <label>Landing length (mm)<input type="number" id="length" min="240" max="352" value="352" step=".1"></label>
+ <label class="confirm"><input type="checkbox" id="failed"> I observed a failed attempt with this setup.</label>
+ <p>Imported recordings stay local. The camera cannot establish their physical origin. Save the setup with the result to reproduce it from the command line.</p>
+ </div></div>
+ <div class="dialogFoot"><output id="progress" role="status"></output><button class="strong dark" id="read">Analyze video</button></div>
+</dialog>
+<script type="application/json" id="data">@DATA@</script>
+<script>@render.js@</script>
+<script>@policy.js@</script>
+<script>@export.js@</script>
+<script>@desk.js@</script>
+</body>
+</html>

@@ -23,12 +23,28 @@ SOURCES = {
     "right": (0, -1, 0),
     "left": (0, 1, 0),
     "above": (0, 0, 1),
+    "below": (0, 0, -1),
 }
 EXPLAIN = (
     "Continuous straight translation against earlier pieces, using oriented collision boxes "
     "shrunk by 0.2 mm per face. Listed mating pairs are checked at their seats and omitted "
     "from the sweep. Tooth phase, press force, flex, cables, hands and tools remain untested."
 )
+
+
+def twin_direction(name):
+    if name.endswith("_under"):
+        return "below"
+    if name.endswith(("_axle", "_bush_r", "_wheel_r")):
+        return "right"
+    if name.endswith(("_shaft", "_pinion", "_gear", "_wheel_l", "_bush_l", "_shaftbush0")):
+        return "left"
+    require(
+        name in ("deck", "receiver", "battery", "rail_l", "rail_r")
+        or name.endswith(("_motor", "_fill0", "_fill1")),
+        f"unknown twin insertion {name}",
+    )
+    return "above"
 
 
 def direction(name):
@@ -59,14 +75,17 @@ def fits(raw, parts):
         elif kind == "motor":
             require(child.bp.kind == "axle" and parent.bp.kind == "motor", "unexpected drive pair")
         elif kind == "cross":
-            require(child.bp.kind in ("wheel", "gear") and parent.bp.kind == "axle", "unexpected axle pair")
+            require(
+                child.bp.kind in ("wheel", "gear", "bush") and parent.bp.kind == "axle",
+                "unexpected axle pair",
+            )
         else:
             require(kind == "stud", "unverified mating interface")
             continue
         allowed[frozenset((a, b))] = kind
     for g in raw["gear_meshes"]:
         allowed[frozenset((g["gear_a"], g["gear_b"]))] = "tooth mesh"
-    for shaft in ("shaft_f", "shaft_r"):
+    for shaft in () if "front_axle" in parts else ("shaft_f", "shaft_r"):
         # This through-hole is not a hinge joint in the simulator. Check it explicitly.
         require(
             axle_through_holes(parts[shaft], parts["row_f"], min_engage=6.0),
@@ -80,7 +99,12 @@ def screen(path: Path, steps):
     data = read(path)
     parts = place(Design.load(str(path)))
     ordered = [name for step in steps for name in step["parts"]]
-    require(len(parts) == len(ordered) == 29 and set(ordered) == set(parts), "incomplete insertion order")
+    twin = "front_axle" in parts
+    require(
+        len(parts) == len(ordered) == (31 if twin or "sp_row_top_f" in parts else 29)
+        and set(ordered) == set(parts),
+        "incomplete insertion order",
+    )
     geo = _Geo(parts)
     require(SHRINK == 0.2 and all(len(ids) for ids in geo.boxes_of), "incomplete collision geometry")
     mates = fits(data, parts)
@@ -89,10 +113,10 @@ def screen(path: Path, steps):
     extents = {k: v.aabb() for k, v in parts.items()}
     for step in steps:
         for name in step["parts"]:
-            origin = direction(name)
+            origin = twin_direction(name) if twin else direction(name)
             vector = SOURCES[origin]
             part = parts[name]
-            if part.bp.kind in ("pin", "gear", "axle", "wheel"):
+            if part.bp.kind in ("pin", "gear", "axle", "wheel", "bush"):
                 require(abs(float(np.dot(vector, part.axis()))) > 0.999, f"wrong insertion axis for {name}")
             axis = next(i for i, v in enumerate(vector) if v)
             sign = vector[axis]

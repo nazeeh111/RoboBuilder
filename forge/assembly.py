@@ -131,7 +131,7 @@ def sequence(design, family, report):
             "receiver",
         )
     elif family == "pair":
-        spacing = round(parts["axle_f"]["pos_mm"][0] * 2)
+        spacing = round(parts["axle_f"]["pos_mm"][0] - parts["axle_r"]["pos_mm"][0])
         studs = spacing // 8 + 2
         pitch = spacing // 2 - 16
         stage(
@@ -170,6 +170,34 @@ def sequence(design, family, report):
             "Gear centres are 16 mm apart. Mesh both pairs with slight backlash.",
             "axle_f axle_r gear_f gear_r",
         )
+        if spacing in (88, 104):
+            # Beam holes are indexed inward from the end closest to each module.
+            forward = parts["axle_f"]["pos_mm"][0]
+            rear = parts["axle_r"]["pos_mm"][0]
+            require((forward, rear) in ((56, -48), (48, -56), (48, -40)), "unknown offset frame")
+            code, length = ("3703", 16) if spacing == 104 else ("32018", 14)
+            require(all(parts[n]["part"] == code for n in ("row_f", "row_b")), "mismatched rails")
+            f, r = (1, 2) if forward > -rear else (2, 1)
+            steps[0].action = (
+                "With the battery disconnected, orient both L motor sockets to the right (negative Y). "
+                f"Place the front motor at X = {forward - 16} mm and rear at X = {rear + 16} mm. "
+                "Keep the deck centred at zero."
+            )
+            steps[2].action = (
+                f"Use two 1×{length} beams ({code}), studs up, row_f on the right. Count holes inward from each end. "
+                f"Front axle hole {f}, pins {f + 1} and {f + 3}, motor socket {f + 2}. "
+                f"Rear axle hole {r}, pins {r + 1} and {r + 3}, motor socket {r + 2}."
+            )
+            steps[3].action = (
+                f"Feed the front pinion shaft through hole {f + 2} from the front end. "
+                f"Feed the rear shaft through hole {r + 2} from the rear end. "
+                "Seat both shafts in their motors. Press on each pinion 8.2 mm outboard of the rail centreline."
+            )
+            steps[4].action = (
+                f"Slide the front axle from the left at X = {forward} mm and the rear at X = {rear} mm. "
+                "Use the same hole on both rows. Centre the shafts at Y = −8 mm. "
+                "Fit each 24-tooth gear on the right, facing its 8-tooth pinion."
+            )
         stage(
             "Mount the wheels",
             "Fit the right pair outside the gears, then the left pair reversed on their axles. "
@@ -184,6 +212,17 @@ def sequence(design, family, report):
             "Seat both rows of four studs under the deck. Route leads clear of wheels.",
             "sp_row_f sp_row_b deck",
         )
+        if "sp_row_top_f" in parts:
+            require(spacing in (80, 88), "unsupported deck lift")
+            steps[-1].parts = "sp_row_f sp_row_b sp_row_top_f sp_row_top_b deck".split()
+            steps[-1].action = (
+                "Centre a 3701 four-stud beam on each rail. Press a 3710 plate on each beam, covering all four studs. "
+                "Bridge them with the 4×10 plate across the chassis at X = 0, Y = −8 mm. "
+                "Both 3.2 mm risers are required for motor clearance."
+            )
+            steps[
+                -1
+            ].check = "Use all eight studs. Check the deck clears both motor housings. Do not force it down."
     elif family in ("chain", "comet", "twin"):
         chain = family == "chain"
         twin = family == "twin"
@@ -248,6 +287,37 @@ def sequence(design, family, report):
             "Keep leads off the drive gears.",
             "deck",
         )
+        if twin and (parts["front_axle"]["pos_mm"][0], parts["rear_axle"]["pos_mm"][0]) != (48, -48):
+            f, r = (parts[n + "_axle"]["pos_mm"][0] for n in ("front", "rear"))
+            require((f, r) in ((56, -48), (48, -56), (56, -56)), "unsupported saddle positions")
+            front, rear = (3 if f == 56 else 4), (3 if r == -56 else 4)
+            require(
+                all(parts[end + "_shaftbush0"]["pos_mm"][1] == 33.75 for end in ("front", "rear")),
+                "wrong shaft retention",
+            )
+            steps[1].action = (
+                f"Centre the front underplate and both front fillers at X = {f} mm. "
+                f"Centre the rear set at X = {r} mm. Each filler runs lengthwise at Y = −4 or +4 mm between the rails."
+            )
+            steps[
+                1
+            ].check = f"Each rail engages {front} studs at the front and {rear} at the rear. Align all four holes across each end."
+            steps[
+                2
+            ].parts = "front_axle rear_axle front_bush_l front_bush_r rear_bush_l rear_bush_r rear_gear front_gear".split()
+            steps[2].action = (
+                f"Count holes inward on the two 1×16 rails. Feed the front axle through hole {1 if f == 56 else 2} from the nose "
+                f"and the rear axle through hole {1 if r == -56 else 2} from the tail. "
+                "Centre both shafts at Y = 0. Place a half bush at each outer rail face (Y = ±18 mm) and a 24-tooth gear on each axle at Y = +28 mm."
+            )
+            steps[3].action = (
+                "Seat each M motor above its axle with output to the left. Centre the 3-stud shafts at Y = +24 mm. "
+                "Align the 8-tooth pinions at Y = +28 mm and the outer half bushes at Y = +33.75 mm."
+            )
+            steps[4].action = (
+                "Use four identical complete wheels. Slide them in from the outside to hub origins Y = ±50 mm, all at yaw 0°. "
+                "Do not disturb the outer half bushes. Check tyre to gear clearance on both sides."
+            )
     else:
         raise ValueError("unsupported assembly sequence")
     if family not in ("star", "rope", "catalog"):

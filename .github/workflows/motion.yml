@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser]
         required: true
 permissions:
   contents: read
@@ -29,6 +29,12 @@ jobs:
           python-version: "3.12"
       - run: python checks/pin.py
       - run: python -m pip install -e '.[test]'
+      - if: inputs.stage == 'browser'
+        run: |
+          python -m forge.repair.studio --out out/Repair/index.html
+          RB_PREVIEW=1 node checks/motion/browser.cjs out/Repair/index.html out/webcheck
+          python -m checks.motion.downloads out/webcheck
+          python -m checks.motion.parity
       - if: inputs.stage == 'reference'
         run: python -m checks.motion.reference --simulate
       - if: inputs.stage == 'wheel-grade'

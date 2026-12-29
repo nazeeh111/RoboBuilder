@@ -17,6 +17,26 @@ def parser():
         epilog="Start with 'build --out out/Ridge96' or 'replay'. These commands do not operate hardware.",
     )
     sub = cmd.add_subparsers(required=True, dest="command")
+    p = sub.add_parser("repair", help="turn the first failed camera view into a dry change or a stop")
+    source = p.add_mutually_exclusive_group(required=True)
+    source.add_argument("--case", help="first simulation, e.g. deck02/283")
+    source.add_argument("--video", type=Path, help="uncut local side-camera MP4")
+    p.add_argument("--setup", type=Path, help="first program, calibrated camera, drawing and failure report")
+    p.add_argument("--inventory", type=Path, help="stock counts including installed parts")
+    p.add_argument(
+        "--mode",
+        choices=("auto", "motion", "retime"),
+        default="auto",
+        help="prefer a qualified time edit, use a fixed menu, or require a time edit",
+    )
+    p.add_argument("--out", type=Path, required=True, help="new destination")
+    p = sub.add_parser("check-repair", help="replay a decision, frame evidence, patch and dry verification")
+    p.add_argument("folder", type=Path)
+    p.add_argument("--video", type=Path, help="re-decode the original local clip")
+    p = sub.add_parser("apply-repair", help="apply a verified patch to the exact source design")
+    p.add_argument("folder", type=Path)
+    p.add_argument("before", type=Path)
+    p.add_argument("--out", type=Path, required=True)
     tasks = {
         "build": "rebuild a named package from its design and course",
         "design": "compile a task and inventory into a simulation-verified package",
@@ -100,6 +120,41 @@ def parser():
 
 
 def handle(a):
+    if a.command in ("repair", "check-repair", "apply-repair"):
+        from .repair.handoff import audit, run, reproduce
+
+        if a.command == "apply-repair":
+            print(reproduce(a.folder, a.before, a.out))
+            return
+        if a.command == "repair":
+            inventory = read(a.inventory) if a.inventory else "upstream"
+            if isinstance(inventory, dict) and "inventory" in inventory:
+                inventory = inventory["inventory"]
+            decision = run(
+                a.out,
+                case=a.case,
+                video=a.video,
+                setup=read(a.setup) if a.setup else None,
+                mode=a.mode,
+                inventory=inventory,
+            )
+            folder = a.out
+        else:
+            decision = audit(a.folder, a.video)
+            folder = a.folder
+            if not a.video and read(folder / "observation.json")["capture"]["source"] != "synthetic":
+                print(
+                    "Local evidence replay uses the saved track. Supply --video to verify the original recording."
+                )
+        print(decision["action"].upper(), decision.get("chosen") or "No change")
+        print(decision["why"])
+        if decision["chosen"]:
+            exchange = read(folder / "exchange.json")
+            print(
+                f"Keep {exchange['reused']}/{exchange['source_parts']} pieces. Brake at {exchange['program_after'][-1]['t']:.2f} s. Dry only."
+            )
+        print(folder / "CHANGE.md")
+        return
     if a.command == "workbench":
         from .workbench import build
 

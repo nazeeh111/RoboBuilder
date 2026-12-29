@@ -1,0 +1,14 @@
+{
+  "first": "pair-96-8x24-d2",
+  "camera": {
+    "go_s": 0,
+    "pixels_per_m": 200,
+    "origin_fraction": 0.1875,
+    "direction": "right"
+  },
+  "drawing": {
+    "surface": "ramp",
+    "landing_mm": 352
+  },
+  "failed": true
+}

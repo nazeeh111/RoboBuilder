@@ -1,0 +1,230 @@
+/* Run against the unmodified HTML over an anonymous local Chrome debugging pipe. */
+'use strict';
+const { spawn } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const os = require('node:os');
+const { pathToFileURL } = require('node:url');
+
+const [file, out] = process.argv.slice(2);
+if (!file || !out) throw Error('node checks/motion/browser.cjs path/to/index.html output-dir');
+fs.mkdirSync(out, { recursive: true });
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'rb-motion-'));
+const chrome = spawn(
+  process.env.CHROME ||
+    (process.platform === 'darwin'
+      ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+      : 'google-chrome'),
+  [
+    '--headless',
+    '--disable-gpu',
+    '--disable-background-networking',
+    '--no-first-run',
+    '--no-default-browser-check',
+    '--user-data-dir=' + temp,
+    '--remote-debugging-pipe',
+    'about:blank',
+  ],
+  { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] },
+);
+const calls = new Map(),
+  errors = [],
+  external = [];
+let n = 0,
+  buffer = '',
+  sessionId;
+chrome.stdio[4].setEncoding('utf8');
+chrome.stdio[4].on('data', (chunk) => {
+  buffer += chunk;
+  while (buffer.includes('\0')) {
+    const end = buffer.indexOf('\0'),
+      m = JSON.parse(buffer.slice(0, end));
+    buffer = buffer.slice(end + 1);
+    if (m.id && calls.has(m.id)) {
+      const c = calls.get(m.id);
+      calls.delete(m.id);
+      clearTimeout(c.timer);
+      if (m.error) c.reject(Error(m.error.message));
+      else c.resolve(m.result);
+    } else if (m.method === 'Runtime.exceptionThrown') {
+      const e = m.params.exceptionDetails;
+      errors.push((e.exception?.description || e.text).slice(0, 240));
+    } else if (m.method === 'Network.requestWillBeSent' && /^https?:/.test(m.params.request.url)) {
+      external.push(m.params.request.url.split('/')[2]);
+    }
+  }
+});
+chrome.on('exit', () => {
+  for (const c of calls.values()) {
+    clearTimeout(c.timer);
+    c.reject(Error('Chrome exited'));
+  }
+  calls.clear();
+});
+function send(method, params = {}, session = sessionId) {
+  return new Promise((resolve, reject) => {
+    const id = ++n;
+    const timer = setTimeout(() => {
+      calls.delete(id);
+      reject(Error('Chrome timeout ' + method));
+    }, 120000);
+    calls.set(id, { resolve, reject, timer });
+    chrome.stdio[3].write(JSON.stringify({ id, method, params, sessionId: session }) + '\0');
+  });
+}
+async function evaluate(expression) {
+  const answer = await send('Runtime.evaluate', {
+    expression,
+    awaitPromise: true,
+    returnByValue: true,
+    userGesture: true,
+  });
+  if (answer.exceptionDetails)
+    throw Error((answer.exceptionDetails.exception?.description || answer.exceptionDetails.text).slice(0, 430));
+  return answer.result.value;
+}
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+async function waitFor(status) {
+  for (let turn = 0; turn < 200; turn++) {
+    if (errors.length) throw Error(errors.join('\n'));
+    if (await evaluate(status)) return;
+    await pause(100);
+  }
+  throw Error('Timeout ' + status);
+}
+async function capture(title) {
+  const img = await send('Page.captureScreenshot', { format: 'jpeg', quality: 83, fromSurface: true });
+  fs.writeFileSync(path.join(out, title + '.jpg'), Buffer.from(img.data, 'base64'));
+  if (process.env.RB_PREVIEW === '1') {
+    for (let i = 0; i < img.data.length; i += 3400)
+      console.log('PREVIEW', title, i / 3400, img.data.slice(i, i + 3400));
+  }
+}
+async function download(name) {
+  const zip = await evaluate(
+    '(async()=>{const b=new Uint8Array(await FieldKit.zip(Desk.packet()).arrayBuffer());let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);})()',
+  );
+  fs.writeFileSync(path.join(out, name + '.zip'), Buffer.from(zip, 'base64'));
+}
+async function main() {
+  const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
+  sessionId = (await send('Target.attachToTarget', { targetId, flatten: true })).sessionId;
+  await send('Page.enable');
+  await send('Runtime.enable');
+  await send('Network.enable');
+  await send('Network.emulateNetworkConditions', {
+    offline: true,
+    latency: 0,
+    downloadThroughput: 0,
+    uploadThroughput: 0,
+  });
+  await send('Page.navigate', { url: pathToFileURL(path.resolve(file)).href });
+  await waitFor('document.readyState==="complete"&&typeof Desk==="object"');
+  await evaluate('document.fonts.ready.then(()=>true)');
+  await evaluate(
+    'window.E=(id)=>document.getElementById(id); window.pick=(id,v)=>{E(id).value=v;E(id).dispatchEvent(new Event("change"))};true',
+  );
+  await waitFor('E("clip").readyState>=2');
+  for (const width of [1440, 900, 390, 320]) {
+    await send('Emulation.setDeviceMetricsOverride', {
+      width,
+      height: 1000,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await evaluate('Desk.load(0);pick("strategy","auto");true');
+    await waitFor('E("clip").readyState>=2');
+    await pause(220);
+    const state = await evaluate('Desk.inspect()');
+    assert.equal(state.chosen, 'pair-96-8x24-d2@3500');
+    assert.equal(state.frame, 15);
+    if (width === 1440 || width === 390) await capture('deck-' + width);
+    const after = await evaluate(String.raw`(async()=>{
+      const ok=(v,key)=>{if(!v)throw Error(key)};
+      function fits(when){ok(document.documentElement.scrollWidth<=innerWidth+1,when+' overflow '+document.documentElement.scrollWidth+' > '+innerWidth)}
+      fits("initial");
+      E('end').click();ok(Desk.inspect().frame===48,"sample end");
+      E('peak').click();ok(Desk.inspect().frame===26,"seek peak");
+      E('cross').click();ok(Desk.inspect().frame===15,"seek 200 mm");
+      E('compare').click();ok(!E('ghost'),"remove comparison");
+      E('compare').click();ok(E('ghost'),"bring back comparison");
+      pick('strategy','motion');ok(Desk.inspect().chosen==='pair-112-8x24-d3','rebuild');
+      ok(E("task").textContent.includes('27 of 29'),'reuse');
+      const count=document.querySelector('[data-stock="3703"]');
+      count.value=0;count.dispatchEvent(new Event('change'));
+      ok(Desk.inspect().action==='stop','block unsupported rebuild');
+      E('resetStock').click();ok(Desk.inspect().action==='rebuild','reset stock');
+      E('orig').click();ok(E('modelLabel').textContent.includes('96 mm'),'original');
+      E('orig').click();
+      document.querySelector('[data-view="steps"]').click();
+      pick('assembly','4');E('slide').value=25;E('slide').dispatchEvent(new Event('input'));
+      ok(!E('sweepRow').hidden&&E("pose").textContent.includes("mm"),'insertion');
+      document.querySelector('[data-view="program"]').click();
+      ok(E("task").textContent.includes("3.15 s"),"motor change");fits("program");
+      Desk.load(1);ok(Desk.inspect().action==='stop','no old replacement');
+      ok(!('design.json' in Desk.packet()),"no executable recommendation");
+      pick('strategy','auto');
+      ok(Desk.inspect().chosen==='pair-96-8x24-d2@3850'&&E('metrics').textContent.includes('45 mm'),'different rollback');
+      for(let i=2;i<5;i++){Desk.load(i);fits("case "+i);ok(Desk.inspect().chosen,"missing example repair "+i);}
+      Desk.load(2);ok(Desk.inspect().chosen==='L80-large-4','wheel choice');
+      ok(E("task").textContent.includes('27 of 31'),'wheel count');fits("wheel");
+      E("upload").click();ok(E("importer").open,"import dialog");
+      pick("surface","custom");ok(!E("custom").hidden,"custom drawing");
+      ok(E("importer").scrollWidth<=E("importer").clientWidth+1,"dialog overflow");
+      E("cancel").click();await new Promise(resolve=>setTimeout(resolve,100));
+      return [innerWidth,document.documentElement.scrollWidth];
+    })()`);
+    console.log('Desk interactions', width, after);
+    if (width === 1440) {
+      await download('wheels');
+      await evaluate('E("work").scrollIntoView(); true');
+      await pause(330);
+      await capture('wheels');
+      await evaluate('scrollTo(0,0);Desk.load(0);pick("strategy","motion");true');
+      await download('rails');
+      await evaluate('Desk.load(1);true');
+      await download('stop');
+      await evaluate('pick("strategy","auto");true');
+      await download('brake');
+      await evaluate('Desk.load(0);true');
+      await waitFor('E("clip").readyState>=2');
+      // Use a Blob through the real import path, bypassing any fixture labels or saved samples.
+      const item = await evaluate(String.raw`(async()=>{
+        const db=JSON.parse(E("data").textContent),demo=db.examples[1];
+        E("upload").click();
+        Desk.receive(new File([Uint8Array.from(atob(demo.video),v=>v.charCodeAt(0))],"anonymous.mp4",{type:'video/mp4'}));
+        await new Promise((ok,bad)=>{E('preview').addEventListener('loadeddata',ok,{once:true});setTimeout(()=>bad(Error("decoder")),12000);});
+        E("points").click();const rect=E("preview").getBoundingClientRect();
+        for(const fraction of [.1875,.3125])E("preview").dispatchEvent(new MouseEvent('click',{clientX:rect.left+rect.width*fraction,clientY:rect.top+10}));
+        if(Math.abs(+E("ppm").value-200)>6)throw Error('calibration');
+        E('calReset').click();E('failed').checked=true;
+        await Desk.read();
+        if(E("importer").open)throw Error(E("progress").textContent);
+        const r=Desk.inspect();
+        return {chosen:r.chosen,match:r.track.every((p,i)=>p===demo.x[i]),points:r.track.length,origin:E("sim").textContent};
+      })()`);
+      console.log('Desk import', item);
+      assert.equal(item.chosen, 'pair-96-8x24-d2@3850');
+      assert.equal(item.points, 49);
+      assert.ok(item.match);
+      assert.match(item.origin, /UNVERIFIED/);
+    }
+  }
+  assert.deepEqual(errors, []);
+  assert.deepEqual(external, []);
+  console.log('Desk offline and responsive. No network requests.');
+}
+main()
+  .catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    try {
+      await send('Browser.close', {}, null);
+    } catch {}
+    if (chrome.exitCode === null) await Promise.race([new Promise((r) => chrome.on('exit', r)), pause(2500)]);
+    if (chrome.exitCode === null) chrome.kill();
+    if (chrome.exitCode !== null) fs.rmSync(temp, { recursive: true, force: true });
+  });
