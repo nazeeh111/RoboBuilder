@@ -2,7 +2,7 @@
 
 ## Runtime
 
-Use the private repository's current main branch with a GitHub account that can read it. Commands assume a POSIX shell in the checkout. Use fresh output directories. No secret, provider account or bench is needed for recorded replays.
+Use the public repository's current main branch. Commands assume a POSIX shell in the checkout. Use fresh output directories. No secret, provider account or bench is needed for recorded replays.
 
 ```sh
 git clone https://github.com/nazeeh111/RoboBuilder.git
@@ -114,7 +114,7 @@ clips. Open `out/Workbench/cameras/index.html` for synchronized playback.
 On a Linux system with the full installation, Xvfb and software OpenGL,
 use `MUJOCO_GL=glfw LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a python checks/harness.py`
 to repeat the Cross task calls, submissions, camera recording, virtual
-feedback, revision and stress probes. The private manual workflow input
+feedback, revision and stress probes. The manual workflow input
 is `harness`. The original broker requires Unix sockets. Only the literal
 upstream CLI tool commands run. This path requires no paid agent, device
 or model downloads. New renderer bytes can vary. The [pinned
