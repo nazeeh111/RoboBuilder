@@ -45,6 +45,7 @@ def run(folder, gallery=None):
 
     step("source", "checks/pin.py")
     step("kits", "checks/distribute.py", "--check")
+    step("firmware", "checks/bridge.py")
     step("package", "-m", "forge", "build", "--out", folder / "Ridge96", "--zip", folder / "Ridge96.zip")
     step("dry", "-m", "forge", "verify", folder / "Ridge96")
     with ZipFile(ROOT / "builds/Ridge96.zip") as z:

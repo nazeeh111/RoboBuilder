@@ -76,6 +76,34 @@ python checks/observations.py out/Ridge96
 
 Run `RB_SUITE=rope python checks/physics.py` for the old-rule discrepancy and `RB_SUITE=shortlist` or `RB_SUITE=diversity` for their respective candidate sets. No registered hardware is contacted. The authors' ten-course test is `python tests/selftest.py --quick --workers 1 --out out/selftest`. It returned **8 of 10** on our [reference run](../study/reference/README.md). Two historical acceptances failed on a second runner as well. Run `python checks/reference_drift.py` for their full historical checks and targeted repeats. Use `python checks/reference_audit.py` and `python checks/unstable.py` to replay the physical join and exclusion sensitivity offline. With the pinned Ubuntu CPU runtime, `python checks/model_runtime.py --unstable` regenerates the changed model requests. The workflow inputs are `reference`, `drift` and `unstable` respectively. Reproducing their complete leaderboard with four paid frontier agents is outside the local experiments.
 
+## Test the controller without a device
+
+`python checks/bridge.py` compiles the unchanged Arduino sketch with
+[host adapters](../checks/host) for serial input, pulse capture and
+delay. It loads the four released motor programs and passes the
+controller's actual bytes through the sketch parser. A virtual clock
+charges the captured pulse lengths and repeat gaps. The check verifies
+the output levels, channel, repeat count, event times, brake window and
+final float. It exercises dry-only references only in memory.
+There is no device discovery or port argument.
+
+The optional Linux check uses a new pseudo-terminal in the same process
+and [pySerial](https://pyserial.readthedocs.io/en/latest/pyserial_api.html).
+It adds a check of serial framing and full writes. Run it with the
+following commands. The manual release job also runs it.
+
+```sh
+python -m pip install --only-binary=:all: pyserial==3.5
+python checks/bridge.py --serial
+python -m unittest checks.test_player
+```
+
+The fault cases inject incomplete frames, short writes, cancelled
+countdowns and delayed wake-ups into the Ridge 96 schedule. A successful
+test cannot establish actual USB latency, IR transmission, delivered
+motor speed, braking force or stopping distance. See the
+[physical evidence requirements](transfer.md).
+
 ## Original broker and rendered video
 
 Run `python -I checks/camera_bundle.py` and `python checks/cameras.py`

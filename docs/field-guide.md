@@ -13,9 +13,17 @@ Use `viewer.html`, `ASSEMBLY.md` and `inventory.csv` together. The two side beam
 
 The nominal task is a 460 × 304 mm board inclined at 30.02°, with a 233.6 mm rise. Set the frontmost point 25 mm before the obstacle datum. The official simulated crossing at 2.37 s occurred before the brake. Lower grip and lower motor output stalled the C++ model. The earlier 3.03 s schedule ran past the deck in the high-output, late-command case. This kit uses the [revised program](../study/harness/README.md#which-program-held-the-platform). Check for design prefix `1da71faf124d`. An older kit with prefix `f97332b3dfeb` is the comparison program. Do not adjust hardware speed from an edited gallery clip.
 
-With the revised schedule, the smallest final wheel-centre clearance was 11.7 mm. A nominal 31.32 mm tyre radius allows about 20 mm of overhang. In the slow case, the final rear centre margin of 19.4 mm also allows tyre overhang. Wheel support and full-envelope clearance are separate tests. Hold the physical crossing if there is no demonstrated stopping margin for the entire machine. Never raise battery voltage to recreate the simulated multiplier.
+With the revised schedule, the smallest final wheel-centre clearance was 11.7 mm. A nominal 31.32 mm tyre radius allows about 20 mm of overhang. In the slow case, the final rear centre margin of 19.4 mm also allows tyre overhang. A [further test](../study/harness/README.md#can-a-short-roll-predict-when-to-brake) of 16 new simulator settings found one case with an estimated −21.33 mm front tyre margin. Wheel support and full-envelope clearance are separate tests. Hold the physical crossing if there is no demonstrated stopping margin for the entire machine. Never raise battery voltage to recreate the simulated multiplier.
 
 Before considering powered work, verify the actual build, wiring, power source, IR link, retention and local containment with a qualified operator. Use a catch area and a physical disconnect that is reachable away from moving parts. Check the controlled-bench plan in `TEST.md`. The host test verifies IR encodings. An acknowledgement from the bridge cannot establish receiver delivery, traction or braking. The C++ model cannot rule out physical failure. See [the original course and bridge details](../real_world/README.md).
+
+The motor player requires a complete bridge identification line. It checks
+acknowledgements and drops stale power refreshes. On a missing response
+after a full command it attempts to float the outputs once and closes.
+After a partial write it closes without appending bytes to an incomplete
+command. A software stop or serial reply cannot establish that the receiver
+stopped. Isolate power independently on any communication fault. Record the
+interruption and recheck the setup before a new attempt.
 
 Copy the trial CSV outside the package. Leave all package files unchanged. Record the measured mass, surface, power, starting pose, outcome, exact clip hash and every interruption. Treat a hardware rebuild as a new build ID and a timing edit as a new program ID.
 

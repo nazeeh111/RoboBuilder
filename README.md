@@ -70,6 +70,8 @@ python -m forge attempts
 python -m forge report
 ```
 
+To test the player without a device, run `python checks/bridge.py`. The [host test](docs/reproduce.md#test-the-controller-without-a-device) compiles the original bridge parser and checks the emitted motor frames against each schedule.
+
 For the complete recorded comparison suite run `python checks/reproduce.py --out out/verified`. It checks the matched builds, calls, motion measurements, costs and intervals. Open `out/verified/evidence.html` for the results or read `out/verified/verified.json` for the verification receipt.
 
 For a fresh three-trajectory simulation, install the full dependencies on Linux with `python -m pip install -e '.[test]'`, then add `--rerun` and choose a new output folder. The compact route verifies the exact recorded verdict against the submitted design bytes. It also compiles and runs the independent C++ stress test.

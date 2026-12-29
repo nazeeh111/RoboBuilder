@@ -28,6 +28,7 @@ class Wire:
 
     def write(self, data):
         self.sent.append((self.t, data))
+        return len(data)
 
     def readline(self):
         if self.sent[-1][1] == b"?\n":

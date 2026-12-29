@@ -8,7 +8,7 @@ simulator. No real trials of the extension have been authorized or run.
 
 | Claim | What the project checked | Evidence still required |
 |---|---|---|
-| Ridge 96 can be assembled | Stock counts, joint review, 29 nominal insertion paths, scheduled motor commands | Physical stock, mould tolerances, insertions, tooth phase, shaft drift, lead reach and two-motor electrical loading |
+| Ridge 96 can be assembled | Stock counts, joint review, 29 nominal insertion paths and [virtual firmware frames](reproduce.md#test-the-controller-without-a-device) | Physical stock, mould tolerances, insertions, tooth phase, shaft drift, lead reach and two-motor electrical loading |
 | The new ramp program crosses and stops | Original judge, offset and timing challenges, C++ and separate 3D stress checks | Calibrated 30.02° board, actual grade and lip, load, IR latency, battery state, measured end margin and five-second contained stop |
 | A flat roll can select a better brake | [16 simulated settings](../study/harness/README.md#can-a-short-roll-predict-when-to-brake) with five sensor draws each. A single setting accounted for the gain over 2.49 s. | Independently calibrated displacement, timing and end clearance on fresh units. Measure the duration, reset cost and variability of every preliminary roll. |
 | The longer chassis or a timing edit rescues a failure | A separately bound simulation verdict for the proposed build | Independent recording of that exact follow-up and same-course controls under equivalent conditions |

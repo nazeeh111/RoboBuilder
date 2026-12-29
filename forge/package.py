@@ -336,6 +336,13 @@ Do not balance an unsecured assembly over a drop.
         )
     if "landing" in meta:
         extra += "\n\n" + meta["landing"]["note"]
+        if meta["landing"]["selected"]:
+            extra += (
+                "\n\nIn 16 separate operating settings the selected program kept its wheel centres "
+                "on the simulated platform every time. One setting missed a stricter 3 mm tyre "
+                "clearance test. The estimated front tyre margin there was −21.33 mm. "
+                "A physical stopping margin has yet to be measured."
+            )
         extra += (
             "\n\nMeasure clearance to the actual tyre and body envelope, not just the wheel centres. "
             "Leave room for latency, wheel slip, board error and handling tolerances. "
@@ -361,6 +368,14 @@ Clear people, loose items and unrelated receivers. Keep hands away from all driv
 Verify the physical power disconnect works without reaching across moving parts.
 Stop for loose parts, cable snagging, loss of tracking, unexpected motion, heating,
 stall, edge approach without room to stop or any loss of control. Record interventions.
+
+The motor player requires a complete bridge identification line. It checks
+acknowledgements and drops stale power refreshes. On a missing response
+after a full command it attempts to float the outputs once and closes.
+After a partial write it closes without appending bytes to an incomplete
+command. A software stop or serial reply cannot establish that the receiver
+stopped. Isolate power independently on any communication fault. Record the
+interruption and recheck the setup before a new attempt.
 
 ## Stage the checks
 
