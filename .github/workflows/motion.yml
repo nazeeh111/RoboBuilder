@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate]
         required: true
 permissions:
   contents: read
@@ -41,6 +41,8 @@ jobs:
         run: python -m checks.motion.resolved grade
       - if: inputs.stage == 'contact'
         run: python -m checks.motion.contact
+      - if: inputs.stage == 'gentle-gate'
+        run: python -m checks.motion.gentle --simulate
       - if: inputs.stage == 'wheel-gate'
         run: python -m checks.motion.reference --simulate --wheels
       - if: inputs.stage == 'forecasts'
