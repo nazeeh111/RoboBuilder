@@ -379,14 +379,26 @@ def run(out, *, case=None, video=None, setup=None, mode="auto", inventory="upstr
     )
     require(not out.is_symlink() and not out.exists(), "use a new repair directory")
     out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".dry-repair-", dir=out.parent) as tmp:
+    with tempfile.TemporaryDirectory(prefix="dry-repair-") as tmp:
         folder = Path(tmp) / "repair"
         folder.mkdir()
         data = simulated(case, folder) if case is not None else measured(video, setup)
         result = generate(folder, data, mode, inventory)
         require(audit(folder, video) == result, "repair replay mismatch")
         require(not out.exists(), "destination changed")
-        folder.rename(out)
+        # Some shared drives and managed workspaces permit file creation but
+        # reject directory renames. Write the completion record last.
+        out.mkdir()
+        document = read(folder / "receipt.json")
+        for name in sorted(document["files"]):
+            dest = out / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            require(dest.resolve().is_relative_to(out.resolve()), "unexpected output path")
+            with (folder / name).open("rb") as src, dest.open("xb") as dst:
+                shutil.copyfileobj(src, dst)
+        require(members(out) == document["files"], "output copy changed")
+        with (out / "receipt.json").open("xb") as f:
+            f.write((folder / "receipt.json").read_bytes())
     return result
 
 
