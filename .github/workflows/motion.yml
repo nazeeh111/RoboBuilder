@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck]
+        options: [reference, deck, ridge-edits]
         required: true
 permissions:
   contents: read
@@ -27,5 +27,7 @@ jobs:
       - run: python -m pip install -e '.[test]'
       - if: inputs.stage == 'reference'
         run: python -m checks.motion.reference --simulate
+      - if: inputs.stage == 'ridge-edits'
+        run: python -m checks.motion.edits ridge --simulate
       - if: inputs.stage == 'deck'
         run: python -m checks.motion.deck
