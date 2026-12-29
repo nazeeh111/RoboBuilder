@@ -14,15 +14,16 @@ from forge.design import inspect
 from forge.io import ROOT, STUDY, digest, read, require, save, sha
 from forge.judge import check_binding, official
 from forge.repair.chassis import FRAMES, HERE
-from forge.repair.editor import EDITORS, stretch
+from forge.repair.editor import EDITORS
 from forge.repair.menu import design
+from forge.repair.ticks import compile_program
 
 
 def materialize(key, ms, folder):
     require(type(ms) is int and ms > 0 and not ms % 50, "unknown timeline bin")
     _, p = design(key, folder / "start")
     data = read(p)
-    data["motor_program"] = stretch(data["motor_program"], ms / 1000)
+    data["motor_program"], _ = compile_program(data["motor_program"], ms)
     result = save(folder / "design.json", data)
     report = inspect(result, read(ROOT / "examples/task.json"))
     require(report["ok"] and not report["warnings"], f"invalid trial program {key} at {ms}")

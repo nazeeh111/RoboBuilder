@@ -14,10 +14,11 @@ from checks.motion.rig import run
 from checks.short_deck import cells
 from forge.io import ROOT, STUDY, digest, read, require, save
 from forge.repair.chassis import FRAMES, HERE
-from forge.repair.editor import EDITORS, stretch
+from forge.repair.editor import EDITORS
 from forge.repair.isolated import version
 from forge.repair.menu import catalogue
 from forge.repair.surfaces import Drawing
+from forge.repair.ticks import compile_program
 
 
 def committed(group):
@@ -95,7 +96,7 @@ def unlisted(group):
             if key in sample:
                 continue
             item = copy.deepcopy(menu[first])
-            item["program"] = stretch(item["program"], ms / 1000)
+            item["program"], _ = compile_program(item["program"], ms)
             step = 0.0005 if group == "ridge" else 0.001
             score, poses = run(item, draw, condition, step, **extra)
             if name in ("deck02/283", "deck07/283"):
