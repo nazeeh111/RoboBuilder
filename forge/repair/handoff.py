@@ -15,10 +15,17 @@ from forge.repair.board import Board, elevation
 from forge.repair.chassis import HERE
 from forge.repair.delta import apply, exchange
 from forge.repair.engine import drawing, library, propose
+from forge.repair.guard import audit as review_choice
 from forge.repair.kit import construct, lookup, scope, task
 from forge.repair.video import CALIBRATION, Observation, decode
 
-CASES = {"ridge": "deck", "new": "first", "wheel": "wheel-camera", "compact": "compact-camera"}
+CASES = {
+    "ridge": "deck",
+    "new": "first",
+    "wheel": "wheel-camera",
+    "compact": "compact-camera",
+    "field": "field-camera",
+}
 ACTIONS = {"stop": "Stop and inspect", "patch": "Motor patch", "rebuild": "Rebuild"}
 FORMAT = "robobuilder-repair-1"
 
@@ -38,6 +45,9 @@ def example(case):
             board = drawing(kind, {"surface": "ramp", "landing_mm": 352})
             film = drawing(kind, {"surface": "ramp", "landing_mm": record["landing_mm"]})
             failed = read(HERE / "first-failed.json")[case]
+        elif kind == "field":
+            board = film = drawing(kind, record["drawing"])
+            failed = record["first_result"] != "pass"
         else:
             fields = (
                 ("surface", "landing_mm", "dimension")
@@ -56,7 +66,14 @@ def simulated(case, folder):
     first, draw, film, record, failed = example(case)
     path = folder / "first-SIM.mp4"
     model = library(scope(first))[0][first]["model"]
-    obs = capture(path, film, model, record["poses"])
+    calibration = CALIBRATION
+    if scope(first) == "field":
+        from checks.motion.optics import film as acquire
+
+        obs, _ = acquire(path, film, model, record["poses"], record["calibration"])
+        calibration = record["calibration"]["camera"]
+    else:
+        obs = capture(path, film, model, record["poses"])
     require(
         list(obs.x) == record["decoded"] and list(obs.flags) == record["flags"],
         "local codec changed the observed motion. Use the pinned video decoder",
@@ -69,7 +86,7 @@ def simulated(case, folder):
             "source": "synthetic",
             "case": case,
             "video_sha256": sha(path),
-            "camera": CALIBRATION,
+            "camera": calibration,
             "failed": failed,
         },
     )
@@ -131,7 +148,7 @@ def parts_text(counts):
     return ", ".join(f"{counts[k]} × {k}" for k in sorted(counts)) or "none"
 
 
-def guide(d, capture, change):
+def guide(d, capture, change, independent):
     source = (
         "Simulation replay" if capture["source"] == "synthetic" else "Local recording of unverified origin"
     )
@@ -146,6 +163,25 @@ def guide(d, capture, change):
         d["why"],
         "",
     ]
+    if independent["reference"] is not None:
+        ref = independent["reference"]
+        text += ["**" + ref["message"] + "**", ""]
+        if ref["cases"]:
+            text += [
+                "| Stock Ramp 1 simulation | Brake fired | First support loss | Held 5 s |",
+                "|---|---:|---:|---|",
+            ]
+            for c in ref["cases"]:
+                loss = "—" if c["first_loss_s"] is None else f"{c['first_loss_s']:g} s"
+                brake = "—" if c["brake_s"] is None else f"{c['brake_s']:g} s"
+                text += [f"| {c['label']} | {brake} | {loss} | {'Yes' if c['held'] else 'No'} |"]
+            text += [
+                "",
+                "The independent 100 Hz check uses all four wheel centres on the 352 mm stock landing and a final rest test. It cannot certify full tyre support on the requested board.",
+                "",
+            ]
+    if independent["ruler"]["warning"]:
+        text += ["**" + independent["ruler"]["warning"] + "**", ""]
     if d.get("starting_reference_pass") is False:
         text += [
             "The input robot stalled in the independent Ramp 1 check. It is included only to diagnose the failed configuration. Every issued target must pass the original three runs.",
@@ -296,7 +332,9 @@ def generate(folder, data, mode, inventory):
                 p, task(inventory), b, folder / "after", key=target, verdict=verdict, repair=link(decision)
             )
             motor_test(folder / "after")
-    (folder / "CHANGE.md").write_text(guide(decision, source, change))
+    independent = review_choice(decision, obs, draw, sha(folder / "after/design.json") if change else None)
+    save(folder / "diagnostics.json", independent)
+    (folder / "CHANGE.md").write_text(guide(decision, source, change, independent))
     save(
         folder / "receipt.json",
         {"format": FORMAT, "files": members(folder), "physical_pass": None, "target_pass": None},
@@ -360,6 +398,7 @@ def audit(folder, video=None):
             <= {
                 "CHANGE.md",
                 "decision.json",
+                "diagnostics.json",
                 "observation.json",
                 "before.json",
                 "setup.json",
@@ -367,7 +406,11 @@ def audit(folder, video=None):
             },
             "stop contains a proposed action",
         )
-    require((folder / "CHANGE.md").read_text() == guide(d, source, change), "incorrect instructions")
+    independent = review_choice(d, obs, draw, sha(folder / "after/design.json") if change else None)
+    require(read(folder / "diagnostics.json") == independent, "incorrect secondary checks")
+    require(
+        (folder / "CHANGE.md").read_text() == guide(d, source, change, independent), "incorrect instructions"
+    )
     return d
 
 

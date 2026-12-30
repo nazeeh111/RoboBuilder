@@ -18,6 +18,7 @@ from forge.repair.board import Board, elevation
 from forge.repair.chassis import HERE
 from forge.repair.engine import library, shape_check
 from forge.repair.geometry import Profile
+from forge.repair.guard import stopping
 from forge.repair.handoff import recipe, simulated
 from forge.repair.kit import construct, lookup, task
 from forge.viewer_export import VIEWER, encoded, mesh
@@ -25,7 +26,7 @@ from robobuilder.core.design import Design, place
 from robobuilder.real import schedule
 
 ART = VIEWER / "repair"
-GROUPS = ("ridge", "new", "wheel", "compact")
+GROUPS = ("ridge", "new", "wheel", "compact", "field")
 NOTICE = ("LICENSE", "LICENSE-DATA", "LICENSE-BSD", "NOTICE.md")
 
 
@@ -108,10 +109,10 @@ def assets(groups=GROUPS):
                 item = lib["menu"][token.split("@")[0]]
                 chassis = item["chassis"]
                 build, path = construct(token, Path(tmp) / token)
-                if group == "compact" and not item.get("approved", True):
-                    from forge.repair.compact import reference
+                if group in ("compact", "field") and not item.get("approved", True):
+                    from forge.repair import compact, field
 
-                    result = reference(token, path)
+                    result = (field if group == "field" else compact).reference(token, path)
                     require(not result["passed"] and "-small-" in token, "unexpected rejection")
                 else:
                     result = lookup(token, path)
@@ -144,6 +145,7 @@ def assets(groups=GROUPS):
     ids = sorted({k for r in frames.values() for k in r["bill"]})
     return {
         "libs": libs,
+        "stops": {k: stopping(k, v["sha256"]) for k, v in programs.items() if v["approved"]},
         "hardware": hardware,
         "frames": frames,
         "programs": programs,

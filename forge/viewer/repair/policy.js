@@ -360,7 +360,7 @@ const RepairPolicy = (() => {
     const zone = box(first.model, draw),
       s = metrics(x, zone.left);
     let answer;
-    if (group === 'compact') answer = salvage(first, x, draw, pool, model, s);
+    if (group === 'compact' || group === 'field') answer = salvage(first, x, draw, pool, model, s);
     else if (group === 'wheel') answer = clearance(first, x, draw, pool, model, s);
     else {
       if (mode !== 'motion') {

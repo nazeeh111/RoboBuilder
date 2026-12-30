@@ -46,7 +46,7 @@ const Desk = (() => {
     frame = Math.max(0, Math.min(record.x.length - 1, Math.round(n)));
     scrub.value = frame;
     const t = record.setup.camera.go_s + frame / 8;
-    if (seek && Number.isFinite(clip.duration)) clip.currentTime = Math.min(t + 0.02, clip.duration - 0.001);
+    if (seek && Number.isFinite(clip.duration)) clip.currentTime = Math.min(t + 1 / 16, clip.duration - 0.001);
     text('time', sec(frame / 8));
     text('position', mm(5 * record.x[frame]));
     text('clock', 'F ' + String(frame).padStart(2, '0') + ' / ' + (record.x.length - 1));
@@ -297,6 +297,136 @@ const Desk = (() => {
       };
     }
   }
+  function risk(lib, mode) {
+    const info = db.stops[result.chosen] || null;
+    const readings = result.motion
+      ? [-1, 0, 1].map((delta) => {
+          const rec = delta
+            ? RepairPolicy.advise(
+                lib,
+                record.setup.first,
+                record.x.map((x) => x + delta),
+                record.drawing,
+                mode,
+                stock,
+              )
+            : result;
+          const target = db.programs[rec.chosen];
+          return {
+            shift: delta * 5,
+            chosen: rec.chosen,
+            action: rec.action,
+            answer: target ? target.chassis + ' · ' + sec(target.time) : 'Stop',
+          };
+        })
+      : [];
+    const shifted = readings.some((v) => v.chosen !== result.chosen);
+    result.audit = { reference: info, readings, shifted, hardware_enabled: false };
+    show('risk', !!candidate || shifted);
+    show('sensitivity', readings.length > 0);
+    show('holds', !!info?.cases?.length);
+    if (info?.cases?.length) {
+      el('setting').innerHTML = options(
+        info.cases.map((v, i) => [i, v.label + ' · ' + (v.held ? 'held' : 'lost support')]),
+      );
+      el('setting').value = String(
+        Math.max(
+          0,
+          info.cases.findIndex((v) => !v.held),
+        ),
+      );
+      el('setting').onchange = () => margin(info.cases[+el('setting').value]);
+      el('setting').onchange();
+    }
+    const title =
+      info?.status === 'hold'
+        ? 'Do not run · ' + info.held + '/5 holds'
+        : info?.status === 'reference_only'
+          ? 'Reference check · 5/5 holds'
+          : candidate
+            ? 'Stop unverified'
+            : 'Recheck calibration';
+    el('risk').dataset.status = info?.status === 'hold' || shifted ? 'warn' : 'info';
+    text('riskTitle', title);
+    text(
+      'riskText',
+      info?.status === 'hold'
+        ? 'Full Ramp 1 model. Inspect the stop before any trial.'
+        : info?.status === 'reference_only'
+          ? 'Only stock Ramp 1 was checked for a five-second hold.'
+          : 'Crossing credit alone cannot establish a controlled stop.',
+    );
+    el('riskJump').onclick = () => {
+      const panel = el(info?.cases.length ? 'holds' : 'sensitivity');
+      panel.open = true;
+      panel.scrollIntoView({ block: 'start' });
+    };
+    text('riskJump', info?.cases.length ? 'See stop margins ↘' : 'See ruler check ↘');
+    text('stable', shifted ? 'Recheck the ruler' : 'Stable within ±5 mm');
+    text(
+      'shiftNote',
+      shifted
+        ? 'The same film can lead to another choice if the origin moves by one 5 mm step. Recheck GO and the zero mark before spending parts.'
+        : 'Perturbing the origin by one 5 mm step kept the same choice. This does not test scale error or tyre slip.',
+    );
+    el('readings').innerHTML = readings
+      .map(
+        (v) => '<tr><td>' + (v.shift > 0 ? '+' : '') + v.shift + ' mm</td><td>' + esc(v.answer) + '</td></tr>',
+      )
+      .join('');
+  }
+  function margin(v) {
+    const a = v.clearance_mm;
+    const lo = Math.min(-30, Math.min(...a) - 10),
+      hi = Math.max(110, Math.max(...a) + 10);
+    const X = (i) => 43 + (500 * i) / 50,
+      Y = (m) => 132 - (117 * (m - lo)) / (hi - lo);
+    const line = (x, y, z, w, color, more = '') =>
+      '<line x1="' + x + '" y1="' + y + '" x2="' + z + '" y2="' + w + '" stroke="' + color + '" ' + more + '/>';
+    const label = (x, y, t, anchor = 'middle') =>
+      '<text x="' +
+      x +
+      '" y="' +
+      y +
+      '" fill="#35564e" font-size="12" font-family="Mono" text-anchor="' +
+      anchor +
+      '">' +
+      t +
+      '</text>';
+    if (a.length) {
+      let content =
+        '<rect x="43" y="15" width="500" height="' +
+        (Y(0) - 15) +
+        '" fill="#e8f3e7"/><rect x="43" y="' +
+        Y(0) +
+        '" width="500" height="' +
+        (132 - Y(0)) +
+        '" fill="#fbeadf"/>';
+      for (let k = 0; k <= 5; k++)
+        content += line(X(10 * k), 15, X(10 * k), 132, '#d2dad1') + label(X(10 * k), 149, k + 's');
+      for (const m of [100, 0, -100, -200]) if (m >= lo && m <= hi) content += label(36, Y(m) + 3, m, 'end');
+      content +=
+        line(43, Y(0), 543, Y(0), '#945b39') +
+        '<polyline stroke-linejoin="round" fill="none" stroke="#0c504a" stroke-width="3" points="' +
+        a.map((m, i) => X(i) + ',' + Y(m)).join(' ') +
+        '"/>';
+      const brake = 10 * (v.brake_s - v.goal_s);
+      if (brake >= 0 && brake <= 50)
+        content +=
+          line(X(brake), 12, X(brake), 132, '#195549', 'stroke-width="2" stroke-dasharray="4 3"') +
+          label(X(brake), 10, 'brake');
+      if (v.first_loss_s !== null)
+        content +=
+          '<circle fill="#b6471e" r="5" cx="' + X((v.first_loss_s - v.goal_s) * 10) + '" cy="' + Y(0) + '"/>';
+      el('margins').innerHTML = content;
+    } else el('margins').replaceChildren();
+    text(
+      'resultLine',
+      (v.held ? 'Held for five seconds. ' : 'Hold failed. ') +
+        (v.first_loss_s !== null ? 'Support violation at ' + v.first_loss_s.toFixed(3) + ' s. ' : '') +
+        (v.brake_s !== null ? 'Brake fired at ' + v.brake_s.toFixed(3) + ' s from GO.' : ''),
+    );
+  }
   function update() {
     const lib = db.libs[original.group],
       mode = el('strategy').value;
@@ -308,7 +438,8 @@ const Desk = (() => {
     el('answer').dataset.result = result.action;
     text('status', { stop: 'Hold', rebuild: 'Mechanical change', patch: 'Motor patch' }[result.action]);
     text('frameTag', result.motion?.frame != null ? '200 mm · F' + result.motion.frame : 'First attempt');
-    text('title', headline());
+    text('title', headline().replace(/(\d+) ms/, '$1\u00a0ms'));
+    risk(lib, mode);
     text('reason', result.why);
     const m = result.motion;
     el('timeline').innerHTML = candidate
@@ -341,7 +472,7 @@ const Desk = (() => {
     text(
       'dry',
       candidate
-        ? 'Three reference simulations passed. No physical test.'
+        ? 'Reference crossing only · Dry files · No physical test'
         : 'Diagnostic only. No physical test.',
     );
     text(
@@ -514,7 +645,7 @@ const Desk = (() => {
     record = cases[id];
     original = db.programs[record.setup.first];
     old = db.frames[original.chassis];
-    const section = ['wheel', 'compact'].includes(original.group);
+    const section = ['wheel', 'compact', 'field'].includes(original.group);
     if (section || el('strategy').disabled) el('strategy').value = 'auto';
     el('strategy').disabled = section;
     el('strategy').options[0].textContent = section ? 'Clearance and timing' : 'Timing first';
@@ -604,6 +735,7 @@ const Desk = (() => {
     new: ['terrace', 'hollow', 'ribs'],
     wheel: ['bench', 'sill', 'crown'],
     compact: ['seam', 'bridge', 'trough', 'custom'],
+    field: ['custom', 'seam', 'bridge', 'trough'],
   };
   const bounds = {
     bench: [36, 84],

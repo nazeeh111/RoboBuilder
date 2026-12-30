@@ -19,14 +19,19 @@ def inputs(kind):
     for name, row in sorted(clips.items()):
         x = proposals[name]
         obs = data("parts-picks")["clips"][name] if kind == "parts" else row
-        if kind == "ridge":
+        if kind == "field":
+            board = row["drawing"]
+        elif kind == "ridge":
             board = {"surface": "ramp", "landing_mm": 352}
         else:
             board = {k: row[k] for k in ("surface", "landing_mm", "dimension") if k in row}
         draw = drawing(lib["group"], board)
         key = row["start"]
         request = [key, obs["decoded"], drawing_data(draw)]
-        if kind in ("wheel", "compact"):
+        if kind == "field":
+            tickets.append([key, obs["estimate"], drawing_data(draw), "auto"])
+            expected.append(data("field-picks")["estimated"][name]["clearance"])
+        if kind in ("wheel", "compact", "field"):
             tickets.append([*request, "auto"])
             expected.append(x["clearance"])
             continue

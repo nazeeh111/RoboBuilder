@@ -209,6 +209,10 @@ const FieldKit = (() => {
       'Original SHA-256 ' + original.sha256,
       '',
     ];
+    out['diagnostics.json'] = json(r.audit);
+    if (r.audit?.reference) text.push('**' + r.audit.reference.message + '**', '');
+    if (r.audit?.shifted)
+      text.push('A ±5 mm origin shift changes the decision. Check the ruler and GO before spending parts.', '');
     if (target) {
       if (!target.approved) throw Error('An unqualified program cannot ship.');
       const next = db.frames[target.chassis],

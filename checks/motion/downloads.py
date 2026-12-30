@@ -38,6 +38,13 @@ def check(folder):
                 <= set(z.namelist()),
                 "missing context or notices",
             )
+            audit = json.loads(z.read("diagnostics.json"))
+            require(audit["hardware_enabled"] is False, "live action")
+            if case == "brake":
+                require(
+                    audit["reference"]["held"] == 0 and "0/5 held" in z.read("CHANGE.md").decode(),
+                    "missing stop warning",
+                )
             if token is None:
                 require(
                     not any(k in z.namelist() for k in ("design.json", "program.json", "assembly.json")),

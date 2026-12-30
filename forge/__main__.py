@@ -153,6 +153,11 @@ def handle(a):
             print(
                 f"Keep {exchange['reused']}/{exchange['source_parts']} pieces. Brake at {exchange['program_after'][-1]['t']:.2f} s. Dry only."
             )
+        review = read(folder / "diagnostics.json")
+        if review["reference"]:
+            print(review["reference"]["message"])
+        if review["ruler"]["warning"]:
+            print(review["ruler"]["warning"])
         print(folder / "CHANGE.md")
         return
     if a.command == "workbench":

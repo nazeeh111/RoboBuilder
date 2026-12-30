@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from forge.io import digest, read, require
-from forge.repair import board, compact, menu, salvage, wheels
+from forge.repair import board, compact, field, menu, salvage, wheels
 from forge.repair.bank import development
 from forge.repair.chassis import HERE
 from forge.repair.editor import edit
@@ -23,7 +23,7 @@ from forge.repair.video import Observation, summarize
 
 def drawing(group, values):
     require(type(values) is dict, "provide the obstacle drawing")
-    if group == "compact":
+    if group in ("compact", "field"):
         return board.parse(values)
     fields = {"surface", "landing_mm"}
     if group == "wheel":
@@ -52,8 +52,10 @@ def describe(draw):
     }
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=5)
 def library(group):
+    if group == "field":
+        return field.catalogue(), sections(field=True)
     if group == "compact":
         return compact.catalogue(sources=True), sections(compact=True)
     if group == "wheel":
@@ -110,7 +112,7 @@ def propose(first, obs, draw, mode="motion", inventory="upstream"):
         "choose a qualified first program",
     )
     require(
-        draw == drawing(group, board.elevation(draw) if group == "compact" else asdict(draw)),
+        draw == drawing(group, board.elevation(draw) if group in ("compact", "field") else asdict(draw)),
         "unsupported task",
     )
     stock = task(inventory)["inventory"]
@@ -193,7 +195,7 @@ def propose(first, obs, draw, mode="motion", inventory="upstream"):
                 "Before spending parts, measure the actual underside there and check a side view for a contact witness. "
                 "A box-only snag is a reason to recheck the simulator. Horizontal motion alone cannot certify contact."
             )
-        if mode == "motion" and group not in ("wheel", "compact"):
+        if mode == "motion" and group not in ("wheel", "compact", "field"):
             context["ablation"] = {
                 arm: decide(first, obs, available, draw, models[draw.surface], fit, arm)["chosen"]
                 for arm in ("coarse", "before", "after")

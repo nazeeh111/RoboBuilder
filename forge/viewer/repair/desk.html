@@ -51,11 +51,22 @@
    <div id="timeline"></div>
    <div id="metrics"></div>
    <div id="equation"></div>
+   <div id="risk"><strong id="riskTitle"></strong><button id="riskJump"></button><span id="riskText"></span></div>
    <div class="primaryAction"><button id="download" class="strong dark">Save repair files <span aria-hidden="true">↓</span></button>
     <a id="toSteps" href="#work">View the steps <span aria-hidden="true">↘</span></a></div>
    <div class="dry" id="dry"></div>
   </article>
  </section>
+ <section id="tests" class="testGrid">
+ <details id="sensitivity"><summary>Calibration · <span id="stable"></span></summary>
+ <p id="shiftNote"></p><table><thead><tr><th>Motion offset</th><th>Choice</th></tr></thead><tbody id="readings"></tbody></table></details>
+ <details id="holds"><summary>Full Ramp 1 · Five-second stop</summary>
+ <p>Independent check after selection. Wheel-centre margin to the nearest edge in mm, starting at goal credit. A negative value means a centre has gone outside the landing.</p>
+ <label class="sr" for="setting">Simulation condition</label><select id="setting"></select>
+ <svg id="margins" viewBox="0 0 560 160" role="img" aria-label="Minimum distance from each wheel centre to the edge over five seconds"></svg>
+ <p id="resultLine"></p>
+ <p>Judged at 100 Hz and plotted at 10 Hz. The original landing is 352 mm long. The rest test also checks height and movement.</p>
+ </details></section>
  <div class="rationale">
   <details id="analysis" open>
     <summary>Why this change?</summary>

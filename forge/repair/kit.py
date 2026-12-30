@@ -9,7 +9,7 @@ from forge.assembly import sequence
 from forge.design import check_input, inspect
 from forge.io import ROOT, digest, read, require, save, sha
 from forge.judge import check_binding
-from forge.repair import compact, menu, wheels
+from forge.repair import compact, field, menu, wheels
 from forge.repair.chassis import FRAMES, HERE
 from forge.repair.ticks import compile_program
 
@@ -20,6 +20,8 @@ def task(inventory="upstream"):
 
 def scope(key):
     prefix = key.split("-")[0]
+    if prefix in field.FRAMES:
+        return "field"
     if prefix in compact.FRAMES:
         return "compact"
     if prefix in wheels.AXLES:
@@ -47,6 +49,9 @@ def parse_edit(token):
 
 def construct(token, folder):
     key, ms = parse_edit(token)
+    if scope(key) == "field":
+        require(ms is None, "unqualified field timeline")
+        return field.draft(key, folder)
     if scope(key) == "compact":
         require(ms is None, "unqualified compact timeline")
         return compact.draft(key, folder)
@@ -93,6 +98,8 @@ def lookup(token, path):
             result["params_sha256"] == sha(ROOT / "robobuilder/sim/params/learned.json"),
             "judging parameters changed",
         )
+    elif scope(key) == "field":
+        result = field.reference(key, path)
     elif scope(key) == "compact":
         result = compact.reference(key, path)
     elif scope(key) == "wheel":
@@ -106,10 +113,15 @@ def lookup(token, path):
 
 
 def trial_plan(meta, report):
+    from forge.repair.guard import stopping
+
     binding = meta["repair"]
+    status = stopping(meta["variant"], meta["design_sha256"])
     d = binding["drawing"]
     b = binding["gap_mm"]
     return f"""# Dry verification of {meta["variant"]}
+
+**{status["message"]}**
 
 This kit cannot operate hardware. The original three-trajectory check and
 the five viewer projections apply to stock Ramp 1 only. The separate target

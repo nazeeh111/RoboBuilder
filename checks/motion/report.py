@@ -18,7 +18,7 @@ from forge.repair.geometry import RULES
 from forge.repair.policy import ARMS
 from forge.repair.salvage import METHODS
 
-GROUPS = ("ridge", "new", "parts", "wheel", "compact")
+GROUPS = ("ridge", "new", "parts", "wheel", "compact", "field", "recalibrated")
 DRAW = 4096
 SEED = "robobuilder/motion/v1/"
 COUNT = (
@@ -41,6 +41,8 @@ COUNT = (
     "fine_n",
     "fine_change",
     "reference_requests",
+    "qualified_trials",
+    "reference_misses",
 )
 
 
@@ -50,7 +52,7 @@ def data(name):
 
 
 def programs(kind):
-    if kind == "compact":
+    if kind in ("compact", "field", "recalibrated"):
         return METHODS
     if kind == "wheel":
         return tuple(RULES)
@@ -60,11 +62,16 @@ def programs(kind):
 
 
 def settings(kind):
-    return {"ridge": 12, "new": 48, "parts": 48, "wheel": 36, "compact": 96}[kind]
+    return {"ridge": 12, "new": 48, "parts": 48, "wheel": 36, "compact": 96, "field": 72, "recalibrated": 72}[
+        kind
+    ]
 
 
 def archive(kind):
     require(kind in GROUPS, "unknown study")
+    perturbed = kind == "recalibrated"
+    if perturbed:
+        kind = "field"
     picks = data(kind + "-picks")
     camera = data(
         {
@@ -73,6 +80,7 @@ def archive(kind):
             "parts": "first",
             "wheel": "wheel-camera",
             "compact": "compact-camera",
+            "field": "field-camera",
         }[kind]
     )
     grades = None
@@ -96,7 +104,9 @@ def archive(kind):
             proofs.update(data(group + "-edits")["verdicts"])
         require(digest(proofs) == grades["gate"], "reference results changed")
     require(camera.keys() == picks["proposals"].keys(), "unpaired episodes")
-    return picks["proposals"], camera, trials, fine, grades, proofs
+    selected = picks["estimated" if perturbed else "proposals"]
+    require(camera.keys() == selected.keys(), "missing camera conditions")
+    return selected, camera, trials, fine, grades, proofs
 
 
 def rows(kind):
@@ -158,7 +168,10 @@ def rows(kind):
                     tried = 1
                     hit = int(outcome == "pass")
             hardware = int(bool(choice and choice.split("@")[0].rsplit("-", 1)[0] != chassis))
-            wheel_change = hardware and kind in ("wheel", "compact")
+            wheel_change = hardware and kind in ("wheel", "compact", "field", "recalibrated")
+            qualified = not (kind in ("compact", "field", "recalibrated") and "-small-" in start)
+            if kind in ("compact", "field", "recalibrated") and choice:
+                require("-large-" in choice, "unqualified target")
             won = int(passed) + hit
             n = {
                 "starts": 1,
@@ -180,8 +193,11 @@ def rows(kind):
                 "fine_n": fine_n,
                 "fine_change": flip,
                 "reference_requests": reference,
+                "qualified_trials": int(qualified) + tried,
+                "reference_misses": int(qualified and not passed) + tried - hit,
             }
             yield {
+                "study": kind,
                 "case": name,
                 "profile": profile,
                 "cluster": cluster,
@@ -222,6 +238,7 @@ def metrics(t):
         "rescue_rate": ratio(s["rescue"], s["fail"]),
         "yield_per_retry": ratio(s["rescue"], s["attempt"]),
         "stress_miss_rate": ratio(s["miss"], s["attempts"]),
+        "reference_miss_rate": ratio(s["reference_misses"], s["qualified_trials"]),
         "trials_per_success": ratio(s["attempts"], s["won"]),
         "cost_per_success": ratio(ticks, 5 * s["won"]),
         "retries_per_rescue": ratio(s["attempt"], s["rescue"]),
@@ -255,7 +272,7 @@ def interval(values):
 
 
 def comparisons(kind):
-    if kind in ("wheel", "compact"):
+    if kind in ("wheel", "compact", "field", "recalibrated"):
         return [("clearance", q) for q in programs(kind) if q != "clearance"]
     basic = [("motion", q) for q in ("direct", "coarse", "before", "after", "unguided")]
     return (
@@ -268,11 +285,18 @@ def comparisons(kind):
 def paired(kind, records, cohort=None):
     groups = by_key(records, "cluster")
     names = sorted(groups)
-    require(len(names) == (48 if cohort else settings(kind)), "unexpected setting count")
+    require(len(names) == (settings(kind) // 2 if cohort else settings(kind)), "unexpected setting count")
     rng = Random(SEED + kind + (cohort or ""))
     strata = (
-        [[i for i, k in enumerate(names) if (int(k.split("/")[1]) < 16) == flag] for flag in (True, False)]
-        if kind == "compact"
+        [
+            [
+                i
+                for i, k in enumerate(names)
+                if (int(k.split("/")[1]) < (16 if kind == "compact" else 12)) == flag
+            ]
+            for flag in (True, False)
+        ]
+        if kind in ("compact", "field", "recalibrated")
         else [list(range(len(names)))]
     )
     ids = np.array([[rng.choice(g) for g in strata for _ in g] for _ in range(DRAW)], dtype=np.int32)
@@ -309,6 +333,8 @@ def paired(kind, records, cohort=None):
 def sensitivity(kind):
     if kind == "ridge":
         return None
+    if kind == "recalibrated":
+        kind = "field"
     grades = data("regular" if kind == "new" else kind + "-grade")
     first, second = grades["primary"], grades["fine"]
     pairs = [(first[k][q] == "pass", value == "pass") for k, r in second.items() for q, value in r.items()]
@@ -333,7 +359,7 @@ def summarize(kind):
         "paired": paired(kind, records),
         "solver_step": sensitivity(kind),
     }
-    if kind == "compact":
+    if kind in ("compact", "field", "recalibrated"):
         summary["cohorts"] = {}
         for tag in ("small", "large"):
             table = [r for r in records if r["frame"].endswith("-" + tag)]

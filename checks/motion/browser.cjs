@@ -144,6 +144,13 @@ async function main() {
       const ok=(v,key)=>{if(!v)throw Error(key)};
       function fits(when){ok(document.documentElement.scrollWidth<=innerWidth+1,when+' overflow '+document.documentElement.scrollWidth+' > '+innerWidth)}
       fits("initial");
+      ok(E("riskTitle").textContent.includes("1/5 holds"),"reveal reference loss");
+      ok(E("readings").textContent.includes("112"),"quantization warning");
+      E("riskJump").click();
+      ok(E("holds").open&&E("margins").querySelector("polyline")&&E("resultLine").textContent.includes("3.490"),"support track");
+      pick("setting","3");
+      ok(E("resultLine").textContent.includes("Held"),"slower setting");
+      E("holds").open=false;scrollTo(0,0);
       E('end').click();ok(Desk.inspect().frame===48,"sample end");
       E('peak').click();ok(Desk.inspect().frame===26,"seek peak");
       E('cross').click();ok(Desk.inspect().frame===15,"seek 200 mm");
@@ -166,7 +173,8 @@ async function main() {
       ok(!('design.json' in Desk.packet()),"no executable recommendation");
       pick('strategy','auto');
       ok(Desk.inspect().chosen==='pair-96-8x24-d2@3850'&&E('metrics').textContent.includes('45 mm'),'different rollback');
-      for(let i=2;i<5;i++){Desk.load(i);fits("case "+i);ok(Desk.inspect().chosen,"missing example repair "+i);}
+      ok(E("riskTitle").textContent.includes("0/5 holds"),"brake overrun");
+      for(let i=2;i<6;i++){Desk.load(i);fits("case "+i);ok(Desk.inspect().chosen,"missing example repair "+i);}
       Desk.load(2);ok(Desk.inspect().chosen==='L80-large-4','wheel choice');
       ok(E("task").textContent.includes('27 of 31'),'wheel count');fits("wheel");
       E("upload").click();ok(E("importer").open,"import dialog");
@@ -209,6 +217,23 @@ async function main() {
       assert.equal(item.points, 49);
       assert.ok(item.match);
       assert.match(item.origin, /UNVERIFIED/);
+      // Use the actual video only. This clip faces left, with pre-roll and a non-default scale.
+      const reversed = await evaluate(String.raw`(async()=>{
+        Desk.load(5);
+        const demo=JSON.parse(E("data").textContent).examples[5],cam=demo.setup.camera;
+        E("upload").click();
+        Desk.receive(new File([Uint8Array.from(atob(demo.video),v=>v.charCodeAt(0))],"no-label.mp4",{type:"video/mp4"}));
+        await new Promise((ok,bad)=>{E("preview").addEventListener("loadeddata",ok,{once:true});setTimeout(()=>bad(Error("missing field preview")),12000)});
+        E("origin").value=100*cam.origin_fraction;E("sign").value=cam.direction;E("ppm").value=cam.pixels_per_m;E("go").value=cam.go_s;
+        E("failed").checked=true;await Desk.read();
+        if(E("importer").open)throw Error(E("progress").textContent);
+        const choice=Desk.inspect();
+        return {key:choice.chosen,max:Math.max(...choice.track.map((v,i)=>Math.abs(v-demo.x[i]))),samples:choice.track.length};
+      })()`);
+      console.log('Desk mirror', reversed);
+      assert.equal(reversed.key, 'K88-large-1');
+      assert.equal(reversed.samples, 49);
+      assert.ok(reversed.max <= 1);
     }
   }
   assert.deepEqual(errors, []);
