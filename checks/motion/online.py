@@ -175,9 +175,14 @@ def record_movie(path, frames):
 
 
 class Reader:
-    def __init__(self, config):
+    def __init__(self, config, *, landmark=False):
         self.tmp = tempfile.TemporaryDirectory()
-        for path in (SENSOR, PROGRAM):
+        files = [SENSOR, PROGRAM]
+        module = "rgb_worker"
+        if landmark:
+            files.extend([ROOT / "forge/repair/landmark.py", PROGRAM.with_name("landmark_rgb.py")])
+            module = "landmark_rgb"
+        for path in files:
             shutil.copyfile(path, Path(self.tmp.name) / path.name)
         self.p = subprocess.Popen(
             [
@@ -187,7 +192,7 @@ class Reader:
                 "-B",
                 "-u",
                 "-c",
-                "import sys;sys.path.insert(0,'.');from rgb_worker import main;main()",
+                f"import sys;sys.path.insert(0,'.');from {module} import main;main()",
             ],
             cwd=self.tmp.name,
             stdin=subprocess.PIPE,
@@ -218,11 +223,11 @@ class Reader:
 class Sink:
     """Callback at the simulator's public frame recording boundary."""
 
-    def __init__(self, sim, keep=False, mask=False, fixed=None):
+    def __init__(self, sim, keep=False, mask=False, fixed=None, *, reader_factory=Reader):
         self.fixed = fixed
         self.sim = sim
         self.camera = Camera(sim)
-        self.reader = Reader(self.camera.calibration)
+        self.reader = reader_factory(self.camera.calibration)
         self.trace = []
         self.frames = []
         self.keep = keep

@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, replay]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, landmark-first, landmark-retry, replay]
         required: true
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        frame: ${{ inputs.stage == 'new-edits' && fromJSON('["F104","R104","M112"]') || fromJSON('["other"]') }}
+        frame: ${{ inputs.stage == 'new-edits' && fromJSON('["F104","R104","M112"]') || (inputs.stage == 'landmark-first' || inputs.stage == 'landmark-retry') && fromJSON('["24","27","31","34"]') || fromJSON('["other"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 210
     env:
@@ -34,6 +34,13 @@ jobs:
         run: xvfb-run -a python -m checks.motion.online "$MODE"
         env:
           MODE: ${{ inputs.stage == 'visual-pilot' && 'pilot' || 'grade' }}
+          MUJOCO_GL: glfw
+          LIBGL_ALWAYS_SOFTWARE: '1'
+      - if: inputs.stage == 'landmark-first' || inputs.stage == 'landmark-retry'
+        run: xvfb-run -a python -m checks.motion.landmark_test "$MODE" --angle "$ANGLE"
+        env:
+          ANGLE: ${{ matrix.frame }}
+          MODE: ${{ inputs.stage == 'landmark-first' && 'first' || 'retry' }}
           MUJOCO_GL: glfw
           LIBGL_ALWAYS_SOFTWARE: '1'
       - if: inputs.stage == 'landmark-gate'
