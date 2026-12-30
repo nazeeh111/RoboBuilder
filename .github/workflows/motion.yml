@@ -94,6 +94,7 @@ jobs:
       - if: inputs.stage == 'browser'
         run: |
           python -m checks.motion.distribution
+          python -m unittest -q checks.test_ruler
           python -c 'from zipfile import ZipFile; ZipFile("builds/repair/RepairDesk.zip").extract("index.html","out/Repair")'
           RB_PREVIEW=1 node checks/motion/browser.cjs out/Repair/index.html out/webcheck
           python -m checks.motion.downloads out/webcheck

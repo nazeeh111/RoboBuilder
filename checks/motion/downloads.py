@@ -119,6 +119,23 @@ def check(folder):
                 require(len(json.loads(z.read("paths.json"))["placements"]) == 31, "missing parts")
                 print("Verified G104 timing", ms)
 
+    from forge.repair import ruler
+
+    for sample, status in (("ambiguous", "ambiguous"), ("drawing", "compare")):
+        with ZipFile(folder / (sample + ".zip")) as z, tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            require(len(z.namelist()) == len(set(z.namelist())), "duplicate drawing member")
+            for file in z.namelist():
+                dest = (base / file).resolve()
+                require(dest.is_relative_to(base.resolve()), "unexpected file path")
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(z.read(file))
+            result = ruler.audit(base)
+            require(result["status"] == status and result["physical_success"] is None, "wrong drawing status")
+            if status == "compare":
+                require(result["time_ms"] == 2250 and not result["stock_crossed"], "wrong reference")
+            print("Verified drawing", status, result["time_ms"])
+
 
 if __name__ == "__main__":
     cmd = argparse.ArgumentParser(description=__doc__)

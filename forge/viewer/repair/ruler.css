@@ -1,0 +1,283 @@
+#drawingDesk .drawExamples {
+  margin-bottom: 18px;
+}
+#rampDiagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f2f5ee;
+}
+#rampDiagram text {
+  font-size: 19px;
+  fill: #173e39;
+  font-family: var(--mono, monospace);
+}
+#rampDiagram text:nth-of-type(1) {
+  font-weight: 600;
+}
+#elevationChoices {
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 54px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+#elevationChoices button {
+  font-size: 14px;
+  padding: 8px 12px;
+}
+#elevationChoices button span {
+  color: var(--accent);
+}
+.drawEntry {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: 18px;
+}
+.drawEntry label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.drawEntry input,
+.drawEntry select {
+  width: 100%;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #adbeb7;
+  color: #0c3936;
+  padding: 10px 7px;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 400;
+}
+.drawEntry input {
+  font-variant-numeric: tabular-nums;
+}
+.drawCard .drawEntry {
+  padding: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 8px 0;
+}
+.drawCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.drawCard #drawTag {
+  color: var(--accent);
+}
+.drawDelta {
+  padding: 16px 0;
+  border-block: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.drawDelta strong {
+  display: block;
+  font-size: 26px;
+  letter-spacing: -0.5px;
+  color: #005b4c;
+  margin-bottom: 4px;
+}
+#drawStock {
+  background: #f3f4eb;
+  padding: 13px 15px;
+  border-radius: 8px;
+  color: #414d40;
+  line-height: 1.45;
+  font-size: 15px;
+}
+#drawStock[data-warn='true'] {
+  background: #fff0dc;
+  color: #73330e;
+}
+#drawStock:empty,
+.drawDelta:empty {
+  display: none;
+}
+.drawRead,
+.drawLegend {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.drawLegend {
+  gap: 13px;
+  font-size: 14px;
+}
+.drawLegend span:before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #aebbb5;
+  border-radius: 3px;
+  margin-right: 6px;
+}
+.drawLegend span:first-child:before {
+  background: #b4e0ce;
+  border-color: #48937c;
+}
+.drawLegend span:nth-child(2):before {
+  background: #ffe4c2;
+  border-color: #cf9a54;
+}
+.drawLegend span:nth-child(3):before {
+  background: #e5e6e1;
+}
+#rampMatrix {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 22px;
+}
+.dRow {
+  display: grid;
+  grid-template-columns: minmax(102px, 1.5fr) repeat(11, minmax(0, 1fr));
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.dRow b {
+  font-size: 15px;
+}
+.dRow span,
+.dRow button {
+  font-size: 14px;
+  text-align: center;
+}
+.dRow button {
+  background: #e8ebe8;
+  color: #314741;
+  padding: 12px 0;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  min-width: 0;
+}
+.dRow button[data-result='hold'] {
+  background: #bde7d4;
+  color: #0b5447;
+}
+.dRow button[data-result='cross'] {
+  background: #ffe2bc;
+  color: #72380f;
+}
+.dRow button[aria-pressed='true'] {
+  outline: 2px solid #1b5249;
+  outline-offset: 1px;
+}
+.dRow button[data-pick='true'] {
+  background: #005d51;
+  color: #fff;
+}
+.dRow button:hover {
+  border-color: #155848;
+}
+.drawFoot {
+  border-top: 1px solid var(--border);
+  margin-top: 20px;
+  padding-top: 16px;
+  line-height: 1.5;
+}
+.drawFoot strong {
+  font-size: 19px;
+}
+.drawFoot ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+  margin: 10px 0 0;
+}
+.drawFoot li {
+  background: #f4f5ef;
+  border-radius: 7px;
+  padding: 12px;
+  font-size: 14px;
+}
+.drawFoot li b {
+  display: block;
+  margin-bottom: 5px;
+}
+@media (max-width: 1100px) {
+  .drawEntry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .dRow {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 6px;
+  }
+  .dRow:first-child {
+    display: none;
+  }
+  .dRow b {
+    grid-column: 1/-1;
+    margin-top: 6px;
+  }
+  .dRow button {
+    font-size: 13px;
+    display: grid;
+    gap: 4px;
+    padding: 7px 0;
+    line-height: 1.2;
+  }
+  .dRow button:before {
+    content: attr(data-time);
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .drawFoot ul {
+    grid-template-columns: 1fr;
+  }
+  .drawRead {
+    gap: 8px;
+  }
+}
+@media (max-width: 520px) {
+  #workModes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+  }
+  #workModes button {
+    padding: 10px 2px;
+  }
+  .drawEntry {
+    padding: 13px;
+    gap: 9px;
+  }
+  .drawEntry label {
+    font-size: 13px;
+  }
+  .drawEntry select {
+    padding: 9px 4px;
+  }
+  .drawDelta strong {
+    font-size: 22px;
+  }
+  .drawLegend {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .dRow {
+    gap: 4px;
+  }
+  #rampDiagram text {
+    font-size: 24px;
+  }
+  #elevationChoices {
+    padding: 12px;
+  }
+}

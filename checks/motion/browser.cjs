@@ -401,6 +401,40 @@ async function main() {
     if (width !== 320) await capture('retry-' + width);
     await evaluate('E("costCompare").parentNode.scrollIntoView({block:"end"});true');
     if (width !== 320) await capture('prices-' + width);
+    const drawing = await evaluate(String.raw`(()=>{
+      const ok=(v,k)=>{if(!v)throw Error(k)};
+      E('workModes').children[3].click();scrollTo(0,0);
+      for (const [test,expected] of Object.entries({pair:'ambiguous',short:'compare',edge:'uncertain',late:'late'})){
+        document.querySelector('[data-ruler="'+test+'"]').click();
+        ok(Ruler.inspect()?.status===expected,test+' returned '+E('drawWhy').textContent);
+        ok(!!Ruler.packet()['comparison/design.json']===(test==='short'),test+' wrong target');
+        ok(document.documentElement.scrollWidth<=innerWidth+1,test+' drawing overflow');
+        ok([...document.querySelectorAll("#rampMatrix .dRow")].every(row=>row.scrollWidth<=row.clientWidth+1),test+' timer slots overflow');
+      }
+      Ruler.choose('pair');
+      E('elevationChoices').querySelector('button').click();
+      ok(Ruler.inspect().time_ms===2250&&!Ruler.inspect().stock_crossed,'wrong measured program');
+      E('drawRise').value='123';E('drawRise').dispatchEvent(new Event("input"));
+      ok(Ruler.inspect().status==='outside'&&!Ruler.packet()['comparison/program.json'],'bad course accepted');
+      E('drawDistance').value='';E('drawDistance').dispatchEvent(new Event("input"));
+      ok(!Ruler.inspect()&&E('drawSave').disabled,'stale drawing');
+      Ruler.choose('pair');
+      return Ruler.inspect().fits;
+    })()`);
+    assert.deepEqual(drawing, ['180', '200']);
+    if (width === 1440) {
+      await download('ambiguous', 'Ruler');
+      await capture('ambiguous');
+    }
+    await evaluate('Ruler.choose("short");true');
+    if (width !== 320) await capture('ramp-' + width);
+    if (width === 1440) {
+      await download('drawing', 'Ruler');
+      await evaluate(
+        'E("drawPanel").scrollIntoView({block:"center"});[...E("rampMatrix").querySelectorAll("button")].find(b=>b.dataset.key==="180/3050").click();true',
+      );
+      await capture('ramp-table');
+    }
     await evaluate('scrollTo(0,0);true');
     await evaluate('E("workModes").children[0].click();true');
   }

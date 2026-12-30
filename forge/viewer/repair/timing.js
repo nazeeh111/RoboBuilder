@@ -588,7 +588,7 @@ const Timing = (() => {
 })();
 (() => {
   const { el } = Room;
-  const pages = ['workspace', 'observeDesk', 'timingDesk'];
+  const pages = ['workspace', 'observeDesk', 'timingDesk', 'drawingDesk'];
   let started = false;
   const sw = (i) => {
     if (i !== 1) Observe.cancel();
@@ -601,7 +601,7 @@ const Timing = (() => {
       el('workModes').children[n].setAttribute('aria-pressed', i === n);
     });
     el('upload').hidden = i !== 0;
-    el('jump').href = ['#answer', '#observeName', '#timingName'][i];
+    el('jump').href = ['#answer', '#observeName', '#timingName', '#drawingName'][i];
     if (i === 1 && !started) {
       started = true;
       Observe.load();
@@ -612,7 +612,11 @@ const Timing = (() => {
   document.addEventListener(
     'drop',
     (e) => {
-      if (!el('observeDesk').hidden) {
+      if (!el('drawingDesk').hidden) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        document.body.classList.remove('drag');
+      } else if (!el('observeDesk').hidden) {
         e.preventDefault();
         e.stopImmediatePropagation();
         document.body.classList.remove('drag');

@@ -1,0 +1,53 @@
+<section id="drawingDesk" class="workpage" hidden aria-labelledby="drawingName">
+ <div class="panelLead">
+  <div>
+   <span class="eyebrow">Simulation · Seven drawings · Unpowered review</span>
+   <h1 id="drawingName">Check a ramp</h1>
+   <p>Would the same brake hold on a different ramp? Match the drawing first. Then test a camera reading without changing the robot.</p>
+  </div>
+  <button class="strong dark" id="drawSave">Save comparison ↓</button>
+ </div>
+ <div class="tray drawExamples">
+  <span class="eyebrow">Try a case</span>
+  <button data-ruler="pair">Same distance</button>
+  <button data-ruler="short">Early brake</button>
+  <button data-ruler="edge">One frame later</button>
+  <button data-ruler="late">Too late</button>
+ </div>
+ <div class="toolGrid">
+  <div class="mat">
+   <div class="matTop"><span>Side elevation · mm</span><span id="drawCount"></span></div>
+   <svg id="rampDiagram" role="img" viewBox="0 0 640 318" aria-label="Matched side elevations, horizontal distance and vertical rise"></svg>
+   <div id="elevationChoices"></div>
+   <div class="drawEntry">
+    <label>Raised drive<select id="drawFrame"><option value="G104">G104 · 104 mm</option><option value="J96">J96 · 96 mm</option></select></label>
+    <label>Distance (mm)<input type="number" id="drawDistance" min="1" max="1000" step="any"></label>
+    <label>Rise (mm)<input type="number" id="drawRise" placeholder="Unknown" min="1" max="500" step="any"></label>
+    <label>Ruler ± (mm)<input type="number" id="drawError" min="0" max="25" step="any"></label>
+   </div>
+  </div>
+  <article class="padded drawCard" aria-live="polite">
+   <span class="eyebrow" id="drawTag"></span><h2 id="drawTitle"></h2>
+   <p id="drawWhy"></p>
+   <div class="drawDelta" id="drawDelta"></div>
+   <div class="drawEntry">
+    <label>Trigger frame<input id="drawTrigger" type="number" min="0" max="31" step="1" placeholder="Unknown"></label>
+    <label>Timing ± frames<select id="drawJitter"><option value="0">0 · exact</option><option value="1">1 · 125 ms</option><option value="2">2 · 250 ms</option><option value="3">3 · 375 ms</option></select></label>
+   </div>
+   <p class="hint" id="drawSignal"></p>
+   <div id="drawStock"></div>
+  </article>
+ </div>
+ <section class="padded comparePanel" id="drawPanel">
+  <div class="drawRead"><div><span class="eyebrow">After crossing · 501 samples in five seconds</span>
+   <h2 id="drawHeading">Which times held?</h2></div>
+   <div class="drawLegend"><span>Held all three</span><span>Crossed only</span><span>Missed</span></div></div>
+  <p id="drawKey"></p>
+  <div id="rampMatrix"></div>
+  <div class="drawFoot" id="drawFoot"></div>
+ </section>
+ <div class="supportGrid">
+  <div class="padded"><h3>Check the drawing</h3><p>Measure horizontally from the foot to the start of the landing. Measure vertically from the floor to the landing surface. Enter the absolute error bound for each reading. A match is conditional on these seven 460 mm panel drawings with a rubber mat and a 352 mm landing. Keep other courses out of this comparison.</p></div>
+  <div class="padded"><h3>Keep the conditions attached</h3><p>Both L motors start at level 6 with a 25 mm gap. These 31-piece assemblies use the axle midpoint. The times are conditional on a hypothetical trigger, with 125 ms allowed for processing. An independent screen on the drawn ramp cannot certify stock approval, a safe stop or hardware use.</p></div>
+ </div>
+</section>

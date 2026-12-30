@@ -208,8 +208,8 @@ def brake_data():
 
 
 def extras(retry_zip):
-    """Only first-frame annotations, a rendered clip and aggregate comparisons enter the tools."""
-    from forge.repair import restart
+    """Bundle examples, aggregate comparisons and drawing screens. Keep the test ledgers out."""
+    from forge.repair import restart, ruler
 
     film = read(HERE / "hub-sim.json")
     reference = film["cases"][film["clip"]]
@@ -240,6 +240,7 @@ def extras(retry_zip):
         require(sha(clip) == row["sha256"], "changed demonstration")
         films[key] = {"video": encoded(clip.read_bytes()), "camera": row["camera"]}
     return {
+        "ruler": ruler.catalogue(packets=("G104", "J96")),
         "unmarked": {"anchors": reference["initial_only"], "video": encoded(path.read_bytes())},
         "timing": {
             "films": films,
@@ -274,6 +275,9 @@ def html_file(data, *, lab=None, more=None):
         "desk.css",
         "tools.html",
         "tools.css",
+        "ruler.html",
+        "ruler.css",
+        "ruler.js",
         "hubs.js",
         "retry.js",
         "observe.js",

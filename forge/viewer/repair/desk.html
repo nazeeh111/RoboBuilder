@@ -10,6 +10,7 @@
 @font-face{font-family:Mono;src:url(data:font/ttf;base64,@MONO@)}
 @desk.css@
 @tools.css@
+@ruler.css@
 </style>
 </head>
 <body>
@@ -24,6 +25,7 @@
   <button aria-pressed="true" aria-controls="workspace">Repair a run</button>
   <button aria-pressed="false" aria-controls="observeDesk">Measure motion</button>
   <button aria-pressed="false" aria-controls="timingDesk">Time a retry</button>
+  <button aria-pressed="false" aria-controls="drawingDesk">Check a ramp</button>
  </nav>
  <div id="boot" role="status">Opening the local repair desk…</div>
  <div id="workspace" hidden>
@@ -140,11 +142,12 @@
  </section>
  <section class="boundary"><h2>What this can tell you</h2>
   <p>Motion comes from a single horizontal red marker sampled at 8 Hz. A stall can have several causes. A short trace cannot certify an unassisted five-second hold.</p>
-  <p>Every proposed target cleared stock Ramp 1 in simulation, including the two perturbations. The target obstacle, the physical fit and the change in real performance remain unverified. No hardware is controlled here.</p>
+  <p>Each repair in this tab cleared the stock Ramp 1 crossing check, including the two perturbations. The target obstacle, the physical fit and the change in real performance remain unverified. No hardware is controlled here.</p>
   <details><summary>Data and licenses</summary><p>Robot geometry and stock designs are from RoboBuilder. The examples are generated simulations. No physical footage is included.</p><pre id="notices"></pre><pre>@OFL@</pre></details>
  </section>
  </div>
 @tools.html@
+@ruler.html@
 </main>
 <dialog id="importer" aria-labelledby="importTitle">
  <div class="dialogHead"><h2 id="importTitle">Read a failed run</h2><button id="cancel" aria-label="Close">×</button></div>
@@ -194,5 +197,6 @@
 <script>@retry.js@</script>
 <script>@observe.js@</script>
 <script>@timing.js@</script>
+<script>@ruler.js@</script>
 </body>
 </html>
