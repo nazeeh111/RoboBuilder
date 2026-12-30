@@ -1,0 +1,266 @@
+"""Produce and recheck only public, dry-run repair downloads. Works offline in a full clone."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import json
+import re
+import tempfile
+from io import BytesIO
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+from forge.io import ROOT, digest, read, require, sha
+from forge.repair import event, handoff, studio
+from forge.repair.chassis import HERE
+from forge.repair.video import decode
+
+DESK = "RepairDesk.zip"
+BRAKE = "CameraBrake.zip"
+JOINT = "Joint-K88.zip"
+DATA = "MotionStudy.zip"
+FILES = (BRAKE, JOINT, DATA, DESK)
+SCORES = ("attempts.csv", "scores.json", "braking.json", "streaming.json")
+DEFAULT = ROOT / "builds/repair"
+INTRO = """# Motion study · simulated evidence only
+
+This archive contains measured outcomes for evaluation. Keep it outside
+the controller. No physical observation or new physical result is included.
+For experiment plans, source code and interpretation see
+https://github.com/nazeeh111/RoboBuilder/tree/main/study/motion
+
+- attempts.csv has one row per case and method. Always compare methods
+  within a study. Several studies reuse first starts. Never pool these rows
+  as independent experiments. Group repeats by the cluster column.
+- scores.json gives totals, paired uncertainty and slices. A rescue means
+  that the first try failed and the single permitted retry succeeded.
+  A hardware change consumes a fresh assembly. A timer change does not.
+  The camera study accepts some unqualified failed inputs for diagnosis.
+  Every proposed target must pass the original stock check.
+- braking.json compares the axle-camera event against four timers.
+  The reduced and full-body solvers have different support tests.
+- streaming.json covers the separate online RGB test. The illustrative
+  3.85 s film differs from the separate 3.05 s paired control.
+- expected.json contains the original CSV byte digest and the digests of
+  the canonical, sorted JSON objects. Use checks.motion.replay to regenerate
+  the tables and validate them against the deposited decisions.
+
+The later two-frame transfer experiment has its own input and restart
+files under study/motion. These tables retain their original scope.
+"""
+
+
+def archive(path, files):
+    with ZipFile(path, "x") as z:
+        for k, v in sorted(files.items()):
+            t = ZipInfo(k, (2026, 1, 1, 0, 0, 0))
+            t.external_attr = 0o100644 << 16
+            z.writestr(t, v, compress_type=ZIP_DEFLATED, compresslevel=9)
+
+
+def listed(folder):
+    return "".join(sha(folder / f) + "  " + f + "\n" for f in sorted(FILES))
+
+
+def licenses():
+    return {k: (ROOT / k).read_bytes() for k in studio.NOTICE}
+
+
+def unpack(path):
+    # Reject extra names, traversal, hidden files and links before copying to scratch.
+    with ZipFile(path) as z:
+        names = z.namelist()
+        require(
+            len(names) == len(set(names))
+            and len(names) < 256
+            and all(
+                re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*", n)
+                for n in names
+            ),
+            "unsafe or duplicate member",
+        )
+        require(
+            all(i.external_attr >> 16 == 0o100644 and i.file_size < 16000000 for i in z.infolist())
+            and sum(i.file_size for i in z.infolist()) < 32000000,
+            "non-file or oversized archive",
+        )
+        files = {n: z.read(n) for n in names}
+    for name, buf in files.items():
+        if name.endswith(".mp4"):
+            require(name == "first-SIM.mp4", "unexpected media")
+        require(
+            not re.search(rb"/(?:Users|home|private)/|x-access-token[:]|BEGIN (?:[A-Z]+ )?PRIVATE KEY", buf),
+            "unexpected local material in " + name,
+        )
+    return files
+
+
+def verify_study(files):
+    required = {
+        **licenses(),
+        "README.md": INTRO.encode(),
+        "expected.json": (HERE / "expected.json").read_bytes(),
+    }
+    require(
+        set(files) == set(required) | set(SCORES) and all(files[k] == v for k, v in required.items()),
+        "incorrect study contents",
+    )
+    for key, expected in read(HERE / "expected.json").items():
+        actual = (
+            hashlib.sha256(files[key]).hexdigest()
+            if key.endswith(".csv")
+            else digest(json.loads(files[key + ".json"]))
+        )
+        require(actual == expected, "incorrect " + key)
+
+
+def embedded(html, key):
+    prefix = '<script type="application/json" id="' + key + '">'
+    require(html.count(prefix) == 1, "missing " + key)
+    return json.loads(html.split(prefix, 1)[1].split("</script>", 1)[0])
+
+
+def verify_desk(files, brakes, stage):
+    required = {**licenses(), "OFL.txt": (studio.VIEWER / "fonts/OFL.txt").read_bytes()}
+    require(
+        files.keys() == required.keys() | {"index.html"} and all(files[k] == v for k, v in required.items()),
+        "incorrect notices",
+    )
+    html = files["index.html"].decode()
+    db, lab = (embedded(html, k) for k in ("data", "brakedata"))
+    require(html == studio.html_file(db, lab=lab), "page differs from source")
+    require([r["name"] for r in db["examples"]] == read(HERE / "desk.json"), "unexpected video")
+    for c in db["examples"]:
+        key, draw, _, record, failed = handoff.example(c["name"])
+        require(
+            failed
+            and set(c) == {"name", "video", "setup", "drawing", "x"}
+            and c["setup"]["first"] == key
+            and c["drawing"] == json.loads(json.dumps(studio.drawing_data(draw)))
+            and c["x"] == record["decoded"],
+            "inconsistent first evidence",
+        )
+        video = stage / "recording.mp4"
+        video.write_bytes(base64.b64decode(c["video"], validate=True))
+        track = decode(video, c["setup"]["camera"])
+        require(not track.flags and list(track.x) == c["x"], "desk movie differs from evidence")
+    # Regenerate inputs from the public catalogue. Never import attempt or retry labels.
+    assets = studio.assets()
+    for name in assets:
+        require(digest(db[name]) == digest(assets[name]), "different desk " + name)
+    require(
+        db.keys() == assets.keys() | {"examples", "licenses"}
+        and db["licenses"] == {k: v.decode() for k, v in licenses().items()},
+        "unapproved payload",
+    )
+    require(
+        set(lab) == {"zip", "clips", "video", "counts"} and lab["clips"] == event.clips(),
+        "incorrect optical examples",
+    )
+    require(
+        unpack(BytesIO(base64.b64decode(lab["zip"], validate=True))) == brakes,
+        "different controller in the desk",
+    )
+    require(
+        lab["counts"]
+        == [["Full Ramp 1", 12, 9, 12], ["Reduced short deck", 48, 13, 38], ["Online RGB", 16, 11, 16]],
+        "different comparison",
+    )
+    require(
+        set(lab["video"]) == {"nominal", "timer"}
+        and all(
+            base64.b64decode(v, validate=True) == (HERE / (k + "-SIM.mp4")).read_bytes()
+            for k, v in lab["video"].items()
+        ),
+        "different simultaneous example",
+    )
+    print(
+        "OFFLINE DESK",
+        len(db["frames"]),
+        "layouts",
+        len(db["programs"]),
+        "keys",
+        len(db["examples"]),
+        "examples",
+        flush=True,
+    )
+
+
+def check(folder=DEFAULT):
+    require(
+        {p.name for p in folder.iterdir() if p.name != ".DS_Store"} == set(FILES) | {"SHA256SUMS"},
+        "extra or missing download",
+    )
+    require(all(not p.is_symlink() for p in folder.iterdir()), "unexpected linked archive")
+    require((folder / "SHA256SUMS").read_text() == listed(folder), "changed repair archive")
+    verify_study(unpack(folder / DATA))
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        brakes = unpack(folder / BRAKE)
+        for name, contents in ((BRAKE, brakes), (JOINT, unpack(folder / JOINT))):
+            home = work / name
+            for k, v in contents.items():
+                p = home / k
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(v)
+            if name == BRAKE:
+                meta = event.verify(home)
+                require(
+                    set(meta["branches_ms"]) == set(event.SLOTS)
+                    and meta["dry_only"]
+                    and "observation.json" not in contents,
+                    "unverified controller",
+                )
+            else:
+                decision = handoff.audit(home)
+                require(
+                    decision["chosen"] == "K88-large-1"
+                    and decision["first"] == "K88-small-1"
+                    and read(home / "after/manifest.json")["dry_only"]
+                    and read(home / "observation.json")["capture"]["source"] == "synthetic",
+                    "unverified change",
+                )
+            print("CHECKED", name, len(contents), "members", flush=True)
+        verify_desk(unpack(folder / DESK), brakes, work)
+    print("VERIFIED DOWNLOADS", folder, flush=True)
+
+
+def build(folder):
+    from checks.motion.replay import run
+
+    require(not folder.exists() and not folder.is_symlink(), "use a new output directory")
+    target = folder / "archives"
+    target.mkdir(parents=True)
+    event.build(folder / "CameraBrake", target / BRAKE)
+    robot = folder / "Joint-K88"
+    handoff.run(robot, case="joint/00/283/K88")
+    archive(target / JOINT, {k: (robot / k).read_bytes() for k in [*handoff.members(robot), "receipt.json"]})
+    scores = folder / "study"
+    run(scores, fast=True)
+    archive(
+        target / DATA,
+        {
+            **licenses(),
+            "README.md": INTRO.encode(),
+            "expected.json": (HERE / "expected.json").read_bytes(),
+            **{k: (scores / k).read_bytes() for k in SCORES},
+        },
+    )
+    data = studio.payload(read(HERE / "desk.json"))
+    studio.publish(data, folder / "Desk/index.html", target / DESK)
+    (target / "SHA256SUMS").write_text(listed(target))
+    check(target)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--build", type=Path, help="regenerate downloads into a fresh folder")
+    group.add_argument("--check", type=Path, default=DEFAULT, help="validate existing downloads")
+    args = p.parse_args()
+    if args.build:
+        build(args.build)
+    else:
+        check(args.check)

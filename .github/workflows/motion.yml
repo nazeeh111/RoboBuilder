@@ -61,7 +61,8 @@ jobs:
         run: python -m checks.motion.full_hold --simulate
       - if: inputs.stage == 'browser'
         run: |
-          python -m forge.repair.studio --out out/Repair/index.html
+          python -m checks.motion.distribution
+          python -c 'from zipfile import ZipFile; ZipFile("builds/repair/RepairDesk.zip").extract("index.html","out/Repair")'
           RB_PREVIEW=1 node checks/motion/browser.cjs out/Repair/index.html out/webcheck
           python -m checks.motion.downloads out/webcheck
           python -m checks.motion.parity
