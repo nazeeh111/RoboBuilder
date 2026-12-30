@@ -151,6 +151,10 @@ async function main() {
       ok(Lab.event().brake_ms===3500&&E("labScores").textContent.includes("38 / 48"),"different stop");
       pick('exampleBrake','timeout'); E('labEnd').click();
       ok(Lab.event().reason==='timeout',"timeout");
+      ok(E("labScores").textContent.includes("16 / 16"),"stream comparison");
+      E("pairTime").value=28;
+      E("pairTime").dispatchEvent(new Event("input"));
+      ok(E("timerState").textContent==="Lost support"&&E("liveState").textContent==="Brake fired","synchronized pair");
       fits("brake panel");
       E("lab").open=false; scrollTo(0,0);
       ok(E("riskTitle").textContent.includes("1/5 holds"),"reveal reference loss");
@@ -198,6 +202,14 @@ async function main() {
       await evaluate('E("lab").open=true;Lab.select("deck07");Lab.reach(31);E("lab").scrollIntoView();true');
       await pause(200);
       await capture('brake');
+      await evaluate(
+        'E("moviePair").scrollIntoView(); document.querySelectorAll("[data-instant]")[2].click();true',
+      );
+      await waitFor(
+        'E("nominalFilm").readyState>=2&&E("timerFilm").readyState>=2&&!E("timerFilm").seeking&&!E("nominalFilm").seeking',
+      );
+      assert.equal(await evaluate('E("nominalFilm").currentTime===E("timerFilm").currentTime'), true);
+      await capture('pair');
       await evaluate('E("lab").open=false;true');
       await evaluate('E("work").scrollIntoView(); true');
       await pause(330);
@@ -214,6 +226,10 @@ async function main() {
       const item = await evaluate(String.raw`(async()=>{
         const db=JSON.parse(E("data").textContent),demo=db.examples[1];
         E("upload").click();
+        await Desk.originalFile(new File(["{}"],"design.json"));
+        if(!E("fileStatus").textContent.includes("No exact"))throw Error("mistaken design accepted");
+        await Desk.originalFile(new File([db.programs[demo.setup.first].design],"design.json"));
+        if(!E("fileStatus").textContent.includes("Matched")||!E("first").disabled)throw Error("original not matched");
         Desk.receive(new File([Uint8Array.from(atob(demo.video),v=>v.charCodeAt(0))],"anonymous.mp4",{type:'video/mp4'}));
         await new Promise((ok,bad)=>{E('preview').addEventListener('loadeddata',ok,{once:true});setTimeout(()=>bad(Error("decoder")),12000);});
         E("points").click();const rect=E("preview").getBoundingClientRect();

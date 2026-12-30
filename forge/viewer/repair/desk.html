@@ -76,6 +76,17 @@
       <p class="fine">The original timer is 3.05 s. The two models have different landing and support tests. Neither is a physical trial.</p>
     </div>
    </div>
+   <section id="moviePair" aria-labelledby="movieHeading">
+    <div class="sectionHead"><div><span class="eyebrow">Same robot · same nominal stock landing</span><h2 id="movieHeading">Watch the stop</h2></div><span class="tag">Simulated</span></div>
+    <p>Both runs earn crossing credit. The long timer loses support at 3.49 s, before the brake fires. The feedback run holds. Drag the shared clock to check the difference.</p>
+    <div class="twins">
+      <figure><figcaption><b>3.85 s timer</b> <span id="timerState"></span></figcaption><video id="timerFilm" muted playsinline preload="metadata" aria-label="Simulated late brake on stock Ramp 1"></video></figure>
+      <figure><figcaption><b>Camera brake</b> <span id="liveState"></span></figcaption><video id="nominalFilm" muted playsinline preload="metadata" aria-label="Simulated adaptive camera brake on stock Ramp 1"></video></figure>
+    </div>
+    <div class="transport"><button id="pairPlay">Play both</button><label for="pairTime" class="sr">Seconds after GO</label><input id="pairTime" type="range" min="0" max="79" step="1" value="30"><output id="pairedTime">3.750 s</output></div>
+    <div class="momentLinks"><button data-instant="0">GO</button><button data-instant="23">Marker crossing</button><button data-instant="28">Support lost</button><button data-instant="63">Hold check</button></div>
+    <p class="fine">The two films illustrate one nominal example. In the separate 16-setting comparison, the control used the original 3.05 s timer. Both arms received the same images up to the camera decision.</p>
+   </section>
    <div class="labFoot"><button class="strong dark" id="kitSave">Save camera brake kit ↓</button><p>Python 3.12 · 12 checked schedules, assembly guide, five dry examples and an offline player. No device driver.</p></div>
  </details>
  <section id="tests" class="testGrid">
@@ -137,6 +148,8 @@
   <label>Pixels/m at 320 px wide<input type="number" id="ppm" min="100" max="400" value="200" step=".01"></label>
  </div></div>
  <div class="form">
+ <label>Match design.json (optional)<input id="match" type="file" accept=".json,application/json"></label>
+ <div class="matchRow"><span id="fileStatus" role="status"></span><button type="button" id="unmatch">Clear</button></div>
  <label>Original design and timeline<select id="first"></select></label>
  <label>Obstacle<select id="surface"></select></label>
  <div id="custom" hidden><label>Section points in mm · X, height<textarea id="section" rows="4">0,0

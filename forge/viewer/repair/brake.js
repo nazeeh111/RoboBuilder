@@ -117,6 +117,7 @@ const Lab = (() => {
     refresh();
   }
   function play() {
+    pausePair();
     if (timer) {
       cancel();
       return;
@@ -163,6 +164,73 @@ const Lab = (() => {
         '<tr><th>' + label + '</th><td>' + a + ' / ' + n + '</td><td>' + b + ' / ' + n + '</td></tr>',
     )
     .join('');
+  const paired = [el('timerFilm'), el('nominalFilm')];
+  let pair = null;
+  function pausePair() {
+    clearInterval(pair);
+    pair = null;
+    el('pairPlay').textContent = 'Play both';
+  }
+  function clock(value) {
+    const sample = Math.min(79, Math.max(0, Math.round(value)));
+    el('pairTime').value = sample;
+    el('pairedTime').textContent = times(sample / 8);
+    for (const film of paired) if (film.readyState >= 1) film.currentTime = sample / 8 + 0.02;
+    el('timerState').textContent = sample >= 28 ? 'Lost support' : sample >= 22 ? 'Crossed' : 'Approach';
+    el('liveState').textContent =
+      sample >= 63
+        ? 'Held 5 s'
+        : sample >= 25
+          ? 'Brake fired'
+          : sample >= 23
+            ? 'Brake scheduled'
+            : sample >= 22
+              ? 'Crossed'
+              : 'Approach';
+  }
+  paired.forEach((v, i) => {
+    v.onloadedmetadata = () => {
+      v.currentTime = Number(el('pairTime').value) / 8 + 0.02;
+    };
+    v.src = 'data:video/mp4;base64,' + d.video[i ? 'nominal' : 'timer'];
+    v.onerror = () => {
+      el('pairPlay').disabled = true;
+      el('pairedTime').textContent = 'MP4 unavailable';
+    };
+  });
+  el('pairTime').oninput = (e) => {
+    pausePair();
+    clock(e.target.value);
+  };
+  for (const b of document.querySelectorAll('[data-instant]')) {
+    b.onclick = () => {
+      pausePair();
+      clock(+b.dataset.instant);
+    };
+  }
+  el('pairPlay').onclick = () => {
+    if (pair) {
+      pausePair();
+      return;
+    }
+    cancel();
+    const start = +el('pairTime').value;
+    let i = start >= 79 || start === 30 ? 0 : start;
+    clock(i);
+    el('pairPlay').textContent = 'Pause';
+    pair = setInterval(() => {
+      if (paired.some((v) => v.seeking)) return;
+      clock(++i);
+      if (i >= 79) pausePair();
+    }, 125);
+  };
+  clock(30);
+  el('lab').addEventListener('toggle', () => {
+    if (!el('lab').open) pausePair();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pausePair();
+  });
   select('deck02');
   return { select, reach, event: () => trigger };
 })();

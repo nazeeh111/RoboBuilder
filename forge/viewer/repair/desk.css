@@ -1235,3 +1235,95 @@ body.drag #videoWrap {
     padding-inline: 12px;
   }
 }
+.matchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  margin-bottom: 13px;
+}
+#fileStatus {
+  font-size: 13px;
+  color: #37534c;
+  overflow-wrap: anywhere;
+}
+#match {
+  padding: 6px 8px;
+  margin-bottom: 5px;
+}
+#unmatch {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 7px;
+}
+#moviePair {
+  border-top: 1px solid var(--border);
+  padding: 22px 0 18px;
+  margin-top: 18px;
+}
+#moviePair .sectionHead {
+  margin-bottom: 5px;
+}
+#moviePair .sectionHead h2 {
+  font-size: 26px;
+}
+#moviePair .twins {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3px;
+  background: #173b37;
+  border-radius: 9px 9px 0 0;
+  margin-top: 16px;
+  overflow: hidden;
+}
+#moviePair figure {
+  margin: 0;
+  background: #13383a;
+}
+#moviePair figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 14px;
+  color: white;
+  font-size: 15px;
+}
+#moviePair figcaption span {
+  color: #ffceaa;
+  font: 12px var(--mono);
+}
+#moviePair figcaption #liveState {
+  color: #acecac;
+}
+#moviePair video {
+  aspect-ratio: 16/9;
+  height: auto;
+}
+#moviePair .transport {
+  border-radius: 0 0 9px 9px;
+}
+#pairPlay {
+  font-size: 15px;
+  width: 76px;
+}
+.momentLinks {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 13px 0 3px;
+}
+.momentLinks button {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+@media (max-width: 620px) {
+  #moviePair .twins {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #moviePair figcaption {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+}

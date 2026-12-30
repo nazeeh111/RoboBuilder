@@ -944,6 +944,54 @@ const Desk = (() => {
     }
   }
   el('surface').onchange = surface;
+  function originalFile(file) {
+    if (!file || busy) return;
+    const generation = session;
+    const token = ++matchNumber;
+    matchWaiting = true;
+    el('first').disabled = true;
+    text('fileStatus', 'Reading the original file…');
+    return file
+      .arrayBuffer()
+      .then((raw) => {
+        if (session !== generation || token !== matchNumber) return;
+        const bytes = new Uint8Array(raw),
+          encoder = new TextEncoder();
+        const key = Object.entries(db.programs).find(([k, p]) => {
+          if (k.includes('@')) return false;
+          const target = encoder.encode(p.design);
+          return bytes.length === target.length && target.every((v, i) => v === bytes[i]);
+        })?.[0];
+        if (!key) {
+          text(
+            'fileStatus',
+            'No exact match. Use the original design.json. This file cannot authorize a change.',
+          );
+          return;
+        }
+        const changed = el('first').value !== key;
+        el('first').value = key;
+        if (changed) setFirst();
+        el('failed').checked = false;
+        matchWaiting = false;
+        text('fileStatus', 'Matched ' + key + ' · confirm the drawing and calibration');
+      })
+      .catch(() => {
+        text('fileStatus', 'Could not read this design. Select another original file.');
+      });
+  }
+  function clearOriginal() {
+    ++matchNumber;
+    matchWaiting = false;
+    el('match').value = '';
+    el('first').disabled = false;
+    el('failed').checked = false;
+    text('fileStatus', 'Use the robot file to select the exact command timeline.');
+  }
+  let matchNumber = 0,
+    matchWaiting = false;
+  el('match').onchange = (e) => originalFile(e.target.files[0]);
+  el('unmatch').onclick = clearOriginal;
   function setFirst() {
     const group = db.programs[el('first').value].group;
     el('surface').innerHTML = options(surfaces[group].map((s) => [s, s.charAt(0).toUpperCase() + s.slice(1)]));
@@ -958,6 +1006,7 @@ const Desk = (() => {
   function open() {
     pause();
     if (!dialog.open) dialog.showModal();
+    clearOriginal();
     el('first').value = record.setup.first;
     setFirst();
     el('surface').value = record.setup.drawing.surface;
@@ -1063,6 +1112,8 @@ const Desk = (() => {
     if (!sourceURL || busy) return;
     let token = ++session;
     try {
+      if (matchWaiting)
+        throw Error('Confirm a matching design.json or clear the file to select the original manually.');
       if (!el('failed').checked) throw Error('Confirm the failure and starting setup before diagnosing it.');
       if (marking) throw Error('Finish or reset the two-position calibration.');
       if (!Number.isFinite(preview.duration) || preview.duration < 0.75 || preview.duration > 60)
@@ -1099,6 +1150,7 @@ const Desk = (() => {
       busy = false;
       for (const node of dialog.querySelectorAll('input,select,textarea,button:not(#cancel)'))
         node.disabled = false;
+      if (el('match').files.length || matchWaiting) el('first').disabled = true;
     }
   }
   el('read').onclick = () => {
@@ -1123,6 +1175,7 @@ const Desk = (() => {
     packet,
     read,
     receive,
+    originalFile,
     scan,
     load,
     inspect: () => ({

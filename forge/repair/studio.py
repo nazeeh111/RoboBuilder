@@ -189,16 +189,21 @@ def brake_data():
         path = home / "CameraBrake.zip"
         build(home / "CameraBrake", path)
         results = result(home / "qualification")
+        from checks.motion.stream_check import audit
+
+        stream = audit()
         return {
             "clips": clips(),
             "zip": encoded(path.read_bytes()),
+            "video": {k: encoded((HERE / (k + "-SIM.mp4")).read_bytes()) for k in ("nominal", "timer")},
             "counts": [
                 [label, p["counts"]["settings"], p["fresh"]["3050"]["won"], p["fresh"]["event"]["won"]]
                 for label, p in (
                     ("Full Ramp 1", results["solvers"]["full"]),
                     ("Reduced short deck", results["solvers"]["reduced"]),
                 )
-            ],
+            ]
+            + [["Online RGB", stream["settings"], stream["timer"], stream["feedback"]]],
         }
 
 

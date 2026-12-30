@@ -32,6 +32,11 @@ def parser():
     p.add_argument("--setup", type=Path, help="first program, calibrated camera, drawing and failure report")
     p.add_argument("--inventory", type=Path, help="stock counts including installed parts")
     p.add_argument(
+        "--design",
+        type=Path,
+        help="match the original design.json or package instead of entering a program ID",
+    )
+    p.add_argument(
         "--mode",
         choices=("auto", "motion", "retime"),
         default="auto",
@@ -157,11 +162,17 @@ def handle(a):
             inventory = read(a.inventory) if a.inventory else "upstream"
             if isinstance(inventory, dict) and "inventory" in inventory:
                 inventory = inventory["inventory"]
+            setup = read(a.setup) if a.setup else None
+            if a.design:
+                from .repair.identify import bind
+
+                require(a.video is not None, "--design verifies the starting file of a local recording")
+                setup = bind(a.design, setup)
             decision = run(
                 a.out,
                 case=a.case,
                 video=a.video,
-                setup=read(a.setup) if a.setup else None,
+                setup=setup,
                 mode=a.mode,
                 inventory=inventory,
             )
