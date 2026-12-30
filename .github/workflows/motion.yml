@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, landmark-first, landmark-retry, window-gate, window-first, window-retry, hubs, replay]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, landmark-first, landmark-retry, window-gate, window-first, window-retry, hubs, optical-films, replay]
         required: true
 permissions:
   contents: read
@@ -48,6 +48,11 @@ jobs:
         env:
           ANGLE: ${{ matrix.frame }}
           MODE: ${{ inputs.stage == 'window-first' && 'first' || 'retry' }}
+          MUJOCO_GL: glfw
+          LIBGL_ALWAYS_SOFTWARE: '1'
+      - if: inputs.stage == 'optical-films'
+        run: xvfb-run -a python -m checks.motion.optical_films
+        env:
           MUJOCO_GL: glfw
           LIBGL_ALWAYS_SOFTWARE: '1'
       - if: inputs.stage == 'hubs'
