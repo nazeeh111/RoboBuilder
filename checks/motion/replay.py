@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import contextlib
 import subprocess
 import tempfile
@@ -83,10 +84,37 @@ def history():
         records[name] = [git("rev-parse", k).decode().strip() for k in (plan, model, picks, scored)]
     # The online decisions happen while simulation is stepping. Only setup
     # and the reader can precede the outcomes, never a list of future events.
-    plan = "2f3f97e"
-    git("merge-base", "--is-ancestor", plan, "HEAD")
+    plan, scored, adapter = "2f3f97e", "49710fe", "90b0e1c"
+    for a, b in ((plan, scored), (scored, adapter), (adapter, "HEAD")):
+        git("merge-base", "--is-ancestor", a, b)
     for name in ("checks/motion/rgb_worker.py", "forge/repair/latch.py", "checks/motion/online.py"):
-        require(git("show", plan + ":" + name) == (ROOT / name).read_bytes(), "online job changed")
+        original = git("show", plan + ":" + name)
+        require(original == git("show", scored + ":" + name), "RGB job changed before grading")
+        current = (ROOT / name).read_bytes()
+        if name.endswith("/online.py"):
+            # The later experiment added a reader factory to two constructors.
+            # Pin both harnesses and compare every operation outside that wiring.
+            require(current == git("show", adapter + ":" + name), "different camera harness")
+
+            def computation(raw):
+                tree = ast.parse(raw)
+                for section in tree.body:
+                    if isinstance(section, ast.ClassDef) and section.name in ("Sink", "Reader"):
+                        section.body = [
+                            n
+                            for n in section.body
+                            if not (isinstance(n, ast.FunctionDef) and n.name == "__init__")
+                        ]
+                return ast.dump(tree)
+
+            require(computation(original) == computation(current), "original optical experiment changed")
+        else:
+            require(original == current, "online controller changed")
+    for name in ("online.json", "nominal-SIM.mp4", "timer-SIM.mp4"):
+        require(
+            git("show", scored + ":study/motion/" + name) == (HERE / name).read_bytes(),
+            "online evidence changed",
+        )
     require(not git("ls-tree", plan, "--", "study/motion/online.json"), "online grade present at reservation")
     records["online"] = [git("rev-parse", plan).decode().strip(), sha(HERE / "online.json")]
     return records
