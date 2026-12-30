@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, replay]
         required: true
 permissions:
   contents: read
@@ -24,6 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: ${{ inputs.stage == 'replay' && '0' || '1' }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
@@ -55,6 +56,17 @@ jobs:
           RB_PREVIEW=1 node checks/motion/browser.cjs out/Repair/index.html out/webcheck
           python -m checks.motion.downloads out/webcheck
           python -m checks.motion.parity
+      - if: inputs.stage == 'replay'
+        run: |
+          python -m checks.motion.replay --all-films --node
+          python -m unittest -q checks.test_motion
+          python -m forge repair --case deck02/283 --out out/first
+          python -m forge repair --case deck07/283 --out out/second
+          python -m forge repair --case cut/00/117/K88 --out out/unreadable
+          python -m forge apply-repair out/second out/second/before.json --out out/applied.json
+          cmp out/applied.json out/second/after/design.json
+          python -m forge brake --out out/CameraBrake --zip out/CameraBrake.zip
+          python -m forge check-brake out/CameraBrake
       - if: inputs.stage == 'reference'
         run: python -m checks.motion.reference --simulate
       - if: inputs.stage == 'wheel-grade'
