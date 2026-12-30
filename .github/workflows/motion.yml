@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade]
         required: true
 permissions:
   contents: read
@@ -29,6 +29,10 @@ jobs:
           python-version: "3.12"
       - run: python checks/pin.py
       - run: python -m pip install -e '.[test]'
+      - if: inputs.stage == 'camera-first'
+        run: python -m checks.motion.field_test first
+      - if: inputs.stage == 'camera-grade'
+        run: python -m checks.motion.field_test grade
       - if: inputs.stage == 'camera-gate'
         run: python -m checks.motion.field_gate --simulate
       - if: inputs.stage == 'full-hold'
