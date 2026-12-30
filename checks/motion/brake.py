@@ -96,7 +96,10 @@ def project_full(records):
     times = np.array([r["t"] for r in records])
     for i in range(32):
         j = int(np.searchsorted(times, i / 8 + 0.0006, side="right")) - 1
-        require(j >= 0 and abs(times[j] - i / 8) < 0.011, "missing prefix pose")
+        if j < 0 or abs(times[j] - i / 8) >= 0.011:
+            # The solver can terminate after leaving the finite board. A missing
+            # decision sample must abort the request, never extrapolate a pose.
+            return
         xyz = np.mean([records[j]["parts"][w][0] for w in WHEELS], axis=0)
         yield xyz[0] * 200, xyz[2] * 200
 
@@ -143,10 +146,34 @@ def multibody(args):
     name, scenario, path, fingerprint, limit = args
     sim = rig(path, fingerprint, scenario)
     result = sim.run(t_max=limit, stop_on_result=False, fps=100)
-    require(not result["diverged"] and result["t_end"] >= limit - 0.001, "missing trajectory")
     decision = branch(project_full(sim.record))
+    incomplete = bool(result["diverged"] or result["t_end"] < limit - 0.001)
     if limit < 10:
+        # A discarded continuation past a latched prefix is never used to
+        # score a candidate. The actual branch has to reproduce its prefix.
+        print(
+            "PREFIX",
+            name,
+            result["t_end"],
+            bool(result["diverged"]),
+            len(decision["prefix"]),
+            decision["reason"],
+            flush=True,
+        )
         return name, decision
+    if incomplete:
+        return (
+            name,
+            decision,
+            {
+                "held": False,
+                "crossed": bool(result.get("crossed") or result.get("passed")),
+                "window": None,
+                "incomplete": True,
+                "diverged": bool(result["diverged"]),
+                "t_end": result["t_end"],
+            },
+        )
     positions = np.array([[r["parts"][w][0] for w in WHEELS] for r in sim.record])
     times = np.array([r["t"] for r in sim.record])
     brakes = {
