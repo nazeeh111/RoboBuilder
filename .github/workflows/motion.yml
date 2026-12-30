@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade]
         required: true
 permissions:
   contents: read
@@ -29,6 +29,12 @@ jobs:
           python-version: "3.12"
       - run: python checks/pin.py
       - run: python -m pip install -e '.[test]'
+      - if: inputs.stage == 'visual-pilot' || inputs.stage == 'visual-grade'
+        run: xvfb-run -a python -m checks.motion.online "$MODE"
+        env:
+          MODE: ${{ inputs.stage == 'visual-pilot' && 'pilot' || 'grade' }}
+          MUJOCO_GL: glfw
+          LIBGL_ALWAYS_SOFTWARE: '1'
       - if: inputs.stage == 'brake-acquire'
         run: python -m checks.motion.brake acquire
       - if: inputs.stage == 'brake-full'
