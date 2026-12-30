@@ -17,6 +17,14 @@ def parser():
         epilog="Start with 'build --out out/Ridge96' or 'replay'. These commands do not operate hardware.",
     )
     sub = cmd.add_subparsers(required=True, dest="command")
+    p = sub.add_parser("brake", help="export the dry 8 Hz axle-marker controller and all approved branches")
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--inventory", type=Path)
+    p.add_argument("--zip", type=Path)
+    p.add_argument("--video", type=Path)
+    p.add_argument("--setup", type=Path, help="use examples/axle-camera.json as a template")
+    p = sub.add_parser("check-brake", help="verify the dry event brake and replay all examples")
+    p.add_argument("folder", type=Path)
     p = sub.add_parser("repair", help="turn the first failed camera view into a dry change or a stop")
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("--case", help="first simulation, e.g. deck02/283")
@@ -120,6 +128,25 @@ def parser():
 
 
 def handle(a):
+    if a.command in ("brake", "check-brake"):
+        from .repair import event
+
+        if a.command == "brake":
+            require(bool(a.video) == bool(a.setup), "pair a local axle marker MP4 with --setup")
+            stock = read(a.inventory) if a.inventory else "upstream"
+            if isinstance(stock, dict) and "inventory" in stock:
+                stock = stock["inventory"]
+            sample = event.read_clip(a.video, read(a.setup)) if a.video else None
+            info = event.build(a.out, a.zip, stock, sample)
+            if sample:
+                print(sample["event"])
+        else:
+            info = event.verify(a.folder)
+        print(
+            len(info["branches_ms"]),
+            "qualified brake schedules · dry preview only · no physical verification",
+        )
+        return
     if a.command in ("repair", "check-repair", "apply-repair"):
         from .repair.handoff import audit, run, reproduce
 

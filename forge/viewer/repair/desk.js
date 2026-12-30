@@ -440,6 +440,7 @@ const Desk = (() => {
     text('frameTag', result.motion?.frame != null ? '200 mm · F' + result.motion.frame : 'First attempt');
     text('title', headline().replace(/(\d+) ms/, '$1\u00a0ms'));
     risk(lib, mode);
+    show('watchBrake', id < 2 && mode === 'auto' && !!candidate);
     text('reason', result.why);
     const m = result.motion;
     el('timeline').innerHTML = candidate

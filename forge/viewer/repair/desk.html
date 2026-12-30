@@ -52,11 +52,32 @@
    <div id="metrics"></div>
    <div id="equation"></div>
    <div id="risk"><strong id="riskTitle"></strong><button id="riskJump"></button><span id="riskText"></span></div>
+   <button id="watchBrake" hidden>Try a camera brake on the simulated retry →</button>
    <div class="primaryAction"><button id="download" class="strong dark">Save repair files <span aria-hidden="true">↓</span></button>
     <a id="toSteps" href="#work">View the steps <span aria-hidden="true">↘</span></a></div>
    <div class="dry" id="dry"></div>
   </article>
  </section>
+ <details id="lab">
+   <summary><span>Try braking on a camera signal</span><span class="labTag">Simulation · extra observation</span></summary>
+   <div class="labIntro"><p>Keep the 29-piece d2 robot, 25 mm start gap and drive level 6. On the retry, track the midpoint between the axles at 8 Hz. Brake when that marker reaches 470 mm, allowing one frame for processing.</p><p>This is a separate retry measurement. The original red marker is at the centre of mass. Using the wrong marker changes when the brake fires.</p></div>
+   <div class="labGrid">
+    <div class="labMonitor">
+      <div class="graphHeader"><label class="sr" for="exampleBrake">Retry to inspect</label><select id="exampleBrake"></select><output id="labF"></output></div>
+      <svg viewBox="0 0 646 234" id="curveLab" role="img" aria-label="Visible retry samples against the 470 millimetre threshold"></svg>
+      <div class="transport"><button id="observe">Play</button><label class="sr" for="progressLab">Reveal samples</label><input id="progressLab" type="range" min="0" max="31"><button id="labNext" aria-label="Next frame">+1</button><button id="labEnd">To decision</button></div>
+    </div>
+    <div class="labValues">
+      <span class="eyebrow" id="labStatus"></span>
+      <div id="telemetry"><span>Elapsed <b id="labTime"></b></span><span>Marker <b id="labX"></b></span><span>Brake at <b id="labStop"></b></span></div>
+      <p>The controller rounds up to a 50 ms slot. The earliest brake is 2.85 s. If the marker never reaches the line, the timer ends at 4.05 s. An unreadable marker blocks a recommendation.</p>
+      <p><b>New simulations with the same robot</b></p>
+      <table><thead><tr><th>Five-second hold</th><th>Timer</th><th>Camera</th></tr></thead><tbody id="labScores"></tbody></table>
+      <p class="fine">The original timer is 3.05 s. The two models have different landing and support tests. Neither is a physical trial.</p>
+    </div>
+   </div>
+   <div class="labFoot"><button class="strong dark" id="kitSave">Save camera brake kit ↓</button><p>Python 3.12 · 12 checked schedules, assembly guide, five dry examples and an offline player. No device driver.</p></div>
+ </details>
  <section id="tests" class="testGrid">
  <details id="sensitivity"><summary>Calibration · <span id="stable"></span></summary>
  <p id="shiftNote"></p><table><thead><tr><th>Motion offset</th><th>Choice</th></tr></thead><tbody id="readings"></tbody></table></details>
@@ -135,6 +156,9 @@
 <script>@render.js@</script>
 <script>@policy.js@</script>
 <script>@export.js@</script>
+<script type="application/json" id="brakedata">@BRAKE@</script>
 <script>@desk.js@</script>
+<script>@latch.js@</script>
+<script>@brake.js@</script>
 </body>
 </html>

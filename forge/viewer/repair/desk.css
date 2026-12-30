@@ -1090,3 +1090,148 @@ body.drag #videoWrap {
 #work {
   scroll-margin-top: 15px;
 }
+#lab {
+  margin-top: 20px;
+  scroll-margin-top: 20px;
+  background: white;
+  padding: 20px 24px;
+}
+#lab summary span:first-child {
+  font-size: 20px;
+  letter-spacing: -0.3px;
+}
+.labTag {
+  font: 12px var(--mono);
+  color: #42625b;
+  margin-left: 15px;
+}
+#videoWrap {
+  background: #143139;
+}
+.videoWrap video[data-sim='yes'] {
+  clip-path: inset(10% 0 0);
+}
+#videoWrap .source,
+#videoWrap .clock {
+  top: 6px;
+}
+#lab .labIntro,
+#lab .labGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 24px;
+  margin: 16px 0 23px;
+}
+#lab .labIntro p {
+  margin: 0;
+}
+.labMonitor {
+  border: 1px solid #c8d6cf;
+  border-radius: 9px;
+  overflow: hidden;
+  align-self: start;
+}
+.labMonitor .graphHeader {
+  padding: 12px 16px 0;
+}
+.labMonitor .graphHeader output,
+.labMonitor select {
+  font: 14px var(--mono);
+}
+#curveLab {
+  display: block;
+  width: 100%;
+  padding: 9px;
+}
+.labMonitor .transport button {
+  font-size: 14px;
+}
+.labValues {
+  align-self: start;
+}
+#telemetry {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 13px;
+  gap: 10px;
+}
+#telemetry span {
+  font-size: 14px;
+  color: #426158;
+}
+#telemetry b {
+  display: block;
+  font: clamp(16px, 2vw, 24px) var(--mono);
+  color: #005743;
+}
+#telemetry b.timeout {
+  color: #a34823;
+}
+#labStatus {
+  font-weight: 600;
+  color: #00674f;
+}
+#lab .fine {
+  font-size: 13px;
+}
+.labFoot {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+#lab .labFoot p {
+  margin: 0;
+  font-size: 14px;
+}
+.labFoot button {
+  flex-shrink: 0;
+}
+#watchBrake {
+  color: var(--accent);
+  border: 1px solid #acc8b6;
+  background: #ecf8ea;
+  margin-bottom: 16px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#watchBrake:hover {
+  background: #d4f6d0;
+}
+@media (max-width: 850px) {
+  #lab {
+    padding: 15px;
+  }
+  #lab .labIntro,
+  #lab .labGrid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .labTag {
+    display: block;
+    margin: 6px 0 0;
+  }
+  .labFoot {
+    flex-wrap: wrap;
+  }
+  #telemetry {
+    grid-template-columns: 1fr 1fr 1fr;
+    font-size: 14px;
+  }
+  #lab .transport {
+    gap: 5px;
+    padding: 8px;
+  }
+  #lab .transport button {
+    padding: 4px;
+    font-size: 13px;
+  }
+  #curveLab {
+    padding: 4px;
+  }
+  #watchBrake {
+    padding-inline: 12px;
+  }
+}

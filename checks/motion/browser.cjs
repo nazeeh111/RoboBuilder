@@ -144,6 +144,15 @@ async function main() {
       const ok=(v,key)=>{if(!v)throw Error(key)};
       function fits(when){ok(document.documentElement.scrollWidth<=innerWidth+1,when+' overflow '+document.documentElement.scrollWidth+' > '+innerWidth)}
       fits("initial");
+      ok(!E("watchBrake").hidden,"second-observation link");
+      E('watchBrake').click(); E("labEnd").click();
+      ok(Lab.event().brake_ms===3250 && E("labStop").textContent.includes("3.25"),"single event");
+      pick('exampleBrake','deck07');E('labEnd').click();
+      ok(Lab.event().brake_ms===3500&&E("labScores").textContent.includes("38 / 48"),"different stop");
+      pick('exampleBrake','timeout'); E('labEnd').click();
+      ok(Lab.event().reason==='timeout',"timeout");
+      fits("brake panel");
+      E("lab").open=false; scrollTo(0,0);
       ok(E("riskTitle").textContent.includes("1/5 holds"),"reveal reference loss");
       ok(E("readings").textContent.includes("112"),"quantization warning");
       E("riskJump").click();
@@ -186,6 +195,10 @@ async function main() {
     console.log('Desk interactions', width, after);
     if (width === 1440) {
       await download('wheels');
+      await evaluate('E("lab").open=true;Lab.select("deck07");Lab.reach(31);E("lab").scrollIntoView();true');
+      await pause(200);
+      await capture('brake');
+      await evaluate('E("lab").open=false;true');
       await evaluate('E("work").scrollIntoView(); true');
       await pause(330);
       await capture('wheels');

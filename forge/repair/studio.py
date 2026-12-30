@@ -180,16 +180,41 @@ def payload(cases, groups=GROUPS):
     return bundle
 
 
-def html_file(data):
+def brake_data():
+    from checks.motion.stop_report import result
+    from forge.repair.event import build, clips
+
+    with tempfile.TemporaryDirectory() as tmp:
+        home = Path(tmp)
+        path = home / "CameraBrake.zip"
+        build(home / "CameraBrake", path)
+        results = result(home / "qualification")
+        return {
+            "clips": clips(),
+            "zip": encoded(path.read_bytes()),
+            "counts": [
+                [label, p["counts"]["settings"], p["fresh"]["3050"]["won"], p["fresh"]["event"]["won"]]
+                for label, p in (
+                    ("Full Ramp 1", results["solvers"]["full"]),
+                    ("Reduced short deck", results["solvers"]["reduced"]),
+                )
+            ],
+        }
+
+
+def html_file(data, *, lab=None):
     js = json.dumps(data, allow_nan=False, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     content = (ART / "desk.html").read_text()
     for k, file in [("SANS", "PlexSans.ttf"), ("MONO", "PlexMono.ttf")]:
         content = content.replace("@" + k + "@", encoded((VIEWER / "fonts" / file).read_bytes()))
     content = content.replace("@OFL@", html.escape((VIEWER / "fonts/OFL.txt").read_text()))
-    for key in ("desk.css", "policy.js", "desk.js", "export.js", "render.js"):
+    for key in ("desk.css", "policy.js", "desk.js", "export.js", "render.js", "latch.js", "brake.js"):
         file = (VIEWER if key == "render.js" else ART) / key
         content = content.replace("@" + key + "@", file.read_text())
-    return content.replace("@DATA@", js)
+    secondary = json.dumps(lab or brake_data(), allow_nan=False, separators=(",", ":")).replace(
+        "<", "\\u003c"
+    )
+    return content.replace("@BRAKE@", secondary).replace("@DATA@", js)
 
 
 def publish(data, output, archive=None):
