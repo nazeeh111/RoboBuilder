@@ -1005,7 +1005,10 @@ const Desk = (() => {
   el('first').onchange = setFirst;
   function open() {
     pause();
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      session++;
+      dialog.showModal();
+    }
     clearOriginal();
     el('first').value = record.setup.first;
     setFirst();
@@ -1032,6 +1035,7 @@ const Desk = (() => {
     preview.src = sourceURL;
     text('progress', 'Reading the local recording…');
     preview.onloadedmetadata = () => {
+      if (!dialog.open || !sourceURL) return;
       const length = preview.duration;
       el('go').max = Math.max(0, length - 0.75);
       el('go').value = 0;
@@ -1160,6 +1164,8 @@ const Desk = (() => {
   el('upload').onclick = open;
   el('cancel').onclick = () => dialog.close();
   dialog.onclose = () => {
+    // A close event may have been queued before another local clip was opened.
+    if (dialog.open) return;
     session++;
     preview.removeAttribute('src');
     preview.load();
