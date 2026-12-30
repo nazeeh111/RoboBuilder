@@ -1,0 +1,3107 @@
+{
+  "by_angle": {
+    "180": {
+      "actual_crossed": {
+        "attempts": 32,
+        "attempts_per_success": 2.0,
+        "brakes_ms": {
+          "2250": 4,
+          "2400": 6,
+          "2500": 4,
+          "2650": 2
+        },
+        "cost_per_success": 1.2,
+        "cost_per_success_with_reads": 1.3,
+        "crossed": 32,
+        "crossed_without_credited_hold": 16,
+        "crossed_without_support": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "extra_reads": 16,
+        "first_failures": 16,
+        "first_holds": 0,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 19.2,
+        "proxy_with_reads": 20.8,
+        "rescue_rate": 1.0,
+        "rescued": 16,
+        "retried": 16,
+        "starts": 16,
+        "support_lost": 16,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 16,
+          "stock_held": 16
+        },
+        "without_slot": 0
+      },
+      "actual_held": {
+        "attempts": 32,
+        "attempts_per_success": 2.0,
+        "brakes_ms": {
+          "2250": 4,
+          "2400": 6,
+          "2500": 4,
+          "2650": 2
+        },
+        "cost_per_success": 1.2,
+        "cost_per_success_with_reads": 1.3,
+        "crossed": 32,
+        "crossed_without_credited_hold": 16,
+        "crossed_without_support": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "extra_reads": 16,
+        "first_failures": 16,
+        "first_holds": 0,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 19.2,
+        "proxy_with_reads": 20.8,
+        "rescue_rate": 1.0,
+        "rescued": 16,
+        "retried": 16,
+        "starts": 16,
+        "support_lost": 16,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 16,
+          "stock_held": 16
+        },
+        "without_slot": 0
+      },
+      "direct": {
+        "attempts": 32,
+        "attempts_per_success": 3.2,
+        "brakes_ms": {
+          "2750": 16
+        },
+        "cost_per_success": 1.92,
+        "cost_per_success_with_reads": 1.92,
+        "crossed": 32,
+        "crossed_without_credited_hold": 22,
+        "crossed_without_support": 22,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "extra_reads": 0,
+        "first_failures": 16,
+        "first_holds": 0,
+        "held": 10,
+        "holds_per_start": 0.625,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 19.2,
+        "proxy_with_reads": 19.2,
+        "rescue_rate": 0.625,
+        "rescued": 10,
+        "retried": 16,
+        "starts": 16,
+        "support_lost": 22,
+        "unsuccessful_builds": 6,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_crossed": {
+        "attempts": 32,
+        "attempts_per_success": 3.2,
+        "brakes_ms": {
+          "2750": 16
+        },
+        "cost_per_success": 1.92,
+        "cost_per_success_with_reads": 2.08,
+        "crossed": 32,
+        "crossed_without_credited_hold": 22,
+        "crossed_without_support": 22,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "extra_reads": 16,
+        "first_failures": 16,
+        "first_holds": 0,
+        "held": 10,
+        "holds_per_start": 0.625,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 19.2,
+        "proxy_with_reads": 20.8,
+        "rescue_rate": 0.625,
+        "rescued": 10,
+        "retried": 16,
+        "starts": 16,
+        "support_lost": 22,
+        "unsuccessful_builds": 6,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_held": {
+        "attempts": 32,
+        "attempts_per_success": 3.2,
+        "brakes_ms": {
+          "2750": 16
+        },
+        "cost_per_success": 1.92,
+        "cost_per_success_with_reads": 2.08,
+        "crossed": 32,
+        "crossed_without_credited_hold": 22,
+        "crossed_without_support": 22,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "extra_reads": 16,
+        "first_failures": 16,
+        "first_holds": 0,
+        "held": 10,
+        "holds_per_start": 0.625,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 19.2,
+        "proxy_with_reads": 20.8,
+        "rescue_rate": 0.625,
+        "rescued": 10,
+        "retried": 16,
+        "starts": 16,
+        "support_lost": 22,
+        "unsuccessful_builds": 6,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "unchanged": {
+        "attempts": 32,
+        "attempts_per_success": 16.0,
+        "brakes_ms": {
+          "3050": 16
+        },
+        "cost_per_success": 9.6,
+        "cost_per_success_with_reads": 9.6,
+        "crossed": 32,
+        "crossed_without_credited_hold": 30,
+        "crossed_without_support": 30,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "extra_reads": 0,
+        "first_failures": 16,
+        "first_holds": 0,
+        "held": 2,
+        "holds_per_start": 0.125,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 19.2,
+        "proxy_with_reads": 19.2,
+        "rescue_rate": 0.125,
+        "rescued": 2,
+        "retried": 16,
+        "starts": 16,
+        "support_lost": 30,
+        "unsuccessful_builds": 14,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 2,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      }
+    },
+    "200": {
+      "actual_crossed": {
+        "attempts": 30,
+        "attempts_per_success": 1.875,
+        "brakes_ms": {
+          "2400": 6,
+          "2500": 4,
+          "2650": 2,
+          "2750": 2
+        },
+        "cost_per_success": 1.175,
+        "cost_per_success_with_reads": 1.2625,
+        "crossed": 30,
+        "crossed_without_credited_hold": 14,
+        "crossed_without_support": 14,
+        "diverged": 0,
+        "events": {
+          "crossing": 14
+        },
+        "extra_reads": 14,
+        "first_failures": 14,
+        "first_holds": 2,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.8,
+        "proxy_with_reads": 20.2,
+        "rescue_rate": 1.0,
+        "rescued": 14,
+        "retried": 14,
+        "starts": 16,
+        "support_lost": 14,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 12,
+          "stock_held": 12
+        },
+        "without_slot": 0
+      },
+      "actual_held": {
+        "attempts": 30,
+        "attempts_per_success": 1.875,
+        "brakes_ms": {
+          "2400": 6,
+          "2500": 4,
+          "2650": 2,
+          "2750": 2
+        },
+        "cost_per_success": 1.175,
+        "cost_per_success_with_reads": 1.2625,
+        "crossed": 30,
+        "crossed_without_credited_hold": 14,
+        "crossed_without_support": 14,
+        "diverged": 0,
+        "events": {
+          "crossing": 14
+        },
+        "extra_reads": 14,
+        "first_failures": 14,
+        "first_holds": 2,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.8,
+        "proxy_with_reads": 20.2,
+        "rescue_rate": 1.0,
+        "rescued": 14,
+        "retried": 14,
+        "starts": 16,
+        "support_lost": 14,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 12,
+          "stock_held": 12
+        },
+        "without_slot": 0
+      },
+      "direct": {
+        "attempts": 30,
+        "attempts_per_success": 3.0,
+        "brakes_ms": {
+          "2750": 14
+        },
+        "cost_per_success": 1.88,
+        "cost_per_success_with_reads": 1.88,
+        "crossed": 30,
+        "crossed_without_credited_hold": 20,
+        "crossed_without_support": 20,
+        "diverged": 0,
+        "events": {
+          "crossing": 14
+        },
+        "extra_reads": 0,
+        "first_failures": 14,
+        "first_holds": 2,
+        "held": 10,
+        "holds_per_start": 0.625,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.8,
+        "proxy_with_reads": 18.8,
+        "rescue_rate": 0.571429,
+        "rescued": 8,
+        "retried": 14,
+        "starts": 16,
+        "support_lost": 20,
+        "unsuccessful_builds": 6,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_crossed": {
+        "attempts": 30,
+        "attempts_per_success": 3.0,
+        "brakes_ms": {
+          "2750": 14
+        },
+        "cost_per_success": 1.88,
+        "cost_per_success_with_reads": 2.02,
+        "crossed": 30,
+        "crossed_without_credited_hold": 20,
+        "crossed_without_support": 20,
+        "diverged": 0,
+        "events": {
+          "crossing": 14
+        },
+        "extra_reads": 14,
+        "first_failures": 14,
+        "first_holds": 2,
+        "held": 10,
+        "holds_per_start": 0.625,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.8,
+        "proxy_with_reads": 20.2,
+        "rescue_rate": 0.571429,
+        "rescued": 8,
+        "retried": 14,
+        "starts": 16,
+        "support_lost": 20,
+        "unsuccessful_builds": 6,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_held": {
+        "attempts": 30,
+        "attempts_per_success": 3.0,
+        "brakes_ms": {
+          "2750": 14
+        },
+        "cost_per_success": 1.88,
+        "cost_per_success_with_reads": 2.02,
+        "crossed": 30,
+        "crossed_without_credited_hold": 20,
+        "crossed_without_support": 20,
+        "diverged": 0,
+        "events": {
+          "crossing": 14
+        },
+        "extra_reads": 14,
+        "first_failures": 14,
+        "first_holds": 2,
+        "held": 10,
+        "holds_per_start": 0.625,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.8,
+        "proxy_with_reads": 20.2,
+        "rescue_rate": 0.571429,
+        "rescued": 8,
+        "retried": 14,
+        "starts": 16,
+        "support_lost": 20,
+        "unsuccessful_builds": 6,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "unchanged": {
+        "attempts": 30,
+        "attempts_per_success": 7.5,
+        "brakes_ms": {
+          "3050": 14
+        },
+        "cost_per_success": 4.7,
+        "cost_per_success_with_reads": 4.7,
+        "crossed": 30,
+        "crossed_without_credited_hold": 26,
+        "crossed_without_support": 26,
+        "diverged": 0,
+        "events": {
+          "crossing": 14
+        },
+        "extra_reads": 0,
+        "first_failures": 14,
+        "first_holds": 2,
+        "held": 4,
+        "holds_per_start": 0.25,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.8,
+        "proxy_with_reads": 18.8,
+        "rescue_rate": 0.142857,
+        "rescued": 2,
+        "retried": 14,
+        "starts": 16,
+        "support_lost": 26,
+        "unsuccessful_builds": 12,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 2,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      }
+    },
+    "220": {
+      "actual_crossed": {
+        "attempts": 28,
+        "attempts_per_success": 1.75,
+        "brakes_ms": {
+          "2400": 4,
+          "2500": 4,
+          "2650": 2,
+          "2750": 2
+        },
+        "cost_per_success": 1.15,
+        "cost_per_success_with_reads": 1.225,
+        "crossed": 28,
+        "crossed_without_credited_hold": 12,
+        "crossed_without_support": 12,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "extra_reads": 12,
+        "first_failures": 12,
+        "first_holds": 4,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.4,
+        "proxy_with_reads": 19.6,
+        "rescue_rate": 1.0,
+        "rescued": 12,
+        "retried": 12,
+        "starts": 16,
+        "support_lost": 12,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 10,
+          "stock_held": 10
+        },
+        "without_slot": 0
+      },
+      "actual_held": {
+        "attempts": 28,
+        "attempts_per_success": 1.75,
+        "brakes_ms": {
+          "2400": 4,
+          "2500": 4,
+          "2650": 2,
+          "2750": 2
+        },
+        "cost_per_success": 1.15,
+        "cost_per_success_with_reads": 1.225,
+        "crossed": 28,
+        "crossed_without_credited_hold": 12,
+        "crossed_without_support": 12,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "extra_reads": 12,
+        "first_failures": 12,
+        "first_holds": 4,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.4,
+        "proxy_with_reads": 19.6,
+        "rescue_rate": 1.0,
+        "rescued": 12,
+        "retried": 12,
+        "starts": 16,
+        "support_lost": 12,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 10,
+          "stock_held": 10
+        },
+        "without_slot": 0
+      },
+      "direct": {
+        "attempts": 28,
+        "attempts_per_success": 2.333333,
+        "brakes_ms": {
+          "2750": 12
+        },
+        "cost_per_success": 1.533333,
+        "cost_per_success_with_reads": 1.533333,
+        "crossed": 28,
+        "crossed_without_credited_hold": 16,
+        "crossed_without_support": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "extra_reads": 0,
+        "first_failures": 12,
+        "first_holds": 4,
+        "held": 12,
+        "holds_per_start": 0.75,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.4,
+        "proxy_with_reads": 18.4,
+        "rescue_rate": 0.666667,
+        "rescued": 8,
+        "retried": 12,
+        "starts": 16,
+        "support_lost": 16,
+        "unsuccessful_builds": 4,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_crossed": {
+        "attempts": 28,
+        "attempts_per_success": 2.333333,
+        "brakes_ms": {
+          "2750": 12
+        },
+        "cost_per_success": 1.533333,
+        "cost_per_success_with_reads": 1.633333,
+        "crossed": 28,
+        "crossed_without_credited_hold": 16,
+        "crossed_without_support": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "extra_reads": 12,
+        "first_failures": 12,
+        "first_holds": 4,
+        "held": 12,
+        "holds_per_start": 0.75,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.4,
+        "proxy_with_reads": 19.6,
+        "rescue_rate": 0.666667,
+        "rescued": 8,
+        "retried": 12,
+        "starts": 16,
+        "support_lost": 16,
+        "unsuccessful_builds": 4,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_held": {
+        "attempts": 28,
+        "attempts_per_success": 2.333333,
+        "brakes_ms": {
+          "2750": 12
+        },
+        "cost_per_success": 1.533333,
+        "cost_per_success_with_reads": 1.633333,
+        "crossed": 28,
+        "crossed_without_credited_hold": 16,
+        "crossed_without_support": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "extra_reads": 12,
+        "first_failures": 12,
+        "first_holds": 4,
+        "held": 12,
+        "holds_per_start": 0.75,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.4,
+        "proxy_with_reads": 19.6,
+        "rescue_rate": 0.666667,
+        "rescued": 8,
+        "retried": 12,
+        "starts": 16,
+        "support_lost": 16,
+        "unsuccessful_builds": 4,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "unchanged": {
+        "attempts": 28,
+        "attempts_per_success": 4.666667,
+        "brakes_ms": {
+          "3050": 12
+        },
+        "cost_per_success": 3.066667,
+        "cost_per_success_with_reads": 3.066667,
+        "crossed": 28,
+        "crossed_without_credited_hold": 22,
+        "crossed_without_support": 22,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "extra_reads": 0,
+        "first_failures": 12,
+        "first_holds": 4,
+        "held": 6,
+        "holds_per_start": 0.375,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.4,
+        "proxy_with_reads": 18.4,
+        "rescue_rate": 0.166667,
+        "rescued": 2,
+        "retried": 12,
+        "starts": 16,
+        "support_lost": 22,
+        "unsuccessful_builds": 10,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 2,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      }
+    },
+    "245": {
+      "actual_crossed": {
+        "attempts": 26,
+        "attempts_per_success": 1.625,
+        "brakes_ms": {
+          "2400": 4,
+          "2500": 4,
+          "2650": 2
+        },
+        "cost_per_success": 1.125,
+        "cost_per_success_with_reads": 1.1875,
+        "crossed": 25,
+        "crossed_without_credited_hold": 9,
+        "crossed_without_support": 9,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "extra_reads": 10,
+        "first_failures": 10,
+        "first_holds": 6,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.0,
+        "proxy_with_reads": 19.0,
+        "rescue_rate": 1.0,
+        "rescued": 10,
+        "retried": 10,
+        "starts": 16,
+        "support_lost": 9,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 10,
+          "stock_held": 10
+        },
+        "without_slot": 0
+      },
+      "actual_held": {
+        "attempts": 26,
+        "attempts_per_success": 1.625,
+        "brakes_ms": {
+          "2400": 4,
+          "2500": 4,
+          "2650": 2
+        },
+        "cost_per_success": 1.125,
+        "cost_per_success_with_reads": 1.1875,
+        "crossed": 25,
+        "crossed_without_credited_hold": 9,
+        "crossed_without_support": 9,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "extra_reads": 10,
+        "first_failures": 10,
+        "first_holds": 6,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.0,
+        "proxy_with_reads": 19.0,
+        "rescue_rate": 1.0,
+        "rescued": 10,
+        "retried": 10,
+        "starts": 16,
+        "support_lost": 9,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 10,
+          "stock_held": 10
+        },
+        "without_slot": 0
+      },
+      "direct": {
+        "attempts": 26,
+        "attempts_per_success": 2.166667,
+        "brakes_ms": {
+          "2750": 10
+        },
+        "cost_per_success": 1.5,
+        "cost_per_success_with_reads": 1.5,
+        "crossed": 25,
+        "crossed_without_credited_hold": 13,
+        "crossed_without_support": 13,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "extra_reads": 0,
+        "first_failures": 10,
+        "first_holds": 6,
+        "held": 12,
+        "holds_per_start": 0.75,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.0,
+        "proxy_with_reads": 18.0,
+        "rescue_rate": 0.6,
+        "rescued": 6,
+        "retried": 10,
+        "starts": 16,
+        "support_lost": 13,
+        "unsuccessful_builds": 4,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_crossed": {
+        "attempts": 26,
+        "attempts_per_success": 2.166667,
+        "brakes_ms": {
+          "2750": 10
+        },
+        "cost_per_success": 1.5,
+        "cost_per_success_with_reads": 1.583333,
+        "crossed": 25,
+        "crossed_without_credited_hold": 13,
+        "crossed_without_support": 13,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "extra_reads": 10,
+        "first_failures": 10,
+        "first_holds": 6,
+        "held": 12,
+        "holds_per_start": 0.75,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.0,
+        "proxy_with_reads": 19.0,
+        "rescue_rate": 0.6,
+        "rescued": 6,
+        "retried": 10,
+        "starts": 16,
+        "support_lost": 13,
+        "unsuccessful_builds": 4,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_held": {
+        "attempts": 26,
+        "attempts_per_success": 2.166667,
+        "brakes_ms": {
+          "2750": 10
+        },
+        "cost_per_success": 1.5,
+        "cost_per_success_with_reads": 1.583333,
+        "crossed": 25,
+        "crossed_without_credited_hold": 13,
+        "crossed_without_support": 13,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "extra_reads": 10,
+        "first_failures": 10,
+        "first_holds": 6,
+        "held": 12,
+        "holds_per_start": 0.75,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.0,
+        "proxy_with_reads": 19.0,
+        "rescue_rate": 0.6,
+        "rescued": 6,
+        "retried": 10,
+        "starts": 16,
+        "support_lost": 13,
+        "unsuccessful_builds": 4,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "unchanged": {
+        "attempts": 26,
+        "attempts_per_success": 3.714286,
+        "brakes_ms": {
+          "3050": 10
+        },
+        "cost_per_success": 2.571429,
+        "cost_per_success_with_reads": 2.571429,
+        "crossed": 24,
+        "crossed_without_credited_hold": 17,
+        "crossed_without_support": 17,
+        "diverged": 1,
+        "events": {
+          "crossing": 10
+        },
+        "extra_reads": 0,
+        "first_failures": 10,
+        "first_holds": 6,
+        "held": 7,
+        "holds_per_start": 0.4375,
+        "incomplete": 1,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.0,
+        "proxy_with_reads": 18.0,
+        "rescue_rate": 0.1,
+        "rescued": 1,
+        "retried": 10,
+        "starts": 16,
+        "support_lost": 17,
+        "unsuccessful_builds": 9,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      }
+    },
+    "265": {
+      "actual_crossed": {
+        "attempts": 26,
+        "attempts_per_success": 1.625,
+        "brakes_ms": {
+          "2500": 4,
+          "2650": 3,
+          "2750": 3
+        },
+        "cost_per_success": 1.125,
+        "cost_per_success_with_reads": 1.1875,
+        "crossed": 26,
+        "crossed_without_credited_hold": 10,
+        "crossed_without_support": 10,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "extra_reads": 10,
+        "first_failures": 10,
+        "first_holds": 6,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.0,
+        "proxy_with_reads": 19.0,
+        "rescue_rate": 1.0,
+        "rescued": 10,
+        "retried": 10,
+        "starts": 16,
+        "support_lost": 10,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 7,
+          "stock_held": 7
+        },
+        "without_slot": 0
+      },
+      "actual_held": {
+        "attempts": 26,
+        "attempts_per_success": 1.625,
+        "brakes_ms": {
+          "2500": 4,
+          "2650": 3,
+          "2750": 3
+        },
+        "cost_per_success": 1.125,
+        "cost_per_success_with_reads": 1.1875,
+        "crossed": 26,
+        "crossed_without_credited_hold": 10,
+        "crossed_without_support": 10,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "extra_reads": 10,
+        "first_failures": 10,
+        "first_holds": 6,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.0,
+        "proxy_with_reads": 19.0,
+        "rescue_rate": 1.0,
+        "rescued": 10,
+        "retried": 10,
+        "starts": 16,
+        "support_lost": 10,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 7,
+          "stock_held": 7
+        },
+        "without_slot": 0
+      },
+      "direct": {
+        "attempts": 26,
+        "attempts_per_success": 1.857143,
+        "brakes_ms": {
+          "2750": 10
+        },
+        "cost_per_success": 1.285714,
+        "cost_per_success_with_reads": 1.285714,
+        "crossed": 26,
+        "crossed_without_credited_hold": 12,
+        "crossed_without_support": 12,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "extra_reads": 0,
+        "first_failures": 10,
+        "first_holds": 6,
+        "held": 14,
+        "holds_per_start": 0.875,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.0,
+        "proxy_with_reads": 18.0,
+        "rescue_rate": 0.8,
+        "rescued": 8,
+        "retried": 10,
+        "starts": 16,
+        "support_lost": 12,
+        "unsuccessful_builds": 2,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_crossed": {
+        "attempts": 26,
+        "attempts_per_success": 1.857143,
+        "brakes_ms": {
+          "2750": 10
+        },
+        "cost_per_success": 1.285714,
+        "cost_per_success_with_reads": 1.357143,
+        "crossed": 26,
+        "crossed_without_credited_hold": 12,
+        "crossed_without_support": 12,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "extra_reads": 10,
+        "first_failures": 10,
+        "first_holds": 6,
+        "held": 14,
+        "holds_per_start": 0.875,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.0,
+        "proxy_with_reads": 19.0,
+        "rescue_rate": 0.8,
+        "rescued": 8,
+        "retried": 10,
+        "starts": 16,
+        "support_lost": 12,
+        "unsuccessful_builds": 2,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_held": {
+        "attempts": 26,
+        "attempts_per_success": 1.857143,
+        "brakes_ms": {
+          "2750": 10
+        },
+        "cost_per_success": 1.285714,
+        "cost_per_success_with_reads": 1.357143,
+        "crossed": 26,
+        "crossed_without_credited_hold": 12,
+        "crossed_without_support": 12,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "extra_reads": 10,
+        "first_failures": 10,
+        "first_holds": 6,
+        "held": 14,
+        "holds_per_start": 0.875,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.0,
+        "proxy_with_reads": 19.0,
+        "rescue_rate": 0.8,
+        "rescued": 8,
+        "retried": 10,
+        "starts": 16,
+        "support_lost": 12,
+        "unsuccessful_builds": 2,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "unchanged": {
+        "attempts": 26,
+        "attempts_per_success": 2.6,
+        "brakes_ms": {
+          "3050": 10
+        },
+        "cost_per_success": 1.8,
+        "cost_per_success_with_reads": 1.8,
+        "crossed": 26,
+        "crossed_without_credited_hold": 16,
+        "crossed_without_support": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "extra_reads": 0,
+        "first_failures": 10,
+        "first_holds": 6,
+        "held": 10,
+        "holds_per_start": 0.625,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 18.0,
+        "proxy_with_reads": 18.0,
+        "rescue_rate": 0.4,
+        "rescued": 4,
+        "retried": 10,
+        "starts": 16,
+        "support_lost": 16,
+        "unsuccessful_builds": 6,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      }
+    },
+    "295": {
+      "actual_crossed": {
+        "attempts": 21,
+        "attempts_per_success": 1.3125,
+        "brakes_ms": {
+          "2650": 2,
+          "2750": 1,
+          "3150": 2
+        },
+        "cost_per_success": 1.0625,
+        "cost_per_success_with_reads": 1.09375,
+        "crossed": 21,
+        "crossed_without_credited_hold": 5,
+        "crossed_without_support": 5,
+        "diverged": 0,
+        "events": {
+          "crossing": 5
+        },
+        "extra_reads": 5,
+        "first_failures": 5,
+        "first_holds": 11,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 17.0,
+        "proxy_with_reads": 17.5,
+        "rescue_rate": 1.0,
+        "rescued": 5,
+        "retried": 5,
+        "starts": 16,
+        "support_lost": 5,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 2,
+          "stock_held": 2
+        },
+        "without_slot": 0
+      },
+      "actual_held": {
+        "attempts": 21,
+        "attempts_per_success": 1.3125,
+        "brakes_ms": {
+          "2650": 2,
+          "2750": 1,
+          "3150": 2
+        },
+        "cost_per_success": 1.0625,
+        "cost_per_success_with_reads": 1.09375,
+        "crossed": 21,
+        "crossed_without_credited_hold": 5,
+        "crossed_without_support": 5,
+        "diverged": 0,
+        "events": {
+          "crossing": 5
+        },
+        "extra_reads": 5,
+        "first_failures": 5,
+        "first_holds": 11,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 17.0,
+        "proxy_with_reads": 17.5,
+        "rescue_rate": 1.0,
+        "rescued": 5,
+        "retried": 5,
+        "starts": 16,
+        "support_lost": 5,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 2,
+          "stock_held": 2
+        },
+        "without_slot": 0
+      },
+      "direct": {
+        "attempts": 21,
+        "attempts_per_success": 1.5,
+        "brakes_ms": {
+          "2750": 5
+        },
+        "cost_per_success": 1.214286,
+        "cost_per_success_with_reads": 1.214286,
+        "crossed": 19,
+        "crossed_without_credited_hold": 5,
+        "crossed_without_support": 5,
+        "diverged": 0,
+        "events": {
+          "crossing": 3,
+          "timeout": 2
+        },
+        "extra_reads": 0,
+        "first_failures": 5,
+        "first_holds": 11,
+        "held": 14,
+        "holds_per_start": 0.875,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 17.0,
+        "proxy_with_reads": 17.0,
+        "rescue_rate": 0.6,
+        "rescued": 3,
+        "retried": 5,
+        "starts": 16,
+        "support_lost": 5,
+        "unsuccessful_builds": 2,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_crossed": {
+        "attempts": 21,
+        "attempts_per_success": 1.3125,
+        "brakes_ms": {
+          "2750": 3,
+          "3150": 2
+        },
+        "cost_per_success": 1.0625,
+        "cost_per_success_with_reads": 1.09375,
+        "crossed": 21,
+        "crossed_without_credited_hold": 5,
+        "crossed_without_support": 5,
+        "diverged": 0,
+        "events": {
+          "crossing": 5
+        },
+        "extra_reads": 5,
+        "first_failures": 5,
+        "first_holds": 11,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 17.0,
+        "proxy_with_reads": 17.5,
+        "rescue_rate": 1.0,
+        "rescued": 5,
+        "retried": 5,
+        "starts": 16,
+        "support_lost": 5,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_held": {
+        "attempts": 21,
+        "attempts_per_success": 1.3125,
+        "brakes_ms": {
+          "2750": 3,
+          "3150": 2
+        },
+        "cost_per_success": 1.0625,
+        "cost_per_success_with_reads": 1.09375,
+        "crossed": 21,
+        "crossed_without_credited_hold": 5,
+        "crossed_without_support": 5,
+        "diverged": 0,
+        "events": {
+          "crossing": 5
+        },
+        "extra_reads": 5,
+        "first_failures": 5,
+        "first_holds": 11,
+        "held": 16,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 17.0,
+        "proxy_with_reads": 17.5,
+        "rescue_rate": 1.0,
+        "rescued": 5,
+        "retried": 5,
+        "starts": 16,
+        "support_lost": 5,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "unchanged": {
+        "attempts": 21,
+        "attempts_per_success": 1.615385,
+        "brakes_ms": {
+          "3050": 5
+        },
+        "cost_per_success": 1.307692,
+        "cost_per_success_with_reads": 1.307692,
+        "crossed": 21,
+        "crossed_without_credited_hold": 8,
+        "crossed_without_support": 8,
+        "diverged": 0,
+        "events": {
+          "crossing": 5
+        },
+        "extra_reads": 0,
+        "first_failures": 5,
+        "first_holds": 11,
+        "held": 13,
+        "holds_per_start": 0.8125,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 17.0,
+        "proxy_with_reads": 17.0,
+        "rescue_rate": 0.4,
+        "rescued": 2,
+        "retried": 5,
+        "starts": 16,
+        "support_lost": 8,
+        "unsuccessful_builds": 3,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      }
+    }
+  },
+  "by_frame": {
+    "G104": {
+      "actual_crossed": {
+        "attempts": 82,
+        "attempts_per_success": 1.708333,
+        "brakes_ms": {
+          "2250": 2,
+          "2400": 10,
+          "2500": 10,
+          "2650": 8,
+          "2750": 3,
+          "3150": 1
+        },
+        "cost_per_success": 1.141667,
+        "cost_per_success_with_reads": 1.2125,
+        "crossed": 81,
+        "crossed_without_credited_hold": 33,
+        "crossed_without_support": 33,
+        "diverged": 0,
+        "events": {
+          "crossing": 34
+        },
+        "extra_reads": 34,
+        "first_failures": 34,
+        "first_holds": 14,
+        "held": 48,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 54.8,
+        "proxy_with_reads": 58.2,
+        "rescue_rate": 1.0,
+        "rescued": 34,
+        "retried": 34,
+        "starts": 48,
+        "support_lost": 33,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 30,
+          "stock_held": 30
+        },
+        "without_slot": 0
+      },
+      "actual_held": {
+        "attempts": 82,
+        "attempts_per_success": 1.708333,
+        "brakes_ms": {
+          "2250": 2,
+          "2400": 10,
+          "2500": 10,
+          "2650": 8,
+          "2750": 3,
+          "3150": 1
+        },
+        "cost_per_success": 1.141667,
+        "cost_per_success_with_reads": 1.2125,
+        "crossed": 81,
+        "crossed_without_credited_hold": 33,
+        "crossed_without_support": 33,
+        "diverged": 0,
+        "events": {
+          "crossing": 34
+        },
+        "extra_reads": 34,
+        "first_failures": 34,
+        "first_holds": 14,
+        "held": 48,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 54.8,
+        "proxy_with_reads": 58.2,
+        "rescue_rate": 1.0,
+        "rescued": 34,
+        "retried": 34,
+        "starts": 48,
+        "support_lost": 33,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 30,
+          "stock_held": 30
+        },
+        "without_slot": 0
+      },
+      "direct": {
+        "attempts": 82,
+        "attempts_per_success": 2.277778,
+        "brakes_ms": {
+          "2750": 34
+        },
+        "cost_per_success": 1.522222,
+        "cost_per_success_with_reads": 1.522222,
+        "crossed": 80,
+        "crossed_without_credited_hold": 44,
+        "crossed_without_support": 44,
+        "diverged": 0,
+        "events": {
+          "crossing": 33,
+          "timeout": 1
+        },
+        "extra_reads": 0,
+        "first_failures": 34,
+        "first_holds": 14,
+        "held": 36,
+        "holds_per_start": 0.75,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 54.8,
+        "proxy_with_reads": 54.8,
+        "rescue_rate": 0.647059,
+        "rescued": 22,
+        "retried": 34,
+        "starts": 48,
+        "support_lost": 44,
+        "unsuccessful_builds": 12,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_crossed": {
+        "attempts": 82,
+        "attempts_per_success": 2.216216,
+        "brakes_ms": {
+          "2750": 33,
+          "3150": 1
+        },
+        "cost_per_success": 1.481081,
+        "cost_per_success_with_reads": 1.572973,
+        "crossed": 81,
+        "crossed_without_credited_hold": 44,
+        "crossed_without_support": 44,
+        "diverged": 0,
+        "events": {
+          "crossing": 34
+        },
+        "extra_reads": 34,
+        "first_failures": 34,
+        "first_holds": 14,
+        "held": 37,
+        "holds_per_start": 0.770833,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 54.8,
+        "proxy_with_reads": 58.2,
+        "rescue_rate": 0.676471,
+        "rescued": 23,
+        "retried": 34,
+        "starts": 48,
+        "support_lost": 44,
+        "unsuccessful_builds": 11,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_held": {
+        "attempts": 82,
+        "attempts_per_success": 2.216216,
+        "brakes_ms": {
+          "2750": 33,
+          "3150": 1
+        },
+        "cost_per_success": 1.481081,
+        "cost_per_success_with_reads": 1.572973,
+        "crossed": 81,
+        "crossed_without_credited_hold": 44,
+        "crossed_without_support": 44,
+        "diverged": 0,
+        "events": {
+          "crossing": 34
+        },
+        "extra_reads": 34,
+        "first_failures": 34,
+        "first_holds": 14,
+        "held": 37,
+        "holds_per_start": 0.770833,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 54.8,
+        "proxy_with_reads": 58.2,
+        "rescue_rate": 0.676471,
+        "rescued": 23,
+        "retried": 34,
+        "starts": 48,
+        "support_lost": 44,
+        "unsuccessful_builds": 11,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "unchanged": {
+        "attempts": 82,
+        "attempts_per_success": 4.1,
+        "brakes_ms": {
+          "3050": 34
+        },
+        "cost_per_success": 2.74,
+        "cost_per_success_with_reads": 2.74,
+        "crossed": 81,
+        "crossed_without_credited_hold": 61,
+        "crossed_without_support": 61,
+        "diverged": 0,
+        "events": {
+          "crossing": 34
+        },
+        "extra_reads": 0,
+        "first_failures": 34,
+        "first_holds": 14,
+        "held": 20,
+        "holds_per_start": 0.416667,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 54.8,
+        "proxy_with_reads": 54.8,
+        "rescue_rate": 0.176471,
+        "rescued": 6,
+        "retried": 34,
+        "starts": 48,
+        "support_lost": 61,
+        "unsuccessful_builds": 28,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 3,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      }
+    },
+    "J96": {
+      "actual_crossed": {
+        "attempts": 81,
+        "attempts_per_success": 1.6875,
+        "brakes_ms": {
+          "2250": 2,
+          "2400": 10,
+          "2500": 10,
+          "2650": 5,
+          "2750": 5,
+          "3150": 1
+        },
+        "cost_per_success": 1.1375,
+        "cost_per_success_with_reads": 1.20625,
+        "crossed": 81,
+        "crossed_without_credited_hold": 33,
+        "crossed_without_support": 33,
+        "diverged": 0,
+        "events": {
+          "crossing": 33
+        },
+        "extra_reads": 33,
+        "first_failures": 33,
+        "first_holds": 15,
+        "held": 48,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 54.6,
+        "proxy_with_reads": 57.9,
+        "rescue_rate": 1.0,
+        "rescued": 33,
+        "retried": 33,
+        "starts": 48,
+        "support_lost": 33,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 27,
+          "stock_held": 27
+        },
+        "without_slot": 0
+      },
+      "actual_held": {
+        "attempts": 81,
+        "attempts_per_success": 1.6875,
+        "brakes_ms": {
+          "2250": 2,
+          "2400": 10,
+          "2500": 10,
+          "2650": 5,
+          "2750": 5,
+          "3150": 1
+        },
+        "cost_per_success": 1.1375,
+        "cost_per_success_with_reads": 1.20625,
+        "crossed": 81,
+        "crossed_without_credited_hold": 33,
+        "crossed_without_support": 33,
+        "diverged": 0,
+        "events": {
+          "crossing": 33
+        },
+        "extra_reads": 33,
+        "first_failures": 33,
+        "first_holds": 15,
+        "held": 48,
+        "holds_per_start": 1.0,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 54.6,
+        "proxy_with_reads": 57.9,
+        "rescue_rate": 1.0,
+        "rescued": 33,
+        "retried": 33,
+        "starts": 48,
+        "support_lost": 33,
+        "unsuccessful_builds": 0,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 27,
+          "stock_held": 27
+        },
+        "without_slot": 0
+      },
+      "direct": {
+        "attempts": 81,
+        "attempts_per_success": 2.25,
+        "brakes_ms": {
+          "2750": 33
+        },
+        "cost_per_success": 1.516667,
+        "cost_per_success_with_reads": 1.516667,
+        "crossed": 80,
+        "crossed_without_credited_hold": 44,
+        "crossed_without_support": 44,
+        "diverged": 0,
+        "events": {
+          "crossing": 32,
+          "timeout": 1
+        },
+        "extra_reads": 0,
+        "first_failures": 33,
+        "first_holds": 15,
+        "held": 36,
+        "holds_per_start": 0.75,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 54.6,
+        "proxy_with_reads": 54.6,
+        "rescue_rate": 0.636364,
+        "rescued": 21,
+        "retried": 33,
+        "starts": 48,
+        "support_lost": 44,
+        "unsuccessful_builds": 12,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_crossed": {
+        "attempts": 81,
+        "attempts_per_success": 2.189189,
+        "brakes_ms": {
+          "2750": 32,
+          "3150": 1
+        },
+        "cost_per_success": 1.475676,
+        "cost_per_success_with_reads": 1.564865,
+        "crossed": 81,
+        "crossed_without_credited_hold": 44,
+        "crossed_without_support": 44,
+        "diverged": 0,
+        "events": {
+          "crossing": 33
+        },
+        "extra_reads": 33,
+        "first_failures": 33,
+        "first_holds": 15,
+        "held": 37,
+        "holds_per_start": 0.770833,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 54.6,
+        "proxy_with_reads": 57.9,
+        "rescue_rate": 0.666667,
+        "rescued": 22,
+        "retried": 33,
+        "starts": 48,
+        "support_lost": 44,
+        "unsuccessful_builds": 11,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "stock_held": {
+        "attempts": 81,
+        "attempts_per_success": 2.189189,
+        "brakes_ms": {
+          "2750": 32,
+          "3150": 1
+        },
+        "cost_per_success": 1.475676,
+        "cost_per_success_with_reads": 1.564865,
+        "crossed": 81,
+        "crossed_without_credited_hold": 44,
+        "crossed_without_support": 44,
+        "diverged": 0,
+        "events": {
+          "crossing": 33
+        },
+        "extra_reads": 33,
+        "first_failures": 33,
+        "first_holds": 15,
+        "held": 37,
+        "holds_per_start": 0.770833,
+        "incomplete": 0,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 54.6,
+        "proxy_with_reads": 57.9,
+        "rescue_rate": 0.666667,
+        "rescued": 22,
+        "retried": 33,
+        "starts": 48,
+        "support_lost": 44,
+        "unsuccessful_builds": 11,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 0,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      },
+      "unchanged": {
+        "attempts": 81,
+        "attempts_per_success": 3.681818,
+        "brakes_ms": {
+          "3050": 33
+        },
+        "cost_per_success": 2.481818,
+        "cost_per_success_with_reads": 2.481818,
+        "crossed": 80,
+        "crossed_without_credited_hold": 58,
+        "crossed_without_support": 58,
+        "diverged": 1,
+        "events": {
+          "crossing": 33
+        },
+        "extra_reads": 0,
+        "first_failures": 33,
+        "first_holds": 15,
+        "held": 22,
+        "holds_per_start": 0.458333,
+        "incomplete": 1,
+        "missing_window_after_goal": 0,
+        "new_builds": 0,
+        "omissions": {},
+        "omitted": 0,
+        "proxy_cost": 54.6,
+        "proxy_with_reads": 54.6,
+        "rescue_rate": 0.212121,
+        "rescued": 7,
+        "retried": 33,
+        "starts": 48,
+        "support_lost": 58,
+        "unsuccessful_builds": 26,
+        "wins_disallowed_by": {
+          "actual_crossed": 0,
+          "actual_held": 3,
+          "stock_crossed": 0,
+          "stock_held": 0
+        },
+        "without_slot": 0
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "a": "actual_crossed",
+      "b": "stock_crossed",
+      "difference_pp": 32.835821,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "265/05/G104",
+        "265/05/J96"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        17.241,
+        49.18
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_held",
+      "b": "stock_held",
+      "difference_pp": 32.835821,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "265/05/G104",
+        "265/05/J96"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        17.241,
+        49.18
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_held",
+      "b": "actual_crossed",
+      "difference_pp": 0.0,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [],
+      "only_b": [],
+      "paired_interval_pp": [
+        0.0,
+        0.0
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "stock_held",
+      "b": "stock_crossed",
+      "difference_pp": 0.0,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [],
+      "only_b": [],
+      "paired_interval_pp": [
+        0.0,
+        0.0
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_crossed",
+      "b": "direct",
+      "difference_pp": 35.820896,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "295/00/G104",
+        "295/00/J96"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        19.355,
+        51.948
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_crossed",
+      "b": "unchanged",
+      "difference_pp": 80.597015,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/00/G104",
+        "180/00/J96",
+        "180/01/G104",
+        "180/01/J96",
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/04/G104",
+        "180/04/J96",
+        "180/06/G104",
+        "180/06/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/02/G104",
+        "200/02/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "200/06/G104",
+        "200/06/J96",
+        "200/07/G104",
+        "200/07/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/01/G104",
+        "220/01/J96",
+        "220/03/G104",
+        "220/03/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "220/07/G104",
+        "220/07/J96",
+        "245/01/G104",
+        "245/01/J96",
+        "245/02/G104",
+        "245/02/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "245/07/G104",
+        "265/01/G104",
+        "265/01/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "265/06/G104",
+        "265/06/J96",
+        "295/05/G104",
+        "295/05/J96",
+        "295/06/G104"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        67.143,
+        92.754
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_held",
+      "b": "direct",
+      "difference_pp": 35.820896,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "295/00/G104",
+        "295/00/J96"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        19.355,
+        51.948
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_held",
+      "b": "unchanged",
+      "difference_pp": 80.597015,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/00/G104",
+        "180/00/J96",
+        "180/01/G104",
+        "180/01/J96",
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/04/G104",
+        "180/04/J96",
+        "180/06/G104",
+        "180/06/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/02/G104",
+        "200/02/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "200/06/G104",
+        "200/06/J96",
+        "200/07/G104",
+        "200/07/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/01/G104",
+        "220/01/J96",
+        "220/03/G104",
+        "220/03/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "220/07/G104",
+        "220/07/J96",
+        "245/01/G104",
+        "245/01/J96",
+        "245/02/G104",
+        "245/02/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "245/07/G104",
+        "265/01/G104",
+        "265/01/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "265/06/G104",
+        "265/06/J96",
+        "295/05/G104",
+        "295/05/J96",
+        "295/06/G104"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        67.143,
+        92.754
+      ],
+      "valid_draws": 4096
+    }
+  ],
+  "drawing": {
+    "180": {
+      "actual": 18.02,
+      "angle": 18.0,
+      "crest_mm": 438.959,
+      "geometry": "fec26478280a9bb5f07f281ccc42a26852d4681118cfc87294215feee0ed49b4",
+      "menus": {
+        "G104": {
+          "crossed": [
+            2250,
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2250,
+            2400,
+            2500,
+            2650,
+            2750,
+            2850
+          ]
+        },
+        "J96": {
+          "crossed": [
+            2250,
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2250,
+            2400,
+            2500,
+            2650,
+            2750,
+            2850
+          ]
+        }
+      },
+      "rise_mm": 147.2
+    },
+    "200": {
+      "actual": 19.96,
+      "angle": 20.0,
+      "crest_mm": 438.838,
+      "geometry": "09609dd76fc9aa077f711577bfa828ad4b1871d05d2aa00ee465ea004c651caf",
+      "menus": {
+        "G104": {
+          "crossed": [
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900
+          ]
+        },
+        "J96": {
+          "crossed": [
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900
+          ]
+        }
+      },
+      "rise_mm": 160.0
+    },
+    "220": {
+      "actual": 21.86,
+      "angle": 22.0,
+      "crest_mm": 430.716,
+      "geometry": "8f2db56daa35c55903bca043c66d7ef007160f9b128fb1396e13d7c710e617fa",
+      "menus": {
+        "G104": {
+          "crossed": [
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900
+          ]
+        },
+        "J96": {
+          "crossed": [
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900
+          ]
+        }
+      },
+      "rise_mm": 176.0
+    },
+    "245": {
+      "actual": 24.54,
+      "angle": 24.5,
+      "crest_mm": 422.539,
+      "geometry": "3b8c6a2357410d005edfc5a09c77f350c776582a07efc8741629b399465db609",
+      "menus": {
+        "G104": {
+          "crossed": [
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000
+          ]
+        },
+        "J96": {
+          "crossed": [
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2400,
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050
+          ]
+        }
+      },
+      "rise_mm": 195.2
+    },
+    "265": {
+      "actual": 26.47,
+      "angle": 26.5,
+      "crest_mm": 414.406,
+      "geometry": "a1bf5c2bbf5258da03b902f23668ba21e55611129b76a4b30ae8b2d45ad1bedf",
+      "menus": {
+        "G104": {
+          "crossed": [
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050
+          ]
+        },
+        "J96": {
+          "crossed": [
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2500,
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150
+          ]
+        }
+      },
+      "rise_mm": 208.0
+    },
+    "295": {
+      "actual": 29.5,
+      "angle": 29.5,
+      "crest_mm": 406.189,
+      "geometry": "20e83aa1ebb2777e8f1c6f7db923b6e7a39b7c036e69295f5333cabd1c8ca8da",
+      "menus": {
+        "G104": {
+          "crossed": [
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2650,
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150
+          ]
+        },
+        "J96": {
+          "crossed": [
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ]
+        }
+      },
+      "rise_mm": 230.4
+    },
+    "300": {
+      "actual": 30.02,
+      "angle": 30.0,
+      "crest_mm": 406.151,
+      "geometry": "119996cd20f9c3c910e1a20b0a9c89987a7c424cc373d77101ae1a58f2619ff0",
+      "menus": {
+        "G104": {
+          "crossed": [
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150
+          ]
+        },
+        "J96": {
+          "crossed": [
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ],
+          "held": [
+            2750,
+            2850,
+            2900,
+            3000,
+            3050,
+            3150,
+            3350
+          ]
+        }
+      },
+      "rise_mm": 233.6
+    }
+  },
+  "excluded": [],
+  "first_events": {
+    "crossing": 96
+  },
+  "first_sha256": "8f605d510d5aa5913313ba33639de17d25d605f0c03ea06fedd4311812e20f64",
+  "frame_contrasts": [
+    {
+      "a": "actual_crossed",
+      "b": "stock_crossed",
+      "difference_pp": 32.352941,
+      "failures": 34,
+      "layouts": [
+        "G104"
+      ],
+      "only_a": [
+        "180/02/G104",
+        "180/03/G104",
+        "180/07/G104",
+        "200/01/G104",
+        "200/03/G104",
+        "200/05/G104",
+        "220/00/G104",
+        "220/06/G104",
+        "245/03/G104",
+        "245/06/G104",
+        "265/05/G104"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        17.143,
+        48.387
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_crossed",
+      "b": "stock_crossed",
+      "difference_pp": 33.333333,
+      "failures": 33,
+      "layouts": [
+        "J96"
+      ],
+      "only_a": [
+        "180/02/J96",
+        "180/03/J96",
+        "180/07/J96",
+        "200/01/J96",
+        "200/03/J96",
+        "200/05/J96",
+        "220/00/J96",
+        "220/06/J96",
+        "245/03/J96",
+        "245/06/J96",
+        "265/05/J96"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        17.647,
+        50.0
+      ],
+      "valid_draws": 4096
+    }
+  ],
+  "gate_sha256": "ab05344c678749207e69ed6ceba09340e9820ab353e965bbff583467af96d1cb",
+  "physical_success": null,
+  "physical_trials": 0,
+  "resources": {
+    "G104_reference_changes_ms": [],
+    "distinct_first": 96,
+    "distinct_retries": 365,
+    "gate_crossings": 392,
+    "gate_holds": 300,
+    "gate_runs": 462,
+    "incomplete": 0,
+    "measured_unique": 396,
+    "screen_trials_per_frame_per_drawing": 33,
+    "stock_unique": 66,
+    "unique_trajectories": 923
+  },
+  "retry_sha256": "3cdbf766eaf8653358b12e5af9258eb19375c3e09c79e185f71aa84b6b5183ab",
+  "scope": "Full dynamics and synthetic RGB only. No hardware, physical films or new labels.",
+  "settings": 48,
+  "totals": {
+    "actual_crossed": {
+      "attempts": 163,
+      "attempts_per_success": 1.697917,
+      "brakes_ms": {
+        "2250": 4,
+        "2400": 20,
+        "2500": 20,
+        "2650": 13,
+        "2750": 8,
+        "3150": 2
+      },
+      "cost_per_success": 1.139583,
+      "cost_per_success_with_reads": 1.209375,
+      "crossed": 162,
+      "crossed_without_credited_hold": 66,
+      "crossed_without_support": 66,
+      "diverged": 0,
+      "events": {
+        "crossing": 67
+      },
+      "extra_reads": 67,
+      "first_failures": 67,
+      "first_holds": 29,
+      "held": 96,
+      "holds_per_start": 1.0,
+      "incomplete": 0,
+      "missing_window_after_goal": 0,
+      "new_builds": 0,
+      "omissions": {},
+      "omitted": 0,
+      "proxy_cost": 109.4,
+      "proxy_with_reads": 116.1,
+      "rescue_rate": 1.0,
+      "rescued": 67,
+      "retried": 67,
+      "starts": 96,
+      "support_lost": 66,
+      "unsuccessful_builds": 0,
+      "wins_disallowed_by": {
+        "actual_crossed": 0,
+        "actual_held": 0,
+        "stock_crossed": 57,
+        "stock_held": 57
+      },
+      "without_slot": 0
+    },
+    "actual_held": {
+      "attempts": 163,
+      "attempts_per_success": 1.697917,
+      "brakes_ms": {
+        "2250": 4,
+        "2400": 20,
+        "2500": 20,
+        "2650": 13,
+        "2750": 8,
+        "3150": 2
+      },
+      "cost_per_success": 1.139583,
+      "cost_per_success_with_reads": 1.209375,
+      "crossed": 162,
+      "crossed_without_credited_hold": 66,
+      "crossed_without_support": 66,
+      "diverged": 0,
+      "events": {
+        "crossing": 67
+      },
+      "extra_reads": 67,
+      "first_failures": 67,
+      "first_holds": 29,
+      "held": 96,
+      "holds_per_start": 1.0,
+      "incomplete": 0,
+      "missing_window_after_goal": 0,
+      "new_builds": 0,
+      "omissions": {},
+      "omitted": 0,
+      "proxy_cost": 109.4,
+      "proxy_with_reads": 116.1,
+      "rescue_rate": 1.0,
+      "rescued": 67,
+      "retried": 67,
+      "starts": 96,
+      "support_lost": 66,
+      "unsuccessful_builds": 0,
+      "wins_disallowed_by": {
+        "actual_crossed": 0,
+        "actual_held": 0,
+        "stock_crossed": 57,
+        "stock_held": 57
+      },
+      "without_slot": 0
+    },
+    "direct": {
+      "attempts": 163,
+      "attempts_per_success": 2.263889,
+      "brakes_ms": {
+        "2750": 67
+      },
+      "cost_per_success": 1.519444,
+      "cost_per_success_with_reads": 1.519444,
+      "crossed": 160,
+      "crossed_without_credited_hold": 88,
+      "crossed_without_support": 88,
+      "diverged": 0,
+      "events": {
+        "crossing": 65,
+        "timeout": 2
+      },
+      "extra_reads": 0,
+      "first_failures": 67,
+      "first_holds": 29,
+      "held": 72,
+      "holds_per_start": 0.75,
+      "incomplete": 0,
+      "missing_window_after_goal": 0,
+      "new_builds": 0,
+      "omissions": {},
+      "omitted": 0,
+      "proxy_cost": 109.4,
+      "proxy_with_reads": 109.4,
+      "rescue_rate": 0.641791,
+      "rescued": 43,
+      "retried": 67,
+      "starts": 96,
+      "support_lost": 88,
+      "unsuccessful_builds": 24,
+      "wins_disallowed_by": {
+        "actual_crossed": 0,
+        "actual_held": 0,
+        "stock_crossed": 0,
+        "stock_held": 0
+      },
+      "without_slot": 0
+    },
+    "stock_crossed": {
+      "attempts": 163,
+      "attempts_per_success": 2.202703,
+      "brakes_ms": {
+        "2750": 65,
+        "3150": 2
+      },
+      "cost_per_success": 1.478378,
+      "cost_per_success_with_reads": 1.568919,
+      "crossed": 162,
+      "crossed_without_credited_hold": 88,
+      "crossed_without_support": 88,
+      "diverged": 0,
+      "events": {
+        "crossing": 67
+      },
+      "extra_reads": 67,
+      "first_failures": 67,
+      "first_holds": 29,
+      "held": 74,
+      "holds_per_start": 0.770833,
+      "incomplete": 0,
+      "missing_window_after_goal": 0,
+      "new_builds": 0,
+      "omissions": {},
+      "omitted": 0,
+      "proxy_cost": 109.4,
+      "proxy_with_reads": 116.1,
+      "rescue_rate": 0.671642,
+      "rescued": 45,
+      "retried": 67,
+      "starts": 96,
+      "support_lost": 88,
+      "unsuccessful_builds": 22,
+      "wins_disallowed_by": {
+        "actual_crossed": 0,
+        "actual_held": 0,
+        "stock_crossed": 0,
+        "stock_held": 0
+      },
+      "without_slot": 0
+    },
+    "stock_held": {
+      "attempts": 163,
+      "attempts_per_success": 2.202703,
+      "brakes_ms": {
+        "2750": 65,
+        "3150": 2
+      },
+      "cost_per_success": 1.478378,
+      "cost_per_success_with_reads": 1.568919,
+      "crossed": 162,
+      "crossed_without_credited_hold": 88,
+      "crossed_without_support": 88,
+      "diverged": 0,
+      "events": {
+        "crossing": 67
+      },
+      "extra_reads": 67,
+      "first_failures": 67,
+      "first_holds": 29,
+      "held": 74,
+      "holds_per_start": 0.770833,
+      "incomplete": 0,
+      "missing_window_after_goal": 0,
+      "new_builds": 0,
+      "omissions": {},
+      "omitted": 0,
+      "proxy_cost": 109.4,
+      "proxy_with_reads": 116.1,
+      "rescue_rate": 0.671642,
+      "rescued": 45,
+      "retried": 67,
+      "starts": 96,
+      "support_lost": 88,
+      "unsuccessful_builds": 22,
+      "wins_disallowed_by": {
+        "actual_crossed": 0,
+        "actual_held": 0,
+        "stock_crossed": 0,
+        "stock_held": 0
+      },
+      "without_slot": 0
+    },
+    "unchanged": {
+      "attempts": 163,
+      "attempts_per_success": 3.880952,
+      "brakes_ms": {
+        "3050": 67
+      },
+      "cost_per_success": 2.604762,
+      "cost_per_success_with_reads": 2.604762,
+      "crossed": 161,
+      "crossed_without_credited_hold": 119,
+      "crossed_without_support": 119,
+      "diverged": 1,
+      "events": {
+        "crossing": 67
+      },
+      "extra_reads": 0,
+      "first_failures": 67,
+      "first_holds": 29,
+      "held": 42,
+      "holds_per_start": 0.4375,
+      "incomplete": 1,
+      "missing_window_after_goal": 0,
+      "new_builds": 0,
+      "omissions": {},
+      "omitted": 0,
+      "proxy_cost": 109.4,
+      "proxy_with_reads": 109.4,
+      "rescue_rate": 0.19403,
+      "rescued": 13,
+      "retried": 67,
+      "starts": 96,
+      "support_lost": 119,
+      "unsuccessful_builds": 54,
+      "wins_disallowed_by": {
+        "actual_crossed": 0,
+        "actual_held": 6,
+        "stock_crossed": 0,
+        "stock_held": 0
+      },
+      "without_slot": 0
+    }
+  }
+}
