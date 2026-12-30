@@ -213,7 +213,13 @@ def sequence(design, family, report):
             "sp_row_f sp_row_b deck",
         )
         if "sp_row_top_f" in parts:
-            require(spacing in (80, 88, 96), "unsupported deck lift")
+            require(spacing in (80, 88, 96, 104, 112), "unsupported deck lift")
+            if spacing > 96:
+                require(
+                    all(parts[n]["part"] == "3703" for n in ("row_f", "row_b"))
+                    and all(parts["sp_row_top_" + s]["part"] == "3710" for s in ("f", "b")),
+                    "raised long frame needs two 16-stud rails and both deck plates",
+                )
             steps[-1].parts = "sp_row_f sp_row_b sp_row_top_f sp_row_top_b deck".split()
             steps[-1].action = (
                 "Centre a 3701 four-stud beam on each rail. Press a 3710 plate on each beam, covering all four studs. "

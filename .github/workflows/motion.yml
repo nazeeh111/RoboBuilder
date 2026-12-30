@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, replay]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, replay]
         required: true
 permissions:
   contents: read
@@ -36,6 +36,8 @@ jobs:
           MODE: ${{ inputs.stage == 'visual-pilot' && 'pilot' || 'grade' }}
           MUJOCO_GL: glfw
           LIBGL_ALWAYS_SOFTWARE: '1'
+      - if: inputs.stage == 'landmark-gate'
+        run: python -m checks.motion.landmark_gate --simulate
       - if: inputs.stage == 'brake-acquire'
         run: python -m checks.motion.brake acquire
       - if: inputs.stage == 'brake-full'
