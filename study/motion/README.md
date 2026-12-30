@@ -225,6 +225,19 @@ and no losses give a paired interval from 0.00 to 14.09 percentage
 points versus the first film. Every outstanding live failure hit the
 2.85 s lower time bound.
 
+## Time, measurements and unmarked video
+
+On [six further held-out ramps](WINDOW.md), allowing a separately
+qualified 2.75 s brake rescued 64 of 76 failures with live feedback.
+A rule fitted on the earlier experiment requested a second measurement
+25 times and rescued 61. The same change in drive explained all three
+losses at one setting. No additional robot was built.
+
+[Two clicks on an unmarked video](UNMARKED.md) can measure displacement
+and pitch for review. In four physical gallery clips, only four of ten
+visible manual checkpoints were recovered automatically. These traces
+are never used as a calibrated motor input.
+
 ## Trial accounting and what remains unknown
 
 A success on the stress courses requires crossing with the rear beyond
