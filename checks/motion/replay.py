@@ -81,6 +81,14 @@ def history():
                 "controller was edited after deposit",
             )
         records[name] = [git("rev-parse", k).decode().strip() for k in (plan, model, picks, scored)]
+    # The online decisions happen while simulation is stepping. Only setup
+    # and the reader can precede the outcomes, never a list of future events.
+    plan = "2f3f97e"
+    git("merge-base", "--is-ancestor", plan, "HEAD")
+    for name in ("checks/motion/rgb_worker.py", "forge/repair/latch.py", "checks/motion/online.py"):
+        require(git("show", plan + ":" + name) == (ROOT / name).read_bytes(), "online job changed")
+    require(not git("ls-tree", plan, "--", "study/motion/online.json"), "online grade present at reservation")
+    records["online"] = [git("rev-parse", plan).decode().strip(), sha(HERE / "online.json")]
     return records
 
 
@@ -227,9 +235,13 @@ def run(folder, *, history_check=True, all_films=False, node=False, fast=False):
         # Only now do the stored outcomes enter scoring.
         result = report.run(folder)
         brakes = stop_report.result(stage / "braking")
+        from checks.motion.stream_check import audit
+
+        stream = audit()
     save(folder / "braking.json", brakes)
     expected = read(HERE / "expected.json")
-    for name, r in (("scores", result), ("braking", brakes)):
+    save(folder / "streaming.json", stream)
+    for name, r in (("scores", result), ("braking", brakes), ("streaming", stream)):
         require(digest(r) == expected[name], name + " ledger differs")
     require(sha(folder / "attempts.csv") == expected["attempts.csv"], "different per-case ledger")
     summary["verified"] = expected

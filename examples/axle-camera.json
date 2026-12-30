@@ -1,11 +1,11 @@
 {
   "camera": {
+    "direction": "right",
     "go_s": 0,
-    "pixels_per_m": 200,
-    "origin_fraction": 0.1875,
-    "direction": "right"
+    "origin_fraction": 0.30255364770605975,
+    "pixels_per_m": 216.14769908296856
   },
-  "marker": "axle_midpoint",
   "first": "pair-96-8x24-d2",
-  "gap_mm": 25
+  "gap_mm": 25,
+  "marker": "axle_midpoint"
 }
