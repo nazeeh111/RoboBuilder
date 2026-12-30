@@ -7,6 +7,35 @@ support and choose **Deck 02**. No server, Python or API key is needed. The
 recordings, analysis, parts viewer and downloads all work offline. None of
 these files operates hardware.
 
+| What you have | Open | What the desk can return |
+|---|---|---|
+| A side view with two visible points and no marker | [Measure motion](#measure-a-run-without-a-marker) | Travel in screen pixels, tilt and a trace with explicit gaps |
+| A red centre-of-mass marker and a supported starting program | [Repair a run](#bring-a-local-first-video) | An inspected timer or parts change, or what to check next |
+| A dot between the wheel hubs on the 29-piece d2 drive | [Camera brake](#take-a-second-measurement-during-the-retry) inside Repair a run | A separate dry retry experiment |
+| A dot between the wheel hubs on a raised 31-piece drive | [Time a retry](#time-a-retry-on-a-raised-drive) | A fixed timer, a request for a fresh view or a stop |
+
+## Measure a run without a marker
+
+![Two visible wheel hubs and their projected motion](figures/tracking.jpg)
+
+1. In **Measure motion** choose **Load example** or a short side-view MP4.
+   Select the rear and front hub centres or two fixed chassis features.
+   Choose features that will stay in view. Avoid moving tyre treads,
+   reflections and a repeating row of holes.
+2. Use the magnifier, check the points and select **Track forward**.
+   Inspect both overlays near the stall. The plot shows horizontal
+   travel of the midpoint and angle of the line between the points,
+   sampled at 12 Hz in a 480 × 270 image. Zoom, camera motion or
+   perspective can change both readings.
+3. If a feature disappears, move to a clear frame and mark the same
+   pair again. Keep gaps in the record. **Save trace** stores the
+   measurements and labels each manual anchor. It supplies no motor program.
+
+On four [published physical views](../study/motion/UNMARKED.md) the
+automatic pass recovered both landmarks at only 4 of 10 readable checks.
+Treat a smooth trace as something to inspect. An incorrect correspondence
+can still look smooth. A calibrated marker is required for a repair.
+
 ## One frame hides two different failures
 
 ![Repair desk with the two tracks overlaid at frame 15 and the failed stopping check](figures/repair.jpg)
@@ -102,6 +131,50 @@ python3 control.py --example deck02
 python3 control.py --example deck07
 python3 control.py --example timeout
 ```
+
+## Time a retry on a raised drive
+
+Choose **Time a retry**. The **Late arrival** example misses the line
+on the first run. The fitted rule asks for one more measurement.
+**Reveal the retry** shows when the new run reached the line.
+**Marker lost** shows when the system refuses to choose a time.
+
+Try **Changed pace** next. Leave **Ask selectively** on, then switch
+to **Watch every retry**. On this restart the first film reaches the
+line at frame 21. The retry reaches it at frame 27. Compare **Timer
+fires**, **Retry signal**, **New brake** and **Hold check**. The first
+2.75 s choice stops short. At 3.50 s the very same simulated robot holds.
+All times here are measured from GO. None is a reusable preset.
+
+![Two corresponding retries with a shared playhead](figures/retry.jpg)
+
+For local files choose **My recording**. Check your machine against
+[the kit](../builds/repair/Restart.zip). The supported starting programs
+are **G104, E104 and T112**, each with 31 pieces, 25 mm gap, level 6
+and a 3.05 s brake. Use a red marker halfway between the visible hub
+centres. Measure from the panel foot to the start of the level landing
+horizontally. The supported range is 375–440 mm with a 352 mm landing.
+Calibrate each separate recording at GO. The reader looks for the
+first sample at the measured distance plus half the axle span plus
+16 mm, rounded to 5 mm. It allows 125 ms to respond.
+
+Save the timing kit to compare all three frames. Open `frames/G104/ASSEMBLY.md`
+and check `inventory.csv`, the initial `3050/design.json` and the wiring.
+Inside the extracted kit try these commands with Python 3.12.
+
+```sh
+python3 control.py --example early
+python3 control.py --example measure
+python3 control.py --example measure --show-retry
+python3 control.py --example lost
+```
+
+A saved decision is for one frame and its exact starting bytes. Use
+the [checkout example](reproduce.md#replay-two-camera-recordings) to
+recreate the decision and verify it against the original recordings.
+The [comparison](../study/motion/WINDOW.md) prices a fresh reading
+separately. Cost assumptions can be changed under the videos.
+The stock crossing check alone cannot certify a stop on the measured ramp.
 
 ## Bring a local first video
 

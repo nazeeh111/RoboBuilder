@@ -5,7 +5,7 @@ offline repair desk, compare the motion, inspect the part that might catch,
 then save the motor proposal, parts to exchange and revised assembly order.
 For a new robot, [start with a task and a parts bin](#start-with-a-task-and-a-parts-bin).
 
-[Download the repair desk](https://github.com/nazeeh111/RoboBuilder/raw/main/builds/repair/RepairDesk.zip) · [Builder's guide](docs/repair.md) · [Camera brake](builds/repair/CameraBrake.zip) · [Wheel swap](builds/repair/Joint-K88.zip) · [Results and reproduction](study/motion/README.md)
+[Download the repair desk](https://github.com/nazeeh111/RoboBuilder/raw/main/builds/repair/RepairDesk.zip) · [Builder's guide](docs/repair.md) · [Camera brake](builds/repair/CameraBrake.zip) · [Wheel swap](builds/repair/Joint-K88.zip) · [Retry kit](builds/repair/Restart.zip) · [Results and reproduction](study/motion/README.md)
 
 ![A failed first run in RoboBuilder, showing a later timer rejected because it loses support](docs/figures/repair.jpg)
 
@@ -28,12 +28,34 @@ and wasted 23 of them. Direct correction used 160 and wasted 97. An
 unconditional wheel strategy rescued two more runs at the cost of 12 more
 exchanges. These are paired simulation results. **No new robot was operated.**
 
+## What if the same robot slows down on its next run?
+
+In **Time a retry**, select **Changed pace**. The first film suggests
+a 2.75 s brake. Switch to **Watch every retry** and reveal the new
+reading. This time the robot reaches the line six frames later. It needs
+a 3.50 s command to hold in this simulation. Drag the shared clock to
+see both outcomes. The chassis, ramp and restart conditions are identical.
+
+![The same restart with the first-film timer and the fresh reading at 8.5 seconds](docs/figures/retry.jpg)
+
+On [six new slopes](study/motion/WINDOW.md), reusing the original timer
+rescued 26 of 76 failures. The first film alone rescued 51. Asking only
+after a timeout rescued 61 with 25 fresh readings. Watching every retry
+rescued **64 with 76 readings**, without a rebuild. The last three wins
+all came from one setting. Move the cost slider in the desk to see what
+a reading would have to cost to change the choice.
+
+For plain footage without a red marker, start in **Measure motion**.
+Click two fixed points. The desk tracks them until the view becomes
+uncertain. [Check the limits](study/motion/UNMARKED.md) before drawing
+conclusions about a physical robot.
+
 | Start here | What you get |
 |---|---|
 | [Repair a failed run](docs/repair.md) | Import a side-view MP4 and the exact starting design. Calibrate two points. Inspect the camera track, equipment and proposed change. |
 | [Build Ridge 96](builds/Ridge96.zip) | Checked parts, 3D instructions, insertion paths, command schedule and inspection plan. |
 | [Replay a real discrepancy](#watch-a-discrepancy) | Match the authors’ simulation, recording and replacement to the correct designs. |
-| [Inspect each simulated decision](builds/repair/MotionStudy.zip) | Per-method CSV, paired intervals and camera-brake checks. [Download hashes](builds/repair/SHA256SUMS) |
+| [Inspect the original repair decisions](builds/repair/MotionStudy.zip) | Per-method CSV, paired intervals and camera-brake checks. [Download hashes](builds/repair/SHA256SUMS) |
 
 ## Existing builds and physical evidence
 

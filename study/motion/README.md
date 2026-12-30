@@ -12,6 +12,21 @@ camera measurement is available on the retry, ask whether the brake can
 respond to what the robot is doing now. These are different information
 budgets. Each comparison below stays within one budget.
 
+## Which measurement would change the decision?
+
+* [Keep the camera on or use the first film](WINDOW.md). On six new
+  ramps, selectively requesting another measurement after a timeout
+  saved 51 readings at the cost of three missed holds. The measured
+  losses all share one setting. [Per-case data](window.csv)
+* [Transfer the brake across axle spans](LANDMARK.md). Separate the
+  geometry used to place the line from the speed of the next attempt.
+* [Work without a marker](UNMARKED.md). See where a two-point tracker
+  lost correspondence on simulated and published physical videos.
+  The physical annotations evaluate image measurements only.
+
+These follow-ups have their own numeric records. The original 15,084
+method rows are preserved separately in the download above.
+
 ## Transfer to new frames and obstacles
 
 For the [camera test](CAMERA_PLAN.md), freeze the rule from the shorter

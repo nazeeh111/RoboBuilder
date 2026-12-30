@@ -33,10 +33,36 @@ python -m forge check-repair out/rails
 ```
 
 Use `python -m checks.motion.distribution --build out/new-release` to
-regenerate the desk, camera brake, wheel exchange and score archive together.
+regenerate the desk, camera brake, raised-drive retry kit, wheel exchange and original score archive together.
 Different H.264 encoders and ZIP libraries may change file bytes.
 The archive verifier independently checks the source, decoded tracks,
 schedules, part geometry, instructions, evidence and checksums.
+
+## Replay two camera recordings
+
+From the repository root, extract the [retry kit](../builds/repair/Restart.zip)
+or regenerate it in a fresh folder as below. The first G104 film times out.
+Only then provide the separate, independently calibrated retry. Both are
+synthetic. Compare `out/Ask` with `out/Answered`. The decision uses
+only the prefix up to the first trigger or deadline.
+
+```sh
+python -m forge.repair.restart --out out/FreshTiming --zip out/FreshTiming.zip
+python -m forge retry --design out/FreshTiming/frames/G104/3050/design.json \
+  --video study/motion/arrival-SIM.mp4 --setup examples/retry.json --out out/Ask
+python -m forge retry --design out/FreshTiming/frames/G104/3050/design.json \
+  --video study/motion/arrival-SIM.mp4 --setup examples/retry.json \
+  --retry-video study/motion/trigger-SIM.mp4 --retry-camera examples/retry-camera.json \
+  --out out/Answered
+python -m forge check-retry out/Answered --video study/motion/arrival-SIM.mp4 \
+  --retry-video study/motion/trigger-SIM.mp4
+```
+
+The two camera settings live in [the first setup](../examples/retry.json)
+and [the retry calibration](../examples/retry-camera.json). To compare
+always watching with asking only after a timeout, set `"watch": true`
+in a copy of the first setup. A frame with an invalid marker cannot
+justify a change. [What the two tapes measure](repair.md#time-a-retry-on-a-raised-drive)
 
 ## Run the recorded comparisons together
 

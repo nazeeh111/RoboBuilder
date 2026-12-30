@@ -31,6 +31,16 @@ cannot grade a new timer, wheel swap or visual brake.
 | Replace the solid collision box with the placed parts | Measure underside gaps and force or contact witnesses on independent robots. Register both predictions before filming. Score timing, support and calibration on untouched attempts. |
 | Use a camera to brake on the retry | Independently measure the hub marker, board limits, exposure and end-to-end delay through the receiver under load. Evaluate jitter, occlusion and disconnects. Test the complete tyre footprint, final margin and a five-second unassisted hold. |
 
+The follow-up with [three raised drives](../study/motion/WINDOW.md)
+depends on a precise axle-midpoint marker, repeatable GO detection and
+a 352 mm landing. Randomize the fixed timer, selective and always-watch
+conditions within each battery and course block. Include a deliberately
+changed pace under the bench's existing limits. Record warning time,
+camera setup cost and missed readings. On [unmarked views](../study/motion/UNMARKED.md)
+blind a second annotator and use an independent calibrated pose source.
+Report automatic coverage, track error and manual corrections separately.
+Do not infer braking accuracy from a point that was manually replaced.
+
 Keep the dry comparison files isolated from any actuation system. The
 125 ms computation allowance, 8 Hz monitoring, red marker and ideal
 camera placement are assumptions. A measured trigger supplies no proof
