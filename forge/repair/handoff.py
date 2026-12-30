@@ -60,7 +60,7 @@ def example(case):
     raise ValueError("unknown first attempt. Try deck02/283 or deck07/283")
 
 
-def simulated(case, folder):
+def simulated(case, folder, *, display=True):
     from checks.motion.render import capture
 
     first, draw, film, record, failed = example(case)
@@ -70,10 +70,10 @@ def simulated(case, folder):
     if scope(first) == "field":
         from checks.motion.optics import film as acquire
 
-        obs, _ = acquire(path, film, model, record["poses"], record["calibration"])
+        obs, _ = acquire(path, film, model, record["poses"], record["calibration"], display=display)
         calibration = record["calibration"]["camera"]
     else:
-        obs = capture(path, film, model, record["poses"])
+        obs = capture(path, film, model, record["poses"], display=display)
     require(
         list(obs.x) == record["decoded"] and list(obs.flags) == record["flags"],
         "local codec changed the observed motion. Use the pinned video decoder",

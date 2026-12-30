@@ -226,6 +226,7 @@ const RepairPolicy = (() => {
             part: name,
             center: even((rear + c * shape.rear_distance) * 100) / 100,
             station: even(p * 100) / 100,
+            pose: { rear, height, c, s, top },
           };
         }
       }

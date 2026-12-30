@@ -189,6 +189,8 @@ async function main() {
       ok(E("riskTitle").textContent.includes("0/5 holds"),"brake overrun");
       for(let i=2;i<6;i++){Desk.load(i);fits("case "+i);ok(Desk.inspect().chosen,"missing example repair "+i);}
       Desk.load(2);ok(Desk.inspect().chosen==='L80-large-4','wheel choice');
+      ok(!E("clearance").hidden&&E("oldSection").querySelector("polyline")&&E("largeSection").querySelector("text"),"mechanical diagrams");
+      E('contactTime').click();ok(Desk.inspect().frame>0,"jump to contact");
       ok(E("task").textContent.includes('27 of 31'),'wheel count');fits("wheel");
       E("upload").click();ok(E("importer").open,"import dialog");
       pick("surface","custom");ok(!E("custom").hidden,"custom drawing");
@@ -199,6 +201,9 @@ async function main() {
     console.log('Desk interactions', width, after);
     if (width === 1440) {
       await download('wheels');
+      await evaluate('E("clearance").scrollIntoView(); true');
+      await pause(180);
+      await capture('gaps');
       await evaluate('E("lab").open=true;Lab.select("deck07");Lab.reach(31);E("lab").scrollIntoView();true');
       await pause(200);
       await capture('brake');

@@ -14,7 +14,7 @@ from forge.lab import MARK
 from forge.repair.video import CALIBRATION, decode
 
 
-def frames(drawing, robot, poses):
+def frames(drawing, robot, poses, *, display=False):
     """Draw at 200 px/m with a 5 px fiducial at the simulated frame origin."""
     grid = np.full((180, 320, 3), [244, 246, 242], dtype=np.uint8)
     grid[0:18] = (21, 48, 57)
@@ -28,12 +28,17 @@ def frames(drawing, robot, poses):
     for i, g in enumerate("SIM"):
         for j, row in enumerate(LABEL[g]):
             for c, on in enumerate(row):
-                if on:
+                if on == "1" or not display:
                     grid[4 + j * 2 : 6 + j * 2, 9 + 9 * i + 2 * c : 11 + 9 * i + 2 * c] = 255
     for (x, z), (x1, z1) in drawing.paths():
         u = np.linspace(0, 1, 400)
         a = np.rint(60 + (x + (x1 - x) * u) / 5).astype(int)
         b = np.rint(floor - (z + (z1 - z) * u) / 5).astype(int)
+        if display:
+            # Original study films wrapped negative approach coordinates around the right edge.
+            # Remove the extra background strip for presentation. The marker never touches it.
+            visible = (a >= 0) & (a < grid.shape[1])
+            a, b = a[visible], b[visible]
         for d in range(4):
             grid[b + d, a] = (45, 71, 77)
     yy, xx = np.mgrid[:180, :320]
@@ -65,7 +70,7 @@ def frames(drawing, robot, poses):
         yield image
 
 
-def capture(path, drawing, robot, poses, quality=12):
+def capture(path, drawing, robot, poses, quality=12, *, display=False):
     """Round trip through the video codec and decoder. Never substitute simulator positions."""
     executable = os.environ.get("RB_ENCODER") or shutil.which("ffmpeg")
     if not executable:
@@ -107,7 +112,7 @@ def capture(path, drawing, robot, poses, quality=12):
         "+faststart",
         str(path),
     ]
-    batch = b"".join(im.tobytes() for im in frames(drawing, robot, poses))
+    batch = b"".join(im.tobytes() for im in frames(drawing, robot, poses, display=display))
     subprocess.run(args, input=batch, check=True, timeout=90)
     require(MARK.encode() in path.read_bytes()[:65536], "unmarked simulated fixture")
     return decode(path, CALIBRATION)

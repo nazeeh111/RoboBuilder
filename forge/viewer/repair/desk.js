@@ -440,6 +440,41 @@ const Desk = (() => {
     text('frameTag', result.motion?.frame != null ? '200 mm · F' + result.motion.frame : 'First attempt');
     text('title', headline().replace(/(\d+) ms/, '$1\u00a0ms'));
     risk(lib, mode);
+    const compareGap = result.before && result.larger && original.chassis.endsWith('-small');
+    show('clearance', compareGap);
+    if (compareGap) {
+      const A = lib.model[original.chassis],
+        B = lib.model[original.chassis.replace('-small', '-large')];
+      drawSection(el('oldSection'), record.drawing, A, result.before);
+      drawSection(el('largeSection'), record.drawing, B, result.larger);
+      text('oldDiameter', mm(2 * A.radius));
+      text('largeDiameter', mm(2 * B.radius));
+      text(
+        'partNote',
+        'Look near ' +
+          result.before.part +
+          ' at course X = ' +
+          mm(result.before.station) +
+          '. ' +
+          (result.locked
+            ? 'The marker slowed here while power was still on.'
+            : 'The powered motion showed no matching plateau here.') +
+          (original.group === 'wheel'
+            ? ' No larger-wheel program on this frame passed all three reference checks. Do not order the exchange.'
+            : ''),
+      );
+      el('contactTime').onclick = () => {
+        const closest = record.x.reduce(
+          (keep, x, i) =>
+            Math.abs(x * 5 - result.before.center) < Math.abs(record.x[keep] * 5 - result.before.center)
+              ? i
+              : keep,
+          0,
+        );
+        stopAt(closest);
+        el('videoWrap').scrollIntoView({ block: 'start' });
+      };
+    }
     show('watchBrake', id < 2 && mode === 'auto' && !!candidate);
     text('reason', result.why);
     const m = result.motion;

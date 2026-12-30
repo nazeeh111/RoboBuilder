@@ -192,7 +192,7 @@ def clips_test(path, rebuild):
     checked = {}
     # Decode new MP4 bytes rather than comparing x to simulated poses.
     for index, case in enumerate(dict.fromkeys(cases)):
-        key, _, obs, _ = simulated(case, path / str(index))
+        key, _, obs, _ = simulated(case, path / str(index), display=False)
         checked[case] = {"first": key, "motion": digest(obs.x), "flags": len(obs.flags)}
     return {"decoded": len(checked), "digest": digest(checked)}
 

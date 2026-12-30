@@ -1327,3 +1327,59 @@ body.drag #videoWrap {
     padding: 7px 10px;
   }
 }
+#clearance {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 24px;
+  margin-top: 20px;
+}
+#clearance h2 {
+  font-size: 26px;
+}
+#clearance p {
+  font-size: 15px;
+  color: #35564e;
+}
+.crossSections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+.crossSections figure {
+  display: block;
+  background: #f2f6ee;
+  border-radius: 10px;
+  margin: 0;
+  overflow: hidden;
+  min-width: 0;
+}
+.crossSections figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  color: #24493d;
+  font-weight: 600;
+}
+.crossSections figcaption span {
+  font: 14px var(--mono);
+}
+.crossSections svg {
+  display: block;
+  width: 100%;
+}
+@media (max-width: 755px) {
+  .crossSections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #clearance {
+    padding: 17px;
+  }
+  #clearance .sectionHead {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+}

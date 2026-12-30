@@ -89,6 +89,14 @@
    </section>
    <div class="labFoot"><button class="strong dark" id="kitSave">Save camera brake kit ↓</button><p>Python 3.12 · 12 checked schedules, assembly guide, five dry examples and an offline player. No device driver.</p></div>
  </details>
+ <section id="clearance" hidden>
+   <div class="sectionHead"><div><span class="eyebrow">Static geometry · view along the axles</span><h2>Where would it catch?</h2></div><button id="contactTime">Go to closest sample</button></div>
+   <p id="partNote"></p>
+   <div class="crossSections">
+     <figure><figcaption>Current wheels <span id="oldDiameter"></span></figcaption><svg id="oldSection" viewBox="0 0 476 220" role="img" aria-label="Predicted tightest gap with current wheels"></svg></figure>
+     <figure><figcaption>Larger wheels <span id="largeDiameter"></span></figcaption><svg id="largeSection" viewBox="0 0 476 220" role="img" aria-label="Predicted tightest gap with the alternative wheel set"></svg></figure>
+   </div><p>Dark lines mark the underside of the placed parts. A negative gap predicts overlap. Each view shows its own tightest point. Tyre flex, real pitch and joint strength need a separate check.</p>
+ </section>
  <section id="tests" class="testGrid">
  <details id="sensitivity"><summary>Calibration · <span id="stable"></span></summary>
  <p id="shiftNote"></p><table><thead><tr><th>Motion offset</th><th>Choice</th></tr></thead><tbody id="readings"></tbody></table></details>
@@ -168,6 +176,7 @@
 <script type="application/json" id="data">@DATA@</script>
 <script>@render.js@</script>
 <script>@policy.js@</script>
+<script>@section.js@</script>
 <script>@export.js@</script>
 <script type="application/json" id="brakedata">@BRAKE@</script>
 <script>@desk.js@</script>

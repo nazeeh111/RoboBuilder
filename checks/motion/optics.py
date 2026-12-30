@@ -43,7 +43,7 @@ def setup(key, index):
     }
 
 
-def frames(draw, model, poses, settings):
+def frames(draw, model, poses, settings, *, display=False):
     c = settings["camera"]
     start = round(c["go_s"] * 8)
     sign = 1 if c["direction"] == "right" else -1
@@ -79,7 +79,7 @@ def frames(draw, model, poses, settings):
     for i, g in enumerate("SIM"):
         for j, line in enumerate(LABEL[g]):
             for a, on in enumerate(line):
-                if on:
+                if on == "1" or not display:
                     plate[6 + j * 3 : 9 + j * 3, 12 + 14 * i + a * 3 : 15 + 14 * i + a * 3] = [250, 252, 221]
     factor = settings["light"]
     plate = np.clip(plate * factor, 0, 255).astype(np.uint8)
@@ -121,7 +121,7 @@ def frames(draw, model, poses, settings):
         yield img
 
 
-def film(path, draw, model, poses, settings):
+def film(path, draw, model, poses, settings, *, display=False):
     exe = os.environ.get("RB_ENCODER") or shutil.which("ffmpeg")
     if not exe:
         import imageio_ffmpeg
@@ -163,7 +163,7 @@ def film(path, draw, model, poses, settings):
         str(path),
     ]
     with subprocess.Popen(flags, stdin=subprocess.PIPE) as writer:
-        for rgb in frames(draw, model, poses, settings):
+        for rgb in frames(draw, model, poses, settings, display=display):
             writer.stdin.write(rgb.tobytes())
         writer.stdin.close()
         require(writer.wait(timeout=90) == 0, "MP4 encoder failed")

@@ -213,7 +213,16 @@ def html_file(data, *, lab=None):
     for k, file in [("SANS", "PlexSans.ttf"), ("MONO", "PlexMono.ttf")]:
         content = content.replace("@" + k + "@", encoded((VIEWER / "fonts" / file).read_bytes()))
     content = content.replace("@OFL@", html.escape((VIEWER / "fonts/OFL.txt").read_text()))
-    for key in ("desk.css", "policy.js", "desk.js", "export.js", "render.js", "latch.js", "brake.js"):
+    for key in (
+        "desk.css",
+        "policy.js",
+        "section.js",
+        "desk.js",
+        "export.js",
+        "render.js",
+        "latch.js",
+        "brake.js",
+    ):
         file = (VIEWER if key == "render.js" else ART) / key
         content = content.replace("@" + key + "@", file.read_text())
     secondary = json.dumps(lab or brake_data(), allow_nan=False, separators=(",", ":")).replace(
