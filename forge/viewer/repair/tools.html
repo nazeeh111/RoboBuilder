@@ -1,0 +1,102 @@
+<section id="observeDesk" class="workpage" aria-labelledby="observeName" hidden>
+ <div class="panelLead">
+  <div><span class="eyebrow">Unmarked video · 12 Hz</span><h1 id="observeName">Measure two points</h1>
+   <p>Pick the same two hubs or fixed details on a side view. Follow the motion until either point becomes uncertain.</p></div>
+  <div class="tray"><button id="markSample">Load example</button><button class="strong dark" id="markChoose">Choose MP4</button><input type="file" id="markUpload" accept=".mp4,video/mp4" hidden></div>
+ </div>
+ <div class="toolGrid">
+  <div class="mat">
+   <div class="matTop"><span id="markOrigin">Simulation</span><span id="markClock">Frame 0</span></div>
+   <div id="markSurface">
+    <video id="markerFilm" hidden muted playsinline preload="auto"></video>
+    <canvas id="markImage" width="960" height="540" aria-label="Select two visible hub centres. Fine-tune with the coordinate inputs below."></canvas>
+    <canvas id="markLoupe" width="160" height="160" aria-hidden="true" hidden></canvas>
+   </div>
+   <div class="transport"><button id="markPrev" aria-label="Previous frame">‹</button><input id="markRange" aria-label="Inspect a frame" type="range" min="0" max="0" step="1" value="0"><output id="markSeconds">0.00 s</output><button id="markNext" aria-label="Next frame">›</button></div>
+   <div class="padded">
+    <div class="graphHeader"><h3>Projected motion</h3><span class="legend">A–B midpoint</span></div>
+    <svg viewBox="0 0 600 172" id="markGraph" aria-label="Horizontal movement in pixels and angle change in degrees over time"></svg>
+    <div class="tray"><button id="markPeak">Farthest travel</button><button id="markTilt">Most tilt</button><button id="markLast">Last reading</button></div>
+   </div>
+  </div>
+  <article class="padded markCard">
+   <span id="markState" class="tag">Select the hubs</span>
+   <h2 id="markHeading">Start at the rear axle</h2>
+   <p id="markHelp" role="status">Use a fixed side view. Tap the centre of the rear hub, then the front hub.</p>
+   <div class="pointGrid">
+    <span>Anchor</span><span>X <small>px</small></span><span>Y <small>px</small></span>
+    <button id="markA">A · rear</button><input id="ax" type="number" step="any" min="0" max="479" aria-label="Point A horizontal"><input id="ay" type="number" step="any" min="0" max="269" aria-label="Point A vertical">
+    <button id="markB">B · front</button><input id="bx" type="number" step="any" min="0" max="479" aria-label="Point B horizontal"><input id="by" type="number" step="any" min="0" max="269" aria-label="Point B vertical">
+   </div>
+   <div class="tray"><button id="markRun" class="strong dark" disabled>Track forward</button><button id="markReset">Mark again</button></div>
+   <div class="statThree"><div>Travel<b id="markDelta">—</b></div><div>Tilt<b id="markRotation">—</b></div><div>Tracked<b id="markCount">0</b></div></div>
+   <p class="hint" id="markCaution">Measurements only. Distance is horizontal on screen. A positive angle is counterclockwise. No motor file is created.</p>
+   <div class="tray"><button id="markSave" disabled>Save trace ↓</button><button id="markClear">Clear video</button></div>
+  </article>
+ </div>
+ <div class="supportGrid">
+  <div class="padded"><span class="eyebrow">If tracking stops</span><h3>Recover only what you can see</h3><p>Go back to the last good frame or forward to the next clear one. Choose <b>Mark again</b>, select the same points in order and resume. That starts a new segment. The previous trace stays visible until the new segment replaces its tail. Gaps stay empty.</p></div>
+  <div class="padded"><span class="eyebrow">Physical video check</span><h3>4 of 10 visible checkpoints recovered</h3><p>On four published gallery clips, automatic tracking stopped early on three. On 12 separate simulations it measured 494 of 568 available pairs. Review each trace by eye. A camera shift, blur or repeating wheel pattern can still fool it.</p></div>
+ </div>
+</section>
+<section id="timingDesk" class="workpage" hidden aria-labelledby="timingName">
+ <div class="panelLead"><div><span class="eyebrow">Raised drives · 31 pieces · dry only</span><h1 id="timingName">Time a retry</h1>
+ <p>Use a failed run to choose between a fixed motor change and another measurement. The red dot must be midway between the visible wheel hubs.</p></div>
+ <button id="getRetry" class="strong dark">Save timing kit ↓</button></div>
+ <div class="tray demoChoices" id="timingModes">
+   <button data-source="measure">Late arrival</button><button data-source="early">Early arrival</button><button data-source="lost">Marker lost</button><button data-source="mine">My recording</button>
+ </div>
+ <div id="customTime" hidden class="padded">
+  <h3>Identify the failed start</h3>
+  <p>Use the 3.05 s starting file in the timing kit. Check the hardware, level 6, 25 mm gap, fixed side view and 352 mm level landing. This setup is separate from the 29-piece deck examples.</p>
+  <div class="fileGrid">
+   <label>Exact starting design.json<input id="retryDesign" type="file" accept=".json"></label>
+   <label>Panel foot to landing (mm)<input id="retryCrest" type="number" min="375" max="440" step="any" placeholder="e.g. 398.07"></label>
+   <label>First hub track or video<input id="timeFile" type="file" accept=".jsonl,.mp4,video/mp4"></label>
+  </div>
+  <div id="timeCal"></div>
+  <label class="confirm"><input id="timeConfirm" type="checkbox"> I observed a failed start on this setup.</label>
+  <div class="tray"><button id="timeAnalyze" class="strong dark">Read first attempt</button><output id="timeLog" role="status"></output></div>
+  <div id="timeAgain" hidden><h3>Measure the retry separately</h3>
+  <div class="fileGrid"><label>Retry hub track or video<input id="againFile" type="file" accept=".jsonl,.mp4,video/mp4"></label></div>
+  <div id="againCal"></div><div class="tray"><button id="againAnalyze">Read independent retry</button><output id="againLog" role="status"></output></div></div>
+  <details><summary>Recording and coordinate format</summary><p>Use a 16∶9 MP4, at most 60 s. Measure the horizontal distance with a ruler in the marker plane and set GO to a 125 ms step. Scale uses a 320 px wide image. For JSONL use one object per sample, for example <code>{"frame":0,"x_5mm":-22}</code>. The signed horizontal distance to the foot is in 5 mm steps, positive along travel. Start at frame 0. A missing measurement is null.</p></details>
+ </div>
+ <div class="toolGrid">
+  <div class="mat">
+   <div class="matTop"><span id="timeOrigin">Simulation</span><span id="timeFrame">G104</span></div>
+   <div class="padded"><div class="graphHeader"><h3>Axle midpoint</h3><span id="timeGoal" class="legend"></span></div>
+    <svg id="timeGraph" viewBox="0 0 608 254" aria-label="Visible samples from the first film and optional second film"></svg>
+    <div id="lineKey" class="tray"><span>First film</span><span>New measurement</span></div>
+    <p id="timeSignal" class="hint"></p>
+   </div>
+  </div>
+  <article class="padded markCard" aria-live="polite">
+    <span id="timeTag" class="tag">No command</span><h2 id="timeHeading">Read a failed start</h2><p id="timeWhy"></p>
+    <div id="timeValues" class="statThree"></div>
+    <div id="timeEvidence" class="note" hidden></div>
+    <div class="tray"><button id="timeReveal" class="strong dark">Reveal the retry →</button><button id="timeRecord">Save decision ↓</button></div>
+    <p class="hint">Simulation checks apply to exact schedules on stock Ramp 1. No hardware control or physical verification.</p>
+  </article>
+ </div>
+ <section class="padded comparePanel" id="drift">
+   <div class="graphHeader"><div><span class="eyebrow">Matched simulation · G104 · 32°</span><h2>When the first film gets it wrong</h2></div></div>
+   <p>The first run reached the line at frame 21. The same robot was slower on the retry. Drag the shared clock to see what happens when the brake waits for a fresh reading.</p>
+   <div class="synced">
+     <div class="twins">
+       <figure><figcaption><b>First-film timer</b><span id="staticClock"></span></figcaption><video muted playsinline id="staticRun" preload="metadata" aria-label="Repeated first-film timer on G104"></video></figure>
+       <figure><figcaption><b>Watch the retry</b><span id="watchClock"></span></figcaption><video muted playsinline id="adaptiveRun" preload="metadata" aria-label="Hub-triggered G104 retry"></video></figure>
+     </div>
+     <div class="transport"><button id="syncPlay">Play both</button><input type="range" min="0" max="79" step="1" aria-label="Both G104 simulations" id="syncFrame" value="36"><output id="syncTime"></output></div>
+   </div>
+   <div class="tray" id="syncJumps"><button data-moment="0">GO</button><button data-moment="23">Timer fires</button><button data-moment="27">Retry signal</button><button data-moment="29">New brake</button><button data-moment="68">Hold check</button></div>
+   <p id="syncWhy" class="hint"></p>
+ </section>
+ <section class="padded comparePanel">
+  <div class="graphHeader"><div><span class="eyebrow">Simulation · six new slopes</span><h2>What did another reading buy?</h2></div>
+  <p>Of 144 starts, 76 failed. Each policy had at most one retry. No robot was rebuilt. Compare the measured rescues and change the assumed price of watching a retry.</p>
+  <div class="costs"><div id="policyResults"></div>
+  <div class="price"><label for="timeBudget">Cost per extra reading <output id="unit"></output></label><input id="timeBudget" type="range" min="0" max="0.5" step=".01" value=".10">
+  <p id="preferred"></p><p class="hint">A build costs 0.8 units and an attempt 0.2. These prices are assumptions. All three extra live wins came from one setting.</p></div></div>
+ </section>
+</section>

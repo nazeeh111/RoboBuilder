@@ -207,7 +207,47 @@ def brake_data():
         }
 
 
-def html_file(data, *, lab=None):
+def extras(retry_zip):
+    """Only first-frame annotations, a rendered clip and aggregate comparisons enter the tools."""
+    from forge.repair import restart
+
+    film = read(HERE / "hub-sim.json")
+    reference = film["cases"][film["clip"]]
+    path = HERE / "unmarked-SIM.mp4"
+    require(sha(path) == film["clip_sha256"], "wrong replay")
+    with ZipFile(retry_zip) as z:
+        designs = {k: z.read(f"frames/{k}/3050/design.json").decode() for k in restart.profiles()}
+    counts = read(HERE / "window.json")["all"]
+    films = {}
+    for key, row in read(HERE / "optical-films.json").items():
+        clip = HERE / (key + "-SIM.mp4")
+        require(sha(clip) == row["sha256"], "changed demonstration")
+        films[key] = {"video": encoded(clip.read_bytes()), "camera": row["camera"]}
+    return {
+        "unmarked": {"anchors": reference["initial_only"], "video": encoded(path.read_bytes())},
+        "timing": {
+            "films": films,
+            "profiles": restart.profiles(),
+            "samples": restart.samples(),
+            "designs": designs,
+            "scores": {
+                arm: {k: r[k] for k in ("rescues", "observed_retries", "cost", "held")}
+                for arm, r in counts.items()
+            },
+            "zip": encoded(retry_zip.read_bytes()),
+        },
+    }
+
+
+def html_file(data, *, lab=None, more=None):
+    if more is None:
+        from forge.repair import restart
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "Restart.zip"
+            restart.build(Path(tmp) / "Restart", path)
+            more = extras(path)
+    additional = json.dumps(more, allow_nan=False, separators=(",", ":")).replace("<", "\\u003c")
     js = json.dumps(data, allow_nan=False, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     content = (ART / "desk.html").read_text()
     for k, file in [("SANS", "PlexSans.ttf"), ("MONO", "PlexMono.ttf")]:
@@ -215,6 +255,12 @@ def html_file(data, *, lab=None):
     content = content.replace("@OFL@", html.escape((VIEWER / "fonts/OFL.txt").read_text()))
     for key in (
         "desk.css",
+        "tools.html",
+        "tools.css",
+        "hubs.js",
+        "retry.js",
+        "observe.js",
+        "timing.js",
         "policy.js",
         "section.js",
         "desk.js",
@@ -228,13 +274,13 @@ def html_file(data, *, lab=None):
     secondary = json.dumps(lab or brake_data(), allow_nan=False, separators=(",", ":")).replace(
         "<", "\\u003c"
     )
-    return content.replace("@BRAKE@", secondary).replace("@DATA@", js)
+    return content.replace("@MORE@", additional).replace("@BRAKE@", secondary).replace("@DATA@", js)
 
 
-def publish(data, output, archive=None):
+def publish(data, output, archive=None, *, more=None):
     require(not output.exists(), "choose a fresh HTML path")
     output.parent.mkdir(exist_ok=True, parents=True)
-    output.write_text(html_file(data))
+    output.write_text(html_file(data, more=more))
     print("OFFLINE", output, len(data["programs"]), len(data["frames"]), sha(output))
     if archive:
         require(not archive.exists(), "choose a fresh archive")

@@ -13,7 +13,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from forge.io import ROOT, digest, read, require, sha
-from forge.repair import event, handoff, studio
+from forge.repair import event, handoff, restart, studio
 from forge.repair.chassis import HERE
 from forge.repair.video import decode
 
@@ -21,7 +21,9 @@ DESK = "RepairDesk.zip"
 BRAKE = "CameraBrake.zip"
 JOINT = "Joint-K88.zip"
 DATA = "MotionStudy.zip"
-FILES = (BRAKE, JOINT, DATA, DESK)
+RESTART = "Restart.zip"
+FILES = (BRAKE, JOINT, DATA, DESK, RESTART)
+EXTRA = ("landmark.csv", "landmark.json", "window.csv", "window.json")
 SCORES = ("attempts.csv", "scores.json", "braking.json", "streaming.json")
 DEFAULT = ROOT / "builds/repair"
 INTRO = """# Motion study · simulated evidence only
@@ -47,8 +49,11 @@ https://github.com/nazeeh111/RoboBuilder/tree/main/study/motion
   the canonical, sorted JSON objects. Use checks.motion.replay to regenerate
   the tables and validate them against the deposited decisions.
 
-The later two-frame transfer experiment has its own input and restart
-files under study/motion. These tables retain their original scope.
+The landmark and window tables cover the separate RGB restart experiments.
+Their 128 and 144 first starts have their own controls. Never pool them
+with attempts.csv. Window compares a repeated timer, a timer inferred
+from the first film, two versions of a camera brake and a rule that
+selects whether to measure again. See study/motion/WINDOW.md for costs.
 """
 
 
@@ -102,6 +107,7 @@ def verify_study(files):
         **licenses(),
         "README.md": INTRO.encode(),
         "expected.json": (HERE / "expected.json").read_bytes(),
+        **{k: (HERE / k).read_bytes() for k in EXTRA},
     }
     require(
         set(files) == set(required) | set(SCORES) and all(files[k] == v for k, v in required.items()),
@@ -122,7 +128,7 @@ def embedded(html, key):
     return json.loads(html.split(prefix, 1)[1].split("</script>", 1)[0])
 
 
-def verify_desk(files, brakes, stage):
+def verify_desk(files, brakes, stage, restart_path):
     required = {**licenses(), "OFL.txt": (studio.VIEWER / "fonts/OFL.txt").read_bytes()}
     require(
         files.keys() == required.keys() | {"index.html"} and all(files[k] == v for k, v in required.items()),
@@ -130,7 +136,9 @@ def verify_desk(files, brakes, stage):
     )
     html = files["index.html"].decode()
     db, lab = (embedded(html, k) for k in ("data", "brakedata"))
-    require(html == studio.html_file(db, lab=lab), "page differs from source")
+    more = embedded(html, "moredata")
+    require(more == studio.extras(restart_path), "timing kit or unmarked video differs")
+    require(html == studio.html_file(db, lab=lab, more=more), "page differs from source")
     require([r["name"] for r in db["examples"]] == read(HERE / "desk.json"), "unexpected video")
     for c in db["examples"]:
         key, draw, _, record, failed = handoff.example(c["name"])
@@ -199,7 +207,11 @@ def check(folder=DEFAULT):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         brakes = unpack(folder / BRAKE)
-        for name, contents in ((BRAKE, brakes), (JOINT, unpack(folder / JOINT))):
+        for name, contents in (
+            (BRAKE, brakes),
+            (JOINT, unpack(folder / JOINT)),
+            (RESTART, unpack(folder / RESTART)),
+        ):
             home = work / name
             for k, v in contents.items():
                 p = home / k
@@ -213,6 +225,8 @@ def check(folder=DEFAULT):
                     and "observation.json" not in contents,
                     "unverified controller",
                 )
+            elif name == RESTART:
+                require(restart.test(home)["dry_only"], "unverified timing package")
             else:
                 decision = handoff.audit(home)
                 require(
@@ -223,7 +237,7 @@ def check(folder=DEFAULT):
                     "unverified change",
                 )
             print("CHECKED", name, len(contents), "members", flush=True)
-        verify_desk(unpack(folder / DESK), brakes, work)
+        verify_desk(unpack(folder / DESK), brakes, work, folder / RESTART)
     print("VERIFIED DOWNLOADS", folder, flush=True)
 
 
@@ -234,6 +248,7 @@ def build(folder):
     target = folder / "archives"
     target.mkdir(parents=True)
     event.build(folder / "CameraBrake", target / BRAKE)
+    restart.build(folder / "Restart", target / RESTART)
     robot = folder / "Joint-K88"
     handoff.run(robot, case="joint/00/283/K88")
     archive(target / JOINT, {k: (robot / k).read_bytes() for k in [*handoff.members(robot), "receipt.json"]})
@@ -245,11 +260,11 @@ def build(folder):
             **licenses(),
             "README.md": INTRO.encode(),
             "expected.json": (HERE / "expected.json").read_bytes(),
-            **{k: (scores / k).read_bytes() for k in SCORES},
+            **{k: (scores / k).read_bytes() for k in (*SCORES, *EXTRA)},
         },
     )
     data = studio.payload(read(HERE / "desk.json"))
-    studio.publish(data, folder / "Desk/index.html", target / DESK)
+    studio.publish(data, folder / "Desk/index.html", target / DESK, more=studio.extras(target / RESTART))
     (target / "SHA256SUMS").write_text(listed(target))
     check(target)
 

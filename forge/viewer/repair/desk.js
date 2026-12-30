@@ -1114,13 +1114,14 @@ const Desk = (() => {
   el('file').onchange = (e) => receive(e.target.files[0]);
   document.addEventListener('dragover', (e) => {
     e.preventDefault();
-    document.body.classList.add('drag');
+    if (!el('workspace').hidden) document.body.classList.add('drag');
   });
   document.addEventListener('dragleave', () => document.body.classList.remove('drag'));
   document.addEventListener('drop', (e) => {
+    if (el('workspace').hidden) return;
     e.preventDefault();
     document.body.classList.remove('drag');
-    if (busy) return;
+    if (busy || el('workspace').hidden) return;
     if (!dialog.open) open();
     receive(e.dataTransfer.files[0]);
   });
@@ -1240,6 +1241,7 @@ const Desk = (() => {
   load(0);
   return {
     packet,
+    pause,
     read,
     receive,
     originalFile,

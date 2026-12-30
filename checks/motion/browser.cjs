@@ -272,6 +272,116 @@ async function main() {
       assert.ok(reversed.max <= 1);
     }
   }
+  for (const width of [1440, 390, 320]) {
+    await send('Emulation.setDeviceMetricsOverride', {
+      width,
+      height: 990,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await evaluate('scrollTo(0,0);E("workModes").children[1].click();true');
+    await waitFor('Observe.ready()||E("markState").textContent==="No reading"');
+    assert.ok(await evaluate('Observe.ready()'), await evaluate('E("markHelp").textContent'));
+    const result = await evaluate(String.raw`(async()=>{
+     const ok=(v,k)=>{if(!v)throw Error(k)};
+     function fits(k){ok(document.documentElement.scrollWidth<=innerWidth+1,k+' overflow '+document.documentElement.scrollWidth+'/'+innerWidth)}
+     fits("unmarked initial");
+     if(innerWidth>1000){
+       const frame=E("markImage");
+       E("markReset").click();
+       ok(E("markRun").disabled,'empty pair');
+       const rect=frame.getBoundingClientRect();
+       for(const [x,y] of Room.assets.unmarked.anchors)frame.dispatchEvent(new MouseEvent("click",{clientX:rect.left+x*rect.width/480,clientY:rect.top+y*rect.height/270}));
+       ok(!E("markRun").disabled,'missing click');
+       await Observe.run();
+       const raw=Observe.output(), last=raw.measurements.findLastIndex(v=>v.points);
+       ok(last>=16&&raw.physical_pass===null,'missing track '+last);
+       ok(raw.measurements[0].origin==='manual'&&raw.measurements[1].origin==='tracked','bad provenance');
+       const original=raw.measurements[15].points;
+       await Observe.inspect(15);
+       E("markReset").click();
+       for(const [x,y] of original)frame.dispatchEvent(new MouseEvent("click",{clientX:rect.left+x*rect.width/480,clientY:rect.top+y*rect.height/270}));
+       E("ay").value=(Number(E('ay').value)+.2);E('ay').dispatchEvent(new Event('change'));
+       await Observe.run();
+       ok(Observe.output().measurements[15].origin==='manual','failed to reanchor');
+       await Observe.inspect(20);
+     }
+     fits("unmarked analysis");
+     return {steps:Observe.output().measurements.filter(v=>v.points).length,px:E("markDelta").textContent};
+   })()`);
+    console.log('Desk motion', width, result);
+    if (width !== 320) await capture('track-' + width);
+    const event = await evaluate(String.raw`(async()=>{
+     const ok=(v,k)=>{if(!v)throw Error(k)};
+     const fits=k=>ok(document.documentElement.scrollWidth<=innerWidth+1,k+' overflow');
+     E("workModes").children[2].click();
+     Timing.select('measure');
+     fits("time requested");
+     ok(Timing.inspect().action==="measure"&&!Timing.inspect().brake_ms&&!Timing.packet()["retry.jsonl"],"early action");
+     E('timeReveal').click();ok(Timing.inspect().action==='event'&&Timing.inspect().brake_ms===2750&&Timing.packet()['retry.jsonl'],'wrong retry');
+     fits("time approved");
+     E("syncJumps").children[1].click();
+     ok(E('staticClock').textContent==='Brake fired'&&E('watchClock').textContent==='Waiting for line','sync timer');
+     E("syncJumps").children[4].click();ok(E('watchClock').textContent==='Held 5 s','sync hold');
+     Timing.select('early');ok(Timing.inspect().action==='patch'&&E('timeEvidence').textContent.includes("Rejected"),"show timer loss");
+     Timing.select('lost');ok(Timing.inspect().action==='stop'&&Timing.inspect().brake_ms===null,"lost marker issued brake");
+     E("timeBudget").value=0;E("timeBudget").dispatchEvent(new Event('input'));
+     ok(E("preferred").textContent.startsWith("Watch every retry"),"free price");
+     E("timeBudget").value=.10;E("timeBudget").dispatchEvent(new Event('input'));
+     ok(E("preferred").textContent.startsWith("Ask selectively"),"priced camera");
+     Timing.select('mine');fits("file entry");
+     return Timing.inspect()
+   })()`);
+    assert.equal(event, null);
+    if (width === 1440) {
+      const info = await evaluate(String.raw`(async()=>{
+       const m=Room.assets.timing;
+       function place(id,filename,body){
+         const dt=new DataTransfer();dt.items.add(new File([body],filename));E(id).files=dt.files;
+         E(id).dispatchEvent(new Event(id==="retryDesign"?"input":"change",{bubbles:true}));
+       }
+       const example=m.samples.measure;
+       place("retryDesign","design.json",m.designs.G104);
+       E('retryCrest').value=example.crest_mm;
+       const lines=xs=>xs.map((x,i)=>JSON.stringify({frame:i,x_5mm:x})).join('\n');
+       place("timeFile","first.jsonl",lines(example.x));
+       E("timeConfirm").checked=true;
+       await Timing.analyze("time");
+       if(Timing.inspect()?.action!=="measure")throw Error(E('timeLog').textContent);
+       place("againFile","retry.jsonl",lines(example.retry));
+       await Timing.analyze("again");
+       if(Timing.inspect()?.action!=="event")throw Error(E('againLog').textContent);
+       const pack=Timing.packet();
+       E("retryCrest").value=444;E("retryCrest").dispatchEvent(new Event("input"));
+       if(Timing.inspect()!==null||!E("timeRecord").hidden)throw Error('stale recommendation');
+       place("retryDesign","unknown.json",m.designs.G104+" ");
+       E("timeConfirm").checked=true;await Timing.analyze("time");
+       if(Timing.inspect()!==null||!E("timeLog").textContent.includes("Unknown"))throw Error("unknown design");
+       place("retryDesign","design.json",m.designs.G104);
+       for(const [key,n] of [['arrival','time'],['trigger','again']]){
+        const {video,camera}=m.films[key];
+        place(n+"File",key+".mp4",Uint8Array.from(atob(video),q=>q.charCodeAt(0)));
+        for(let i=0;i<120&&E(n+'Cal').hidden;i++)await new Promise(f=>setTimeout(f,100));
+        if(E(n+'Cal').hidden)throw Error(E(n+"Log").textContent);
+        E(n+'Scale').value=camera.pixels_per_m;E(n+'Zero').value=100*camera.origin_fraction;
+        E(n+'Sign').value=camera.direction;E('retryCrest').value=camera.crest_mm;
+        E('timeConfirm').checked=true;
+        await Timing.analyze(n);
+        const answer=Timing.inspect();
+        if(answer?.action!==(n==='time'?'measure':'event'))throw Error(E(n+"Log").textContent+JSON.stringify(answer));
+       }
+       return [pack,Timing.inspect()];
+     })()`);
+      assert.equal(JSON.parse(info[0]['decision.json']).brake_ms, 2750);
+      assert.equal(info[1].physical_pass, null);
+      assert.equal(info[1].action, 'event');
+      assert.equal(info[1].brake_ms, 2750);
+      console.log('Desk timing import', info[1]);
+    }
+    await evaluate('Timing.select("measure");scrollTo(0,0);true');
+    if (width !== 320) await capture('retry-' + width);
+    await evaluate('E("workModes").children[0].click();true');
+  }
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
   console.log('Desk offline and responsive. No network requests.');

@@ -232,5 +232,13 @@ const Lab = (() => {
     if (document.hidden) pausePair();
   });
   select('deck02');
-  return { select, reach, event: () => trigger };
+  return {
+    select,
+    reach,
+    pause: () => {
+      cancel();
+      pausePair();
+    },
+    event: () => trigger,
+  };
 })();

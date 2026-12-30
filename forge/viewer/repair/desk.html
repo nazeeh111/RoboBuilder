@@ -9,16 +9,22 @@
 @font-face{font-family:Plex;src:url(data:font/ttf;base64,@SANS@)}
 @font-face{font-family:Mono;src:url(data:font/ttf;base64,@MONO@)}
 @desk.css@
+@tools.css@
 </style>
 </head>
 <body>
-<a class="skip" href="#answer">Skip to recommendation</a>
+<a class="skip" id="jump" href="#answer">Skip to the active tool</a>
 <header><div class="bar wrap">
  <div class="brand"><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path d="M3 23h31L24 6H13Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M14 6h10" stroke="#a9f29e" stroke-width="6" stroke-linecap="round"/><g stroke="currentColor" stroke-width="3" fill="#0a302e"><circle cx="7" cy="23" r="5.4"/><circle cx="30" cy="23" r="5.4"/></g></svg>
   RoboBuilder<span class="divider"></span><span class="subbrand">Repair desk</span></div>
  <div class="barActions"><span class="offline"><i></i> All processing stays here</span><button class="strong" id="upload"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 11V2m-4 4 4-4 4 4M2 10v4h12v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> Use my video</button></div>
 </div></header>
 <main class="wrap">
+ <nav id="workModes" aria-label="Tools">
+  <button aria-pressed="true" aria-controls="workspace">Repair a run</button>
+  <button aria-pressed="false" aria-controls="observeDesk">Measure motion</button>
+  <button aria-pressed="false" aria-controls="timingDesk">Time a retry</button>
+ </nav>
  <div id="boot" role="status">Opening the local repair desk…</div>
  <div id="workspace" hidden>
  <nav aria-label="First attempts" class="options">
@@ -138,6 +144,7 @@
   <details><summary>Data and licenses</summary><p>Robot geometry and stock designs are from RoboBuilder. The examples are generated simulations. No physical footage is included.</p><pre id="notices"></pre><pre>@OFL@</pre></details>
  </section>
  </div>
+@tools.html@
 </main>
 <dialog id="importer" aria-labelledby="importTitle">
  <div class="dialogHead"><h2 id="importTitle">Read a failed run</h2><button id="cancel" aria-label="Close">×</button></div>
@@ -182,5 +189,10 @@
 <script>@desk.js@</script>
 <script>@latch.js@</script>
 <script>@brake.js@</script>
+<script type="application/json" id="moredata">@MORE@</script>
+<script>@hubs.js@</script>
+<script>@retry.js@</script>
+<script>@observe.js@</script>
+<script>@timing.js@</script>
 </body>
 </html>

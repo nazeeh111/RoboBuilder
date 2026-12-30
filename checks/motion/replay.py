@@ -7,6 +7,7 @@ import ast
 import contextlib
 import subprocess
 import tempfile
+from itertools import pairwise
 from pathlib import Path
 
 from checks.motion import (
@@ -117,6 +118,35 @@ def history():
         )
     require(not git("ls-tree", plan, "--", "study/motion/online.json"), "online grade present at reservation")
     records["online"] = [git("rev-parse", plan).decode().strip(), sha(HERE / "online.json")]
+    for label, reserved, policy, initial, final in (
+        ("landmark", "ab84182", "90b0e1c", "2b00635", "00bf5d6"),
+        ("window", "c44e4d6", "f883687", "6ce13b0", "4224cbf"),
+    ):
+        chain = [reserved, policy, initial, final, "HEAD"]
+        for a, b in pairwise(chain):
+            git("merge-base", "--is-ancestor", a, b)
+        for filename, deposit, prior in (
+            (label + "-gate.json", policy, reserved),
+            (label + "-first.json", initial, policy),
+            (label + "-retry.json", final, initial),
+        ):
+            loc = "study/motion/" + filename
+            require(not git("ls-tree", prior, "--", loc), "early deposit of " + loc)
+            require(git("show", deposit + ":" + loc) == (HERE / filename).read_bytes(), "changed " + loc)
+        for rel, expected_sha in read(HERE / (label + "-first.json"))["lock"]["sources"].items():
+            require(
+                git("show", policy + ":" + rel) == (ROOT / rel).read_bytes()
+                and sha(ROOT / rel) == expected_sha,
+                "changed " + rel,
+            )
+        records[label] = [git("rev-parse", rev).decode().strip() for rev in chain[:-1]]
+    for rev, loc in (
+        ("197b19c", "study/motion/TRACK_PLAN.md"),
+        ("ebfefb2", "study/motion/hub-annotations.json"),
+        ("c6ec1db", "forge/viewer/repair/hubs.js"),
+        ("f883687", "study/motion/window-fit.json"),
+    ):
+        require(git("show", rev + ":" + loc) == (ROOT / loc).read_bytes(), "changed " + loc)
     return records
 
 
@@ -272,6 +302,16 @@ def run(folder, *, history_check=True, all_films=False, node=False, fast=False):
     for name, r in (("scores", result), ("braking", brakes), ("streaming", stream)):
         require(digest(r) == expected[name], name + " ledger differs")
     require(sha(folder / "attempts.csv") == expected["attempts.csv"], "different per-case ledger")
+    from checks.motion import landmark_report, window_report
+
+    for module, kind in ((landmark_report, "landmark"), (window_report, "window")):
+        data = module.run(folder)
+        require(
+            data == read(HERE / (kind + ".json"))
+            and sha(folder / (kind + ".csv")) == sha(HERE / (kind + ".csv")),
+            "different restart results",
+        )
+        summary[kind] = digest(data)
     summary["verified"] = expected
     save(folder / "verified.json", summary)
     print("REPLAYED", digest(summary), flush=True)
