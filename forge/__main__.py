@@ -184,14 +184,18 @@ def handle(a):
                 print(
                     "Local evidence replay uses the saved track. Supply --video to verify the original recording."
                 )
-        print(decision["action"].upper(), decision.get("chosen") or "No change")
-        print(decision["why"])
+        review = read(folder / "diagnostics.json")
+        blocked = (review["reference"] or {}).get("status") == "hold"
+        if blocked:
+            print("STOP · five-second hold failed. Leave the robot unchanged.")
+        else:
+            print(decision["action"].upper(), decision.get("chosen") or "No change")
+            print(decision["why"])
         if decision["chosen"]:
             exchange = read(folder / "exchange.json")
             print(
-                f"Keep {exchange['reused']}/{exchange['source_parts']} pieces. Brake at {exchange['program_after'][-1]['t']:.2f} s. Dry only."
+                f"Dry comparison · {exchange['reused']}/{exchange['source_parts']} pieces reused. Proposed brake {exchange['program_after'][-1]['t']:.2f} s."
             )
-        review = read(folder / "diagnostics.json")
         if review["reference"]:
             print(review["reference"]["message"])
         if review["ruler"]["warning"]:

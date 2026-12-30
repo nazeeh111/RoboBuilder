@@ -198,7 +198,12 @@ const FieldKit = (() => {
       'track.json': json({ source, x_5mm: c.x, hz: 8, physical_pass: null, custom_pass: null }),
     };
     const text = [
-      '# ' + (target ? 'Dry repair' : 'Stop and inspect'),
+      '# ' +
+        (r.audit?.reference?.status === 'hold'
+          ? 'Stop · rejected proposal for dry comparison only'
+          : target
+            ? 'Dry repair'
+            : 'Stop and inspect'),
       '',
       source + ' · no physical verification.',
       '',

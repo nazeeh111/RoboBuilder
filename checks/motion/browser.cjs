@@ -144,6 +144,8 @@ async function main() {
       const ok=(v,key)=>{if(!v)throw Error(key)};
       function fits(when){ok(document.documentElement.scrollWidth<=innerWidth+1,when+' overflow '+document.documentElement.scrollWidth+' > '+innerWidth)}
       fits("initial");
+      ok(E("title").textContent==="Reject this timer"&&E("timeline").textContent.includes("Rejected"),"a failed hold must lead");
+      ok(E("riskText").textContent.includes("5 mm"),"recalibration must be visible");
       ok(!E("watchBrake").hidden,"second-observation link");
       E('watchBrake').click(); E("labEnd").click();
       ok(Lab.event().brake_ms===3250 && E("labStop").textContent.includes("3.25"),"single event");

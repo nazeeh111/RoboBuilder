@@ -42,7 +42,9 @@ def check(folder):
             require(audit["hardware_enabled"] is False, "live action")
             if case == "brake":
                 require(
-                    audit["reference"]["held"] == 0 and "0/5 held" in z.read("CHANGE.md").decode(),
+                    audit["reference"]["held"] == 0
+                    and "0/5 held" in z.read("CHANGE.md").decode()
+                    and z.read("CHANGE.md").startswith(b"# Stop"),
                     "missing stop warning",
                 )
             if token is None:

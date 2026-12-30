@@ -351,10 +351,14 @@ const Desk = (() => {
     text(
       'riskText',
       info?.status === 'hold'
-        ? 'Full Ramp 1 model. Inspect the stop before any trial.'
+        ? shifted
+          ? 'Full Ramp 1. A 5 mm shift changes the choice. Recheck the ruler.'
+          : 'Full Ramp 1. Inspect the stop before any trial.'
         : info?.status === 'reference_only'
           ? 'Only stock Ramp 1 was checked for a five-second hold.'
-          : 'Crossing credit alone cannot establish a controlled stop.',
+          : shifted
+            ? 'A 5 mm shift changes the choice. Recheck the ruler before spending parts.'
+            : 'Crossing credit alone cannot establish a controlled stop.',
     );
     el('riskJump').onclick = () => {
       const panel = el(info?.cases.length ? 'holds' : 'sensitivity');
@@ -435,11 +439,21 @@ const Desk = (() => {
     if (candidate && !candidate.approved) throw Error('An unqualified target was blocked.');
     next = candidate ? db.frames[candidate.chassis] : old;
     exchange = candidate ? FieldKit.explain(old, next) : null;
-    el('answer').dataset.result = result.action;
-    text('status', { stop: 'Hold', rebuild: 'Mechanical change', patch: 'Motor patch' }[result.action]);
-    text('frameTag', result.motion?.frame != null ? '200 mm · F' + result.motion.frame : 'First attempt');
-    text('title', headline().replace(/(\d+) ms/, '$1\u00a0ms'));
+    // The stop audit is downstream of the frozen, anonymous one-clip proposal.
     risk(lib, mode);
+    const rejected = result.audit.reference?.status === 'hold';
+    const action = { stop: 'Hold', rebuild: 'Dry rebuild', patch: 'Dry motor patch' }[result.action];
+    el('answer').dataset.result = rejected ? 'stop' : result.action;
+    text('status', rejected ? 'Failed stop check' : action);
+    text('frameTag', result.motion?.frame != null ? '200 mm · F' + result.motion.frame : 'First attempt');
+    text(
+      'title',
+      rejected
+        ? result.action === 'patch'
+          ? 'Reject this timer'
+          : 'Hold this rebuild'
+        : headline().replace(/(\d+) ms/, '$1\u00a0ms'),
+    );
     const compareGap = result.before && result.larger && original.chassis.endsWith('-small');
     show('clearance', compareGap);
     if (compareGap) {
@@ -476,12 +490,21 @@ const Desk = (() => {
       };
     }
     show('watchBrake', id < 2 && mode === 'auto' && !!candidate);
-    text('reason', result.why);
+    text(
+      'reason',
+      rejected
+        ? 'The proposal passed the crossing test but failed to stay on the landing in ' +
+            (5 - result.audit.reference.held) +
+            ' of 5 simulations. Leave the robot unchanged.'
+        : result.why,
+    );
     const m = result.motion;
     el('timeline').innerHTML = candidate
       ? '<div class="timing"><div><span class="eyebrow">Brake now</span><span class="number">' +
         sec(original.time) +
-        '</span></div><b>→</b><div class="newTime"><span class="eyebrow">New brake</span><span class="number">' +
+        '</span></div><b>→</b><div class="newTime"><span class="eyebrow">' +
+        (rejected ? 'Rejected' : 'Proposed') +
+        '</span><span class="number">' +
         sec(candidate.time) +
         '</span></div></div>'
       : '';
@@ -503,8 +526,9 @@ const Desk = (() => {
         (candidate.gap === original.gap ? ' · unchanged' : ' · from ' + mm(original.gap))
       : 'Keep the power disconnected. No replacement or motor program is issued.';
     el('download').innerHTML =
-      (candidate ? 'Save repair files' : 'Save the diagnosis') + ' <span aria-hidden="true">↓</span>';
-    text('toSteps', candidate ? 'View the steps ↘' : 'Inspect the frame ↘');
+      (rejected ? 'Save dry comparison' : candidate ? 'Save repair files' : 'Save the diagnosis') +
+      ' <span aria-hidden="true">↓</span>';
+    text('toSteps', rejected ? 'Inspect proposal ↘' : candidate ? 'View the steps ↘' : 'Inspect the frame ↘');
     text(
       'dry',
       candidate
@@ -513,11 +537,13 @@ const Desk = (() => {
     );
     text(
       'workTitle',
-      candidate
-        ? result.action === 'patch'
-          ? 'Keep the original frame'
-          : 'Make the exchange'
-        : 'Check the original frame',
+      rejected
+        ? 'Rejected proposal · dry comparison'
+        : candidate
+          ? result.action === 'patch'
+            ? 'Keep the original frame'
+            : 'Make the exchange'
+          : 'Check the original frame',
     );
     text(
       'stockHint',

@@ -153,8 +153,9 @@ def guide(d, capture, change, independent):
         "Simulation replay" if capture["source"] == "synthetic" else "Local recording of unverified origin"
     )
     dest = d.get("chosen")
+    rejected = (independent["reference"] or {}).get("status") == "hold"
     text = [
-        f"# {ACTIONS[d['action']]}",
+        "# Stop · rejected proposal for dry comparison only" if rejected else f"# {ACTIONS[d['action']]}",
         "",
         f"**{source}. Dry review only.** No physical success or custom-course pass is inferred.",
         "",
