@@ -238,7 +238,7 @@ def run(out):
     }
     save(out / "landmark.json", summary)
     with (out / "landmark.csv").open("w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(
             [
                 "case",

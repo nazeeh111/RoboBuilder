@@ -214,6 +214,17 @@ illustrate a separate stop comparison. The registered comparator was
 3.05 s. Idealized marked images and fixed simulated latency leave
 physical reliability open.
 
+## New full-model starts with changing conditions
+
+In [a further paired trial](LANDMARK.md), two new raised layouts and
+four new ramp settings produced 64 initial failures among 128 starts.
+On the same restarts, an unchanged 3.05 s timer rescued 29. Taking
+a timer from the failed film rescued 50. Observing the same landmark
+on the retry rescued 54. No replacement was permitted. Four gains
+and no losses give a paired interval from 0.00 to 14.09 percentage
+points versus the first film. Every outstanding live failure hit the
+2.85 s lower time bound.
+
 ## Trial accounting and what remains unknown
 
 A success on the stress courses requires crossing with the rear beyond
