@@ -1,0 +1,303 @@
+"""Reconstruct the clock controls, check the sealed starts and score the two populations separately."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import math
+from collections import Counter
+from pathlib import Path
+
+from checks.motion.clock_test import (
+    ADDED,
+    ARMS,
+    FIRST,
+    GRADES,
+    LIVE,
+    PRIOR,
+    RETRO,
+    choose,
+    freeze,
+    jobs,
+    retrospective,
+    settings,
+    within,
+)
+from checks.motion.slope_gate import FRAMES, GATE, INITIAL, SLOPES
+from checks.motion.slope_report import (
+    check_observation,
+    contrast,
+    divide,
+    identities,
+    verify_gate,
+)
+from checks.motion.slope_test import RETRY as OLD
+from checks.motion.slope_test import library
+from forge.io import ROOT, digest, encode, read, require, save, sha
+
+
+def audit(stage, data):
+    g = read(GATE)
+    ids = identities()
+    verify_gate(g, ids)
+    retro = stage == "clock-retro"
+    require(data["lock"] == freeze(retro), "changed run conditions")
+    items = settings(retro)
+    if stage == "clock-first":
+        require(data["runs"].keys() == items.keys(), "incomplete starts")
+        for k, i in items.items():
+            v = data["runs"][k]
+            check_observation(v, i, INITIAL, ids)
+            bank = library(g, i["frame"], i["s"])
+            require(v["actions"] == choose(i, v["x"], bank), "wrong first choices")
+        return
+    src = RETRO if retro else FIRST
+    picks = read(src)
+    if retro:
+        require(picks == retrospective(), "retrospective replay changed")
+        initial = read(PRIOR)["runs"]
+    else:
+        audit("clock-first", picks)
+        initial = picks["runs"]
+    failed = {k for k, v in initial.items() if not v["held"]}
+    require(data["first_sha256"] == sha(src) and data["runs"].keys() == failed, "unmatched trials")
+    for key, group in data["runs"].items():
+        opts = picks["runs"][key] if retro else picks["runs"][key]["actions"]
+        require(group.keys() == opts.keys() == set(ADDED if retro else ARMS), "incomplete options")
+        cache = {}
+        series = []
+        for arm, v in group.items():
+            act = opts[arm]
+            if arm == "first" and act is None:
+                require(v == {"held": False, "omitted": "no timely first-film slot"}, "missed deadline")
+                continue
+            check_observation(v, items[key], act, ids)
+            require(cache.setdefault(digest(act), v) == v, "duplicate policy differs")
+            if "omitted" not in v:
+                series.append(v)
+        require(bool(series), "no attempt")
+        before = min(min(len(r["x"]), math.ceil((r["ms"] or 4050) / 125)) for r in series)
+        require(len({tuple(r["x"][:before]) for r in series}) == 1, "different pre-brake pixels")
+
+
+def merge(stage, folder):
+    result = None
+    for job in jobs(stage):
+        page = read(folder / f"{stage}-{job}.json")
+        rows = page.pop("runs")
+        if result is None:
+            result = {**page, "runs": {}}
+        items = settings(stage == "clock-retro")
+        require(
+            page == {k: v for k, v in result.items() if k != "runs"}
+            and all(k in items and within(stage, job, items[k]) for k in rows)
+            and result["runs"].keys().isdisjoint(rows),
+            "wrong or repeated batch",
+        )
+        result["runs"].update(rows)
+    audit(stage, result)
+    dest = GRADES.get(stage, FIRST)
+    require(not dest.exists() or read(dest) == result, "refusing to overwrite a deposit")
+    if not dest.exists():
+        with dest.open("xb") as f:
+            f.write(encode(result) + b"\n")
+    print("VERIFIED", dest.name, sha(dest), len(result["runs"]), "cases")
+    if stage == "clock-first":
+        print("First failures", sum(not v["held"] for v in result["runs"].values()))
+
+
+def totals(starts, runs, keys):
+    n = len(keys)
+    initial = [starts[k] for k in keys]
+    failed = [k for k in keys if k in runs]
+    data = {}
+    for arm in ARMS:
+        batch = [runs[k][arm] for k in failed]
+        retry = [r for r in batch if "omitted" not in r]
+        rows = initial + retry
+        live = len(retry) if arm in LIVE else 0
+        wins = sum(r["held"] for r in retry)
+        solved = n - len(failed) + wins
+        count = len(rows)
+        price = 8 * n + 2 * count
+        require(solved == sum(r["held"] for r in rows), "credit mismatch")
+        data[arm] = {
+            "cases": n,
+            "failures": len(failed),
+            "holds": solved,
+            "rescues": wins,
+            "per_failure": divide(wins, len(failed)),
+            "missed_cases": n - solved,
+            "retried": len(retry),
+            "additional_cameras": live,
+            "omissions": dict(Counter(r["omitted"] for r in batch if "omitted" in r)),
+            "timer_ms": dict(Counter(str(r["ms"]) for r in retry)),
+            "events": dict(Counter(r["event"]["reason"] for r in retry)),
+            "missing_timer": sum(r["ms"] is None for r in retry),
+            "attempts": count,
+            "attempts_per_hold": divide(count, solved),
+            "new_assemblies": 0,
+            "total": price / 10,
+            "with_camera": (price + live) / 10,
+            "cost_per_hold": divide(price, 10 * solved),
+            "cost_per_hold_with_camera": divide(price + live, 10 * solved),
+            "diverged": sum(r["diverged"] for r in rows),
+            "crossed": sum(r["crossed"] for r in rows),
+            "crossed_without_hold": sum(r["crossed"] and not r["held"] for r in rows),
+            "retry_crossings_without_hold": sum(r["crossed"] and not r["held"] for r in retry),
+            "support_lost": sum(
+                (r["window"] or {}).get("first_support_violation_s") is not None for r in rows
+            ),
+            "timer_rejected_on_stock": sum(
+                runs[k][arm].get("ms") is not None
+                and runs[k][arm]["ms"] not in starts[k]["actions"]["stock_crossed"]
+                for k in failed
+            ),
+        }
+    return data
+
+
+def report(stage, out):
+    retro = stage == "clock-retro"
+    data = read(GRADES[stage])
+    audit(stage, data)
+    settings_used = settings(retro)
+    first = read(PRIOR if retro else FIRST)["runs"]
+    runs = data["runs"]
+    picks = read(RETRO if retro else FIRST)["runs"]
+    controllers = {k: picks[k] if retro else picks[k]["actions"] for k in runs}
+    fresh = sum(len({digest(v) for v in p.values() if v}) for p in controllers.values())
+    if retro:
+        old = read(OLD)["runs"]
+        require(old.keys() == runs.keys(), "different case sample")
+        for k, v in runs.items():
+            v.update({a: old[k][a] for a in ARMS if a not in ADDED})
+            # Compare the new camera trace to the earlier actual-drawing trace
+            # before the first brake. Never mix clocks on a mismatched restart.
+            for a in ADDED:
+                x, y = v[a], v["actual_crossed"]
+                if "omitted" in x:
+                    continue
+                cut = min(len(x["x"]), len(y["x"]), math.ceil(min(x["ms"] or 4050, y["ms"] or 4050) / 125))
+                require(x["x"][:cut] == y["x"][:cut], "different historical restart")
+                if x["ms"] == y["ms"]:
+                    require(x == y, "same historical timer changed")
+    contrasts = [
+        ("actual_crossed", "all"),
+        ("actual_held", "actual_crossed"),
+        ("actual_crossed", "stock_crossed"),
+        ("actual_held", "centre"),
+        ("actual_held", "first"),
+        ("actual_held", "direct"),
+        ("actual_held", "unchanged"),
+        ("centre", "first"),
+        ("centre", "direct"),
+        ("all", "stock_crossed"),
+    ]
+    stats = {
+        "scope": "Post-hoc on original restarts"
+        if retro
+        else "Reserved wider stress on known chassis and slopes",
+        "physical_trials": 0,
+        "physical_result": None,
+        "record": sha(GRADES[stage]),
+        "start_digest": sha(PRIOR if retro else FIRST),
+        "settings": digest(settings_used),
+        "computed_new_starts": 0 if retro else len(first),
+        "computed_new_retries": fresh,
+        "original_screen": sha(GATE),
+        "first_events": dict(Counter(v["event"]["reason"] for v in first.values())),
+        "totals": totals(first, runs, list(first)),
+        "angle": {
+            str(s): totals(first, runs, [k for k, i in settings_used.items() if i["s"] == s]) for s in SLOPES
+        },
+        "frame": {
+            f: totals(first, runs, [k for k, i in settings_used.items() if i["frame"] == f]) for f in FRAMES
+        },
+        "contrasts": [contrast(runs, a, b) for a, b in contrasts],
+        "same_clock_as_drawing": {
+            a: sum(
+                v[a].get("ms") is not None and v[a].get("ms") == v["actual_crossed"]["ms"]
+                for v in runs.values()
+            )
+            for a in ARMS
+        },
+    }
+    save(out / (stage + "-results.json"), stats)
+    with (out / (stage + ".csv")).open("w", newline="") as stream:
+        w = csv.writer(stream, lineterminator="\n")
+        w.writerow(
+            [
+                "case",
+                "arm",
+                "first_held",
+                "first_event",
+                "first_frame",
+                "retried",
+                "rescued",
+                "held",
+                "omitted",
+                "expected_ms",
+                "retry_event",
+                "retry_frame",
+                "brake_ms",
+                "charged_read",
+                "crossed",
+                "edge_mm",
+                "lost_support_s",
+                "diverged",
+                "program_sha256",
+            ]
+        )
+        for k, origin in first.items():
+            for a in ARMS:
+                row = runs[k][a] if k in runs else origin
+                retry = k in runs and "omitted" not in row
+                event = row.get("event") if retry else None
+                choice = (
+                    controllers[k][a]
+                    if k in controllers and a in controllers[k]
+                    else origin["actions"].get(a)
+                )
+                window = row.get("window") or {}
+                w.writerow(
+                    [
+                        k,
+                        a,
+                        int(origin["held"]),
+                        origin["event"]["reason"],
+                        origin["event"]["frame"],
+                        int(retry),
+                        int(retry and row["held"]),
+                        int(row["held"]),
+                        row.get("omitted"),
+                        choice if k in runs and type(choice) is int else "",
+                        (event or {}).get("reason"),
+                        (event or {}).get("frame"),
+                        row.get("ms"),
+                        int(a in LIVE and retry),
+                        row.get("crossed"),
+                        window.get("worst_edge_mm"),
+                        window.get("first_support_violation_s"),
+                        row.get("diverged"),
+                        row.get("design_sha256"),
+                    ]
+                )
+    print(stage, digest(stats), [(k, v["rescues"]) for k, v in stats["totals"].items()])
+    print("PRIMARY", stats["contrasts"][0])
+    return stats
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--merge", choices=("clock-first", *GRADES))
+    p.add_argument("--shards", type=Path)
+    p.add_argument("--out", type=Path, default=ROOT / "out/clock-report")
+    p.add_argument("--stage", choices=GRADES)
+    args = p.parse_args()
+    if args.merge:
+        require(args.shards, "supply --shards")
+        merge(args.merge, args.shards)
+    else:
+        for stage in [args.stage] if args.stage else GRADES:
+            report(stage, args.out)
