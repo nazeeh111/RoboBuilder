@@ -319,6 +319,9 @@ async function main() {
      E("workModes").children[2].click();
      Timing.select('measure');
      fits("time requested");
+     const price=E('costCompare');
+     ok(price.parentNode.matches('.comparePanel')&&price.clientWidth>price.parentNode.clientWidth*.82,'narrow comparison');
+     ok(E('policyResults').scrollWidth<=E('policyResults').clientWidth+1,'cost label overflow');
      ok(Timing.inspect().action==="measure"&&!Timing.inspect().brake_ms&&!Timing.packet()["retry.jsonl"],"early action");
      E('timeReveal').click();ok(Timing.inspect().action==='event'&&Timing.inspect().brake_ms===2750&&Timing.packet()['retry.jsonl'],'wrong retry');
      Timing.select('drift');
@@ -396,6 +399,9 @@ async function main() {
     }
     await evaluate('Timing.select("measure");scrollTo(0,0);true');
     if (width !== 320) await capture('retry-' + width);
+    await evaluate('E("costCompare").parentNode.scrollIntoView({block:"end"});true');
+    if (width !== 320) await capture('prices-' + width);
+    await evaluate('scrollTo(0,0);true');
     await evaluate('E("workModes").children[0].click();true');
   }
   assert.deepEqual(errors, []);
