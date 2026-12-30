@@ -1130,24 +1130,6 @@ const Desk = (() => {
     text('goTime', t.toFixed(3) + ' s');
     if (preview.readyState) preview.currentTime = t;
   };
-  function seek(video, t) {
-    return new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => {
-        cleanup();
-        reject(Error('The decoder did not supply a frame. Try the command line.'));
-      }, 8000);
-      function cleanup() {
-        clearTimeout(timeout);
-        video.removeEventListener('seeked', done);
-      }
-      function done() {
-        cleanup();
-        resolve();
-      }
-      video.addEventListener('seeked', done, { once: true });
-      video.currentTime = t;
-    });
-  }
   async function scan(video, camera, token) {
     const canvas = document.createElement('canvas');
     canvas.width = 320;
@@ -1157,7 +1139,8 @@ const Desk = (() => {
     const size = Math.min(49, Math.round(video.duration * 8) - Math.round(camera.go_s * 8));
     for (let i = 0; i < size; i++) {
       if (token !== session) throw Error('Cancelled.');
-      await seek(video, Math.min(video.duration - 0.0001, camera.go_s + (i + 0.5) / 8));
+      await Room.seek(video, camera.go_s + (i + 0.5) / 8);
+      if (token !== session) throw Error('Cancelled.');
       ctx.drawImage(video, 0, 0, 320, 180);
       const p = RepairPolicy.readMarker(ctx.getImageData(0, 0, 320, 180).data);
       if (p == null)

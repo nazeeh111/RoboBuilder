@@ -232,7 +232,8 @@ async function main() {
       await evaluate('Desk.load(0);true');
       await waitFor('E("clip").readyState>=2');
       // Use a Blob through the real import path, bypassing any fixture labels or saved samples.
-      const item = await evaluate(String.raw`(async()=>{
+      for (let replay = 0; replay < 3; replay++) {
+        const item = await evaluate(String.raw`(async()=>{
         const db=JSON.parse(E("data").textContent),demo=db.examples[1];
         E("upload").click();
         await Desk.originalFile(new File(["{}"],"design.json"));
@@ -248,13 +249,18 @@ async function main() {
         await Desk.read();
         if(E("importer").open)throw Error(E("progress").textContent);
         const r=Desk.inspect();
-        return {chosen:r.chosen,match:r.track.every((p,i)=>p===demo.x[i]),points:r.track.length,origin:E("sim").textContent};
+        return {chosen:r.chosen,deltas:r.track.flatMap((p,i)=>p===demo.x[i]?[]:[[i,p,demo.x[i]]]),points:r.track.length,origin:E("sim").textContent};
       })()`);
-      console.log('Desk import', item);
-      assert.equal(item.chosen, 'pair-96-8x24-d2@3850');
-      assert.equal(item.points, 49);
-      assert.ok(item.match);
-      assert.match(item.origin, /UNVERIFIED/);
+        console.log('Desk import', item);
+        assert.equal(item.chosen, 'pair-96-8x24-d2@3850');
+        assert.equal(item.points, 49);
+        assert.deepEqual(item.deltas, []);
+        assert.match(item.origin, /UNVERIFIED/);
+        if (replay < 2) {
+          await evaluate('Desk.load(0);true');
+          await waitFor('E("clip").readyState>=2');
+        }
+      }
       // Use the actual video only. This clip faces left, with pre-roll and a non-default scale.
       const reversed = await evaluate(String.raw`(async()=>{
         Desk.load(5);

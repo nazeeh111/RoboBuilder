@@ -73,9 +73,21 @@ const Room = (() => {
     if (!Number.isFinite(video.duration)) throw Error('Load a clip first.');
     const dest = Math.max(0, Math.min(t, video.duration - 0.001));
     if (!video.seeking && video.readyState >= 2 && Math.abs(video.currentTime - dest) < 0.0001) return;
+    // A seeked event can precede the paint of the newly decoded image.
+    // Give paused media a presentation boundary before drawing to canvas.
+    const src = video.src;
     const done = eventOnce(video, 'seeked');
     video.currentTime = dest;
     await done;
+    await wait();
+    await wait();
+    if (
+      src !== video.src ||
+      video.seeking ||
+      video.readyState < 2 ||
+      Math.abs(video.currentTime - dest) > 0.001
+    )
+      throw Error('The selected frame changed during decoding. Check the recording and try again.');
   }
   function checkVideo(v) {
     if (
