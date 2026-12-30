@@ -18,6 +18,26 @@ The exact simulator uses Python 3.12, MuJoCo 3.12.0 and NumPy 2.5.3 on Linux. C+
 
 For the recorded evidence and preverified builds on macOS, use the smaller installation in [the README](../README.md). The author's Linux agent sandbox uses Bubblewrap. This extension's offline model generates strings from a closed grammar and executes none of the strings as shell or Python. For the full upstream harness and its own CLI prerequisites, follow [usage](usage.md).
 
+## Replay the repair experiments
+
+Use a full clone from [the public repository](https://github.com/nazeeh111/RoboBuilder).
+The [motion study](../study/motion/README.md) gives the reservation history,
+information boundaries and fresh-simulation commands. The fast path checks
+stored ledgers and the actual offline downloads with no device access.
+
+```sh
+python -m checks.motion.replay --scores-only --out out/motion-scores
+python -m checks.motion.distribution
+python -m forge repair --case deck02/283 --mode motion --out out/rails
+python -m forge check-repair out/rails
+```
+
+Use `python -m checks.motion.distribution --build out/new-release` to
+regenerate the desk, camera brake, wheel exchange and score archive together.
+Different H.264 encoders and ZIP libraries may change file bytes.
+The archive verifier independently checks the source, decoded tracks,
+schedules, part geometry, instructions, evidence and checksums.
+
 ## Run the recorded comparisons together
 
 ```sh

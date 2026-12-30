@@ -1,0 +1,42 @@
+{
+  "camera": {
+    "direction": "left",
+    "go_s": 0.25,
+    "origin_fraction": 0.81875,
+    "pixels_per_m": 228.965
+  },
+  "drawing": {
+    "bumps": [
+      [
+        295,
+        17.5635644219344
+      ],
+      [
+        398,
+        10.53813865316064
+      ]
+    ],
+    "landing_mm": 330.0617345665745,
+    "points": [
+      [
+        0,
+        0
+      ],
+      [
+        130,
+        -16
+      ],
+      [
+        210,
+        0
+      ],
+      [
+        475,
+        0
+      ]
+    ],
+    "surface": "custom"
+  },
+  "failed": true,
+  "first": "K88-small-1"
+}

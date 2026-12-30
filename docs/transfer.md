@@ -18,6 +18,28 @@ simulator. No real trials of the extension have been authorized or run.
 | The reweighted simulator transfers | Frozen residual, grip falsification, [replacement scores](../study/redesign/README.md) and a reproducible independent scoring API | Forecast registered before the next test and scored on different physical hardware with no reuse of fitting clips |
 | Fewer real assemblies are wasted | Budgeted replays and counterfactual simulations | A randomized experiment with new hardware, real hours, failed print records, interventions, unsuccessful chassis and uncertainty across independent setups |
 
+## What the repair desk still needs from a bench
+
+Every new result in the [motion experiments](../study/motion/README.md)
+comes from rendered video or simulation. The older physical recordings
+cannot grade a new timer, wheel swap or visual brake.
+
+| Proposed use | What must be measured independently |
+|---|---|
+| Use motion after a stall to decide whether to rebuild | Matched first and alternative trials of the exact programs. Hold out complete boards and chassis. Film approach, roll, contact and rebound, even on failures. Check sensitivity to calibration, frame drops and GO synchronization. |
+| Substitute the larger wheels | Confirm the contact location, loaded tyre radius, grip, gear clearance, actual rise and retention. Count unsuccessful exchanges and minutes spent, including diagnosis and rejected changes. |
+| Replace the solid collision box with the placed parts | Measure underside gaps and force or contact witnesses on independent robots. Register both predictions before filming. Score timing, support and calibration on untouched attempts. |
+| Use a camera to brake on the retry | Independently measure the hub marker, board limits, exposure and end-to-end delay through the receiver under load. Evaluate jitter, occlusion and disconnects. Test the complete tyre footprint, final margin and a five-second unassisted hold. |
+
+Keep the dry comparison files isolated from any actuation system. The
+125 ms computation allowance, 8 Hz monitoring, red marker and ideal
+camera placement are assumptions. A measured trigger supplies no proof
+that a real brake fired. Pre-register the trigger and compare a repeated
+timer, a timer inferred from the failed film and a live observation under
+matched restarts. Charge camera setup, failed readings and the cost of
+rebuilding separately. A person independent of selection must adjudicate
+physical success.
+
 ## Minimum evidence for a comparative trial
 
 The [pilot tool](pilot.md) creates a randomized schedule, locks the initial

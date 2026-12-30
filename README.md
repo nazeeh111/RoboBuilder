@@ -1,5 +1,42 @@
 # RoboBuilder
 
+**Turn a failed robot run into a specific change, or a reason to stop.** Open the
+offline repair desk, compare the motion, inspect the part that might catch,
+then save the motor proposal, parts to exchange and revised assembly order.
+For a new robot, [start with a task and a parts bin](#start-with-a-task-and-a-parts-bin).
+
+[Download the repair desk](https://github.com/nazeeh111/RoboBuilder/raw/main/builds/repair/RepairDesk.zip) · [Builder's guide](docs/repair.md) · [Camera brake](builds/repair/CameraBrake.zip) · [Wheel swap](builds/repair/Joint-K88.zip) · [Results and reproduction](study/motion/README.md)
+
+![A failed first run in RoboBuilder, showing a later timer rejected because it loses support](docs/figures/repair.jpg)
+
+Unzip the desk and open **index.html**. It runs locally without a server.
+Try **Deck 02** and **Deck 07**. They both read short at frame 15. One stays
+at 480 mm. The other peaks at 425 mm and rolls back 45 mm. Choose **Checked
+menu only** to see why one proposes two longer rails and the other keeps
+the robot untouched.
+
+**Crossing the line can hide a fall.** Both proposed fixed timers crossed
+in five full simulations apiece. They held the landing in only one and zero.
+Select **Try a camera brake** to see a second, live measurement decide when to
+brake. In a separate 16-setting simulation the camera held 16 times, the
+original timer 11. Those times must be measured again on the next run.
+
+**On unfamiliar chassis and obstacles**, the frozen clearance and timing
+rule rescued [226 of 350 failed simulations](study/motion/README.md#transfer-to-new-frames-and-obstacles).
+Direct video correction rescued 87. The new rule used 148 wheel exchanges
+and wasted 23 of them. Direct correction used 160 and wasted 97. An
+unconditional wheel strategy rescued two more runs at the cost of 12 more
+exchanges. These are paired simulation results. **No new robot was operated.**
+
+| Start here | What you get |
+|---|---|
+| [Repair a failed run](docs/repair.md) | Import a side-view MP4 and the exact starting design. Calibrate two points. Inspect the camera track, equipment and proposed change. |
+| [Build Ridge 96](builds/Ridge96.zip) | Checked parts, 3D instructions, insertion paths, command schedule and inspection plan. |
+| [Replay a real discrepancy](#watch-a-discrepancy) | Match the authors’ simulation, recording and replacement to the correct designs. |
+| [Inspect each simulated decision](builds/repair/MotionStudy.zip) | Per-method CSV, paired intervals and camera-brake checks. [Download hashes](builds/repair/SHA256SUMS) |
+
+## Existing builds and physical evidence
+
 Design a brick robot for an obstacle, check every piece, simulate the motor program and generate an offline assembly manual. When a real run disagrees with simulation, the controller can propose a different machine, change its prediction and motor timing, or ask for a measurement.
 
 [Build Ridge 96](builds/Ridge96.zip) · [See the evidence](study/RESULTS.md) · [Individual attempts](study/trials/README.md) · [Reproduce the comparisons](docs/reproduce.md) · [Run a controlled trial](docs/field-guide.md)
