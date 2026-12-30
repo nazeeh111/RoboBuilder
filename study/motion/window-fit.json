@@ -1,0 +1,203 @@
+{
+  "curve": [
+    {
+      "cutoff": 0,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 1,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 2,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 3,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 4,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 5,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 6,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 7,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 8,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 9,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 10,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 11,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 12,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 13,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 14,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 15,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 16,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 17,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 18,
+      "held": 54,
+      "observed": 64
+    },
+    {
+      "cutoff": 19,
+      "held": 54,
+      "observed": 54
+    },
+    {
+      "cutoff": 20,
+      "held": 54,
+      "observed": 36
+    },
+    {
+      "cutoff": 21,
+      "held": 54,
+      "observed": 21
+    },
+    {
+      "cutoff": 22,
+      "held": 54,
+      "observed": 14
+    },
+    {
+      "cutoff": 23,
+      "held": 54,
+      "observed": 14
+    },
+    {
+      "cutoff": 24,
+      "held": 54,
+      "observed": 14
+    },
+    {
+      "cutoff": 25,
+      "held": 54,
+      "observed": 14
+    },
+    {
+      "cutoff": 26,
+      "held": 54,
+      "observed": 14
+    },
+    {
+      "cutoff": 27,
+      "held": 54,
+      "observed": 14
+    },
+    {
+      "cutoff": 28,
+      "held": 54,
+      "observed": 14
+    },
+    {
+      "cutoff": 29,
+      "held": 54,
+      "observed": 14
+    },
+    {
+      "cutoff": 30,
+      "held": 54,
+      "observed": 14
+    },
+    {
+      "cutoff": 31,
+      "held": 54,
+      "observed": 14
+    },
+    {
+      "cutoff": 32,
+      "held": 54,
+      "observed": 14
+    },
+    {
+      "cutoff": 33,
+      "held": 50,
+      "observed": 0
+    }
+  ],
+  "development_sha256": "9b98c04885774ed1d7740dc7d0c9698fe6165cfb268b3e412c1f11f390fd2503",
+  "first_sha256": "774fb66ad47e5ac044f80ab58212b7543bd50f9c1db03fecea7f3df475be2896",
+  "selected": {
+    "cutoff": 32,
+    "held": 54,
+    "observed": 14
+  },
+  "without_angle": {
+    "24": {
+      "cutoff": 32,
+      "held": 42,
+      "observed": 14
+    },
+    "27": {
+      "cutoff": 32,
+      "held": 34,
+      "observed": 14
+    },
+    "31": {
+      "cutoff": 32,
+      "held": 45,
+      "observed": 13
+    },
+    "34": {
+      "cutoff": 32,
+      "held": 41,
+      "observed": 1
+    }
+  }
+}
