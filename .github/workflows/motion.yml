@@ -90,7 +90,7 @@ jobs:
       - if: inputs.stage == 'replay'
         run: |
           python -m checks.motion.replay --all-films --node
-          python -m unittest -q checks.test_motion checks.test_braking
+          python -m unittest -q checks.test_motion checks.test_braking checks.test_restarts
           python -m forge repair --case deck02/283 --out out/first
           python -m forge repair --case deck07/283 --out out/second
           python -m forge repair --case cut/00/117/K88 --out out/unreadable

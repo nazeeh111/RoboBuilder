@@ -101,9 +101,11 @@ async function capture(title) {
       console.log('PREVIEW', title, i / 3400, img.data.slice(i, i + 3400));
   }
 }
-async function download(name) {
+async function download(name, tool = 'Desk') {
   const zip = await evaluate(
-    '(async()=>{const b=new Uint8Array(await FieldKit.zip(Desk.packet()).arrayBuffer());let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);})()',
+    '(async()=>{const b=new Uint8Array(await FieldKit.zip(' +
+      tool +
+      '.packet()).arrayBuffer());let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);})()',
   );
   fs.writeFileSync(path.join(out, name + '.zip'), Buffer.from(zip, 'base64'));
 }
@@ -319,6 +321,12 @@ async function main() {
      fits("time requested");
      ok(Timing.inspect().action==="measure"&&!Timing.inspect().brake_ms&&!Timing.packet()["retry.jsonl"],"early action");
      E('timeReveal').click();ok(Timing.inspect().action==='event'&&Timing.inspect().brake_ms===2750&&Timing.packet()['retry.jsonl'],'wrong retry');
+     Timing.select('drift');
+     ok(Timing.inspect().action==='patch'&&Timing.inspect().brake_ms===2750&&E('timeEvidence').textContent.includes("Rejected"),"drift comparison");
+     pick("timeMode","watch");
+     ok(Timing.inspect().action==='measure'&&!Timing.packet()['design.json'],"command before a measurement");
+     E('timeReveal').click();
+     ok(Timing.inspect().action==='event'&&Timing.inspect().brake_ms===3500&&Timing.packet()['program.json'],"fresh retry");
      fits("time approved");
      E("syncJumps").children[1].click();
      ok(E('staticClock').textContent==='Brake fired'&&E('watchClock').textContent==='Waiting for line','sync timer');
@@ -377,6 +385,14 @@ async function main() {
       assert.equal(info[1].action, 'event');
       assert.equal(info[1].brake_ms, 2750);
       console.log('Desk timing import', info[1]);
+      await download('timing', 'Timing');
+      await evaluate('Timing.select("drift");pick("timeMode","watch");true');
+      await download('waiting', 'Timing');
+      await evaluate('E("timeReveal").click();true');
+      await download('trigger', 'Timing');
+      await evaluate('E("drift").scrollIntoView();E("syncJumps").children[4].click();true');
+      await waitFor('E("adaptiveRun").readyState>=2&&!E("adaptiveRun").seeking&&!E("staticRun").seeking');
+      await capture('comparison');
     }
     await evaluate('Timing.select("measure");scrollTo(0,0);true');
     if (width !== 320) await capture('retry-' + width);

@@ -487,3 +487,14 @@
     flex-wrap: wrap;
   }
 }
+.watchChoice {
+  margin: 0 0 18px;
+}
+.watchChoice label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.watchChoice select {
+  font-size: 15px;
+  font-weight: 600;
+}

@@ -177,7 +177,12 @@ const Observe = (() => {
     }
     s += line(X(index), 18, X(index), 146, '#18433b', 1.4, 'stroke-dasharray="3 3"');
     for (let j = 0; j <= 4; j++)
-      s += label(61 + j * 131.5, 168, +((j * Math.max(0, length - 1)) / 48).toFixed(1) + 's', 'middle');
+      s += label(
+        61 + j * 131.5,
+        168,
+        +((j * Math.max(0, length - 1)) / 48).toFixed(1) + 's',
+        j === 4 ? 'end' : 'middle',
+      );
     el('markGraph').innerHTML = s;
     const p = data[index];
     text('markDelta', p ? +p.x.toFixed(1) + ' px' : '—');

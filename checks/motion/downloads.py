@@ -72,6 +72,53 @@ def check(folder):
                 )
         print("Verified", case, token)
 
+    from checks.motion.window_gate import TABLE, draft
+    from forge.repair.event import check_proof
+    from forge.repair.restart import profiles
+    from forge.repair.retry_player import decide
+
+    for k, ms in (("waiting", None), ("trigger", 3500), ("timing", 2750)):
+        with ZipFile(folder / (k + ".zip")) as z:
+            require(z.testzip() is None and len(set(z.namelist())) == len(z.namelist()), "bad dry packet")
+            d = json.loads(z.read("decision.json"))
+            require(d["frame"] == "G104" and d["dry_only"] and d["physical_pass"] is None, "unknown decision")
+            profile = profiles()["G104"]
+            if d["policy"] == "watch":
+                profile["cutoff"] = 0
+
+            def values(file, archive=z):
+                series = [json.loads(t) for t in archive.read(file + ".jsonl").splitlines()]
+                require(all(r["frame"] == i for i, r in enumerate(series)), "gap")
+                return [r["x_5mm"] for r in series]
+
+            expected = decide(
+                profile, d["crest_mm"], values("first"), values("retry") if d["retry"] else None
+            )
+            require(
+                d["action"] == expected["action"] and d["brake_ms"] == expected["brake_ms"] == ms,
+                "different trigger",
+            )
+            if ms is None:
+                require(
+                    not set(z.namelist()).intersection({"design.json", "program.json", "reference.json"}),
+                    "premature action",
+                )
+                continue
+            with tempfile.TemporaryDirectory() as tmp:
+                _, path = draft("G104", ms, Path(tmp))
+                proof = json.loads(z.read("reference.json"))
+                require(
+                    path.read_bytes() == z.read("design.json") and proof == read(TABLE)["G104"][str(ms)],
+                    "different program",
+                )
+                check_proof(str(ms), path, proof)
+                require(
+                    json.loads(z.read("program.json")) == schedule(str(path), "ramp", 1), "different IR clock"
+                )
+                require(b"X = -4 and Z = 31.32" in z.read("ASSEMBLY.md"), "wrong G104 ruler")
+                require(len(json.loads(z.read("paths.json"))["placements"]) == 31, "missing parts")
+                print("Verified G104 timing", ms)
+
 
 if __name__ == "__main__":
     cmd = argparse.ArgumentParser(description=__doc__)

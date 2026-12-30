@@ -2,9 +2,9 @@
 
 import argparse
 import json
-from pathlib import Path
 import sys
 import tempfile
+from pathlib import Path
 
 from .io import ROOT, read, require, save
 from .package import PLANS, archive, design_task, motor_test, named, verify
@@ -25,6 +25,16 @@ def parser():
     p.add_argument("--setup", type=Path, help="use examples/axle-camera.json as a template")
     p = sub.add_parser("check-brake", help="verify the dry event brake and replay all examples")
     p.add_argument("folder", type=Path)
+    p = sub.add_parser("retry", help="analyze a G104, E104 or T112 hub recording and save the dry decision")
+    for k in ("design", "video", "setup", "out"):
+        p.add_argument("--" + k, type=Path, required=True)
+    p.add_argument("--inventory", type=Path)
+    p.add_argument("--retry-video", type=Path)
+    p.add_argument("--retry-camera", type=Path)
+    p = sub.add_parser("check-retry", help="verify a timing decision with optional re-decoding")
+    p.add_argument("folder", type=Path)
+    p.add_argument("--video", type=Path)
+    p.add_argument("--retry-video", type=Path)
     p = sub.add_parser("repair", help="turn the first failed camera view into a dry change or a stop")
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("--case", help="first simulation, e.g. deck02/283")
@@ -152,8 +162,35 @@ def handle(a):
             "qualified brake schedules · dry preview only · no physical verification",
         )
         return
+    if a.command in ("retry", "check-retry"):
+        from .repair.timing import audit, run
+
+        if a.command == "retry":
+            stock = read(a.inventory) if a.inventory else "upstream"
+            if isinstance(stock, dict) and "inventory" in stock:
+                stock = stock["inventory"]
+            info = run(
+                a.out,
+                a.design,
+                read(a.setup),
+                a.video,
+                a.retry_video,
+                read(a.retry_camera) if a.retry_camera else None,
+                stock,
+            )
+            folder = a.out
+        else:
+            info = audit(a.folder, a.video, a.retry_video)
+            folder = a.folder
+            if not a.video:
+                print("Replayed saved samples only. Supply the recordings to recheck video bytes.")
+        print(info["action"].upper(), info["frame"], info["why"])
+        if info["brake_ms"]:
+            print("Proposed time", info["brake_ms"], "ms. Dry only. No physical validation.")
+        print(folder / "CHANGE.md")
+        return
     if a.command in ("repair", "check-repair", "apply-repair"):
-        from .repair.handoff import audit, run, reproduce
+        from .repair.handoff import audit, reproduce, run
 
         if a.command == "apply-repair":
             print(reproduce(a.folder, a.before, a.out))
@@ -287,7 +324,7 @@ def handle(a):
 
         print(create(a.out, a.gallery))
     elif a.command == "attempts":
-        from .trials import assess, source, observations
+        from .trials import assess, observations, source
 
         result = assess(source(), observations())
         save(a.out, result)
@@ -320,8 +357,8 @@ def handle(a):
             )
         )
     elif a.command == "score-forecast":
-        from .loop import _check_trial
         from .forecast import score
+        from .loop import _check_trial
 
         require(not a.out.exists(), "will not overwrite an independent evaluation")
         trial = read(a.record)

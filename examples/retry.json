@@ -1,0 +1,12 @@
+{
+  "camera": {
+    "direction": "left",
+    "go_s": 0,
+    "origin_fraction": 0.6919521171255062,
+    "pixels_per_m": 215.2620710566234
+  },
+  "crest_mm": 397.989,
+  "failed": true,
+  "landing_mm": 352,
+  "marker": "axle_midpoint"
+}

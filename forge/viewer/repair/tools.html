@@ -44,8 +44,9 @@
  <p>Use a failed run to choose between a fixed motor change and another measurement. The red dot must be midway between the visible wheel hubs.</p></div>
  <button id="getRetry" class="strong dark">Save timing kit ↓</button></div>
  <div class="tray demoChoices" id="timingModes">
-   <button data-source="measure">Late arrival</button><button data-source="early">Early arrival</button><button data-source="lost">Marker lost</button><button data-source="mine">My recording</button>
+   <button data-source="measure">Late arrival</button><button data-source="drift">Changed pace</button><button data-source="early">Early arrival</button><button data-source="lost">Marker lost</button><button data-source="mine">My recording</button>
  </div>
+ <div class="tray watchChoice"><label for="timeMode">Retry measurement</label><select id="timeMode"><option value="learned">Ask selectively</option><option value="watch">Watch every retry</option></select><span class="hint" id="watchAdvice"></span></div>
  <div id="customTime" hidden class="padded">
   <h3>Identify the failed start</h3>
   <p>Use the 3.05 s starting file in the timing kit. Check the hardware, level 6, 25 mm gap, fixed side view and 352 mm level landing. This setup is separate from the 29-piece deck examples.</p>
@@ -80,7 +81,7 @@
   </article>
  </div>
  <section class="padded comparePanel" id="drift">
-   <div class="graphHeader"><div><span class="eyebrow">Matched simulation · G104 · 32°</span><h2>When the first film gets it wrong</h2></div></div>
+   <div class="graphHeader"><div><span class="eyebrow">Changed pace · separate G104 simulation · 32°</span><h2>When the first film gets it wrong</h2></div></div>
    <p>The first run reached the line at frame 21. The same robot was slower on the retry. Drag the shared clock to see what happens when the brake waits for a fresh reading.</p>
    <div class="synced">
      <div class="twins">

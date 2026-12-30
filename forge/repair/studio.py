@@ -217,6 +217,22 @@ def extras(retry_zip):
     require(sha(path) == film["clip_sha256"], "wrong replay")
     with ZipFile(retry_zip) as z:
         designs = {k: z.read(f"frames/{k}/3050/design.json").decode() for k in restart.profiles()}
+        branches = {
+            k: z.read(k).decode()
+            for k in z.namelist()
+            if k.startswith("frames/") or k in (*NOTICE, "TEST.md")
+        }
+    drift = "32/06/G104"
+    first = read(HERE / "window-first.json")["runs"][drift]
+    second = read(HERE / "window-retry.json")["runs"][drift]["live"]
+    from checks.motion.window_test import plan
+
+    pace = {"x": first["x"], "retry": second["x"], "frame": "G104", "crest_mm": plan()[drift]["crest_mm"]}
+    samples = restart.samples()
+    samples["drift"] = pace
+    samples["early"]["retry"] = read(HERE / "window-retry.json")["runs"][restart.FIXTURES["early"]]["live"][
+        "x"
+    ]
     counts = read(HERE / "window.json")["all"]
     films = {}
     for key, row in read(HERE / "optical-films.json").items():
@@ -228,7 +244,8 @@ def extras(retry_zip):
         "timing": {
             "films": films,
             "profiles": restart.profiles(),
-            "samples": restart.samples(),
+            "samples": samples,
+            "branches": branches,
             "designs": designs,
             "scores": {
                 arm: {k: r[k] for k in ("rescues", "observed_retries", "cost", "held")}

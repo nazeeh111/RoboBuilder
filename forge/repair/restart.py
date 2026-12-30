@@ -110,10 +110,7 @@ def generate(home):
                 require(
                     hubs["wheel_fr"][0] - hubs["wheel_rr"][0] == meta["span_mm"], "wrong marker reference"
                 )
-                guide = event.guide(design, steps, access, report["schedule"])
-                guide = guide.replace("Ridge 96 · Camera brake", name + " · Camera brake").replace(
-                    "X = 0 and Z = 31.32", f"X = {x:g} and Z = 31.32"
-                )
+                guide = event.guide(design, steps, access, report["schedule"], label=name)
                 require(name in guide and f"X = {x:g} and Z = 31.32" in guide, "incorrect marker guide")
                 (frame / "ASSEMBLY.md").write_text(guide)
     for key, v in samples().items():

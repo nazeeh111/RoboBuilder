@@ -41,6 +41,13 @@ const Timing = (() => {
   }
   function show() {
     const id = result?.action;
+    const rejected = (demo === 'early' && !!result?.brake_ms) || (demo === 'drift' && id === 'patch');
+    text(
+      'watchAdvice',
+      el('timeMode').value === 'watch'
+        ? 'Wait for a fresh camera signal on every readable start.'
+        : 'Use the first film unless the marker times out.',
+    );
     text('timeFrame', record?.frame || 'Raised drives');
     text('timeOrigin', demo === 'mine' ? 'Local · unverified' : 'Simulation');
     text(
@@ -48,21 +55,27 @@ const Timing = (() => {
       { measure: 'More evidence', stop: 'Stop', patch: 'Dry proposal', event: 'Measured retry' }[id] ||
         'No command',
     );
-    el('timeTag').dataset.warn = id === 'stop' || demo === 'early';
+    el('timeTag').dataset.warn = id === 'stop' || rejected;
     text(
       'timeHeading',
       {
         measure: 'Measure the retry',
         stop: 'Recover a clear view',
-        patch: 'Review a ' + s(result?.brake_ms) + ' brake',
-        event: 'The trigger chose ' + s(result?.brake_ms),
+        patch: rejected
+          ? 'Reject the ' + s(result.brake_ms) + ' timer'
+          : 'Review a ' + s(result?.brake_ms) + ' brake',
+        event: rejected
+          ? 'Reject the ' + s(result?.brake_ms) + ' timer'
+          : 'The trigger chose ' + s(result?.brake_ms),
       }[id] || 'Check the first film',
     );
     text(
       'timeWhy',
       {
         measure:
-          'The first run never reached the line in time. Keep all 31 parts. Measure the hub position again during the retry.',
+          result?.first.reason === 'crossing'
+            ? 'Leave the robot unchanged. The first measurement may be stale on the next run. Use an independent retry recording.'
+            : 'The first run never reached the line in time. Keep all 31 parts. Measure the hub position again during the retry.',
         stop:
           result?.retry?.reason === 'timeout'
             ? 'The retry missed its deadline. Inspect the approach and contact. No command is issued.'
@@ -98,21 +111,29 @@ const Timing = (() => {
     );
     el('lineKey').lastElementChild.hidden = !result?.retry;
     el('timeEvidence').hidden = !(
-      demo === 'early' ||
-      (demo === 'measure' && id === 'event') ||
+      rejected ||
+      ((demo === 'measure' || demo === 'drift') && id === 'event') ||
       (demo === 'mine' && result?.brake_ms)
     );
-    el('timeEvidence').dataset.warn = demo !== 'measure';
+    el('timeEvidence').dataset.warn = rejected || demo === 'mine';
     text(
       'timeEvidence',
-      demo === 'early'
-        ? 'Rejected in the simulated replay. Even the earliest qualified timer missed this stop. Keep the robot unpowered.'
-        : demo === 'measure'
-          ? 'This retry held for five seconds in simulation. The first-film comparison at 3.35 s failed.'
-          : 'There is no independent stop check for this recording. Do not run the proposal.',
+      demo === 'drift'
+        ? id === 'event'
+          ? 'The camera held in this simulated restart. The first-film timer stopped short. Compare both runs below.'
+          : 'Rejected on this simulated retry. Try Watch every retry to inspect the new measurement.'
+        : demo === 'early'
+          ? 'Rejected in the simulated replay. Even the earliest qualified timer missed this stop. Keep the robot unpowered.'
+          : demo === 'measure'
+            ? 'This retry held for five seconds in simulation. The first-film comparison at 3.35 s failed.'
+            : 'There is no independent stop check for this recording. Do not run the proposal.',
     );
-    el('timeReveal').hidden = demo !== 'measure' || id !== 'measure';
+    el('timeReveal').hidden = !state.samples[demo]?.retry || id !== 'measure';
     el('timeRecord').hidden = !result;
+    text(
+      'timeRecord',
+      !result?.brake_ms ? 'Save decision ↓' : rejected ? 'Save dry comparison ↓' : 'Save motor files ↓',
+    );
     el('timeAgain').hidden = demo !== 'mine' || !(id === 'measure' || result?.retry);
     graph();
   }
@@ -134,23 +155,46 @@ const Timing = (() => {
       frame: record.frame,
       crest_mm: record.crest_mm,
       calibration: record.calibration || null,
+      policy: el('timeMode').value,
     });
     files['READ-ME.txt'] = [
       el('timeHeading').textContent,
       el('timeWhy').textContent,
       el('timeEvidence').hidden ? '' : el('timeEvidence').textContent,
-      'Simulation study only. No hardware control. Use the separate timing kit to inspect the applicable dry program.',
+      result.brake_ms
+        ? 'Dry comparison only. Keep every piece. Inspect ASSEMBLY.md and program.json. The 25 mm gap and level 6 are unchanged. A measured retry time must never be used as a preset.'
+        : 'Measurement only. This file contains no command for a retry.',
       '',
     ].join('\n\n');
+    const parts = state.branches;
+    for (const filename of ['LICENSE', 'LICENSE-BSD', 'LICENSE-DATA', 'NOTICE.md'])
+      files[filename] = parts[filename];
+    if (result.brake_ms) {
+      const prefix = 'frames/' + record.frame + '/';
+      for (const filename of ['ASSEMBLY.md', 'assembly.json', 'paths.json', 'inventory.csv'])
+        files[filename] = parts[prefix + filename];
+      for (const filename of ['design.json', 'program.json', 'reference.json'])
+        files[filename] = parts[prefix + result.brake_ms + '/' + filename];
+      files['before.json'] = state.designs[record.frame];
+      files['TEST.md'] = parts['TEST.md'];
+      if (Object.values(files).some((v) => typeof v !== 'string')) throw Error('Incomplete dry schedule.');
+    }
     return files;
   }
   function compute() {
-    result = Retry.advise(state.profiles[record.frame], record.crest_mm, record.x, record.retry || null);
+    const base = state.profiles[record.frame];
+    result = Retry.advise(
+      el('timeMode').value === 'watch' ? { ...base, cutoff: 0 } : base,
+      record.crest_mm,
+      record.x,
+      record.retry || null,
+    );
     show();
   }
   function dataset(key) {
     serial++;
     demo = key;
+    el('timeMode').value = 'learned';
     for (const btn of document.querySelectorAll('[data-source]'))
       btn.setAttribute('aria-pressed', btn.dataset.source === key);
     el('customTime').hidden = key !== 'mine';
@@ -166,8 +210,8 @@ const Timing = (() => {
     compute();
   }
   function reveal() {
-    if (demo === 'measure' && result.action === 'measure') {
-      record.retry = state.samples.measure.retry;
+    if (state.samples[demo]?.retry && result.action === 'measure') {
+      record.retry = state.samples[demo].retry;
       compute();
     }
   }
@@ -504,6 +548,19 @@ const Timing = (() => {
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stopVideo();
   });
+  el('timeMode').onchange = () => {
+    serial++;
+    if (!record) {
+      show();
+      return;
+    }
+    delete record.retry;
+    if (record.calibration) delete record.calibration.retry;
+    el('againFile').value = '';
+    clear(el('againVideo'));
+    el('againCal').hidden = true;
+    compute();
+  };
   el('timeBudget').oninput = prices;
   el('timeAnalyze').onclick = () => analyze('time');
   el('againAnalyze').onclick = () => analyze('again');

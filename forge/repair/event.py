@@ -102,11 +102,14 @@ def check_proof(token, path, proof):
     )
 
 
-def guide(design, steps, access, schedule):
+def guide(design, steps, access, schedule, *, label="Ridge 96"):
     places = {p["name"]: p for p in design["parts"]}
+    hubs = [places[key]["pos_mm"] for key in ("wheel_fr", "wheel_rr")]
+    midpoint = tuple((a + b) / 2 for a, b in zip(*hubs, strict=True))
+    require(midpoint[2] == 31.32, "this camera guide requires large wheels")
     approach = {r["part"]: r["from"] for r in access["placements"]}
     text = [
-        "# Ridge 96 · Camera brake",
+        f"# {label} · Camera brake",
         "",
         "**Dry fit only.** The gap is 25 mm. No print is required. Check inventory.csv first.",
         "Keep power isolated. X is forward, Y points left and Z up. Positions are model origins in mm. A stud pitch is 8 mm.",
@@ -142,7 +145,7 @@ def guide(design, steps, access, schedule):
         "",
         (
             "For a future controlled camera test, mark the midpoint between the two axle centres on the visible side, "
-            "level with their line. In the level model this is X = 0 and Z = 31.32 mm. Use the marker plane for the ruler. "
+            f"level with their line. In the level model this is X = {midpoint[0]:g} and Z = {midpoint[2]:g} mm. Use the marker plane for the ruler. "
             "Do not reuse a centre-of-mass calibration. A real marker and its mass, clearance and retention remain unverified."
         ),
         "",

@@ -61,6 +61,12 @@ missing position. Never interpolate or duplicate a missing frame.
 python3 control.py --frame G104 --crest-mm 430.642 --first first.jsonl
 ```
 
+The fitted rule asks for another reading only after a timeout. If the
+drive may differ on the next run, include `--watch` on both invocations
+to request a fresh stream after any readable start. The measured motion
+can change even when the first recording is clear. Both options block
+an invalid first view.
+
 Only if the first response asks for another reading, add
 `--retry-file retry.jsonl` with a different independently obtained series.
 The first and retry markers must be calibrated separately. A different

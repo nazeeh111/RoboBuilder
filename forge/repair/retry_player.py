@@ -47,7 +47,11 @@ def decide(profile, crest, first, retry=None):
         if follow and follow["reason"] == "timeout":
             why = "The retry missed the line by the deadline. No proposal. Check drive, contact and scale separately."
     elif action == "measure":
-        why = "The first film never reached the line in time. Keep all 31 pieces. The retry needs its own hub measurement."
+        why = (
+            "Keep all 31 pieces. The retry needs its own hub measurement."
+            if event["reason"] == "crossing"
+            else "The first film never reached the line in time. Keep all 31 pieces. The retry needs its own hub measurement."
+        )
     elif action == "patch":
         why = "Keep all 31 pieces, 25 mm gap and level 6. Review the timer from the first film. No retry measurement used."
     else:
@@ -99,6 +103,7 @@ def main():
     p.add_argument("--crest-mm", type=float)
     p.add_argument("--show-retry", action="store_true", help="feed the requested simulated retry")
     p.add_argument("--retry-file", type=Path)
+    p.add_argument("--watch", action="store_true", help="request live observation on every readable start")
     a = p.parse_args()
     meta = json.loads((ROOT / "manifest.json").read_text())
     if meta["dry_only"] is not True or meta["physical_pass"] is not None:
@@ -117,13 +122,17 @@ def main():
     else:
         if a.show_retry or a.frame is None or a.crest_mm is None:
             p.error("supply --frame and --crest-mm with --first")
-        if a.retry_file and a.retry_file.resolve() == a.first.resolve():
+        if a.retry_file and (
+            a.retry_file.resolve() == a.first.resolve() or a.retry_file.read_bytes() == a.first.read_bytes()
+        ):
             p.error("two independent files required")
         frame = a.frame
         crest = a.crest_mm
         first = rows(a.first)
         second = rows(a.retry_file) if a.retry_file else None
     profile = profiles[frame]
+    if a.watch:
+        profile = {**profile, "cutoff": 0}
     result = decide(profile, crest, first, second)
     if second is not None and not result["retry"]:
         p.error("no second input was requested")

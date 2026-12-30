@@ -16,7 +16,10 @@ including a new rear-biased layout. Only **2.75 s** passed at all
 three layouts. The 2.25, 2.40, 2.50 and 2.65 s files remain in the
 [gate record](window-gate.json) as rejections. The expanded clock
 waits for the first allowed slot at least 125 ms after measuring the
-line. There are 13 reachable camera schedules per frame.
+line. Of the 13 approved camera slots per frame, 11 are reachable by
+a crossing and one by timeout. The previous 2.85 s slot remains in the
+library for comparison. With the expanded rule, consecutive observations
+lead directly from 2.75 to 2.90 s.
 
 The [measurement rule](window-fit.json) was learned on the earlier
 64 failures. For every possible cutoff on the arrival frame, count
