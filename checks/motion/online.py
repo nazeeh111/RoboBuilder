@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 
 from checks.containment import WHEELS, accepted, measure, rig
-from checks.motion.brake import full_cases, tagged
+from checks.motion.brake import full_cases, shuffled, tagged
 from checks.motion.records import emit
 from forge.io import ROOT, read, require, save, sha
 from forge.lab import LABEL, MARK
@@ -35,6 +35,11 @@ LOOK_X = 0.29
 NEAR_HUB_Y = -0.056
 DISTANCE = 1.20
 FOV = 40.0
+
+
+def held_out():
+    draws = shuffled(16, "camera-feedback/1", [(0.93, 1.13), (0, 0.125), (-0.0015, 0.0015)])
+    return {f"rgb{i:02d}": v for i, v in enumerate(draws)}
 
 
 def calibration():
@@ -88,10 +93,11 @@ class Camera:
             g.emission = 0.68
             scene.ngeom += 1
         rgb = self.renderer.render().copy()
+        rgb[:19, :46] = [16, 52, 53]
         for i, g in enumerate("SIM"):
             for j, line in enumerate(LABEL[g]):
                 for a, on in enumerate(line):
-                    if on:
+                    if on == "1":
                         rgb[5 + j * 2 : 7 + j * 2, 8 + 10 * i + a * 2 : 10 + 10 * i + a * 2] = [255] * 3
         return rgb
 
@@ -212,7 +218,8 @@ class Reader:
 class Sink:
     """Callback at the simulator's public frame recording boundary."""
 
-    def __init__(self, sim, keep=False, mask=False):
+    def __init__(self, sim, keep=False, mask=False, fixed=None):
+        self.fixed = fixed
         self.sim = sim
         self.camera = Camera(sim)
         self.reader = Reader(self.camera.calibration)
@@ -233,12 +240,17 @@ class Sink:
         if t >= len(self.times) * 0.01 - 0.0001:
             self.times.append(t)
             self.positions.append([frame["parts"][n][0] for n in WHEELS])
-        if self.decision is not None or t < len(self.trace) * 0.125 - 0.0001:
+        if not self.keep and self.decision is not None:
             return
-        require(abs(t - len(self.trace) * 0.125) < 0.001, "camera clock slipped")
+        i = len(self.frames) if self.keep else len(self.trace)
+        if t < i * 0.125 - 0.0001 or i >= 80:
+            return
+        require(abs(t - i * 0.125) < 0.001, "camera clock slipped")
         rgb = self.camera.image(frame, blocked=self.mask and len(self.trace) == 3)
         if self.keep:
             self.frames.append(rgb)
+        if self.decision is not None:
+            return
         reply = self.reader.push(rgb)
         self.trace.append(reply["x"])
         self.decision = reply["event"]
@@ -246,7 +258,7 @@ class Sink:
             return
         self.moment = t
         ms = self.decision["brake_ms"]
-        if ms is None:
+        if ms is None or self.fixed is not None:
             return
         require(
             ms in SLOTS and ms * 0.001 - t >= 0.124 and self.sim._fired == {0}, "cannot schedule future brake"
@@ -258,11 +270,11 @@ class Sink:
         self.camera.close()
 
 
-def trial(folder, label, *, keep=False, mask=False, pilot=False):
-    scenario = full_cases()[label]
-    _, path = construct(tagged(4050), folder / "design")
+def trial(folder, label, *, keep=False, mask=False, pilot=False, fixed=None):
+    scenario = {**full_cases(), **held_out()}[label]
+    _, path = construct(tagged(fixed or 4050), folder / "design")
     sim = rig(path, sha(path), scenario)
-    sink = Sink(sim, keep, mask)
+    sink = Sink(sim, keep, mask, fixed)
     sim.record = sink
     try:
         result = sim.run(t_max=4.15 if pilot else 10.0, stop_on_result=False, fps=200)
@@ -275,9 +287,10 @@ def trial(folder, label, *, keep=False, mask=False, pilot=False):
     brakes = {
         e.split(":")[0]: float(t) for t, e in result["events"] if e in ("motor_f: brake", "motor_r: brake")
     }
-    chosen = (sink.decision or {}).get("brake_ms")
+    chosen = fixed or (sink.decision or {}).get("brake_ms")
     entry = {
         "x": sink.trace,
+        "fixed_ms": fixed,
         "event": sink.decision,
         "at_s": sink.moment,
         "brakes": brakes,
@@ -327,8 +340,27 @@ if __name__ == "__main__":
             test["event"] == {"frame": 3, "brake_ms": None, "reason": "invalid marker"}, "bad marker accepted"
         )
         data["mask"] = test
+        data["fixed_preview"] = trial(ex / "timer", "nominal", fixed=3850, keep=True)
+        data["novel"] = {}
+        for label in held_out():
+            row = {
+                "event": trial(ex / label / "event", label),
+                "timer": trial(ex / label / "timer", label, fixed=3050),
+            }
+            data["novel"][label] = row
+            print(
+                "MEASURE",
+                label,
+                row["event"]["event"],
+                row["event"]["held"],
+                row["timer"]["held"],
+                flush=True,
+            )
+        data["clips"] = {k: sha(ex / k / "visual-SIM.mp4") for k in ("nominal", "timer")}
         save(ex / "online.json", data)
         emit("online", data)
-        emit(
-            "online-clip", {"video": base64.b64encode((ex / "nominal/visual-SIM.mp4").read_bytes()).decode()}
-        )
+        for key in data["clips"]:
+            emit(
+                "clip-" + key,
+                {"video": base64.b64encode((ex / key / "visual-SIM.mp4").read_bytes()).decode()},
+            )
