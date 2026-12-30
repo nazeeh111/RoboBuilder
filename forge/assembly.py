@@ -170,6 +170,20 @@ def sequence(design, family, report):
             "Gear centres are 16 mm apart. Mesh both pairs with slight backlash.",
             "axle_f axle_r gear_f gear_r",
         )
+        if spacing == 96 and parts["row_f"]["part"] == "3703":
+            require(parts["row_b"]["part"]=="3703" and parts["axle_f"]["pos_mm"][0]==48,"unknown long rails")
+            steps[2].action = (
+                "Fit the two 1×16 beams (3703), studs up with row_f on the right. From either end, "
+                "leave hole 1 clear. Hole 2 takes the wheel axle, holes 3 and 5 take pins and hole 4 aligns with the motor."
+            )
+            steps[3].action = (
+                "At each end feed the short shaft through hole 4 from that end into the socket. "
+                "Seat the pinion 8.2 mm outside the right rail centreline."
+            )
+            steps[4].action = (
+                "Feed the long shafts from the left through hole 2 at each end, at X = ±48 mm. "
+                "Centre both at Y = −8 mm. Mount the 24-tooth gears on the right in line with the pinions."
+            )
         if spacing in (88, 104):
             # Beam holes are indexed inward from the end closest to each module.
             forward = parts["axle_f"]["pos_mm"][0]
