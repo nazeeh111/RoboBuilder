@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, landmark-first, landmark-retry, window-gate, window-first, window-retry, hubs, optical-films, slope-gate, replay]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, landmark-first, landmark-retry, window-gate, window-first, window-retry, hubs, optical-films, slope-gate, slope-first, slope-retry, replay]
         required: true
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        frame: ${{ inputs.stage == 'new-edits' && fromJSON('["F104","R104","M112"]') || (inputs.stage == 'landmark-first' || inputs.stage == 'landmark-retry') && fromJSON('["24","27","31","34"]') || (inputs.stage == 'window-first' || inputs.stage == 'window-retry') && fromJSON('["23","26","28","32","33","35"]') || inputs.stage == 'slope-gate' && fromJSON('["180","200","220","245","265","295","300"]') || fromJSON('["other"]') }}
+        frame: ${{ inputs.stage == 'new-edits' && fromJSON('["F104","R104","M112"]') || (inputs.stage == 'landmark-first' || inputs.stage == 'landmark-retry') && fromJSON('["24","27","31","34"]') || (inputs.stage == 'window-first' || inputs.stage == 'window-retry') && fromJSON('["23","26","28","32","33","35"]') || inputs.stage == 'slope-gate' && fromJSON('["180","200","220","245","265","295","300"]') || (inputs.stage == 'slope-first' || inputs.stage == 'slope-retry') && fromJSON('["180","200","220","245","265","295"]') || fromJSON('["other"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 210
     env:
@@ -48,6 +48,13 @@ jobs:
         env:
           ANGLE: ${{ matrix.frame }}
           MODE: ${{ inputs.stage == 'window-first' && 'first' || 'retry' }}
+          MUJOCO_GL: glfw
+          LIBGL_ALWAYS_SOFTWARE: '1'
+      - if: inputs.stage == 'slope-first' || inputs.stage == 'slope-retry'
+        run: xvfb-run -a python -m checks.motion.slope_test "$MODE" --grade "$ANGLE"
+        env:
+          MODE: ${{ inputs.stage == 'slope-first' && 'first' || 'retry' }}
+          ANGLE: ${{ matrix.frame }}
           MUJOCO_GL: glfw
           LIBGL_ALWAYS_SOFTWARE: '1'
       - if: inputs.stage == 'slope-gate'
