@@ -1,0 +1,107 @@
+{
+  "domain": "Published Ramp 1 real views. 320 by 180 RGB at 8 Hz. Frames counted from first decoded image, not a verified motor GO.",
+  "reference": "One visual reading of the first near front tyre or drive reaching the central vertical strip. The actual deck extends outside the image. Its 352 mm ruler endpoint was estimated using the visible robot scale. The 64 mm Sonnet configuration is outside the two-point library. Its image strips were placed explicitly using 21.6 mm wheel radius and an approximate 88 px ruler. Treat this as an assisted observation. A hand-selected line cannot validate an inferred physical location.",
+  "revision": "ce606cd11281edab7dc90966fa21b02cc3a639a4",
+  "scope": "Timing of image change only. No calibrated pose, deployment claim, new trial or program outcome. Reference designs give nominal geometry, not exact trial identity.",
+  "views": {
+    "opus": {
+      "assisted_scale": true,
+      "design": "reference_results/designs/opus-5.5/ramp_L1/cross.json",
+      "geometry": {
+        "a": [
+          170,
+          94
+        ],
+        "b": [
+          266,
+          93
+        ],
+        "span_mm": 96
+      },
+      "hand_frame": 17,
+      "mode": "projected from two estimated marks",
+      "reference_design_sha256": "9aab2b6e1e2d1b5e3725636beb5fb0c34d9c11fb08d6fe07e69f88ccdc2910cd",
+      "strips": {
+        "x": [
+          189,
+          209,
+          236
+        ],
+        "y": [
+          79,
+          82,
+          85,
+          88,
+          91
+        ]
+      },
+      "video_sha256": "228655f6fa7724fb73e40e632486f5c017ef2ea170b553d72bbe8b61f812bfc1"
+    },
+    "sol": {
+      "assisted_scale": true,
+      "design": "reference_results/designs/gpt-6.1-sol/ramp_L1/cross.json",
+      "geometry": {
+        "a": [
+          178,
+          94
+        ],
+        "b": [
+          268,
+          93
+        ],
+        "span_mm": 104
+      },
+      "hand_frame": 21,
+      "mode": "projected from two estimated marks",
+      "reference_design_sha256": "7880285187203491bfcfef48a27f27d34135de344709815ad4216b66734e72d5",
+      "strips": {
+        "x": [
+          198,
+          217,
+          242
+        ],
+        "y": [
+          79,
+          82,
+          85,
+          88,
+          91
+        ]
+      },
+      "video_sha256": "2748937c60e1d1f78b9ac7fa5169c0eebf882b8182e07a61290bcb2b19994638"
+    },
+    "sonnet": {
+      "assisted_scale": true,
+      "design": "reference_results/designs/sonnet-5.5/ramp_L1/cross.json",
+      "geometry": {
+        "a": [
+          176,
+          95
+        ],
+        "b": [
+          264,
+          94
+        ],
+        "span_mm": 64
+      },
+      "hand_frame": 18,
+      "mode": "manual strips for 64 mm spacing and small wheels",
+      "reference_design_sha256": "1027ddfe30ed7eda072109f28f4dc173cb4d44a7bf57ce6865b5f5d0d1933551",
+      "strips": {
+        "x": [
+          182,
+          201,
+          226
+        ],
+        "y": [
+          85,
+          87,
+          89,
+          91,
+          93
+        ]
+      },
+      "video_sha256": "0ab5f4dd5da80c2f688f8f4b3a3f597acd3f52c748b8fa7d470cc5aaae091405"
+    }
+  }
+}
