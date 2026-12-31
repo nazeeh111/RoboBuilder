@@ -319,6 +319,34 @@ async function main() {
    })()`);
     console.log('Desk motion', width, result);
     if (width !== 320) await capture('track-' + width);
+    if (width === 1440) {
+      const review = await evaluate(String.raw`(async()=>{
+        const original=JSON.stringify(Observe.output().measurements);
+        if(!E('markReverse').disabled)throw Error("tracked points must not authorize a second anchor");
+        await Observe.reviewDemo();
+        const after=Observe.output(),b=after.backward_check;
+        if(JSON.stringify(after.measurements)!==original)throw Error('backward pass changed measurements');
+        if(!b||b.start!==34||b.measurements.length<4||b.measurements.at(-1).origin!=='example clicks')throw Error('review unavailable '+E("markHelp").textContent);
+        const jump=b.measurements.filter(v=>v.status!=='anchor'&&v.difference_px!==null).sort((a,b)=>b.difference_px-a.difference_px)[0];
+        if(!jump||+E('markRange').value!==jump.frame||!E('reviewRead').textContent.includes('px'))throw Error('bad peak audit');
+        return [b.measurements.length,jump.frame,jump.difference_px];
+      })()`);
+      console.log('Desk backward', review);
+      await capture('backward');
+      await evaluate(String.raw`(async()=>{
+        E('reviewClear').click();
+        await Observe.inspect(24);
+        if(Observe.output().backward_check!==null)throw Error('check not cleared');
+        const seed=Observe.output().measurements[24].points;
+        E('markReset').click();
+        const rect=E('markImage').getBoundingClientRect();
+        for(const [x,y] of seed)E("markImage").dispatchEvent(new MouseEvent("click",{clientX:rect.left+x*rect.width/480,clientY:rect.top+y*rect.height/270}));
+        await Observe.review();
+        const b=Observe.output().backward_check;
+        if(b?.start!==24||b.measurements.at(-1).origin!=='manual')throw Error('manual anchor ignored');
+        return true;
+      })()`);
+    }
     const event = await evaluate(String.raw`(async()=>{
      const ok=(v,k)=>{if(!v)throw Error(k)};
      const fits=k=>ok(document.documentElement.scrollWidth<=innerWidth+1,k+' overflow');

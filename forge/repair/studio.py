@@ -241,7 +241,12 @@ def extras(retry_zip):
         films[key] = {"video": encoded(clip.read_bytes()), "camera": row["camera"]}
     return {
         "ruler": ruler.catalogue(packets=("G104", "J96")),
-        "unmarked": {"anchors": reference["initial_only"], "video": encoded(path.read_bytes())},
+        "unmarked": {
+            "anchors": reference["initial_only"],
+            "video": encoded(path.read_bytes()),
+            # Two explicit demonstration clicks on the level section, independent of the forward path.
+            "review_anchor": {"frame": 34, "points": [[352, 112], [386, 112]]},
+        },
         "timing": {
             "films": films,
             "profiles": restart.profiles(),

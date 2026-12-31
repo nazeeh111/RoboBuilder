@@ -135,6 +135,8 @@ const Observe = (() => {
     busy = false,
     example = false,
     seekId = 0;
+  const changed = new Set();
+  let backward = null;
   function status(tag, title, reason, warn = false) {
     text('markState', tag);
     el('markState').dataset.warn = warn;
@@ -217,8 +219,100 @@ const Observe = (() => {
     fields.forEach((id, i) => (el(id).value = points[i >> 1]?.[i % 2] ?? ''));
     el('markA').setAttribute('aria-pressed', which === 0);
     el('markB').setAttribute('aria-pressed', which === 1);
+    checkControls(complete);
     paint();
     plot();
+  }
+  function checkFrame(i) {
+    const a = rows[i]?.points,
+      b = backward?.rows[i]?.points;
+    if (!b) return null;
+    const gap = a ? Math.max(...a.map((p, j) => Math.hypot(p[0] - b[j][0], p[1] - b[j][1]))) : null;
+    return {
+      frame: i,
+      points: b,
+      origin: i === backward.start ? backward.origin : 'backward',
+      difference_px: gap === null ? null : +gap.toFixed(3),
+      status:
+        i === backward.start
+          ? 'anchor'
+          : !a
+            ? 'backward only'
+            : gap > 4
+              ? 'disagreement'
+              : 'within four pixels',
+    };
+  }
+  function reviewData() {
+    if (!backward) return null;
+    const readings = backward.rows.map((_, i) => checkFrame(i)).filter(Boolean);
+    return {
+      start: backward.start,
+      stop: backward.stop,
+      reason: backward.reason,
+      use: 'retrospective inspection only',
+      measurements: readings,
+    };
+  }
+  function worst() {
+    return reviewData()
+      ?.measurements.filter((d) => d.status !== 'anchor' && d.difference_px !== null)
+      .sort((a, b) => b.difference_px - a.difference_px)[0];
+  }
+  function checkControls(complete) {
+    const seen = rows.some((v, i) => v?.points && i < index);
+    el('markReverse').disabled = busy || showing || !ready || !complete || changed.size !== 2 || !seen;
+    const result = reviewData();
+    el('reviewDemo').hidden = !example || !ready || !rows[0]?.points || Boolean(result);
+    el('reviewDemo').disabled = busy || showing;
+    for (const key of ['reviewResults', 'reviewClear', 'reviewKey']) el(key).hidden = !result;
+    el('reviewJump').hidden = !result || !worst();
+    for (const k of ['reviewJump', 'reviewClear']) el(k).disabled = busy || showing;
+    text(
+      'reviewHelp',
+      result
+        ? 'Violet squares show a separate estimate. Compare both points. Gaps in the original stay empty.'
+        : seen
+          ? 'Choose Mark again and select A and B on a later clear frame. Check backward keeps your forward trace.'
+          : 'Track forward first. Then choose a later frame and mark both points again to check earlier readings.',
+    );
+    if (!result) return;
+    const set = result.measurements;
+    const count = (s) => set.filter((r) => r.status === s).length;
+    text(
+      'reviewSummary',
+      count('within four pixels') +
+        ' close · ' +
+        count('disagreement') +
+        ' disagree by over 4 px · ' +
+        count('backward only') +
+        ' backward only',
+    );
+    const current = checkFrame(index);
+    const summary = !current
+      ? 'No backward reading on this frame.'
+      : current.status === 'anchor'
+        ? 'Starting pair for the backward check.'
+        : current.difference_px === null
+          ? 'Only the backward estimate reached this frame.'
+          : 'Largest point difference · ' + current.difference_px.toFixed(2) + ' px';
+    text('reviewRead', summary);
+    el('reviewRead').dataset.warn = current?.status === 'disagreement';
+    const colors = {
+      'within four pixels': '#117759',
+      disagreement: '#b94a0b',
+      'backward only': '#734f9c',
+      anchor: '#102c26',
+    };
+    el('reviewStrip').innerHTML = Array.from({ length }, (_, i) => {
+      const color = colors[checkFrame(i)?.status] || '#dae0dc';
+      return (
+        '<i style="background:' +
+        color +
+        (i === index ? ';box-shadow:0 0 0 2px #203e35;z-index:1' : '') +
+        '"></i>'
+      );
+    }).join('');
   }
   function paint() {
     ctx.setTransform(2, 0, 0, 2, 0, 0);
@@ -278,6 +372,14 @@ const Observe = (() => {
       ctx.textAlign = 'center';
       ctx.fillText(i ? 'B' : 'A', x, v + 3.3);
     });
+    for (const [x, y] of backward?.rows[index]?.points || []) {
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 3.3;
+      ctx.strokeRect(x - 10, y - 10, 20, 20);
+      ctx.strokeStyle = '#7232aa';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x - 10, y - 10, 20, 20);
+    }
   }
   function abandon() {
     generation++;
@@ -289,6 +391,8 @@ const Observe = (() => {
   function reset() {
     abandon();
     clear(video);
+    backward = null;
+    changed.clear();
     ready = false;
     rows = [];
     manual = [];
@@ -382,7 +486,7 @@ const Observe = (() => {
       status(
         'Pair ready',
         'Check the point order',
-        'Track forward from here. This will replace all later measurements. Use the same rear and front details throughout.',
+        'Track forward to replace later measurements or check backward to compare against the saved path. Keep A and B in the original order.',
       );
     else
       status(
@@ -403,6 +507,7 @@ const Observe = (() => {
           ? 0
           : 1;
     points[i] = pt;
+    changed.add(i);
     edit();
   };
   fields.forEach(
@@ -410,6 +515,7 @@ const Observe = (() => {
       (el(id).onchange = () => {
         const pairs = fields.map((key) => (el(key).value === '' ? null : +el(key).value));
         points = [pairs.slice(0, 2), pairs.slice(2)];
+        changed.add(fields.indexOf(id) >> 1);
         edit();
       }),
   );
@@ -421,6 +527,7 @@ const Observe = (() => {
       }),
   );
   el('markReset').onclick = () => {
+    changed.clear();
     points = [];
     edit();
   };
@@ -431,6 +538,7 @@ const Observe = (() => {
     showing = true;
     try {
       if (!(await draw(i, token))) return;
+      changed.clear();
       points = rows[i]?.points?.map((p) => p.slice()) || [];
       which = points.length ? -1 : 0;
       if (points.length)
@@ -462,6 +570,7 @@ const Observe = (() => {
   function cancel() {
     if (!busy) return;
     abandon();
+    changed.clear();
     points = rows[index]?.points?.map((p) => p.slice()) || [];
     which = points.length ? -1 : 0;
     status('Paused', 'Review this frame', 'Resume tracking or select two new points.');
@@ -478,6 +587,8 @@ const Observe = (() => {
     glass.hidden = true;
     try {
       const tracker = HubPair.start(pixels(), points);
+      backward = null;
+      changed.clear();
       const same = rows[index] && JSON.stringify(rows[index].points) === JSON.stringify(points);
       if (!same) {
         rows[index] = tracker.initial;
@@ -523,6 +634,71 @@ const Observe = (() => {
       }
     }
   }
+  async function review(origin = 'manual') {
+    if (!ready || busy || showing || el('markReverse').disabled) return;
+    const token = ++generation,
+      start = index;
+    busy = true;
+    glass.hidden = true;
+    try {
+      const tracker = HubPair.start(pixels(), points);
+      const lower = rows.findIndex((v) => v?.points);
+      backward = { start, stop: start, origin, reason: null, rows: [] };
+      backward.rows[index] = tracker.initial;
+      changed.clear();
+      status(
+        'Checking backward',
+        'Looking for the same pair',
+        'Only the violet outlines change. The forward track stays intact.',
+      );
+      update();
+      while (index > lower) {
+        if (token !== generation || !(await draw(index - 1, token))) return;
+        const sample = tracker.push(pixels());
+        points = rows[index]?.points?.map((p) => p.slice()) || [];
+        which = points.length ? -1 : 0;
+        if (!sample.points) {
+          backward.reason = sample.reason;
+          break;
+        }
+        backward.rows[index] = sample;
+        backward.stop = index;
+        update();
+      }
+      if (token !== generation) return;
+      const jump = worst()?.frame ?? backward.stop;
+      if (jump !== index && !(await draw(jump, token))) return;
+      points = rows[index]?.points?.map((p) => p.slice()) || [];
+      which = points.length ? -1 : 0;
+      status(
+        'Retrospective check',
+        'Compare the two directions',
+        backward.reason
+          ? 'Backward check ended at frame ' + backward.stop + '. ' + backward.reason
+          : 'Inspect the violet squares against the two forward readings. A close match can still be wrong.',
+        Boolean(backward.reason),
+      );
+    } catch (e) {
+      if (generation === token) status('No estimate', 'Check the later pair', e.message, true);
+    } finally {
+      if (generation === token) {
+        busy = false;
+        update();
+      }
+    }
+  }
+  async function reviewDemo() {
+    if (!example || !ready || busy || showing || !rows[0]?.points) return;
+    const { frame, points: sample } = assets.unmarked.review_anchor;
+    const token = generation;
+    await inspect(frame);
+    if (token !== generation || busy || index !== frame || showing) return;
+    points = sample.map((p) => p.slice());
+    changed.add(0);
+    changed.add(1);
+    update();
+    await review('example clicks');
+  }
   function extreme(key) {
     let best;
     for (const v of info()) if (v && (!best || Math.abs(v[key]) > Math.abs(best[key]))) best = v;
@@ -535,6 +711,7 @@ const Observe = (() => {
       units: '480 × 270 px, degrees counterclockwise, relative to first marked pair',
       sample_hz: 12,
       physical_pass: null,
+      backward_check: reviewData(),
       measurements: Array.from(
         { length },
         (_, i) => readings[i] || { frame: i, points: null, reason: rows[i]?.reason || 'unmeasured' },
@@ -545,6 +722,17 @@ const Observe = (() => {
   el('markPeak').onclick = () => extreme('x');
   el('markTilt').onclick = () => extreme('angle');
   el('markRun').onclick = run;
+  el('markReverse').onclick = () => review();
+  el('reviewDemo').onclick = reviewDemo;
+  el('reviewJump').onclick = () => {
+    const m = worst();
+    if (m) inspect(m.frame);
+  };
+  el('reviewClear').onclick = () => {
+    backward = null;
+    update();
+    inspect(index);
+  };
   slider.oninput = () => inspect(+slider.value);
   el('markPrev').onclick = () => inspect(index - 1);
   el('markNext').onclick = () => inspect(index + 1);
@@ -558,5 +746,5 @@ const Observe = (() => {
     if (f) load(f);
   };
   reset();
-  return { run, load, inspect, output, cancel, ready: () => ready };
+  return { run, load, inspect, output, cancel, review, reviewDemo, ready: () => ready };
 })();

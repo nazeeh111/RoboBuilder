@@ -29,6 +29,21 @@
     <button id="markB">B · front</button><input id="bx" type="number" step="any" min="0" max="479" aria-label="Point B horizontal"><input id="by" type="number" step="any" min="0" max="269" aria-label="Point B vertical">
    </div>
    <div class="tray"><button id="markRun" class="strong dark" disabled>Track forward</button><button id="markReset">Mark again</button></div>
+   <div id="markReview">
+    <div class="graphHeader"><h3>Check from a later frame</h3><span class="legend" id="reviewKey" hidden>Violet squares</span></div>
+    <p class="hint" id="reviewHelp">After tracking, mark both points again on a later clear frame. Check earlier positions without changing the trace.</p>
+    <div class="tray">
+      <button id="markReverse" disabled>Check backward</button>
+      <button id="reviewDemo" hidden>Try frame 34</button>
+      <button id="reviewJump" hidden>Largest difference</button>
+      <button id="reviewClear" hidden>Remove check</button>
+    </div>
+    <div id="reviewResults" hidden>
+      <div id="reviewStrip" aria-hidden="true"></div>
+      <p class="hint" id="reviewSummary"></p>
+      <p id="reviewRead" role="status"></p>
+    </div>
+   </div>
    <div class="statThree"><div>Travel<b id="markDelta">—</b></div><div>Tilt<b id="markRotation">—</b></div><div>Tracked<b id="markCount">0</b></div></div>
    <p class="hint" id="markCaution">Measurements only. Distance is horizontal on screen. A positive angle is counterclockwise. No motor file is created.</p>
    <div class="tray"><button id="markSave" disabled>Save trace ↓</button><button id="markClear">Clear video</button></div>
@@ -36,7 +51,7 @@
  </div>
  <div class="supportGrid">
   <div class="padded"><span class="eyebrow">If tracking stops</span><h3>Recover only what you can see</h3><p>Go back to the last good frame or forward to the next clear one. Choose <b>Mark again</b>, select the same points in order and resume. That starts a new segment. The previous trace stays visible until the new segment replaces its tail. Gaps stay empty.</p></div>
-  <div class="padded"><span class="eyebrow">Physical video check</span><h3>4 of 10 visible checkpoints recovered</h3><p>On four published gallery clips, automatic tracking stopped early on three. On 12 separate simulations it measured 494 of 568 available pairs. Review each trace by eye. A camera shift, blur or repeating wheel pattern can still fool it.</p></div>
+  <div class="padded"><span class="eyebrow">Unmarked physical videos · 8 clips</span><h3>Five more correct readings, three more errors</h3><p>Out of 38 visible checks, forward tracking was within five pixels at 11 and wrong at one. Combining two directions gave 16 correct and four wrong. Inspect both sets of points. The second pass is saved separately and never fills a gap in your trace.</p></div>
  </div>
 </section>
 <section id="timingDesk" class="workpage" hidden aria-labelledby="timingName">
