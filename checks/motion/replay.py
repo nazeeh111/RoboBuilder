@@ -312,6 +312,9 @@ def run(folder, *, history_check=True, all_films=False, node=False, fast=False):
             "different restart results",
         )
         summary[kind] = digest(data)
+    from checks.motion.after import recreate
+
+    summary["later"] = recreate(folder, history_check)
     summary["verified"] = expected
     save(folder / "verified.json", summary)
     print("REPLAYED", digest(summary), flush=True)

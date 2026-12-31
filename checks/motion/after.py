@@ -1,0 +1,152 @@
+"""Bind each subsequent experiment to its Git history, re-score inputs and compare released tables."""
+
+from __future__ import annotations
+
+import subprocess
+from functools import cache
+from itertools import pairwise
+from pathlib import Path
+
+from checks.motion import (
+    beam_test,
+    clock_report,
+    mount_test,
+    passage_gate,
+    passage_report,
+    return_report,
+    return_test,
+    rise_report,
+    rise_test,
+    slope_report,
+    slope_test,
+)
+from forge.io import ROOT, read, require, sha
+from forge.repair.chassis import HERE
+
+PAIRS = ("clock-retro", "clock-retry", "return-sim", "return-gallery", "beam", "mount", "rise")
+TABLES = (
+    "slope.csv",
+    "slope.json",
+    *(f"{name}{suffix}" for name in PAIRS for suffix in (".csv", "-results.json")),
+)
+
+
+def git(*command, data=None):
+    return subprocess.check_output(["git", *command], cwd=ROOT, input=data).decode().splitlines()
+
+
+def chronology():
+    # Compare snapshots and current files with Git's native object IDs. Includes every
+    # compressed 100 Hz path, without relying on GitHub, original local filenames or dates.
+    history = git("rev-list", "--first-parent", "HEAD")
+    order = {k: i for i, k in enumerate(history)}
+    records = {}
+    checked = {}
+
+    @cache
+    def full(prefix):
+        matches = [h for h in history if h.startswith(prefix)]
+        require(len(matches) == 1, "use a full clone including " + prefix)
+        return matches[0]
+
+    @cache
+    def files(prefix):
+        rows = git("ls-tree", "-r", full(prefix), "--", "checks", "forge", "robobuilder", "study")
+        return {line.split("\t")[1]: line.split()[2] for line in rows if line.startswith("100")}
+
+    def same(rev, paths, before=None):
+        for path in paths:
+            require(path in files(rev), f"{path} was missing from {rev}")
+            if before:
+                require(path not in files(before), f"{path} was already present at {before}")
+            require(
+                checked.setdefault(path, files(rev)[path]) == files(rev)[path],
+                "edited experiment file " + path,
+            )
+
+    def deposit(rev, prior, *names):
+        same(rev, ["study/motion/" + k for k in names], prior)
+
+    def sequence(name, plan, policy, first, last, paths):
+        chain = [full(x) for x in (plan, policy, first, last)]
+        require(all(order[x] > order[y] for x, y in pairwise(chain)), "incorrect order " + name)
+        records[name] = chain
+        same(plan, ["study/motion/" + name.upper() + "_PLAN.md"])
+        same(policy, paths)
+        if name == "return":
+            deposit(first, policy, "return-annotations.json")
+            deposit(last, first, "return-sim.json", "return-gallery.json")
+        else:
+            deposit(first, policy, name + "-first.json")
+            deposit(last, first, name + "-retry.json")
+        if name in ("beam", "mount", "rise"):
+            poses = "wheel-centres" if name == "beam" else name + "-centres"
+            for prefix, rev, previous in [("first", first, policy), ("retry", last, first)]:
+                paths = [n for n in files(rev) if n.startswith("study/motion/" + poses + "/" + prefix + "-")]
+                require(len(paths) == (6 if prefix == "first" else 12), "incomplete support traces")
+                same(rev, paths, previous)
+
+    slope = list(slope_test.lock()["files"])
+    sequence("slope", "f203493", "648e062", "d9b61ba", "e0f4dd3", slope)
+    deposit("648e062", "f203493", "slope-gate.json")
+    sequence("clock", "2b264fe", "76af452", "377e4cf", "9024acf", [*slope, "checks/motion/clock_test.py"])
+    deposit("76af452", "2b264fe", "clock-retro-options.json")
+    deposit("9024acf", "76af452", "clock-retro.json")
+    sequence("return", "9c1ca6d", "f8b4a3a", "545c535", "3f2a038", return_test.lock())
+    sequence("beam", "803cb5e", "42d27ee", "822b25d", "baf6558", beam_test.SOURCES)
+    deposit("8ec71bc", "42d27ee", "beam-annotations.json")
+    deposit("bc7edde", "8ec71bc", "beam-gallery.json")
+    sequence("mount", "bc7edde", "f1340c9", "9983612", "999a7e5", [*beam_test.SOURCES, *mount_test.SOURCES])
+    deposit("f9f9317", "9983612", "mount-reference.json", "mount-centres/reference-other.json")
+    same("1a41411", ["checks/motion/mount_reference.py"])
+    same("d54f95e", ["study/motion/WHEEL_HEIGHT.md", "checks/motion/height.py"])
+    require(
+        order[full("f9f9317")] > order[full("d54f95e")] > order[full("999a7e5")],
+        "incorrect height chronology",
+    )
+    sequence(
+        "rise",
+        "564c02e",
+        "94b1fe5",
+        "f1e7ed9",
+        "ca55c4d",
+        [*mount_test.SOURCES, *beam_test.SOURCES, *rise_test.freeze()["sources"]],
+    )
+    deposit(
+        "999a7e5",
+        "baf6558",
+        "passage-films.json",
+        *["passage-" + n + "-SIM.mp4" for n in ("launch", "miss", "stale", "watch")],
+    )
+    deposit("6b2a420", "a819dad", "passage-gate.json")
+    same("a819dad", ["checks/motion/passage_gate.py"])
+    names = sorted(checked)
+    require(all((ROOT / n).is_file() and not (ROOT / n).is_symlink() for n in names), "missing evidence")
+    actual = git("hash-object", "--stdin-paths", data=("\n".join(names) + "\n").encode())
+    for name, h in zip(names, actual, strict=True):
+        require(checked[name] == h, "changed after deposit · " + name)
+    print("VERIFIED RESERVATIONS", len(records), len(names), "locked files", flush=True)
+    return {"revisions": records, "covered": len(names)}
+
+
+def recreate(out: Path, history_check=True):
+    out.mkdir(parents=True, exist_ok=True)
+    result = chronology() if history_check else {}
+    slope_report.run(out)
+    for stage in ("clock-retro", "clock-retry"):
+        clock_report.report(stage, out)
+    for physical in (False, True):
+        return_report.report(out, physical)
+    for study in ("beam", "mount"):
+        passage_report.run(out, study)
+    rise_report.report(out)
+    passage_gate.verify(read(passage_gate.GATE))
+    for name in TABLES:
+        require((out / name).read_bytes() == (HERE / name).read_bytes(), "different result · " + name)
+    result["tables"] = {n: sha(out / n) for n in TABLES}
+    print("VERIFIED REPLAYS", len(TABLES), "tables", flush=True)
+    return result
+
+
+if __name__ == "__main__":
+    recreate(ROOT / "out" / "after")
