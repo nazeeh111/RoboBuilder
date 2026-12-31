@@ -94,6 +94,8 @@ jobs:
         env:
           MODE: ${{ inputs.stage == 'preload-first' && 'first' || 'retry' }}
           JOB: ${{ matrix.frame }}
+          MUJOCO_GL: glfw
+          LIBGL_ALWAYS_SOFTWARE: '1'
         run: xvfb-run -a python -m checks.motion.preload_test "$MODE" --job "$JOB"
       - if: inputs.stage == 'preload-gate'
         env:
