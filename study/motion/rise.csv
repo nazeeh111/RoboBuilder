@@ -1,0 +1,433 @@
+case,arm,event,rise_mm,ruler,first_hold,retry,action,small,ms,camera,new_build,wasted,paid_tenths,crossed,diverged,failure,rescued,held,absolute_height_hold,poses_sha256
+170/00/D112,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,92ba16b88f063237a7b6bdeedeabda66d2161d8004d4df7131e9edbde6b0450e
+170/00/D112,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,92ba16b88f063237a7b6bdeedeabda66d2161d8004d4df7131e9edbde6b0450e
+170/00/D112,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,92ba16b88f063237a7b6bdeedeabda66d2161d8004d4df7131e9edbde6b0450e
+170/00/D112,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,92ba16b88f063237a7b6bdeedeabda66d2161d8004d4df7131e9edbde6b0450e
+170/00/D112,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,92ba16b88f063237a7b6bdeedeabda66d2161d8004d4df7131e9edbde6b0450e
+170/00/D112,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,92ba16b88f063237a7b6bdeedeabda66d2161d8004d4df7131e9edbde6b0450e
+170/00/SF104,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,a95f1ea11cb34cfacfb8e1bdb9e80565a7368e33a291b9037058c825c6db8bf1
+170/00/SF104,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,a95f1ea11cb34cfacfb8e1bdb9e80565a7368e33a291b9037058c825c6db8bf1
+170/00/SF104,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,a95f1ea11cb34cfacfb8e1bdb9e80565a7368e33a291b9037058c825c6db8bf1
+170/00/SF104,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,a95f1ea11cb34cfacfb8e1bdb9e80565a7368e33a291b9037058c825c6db8bf1
+170/00/SF104,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,a95f1ea11cb34cfacfb8e1bdb9e80565a7368e33a291b9037058c825c6db8bf1
+170/00/SF104,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,a95f1ea11cb34cfacfb8e1bdb9e80565a7368e33a291b9037058c825c6db8bf1
+170/01/D112,repeat,crossing,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+170/01/D112,direct,crossing,,0,0,1,2750,False,2750,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+170/01/D112,timing,crossing,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+170/01/D112,wheels,crossing,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,23e4838bdd8729f983550036c60110a6cfc37b9f2adce0e0c89052b7e7844405
+170/01/D112,timeout,crossing,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+170/01/D112,measure,crossing,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+170/01/SF104,repeat,crossing,,0,0,1,3050,False,3050,0,0,1,12,True,False,,0,0,0,679c36e6ee4625d5ce8b530b9d7342ec44514ddd470f9333d0c7bd0527476ae4
+170/01/SF104,direct,crossing,,0,0,1,2750,False,2750,0,0,0,12,True,False,,1,1,1,3bfd27e412e3c752ace5a3acb455bf0f21ab6c00c214415d3caece2f5e1f43a7
+170/01/SF104,timing,crossing,,0,0,1,timing,False,2500,1,0,0,13,True,False,,1,1,1,1a53a950346dac5f340218b2bfdeec5bf5097976318d4e95ad6798fb930b8a54
+170/01/SF104,wheels,crossing,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,e218685767605b9c1a86150179d27d91bbbf6086ba5743da18baa284f46a1c7c
+170/01/SF104,timeout,crossing,,0,0,1,timing,False,2500,1,0,0,13,True,False,,1,1,1,1a53a950346dac5f340218b2bfdeec5bf5097976318d4e95ad6798fb930b8a54
+170/01/SF104,measure,crossing,,0,0,1,timing,False,2500,1,0,0,13,True,False,,1,1,1,1a53a950346dac5f340218b2bfdeec5bf5097976318d4e95ad6798fb930b8a54
+170/02/D112,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,afd4a1059255c83ce029395a8547d4727b26fb4a20387a8df20bffc918529767
+170/02/D112,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,afd4a1059255c83ce029395a8547d4727b26fb4a20387a8df20bffc918529767
+170/02/D112,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,afd4a1059255c83ce029395a8547d4727b26fb4a20387a8df20bffc918529767
+170/02/D112,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,afd4a1059255c83ce029395a8547d4727b26fb4a20387a8df20bffc918529767
+170/02/D112,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,afd4a1059255c83ce029395a8547d4727b26fb4a20387a8df20bffc918529767
+170/02/D112,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,afd4a1059255c83ce029395a8547d4727b26fb4a20387a8df20bffc918529767
+170/02/SF104,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,4867aff4ec44aa516f47475a93d37558ca6d7fdab59c3f6d4fd8a888be7e0c24
+170/02/SF104,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,4867aff4ec44aa516f47475a93d37558ca6d7fdab59c3f6d4fd8a888be7e0c24
+170/02/SF104,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,4867aff4ec44aa516f47475a93d37558ca6d7fdab59c3f6d4fd8a888be7e0c24
+170/02/SF104,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,4867aff4ec44aa516f47475a93d37558ca6d7fdab59c3f6d4fd8a888be7e0c24
+170/02/SF104,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,4867aff4ec44aa516f47475a93d37558ca6d7fdab59c3f6d4fd8a888be7e0c24
+170/02/SF104,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,4867aff4ec44aa516f47475a93d37558ca6d7fdab59c3f6d4fd8a888be7e0c24
+170/03/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,0,12,True,False,,1,1,1,92bfa379d25cca44c5e91a81837bbe18915fefa402ad298a0a58cd1792c15d1d
+170/03/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,0,12,True,False,,1,1,1,8734b945fa53a023e1966d041c3be09b3b9fc4fffaee722e88fb08cbb6878b89
+170/03/D112,timing,timeout,,0,0,1,timing,False,3350,1,0,0,13,True,False,,1,1,1,8734b945fa53a023e1966d041c3be09b3b9fc4fffaee722e88fb08cbb6878b89
+170/03/D112,wheels,timeout,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,3646de885488e9a7c77e21060c805b30ef1218203795578fd89f4d436baf5312
+170/03/D112,timeout,timeout,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,3646de885488e9a7c77e21060c805b30ef1218203795578fd89f4d436baf5312
+170/03/D112,measure,timeout,141,1,0,1,timing,False,3350,1,0,0,14,True,False,,1,1,1,8734b945fa53a023e1966d041c3be09b3b9fc4fffaee722e88fb08cbb6878b89
+170/03/SF104,repeat,crossing,,0,0,1,3050,False,3050,0,0,0,12,True,False,,1,1,1,813cf6e233d18fce3fe8e1f5ddb229b3c52a6268cf2654cda02778e685c0c67c
+170/03/SF104,direct,crossing,,0,0,1,2750,False,2750,0,0,1,12,False,False,stuck,0,0,0,
+170/03/SF104,timing,crossing,,0,0,1,timing,False,3350,1,0,0,13,True,False,,1,1,1,e821637339537690442cd1fdb03411ac28d39248bf54aadcc94f717edac865ae
+170/03/SF104,wheels,crossing,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,4666599b12465ee07f21b3e217905c224c505a0f4596eb95157b15d42f85889b
+170/03/SF104,timeout,crossing,,0,0,1,timing,False,3350,1,0,0,13,True,False,,1,1,1,e821637339537690442cd1fdb03411ac28d39248bf54aadcc94f717edac865ae
+170/03/SF104,measure,crossing,,0,0,1,timing,False,3350,1,0,0,13,True,False,,1,1,1,e821637339537690442cd1fdb03411ac28d39248bf54aadcc94f717edac865ae
+170/04/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+170/04/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+170/04/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+170/04/D112,wheels,timeout,,0,0,1,wheels,True,3350,1,1,1,21,True,False,,1,1,0,be1976886d113d00bedbbfdc7538772af0ef7209d21862d527c05b0881bfd4af
+170/04/D112,timeout,timeout,,0,0,1,wheels,True,3350,1,1,1,21,True,False,,1,1,0,be1976886d113d00bedbbfdc7538772af0ef7209d21862d527c05b0881bfd4af
+170/04/D112,measure,timeout,140,1,0,1,timing,False,,1,0,1,14,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+170/04/SF104,repeat,crossing,,0,0,1,3050,False,3050,0,0,0,12,True,False,,1,1,1,2ac9a0e35d449be709cb5a44757d97b6bbc7a9386d51a2e7b18527ea497b861d
+170/04/SF104,direct,crossing,,0,0,1,2750,False,2750,0,0,0,12,True,False,,1,1,1,2a2ad487058d0e16c6a7ee465629acf592cb1e01c914280df246c3b2910ed1b1
+170/04/SF104,timing,crossing,,0,0,1,timing,False,2900,1,0,0,13,True,False,,1,1,1,f3019520025b2718c94bde64c1a157d70738c22223128f1fb38b250b0936a1e8
+170/04/SF104,wheels,crossing,,0,0,1,wheels,True,3350,1,1,1,21,True,False,,1,1,0,0ad3c952b4e99599b751db5916f206eb9787fcf982e8bc15281edab0ca9912db
+170/04/SF104,timeout,crossing,,0,0,1,timing,False,2900,1,0,0,13,True,False,,1,1,1,f3019520025b2718c94bde64c1a157d70738c22223128f1fb38b250b0936a1e8
+170/04/SF104,measure,crossing,,0,0,1,timing,False,2900,1,0,0,13,True,False,,1,1,1,f3019520025b2718c94bde64c1a157d70738c22223128f1fb38b250b0936a1e8
+170/05/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+170/05/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+170/05/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+170/05/D112,wheels,timeout,,0,0,1,wheels,True,3120,1,1,2,21,True,False,,0,0,0,8e23dca98e5d3f3a0ae9e2bf5fadeed443464fce324f417f41ed32c66c0018c4
+170/05/D112,timeout,timeout,,0,0,1,wheels,True,3120,1,1,2,21,True,False,,0,0,0,8e23dca98e5d3f3a0ae9e2bf5fadeed443464fce324f417f41ed32c66c0018c4
+170/05/D112,measure,timeout,142,1,0,1,timing,False,,1,0,1,14,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+170/05/SF104,repeat,crossing,,0,0,1,3050,False,3050,0,0,1,12,True,False,,0,0,0,96ca1a83cb37c1bee5f27284fe7cb6ab96f11c87f46d91fa38effd356c2f3a6f
+170/05/SF104,direct,crossing,,0,0,1,2750,False,2750,0,0,1,12,True,False,,0,0,0,e075e5f291c366449222cfccf123d0fd328b9adf4290605c5a9e336627b11376
+170/05/SF104,timing,crossing,,0,0,1,timing,False,2400,1,0,0,13,True,False,,1,1,1,a492498001c997c05237e41d15b032367ce2d03e7209247cb4731e582952280b
+170/05/SF104,wheels,crossing,,0,0,1,wheels,True,3120,1,1,2,21,True,False,,0,0,0,1d4f2e187872c952fd7b3b43b351e8735d1ffccf77c8c221326667c8039cb70b
+170/05/SF104,timeout,crossing,,0,0,1,timing,False,2400,1,0,0,13,True,False,,1,1,1,a492498001c997c05237e41d15b032367ce2d03e7209247cb4731e582952280b
+170/05/SF104,measure,crossing,,0,0,1,timing,False,2400,1,0,0,13,True,False,,1,1,1,a492498001c997c05237e41d15b032367ce2d03e7209247cb4731e582952280b
+209/00/D112,repeat,crossing,,0,0,1,3050,False,3050,0,0,0,12,True,False,,1,1,1,c52b4a3d4001e8ebeae6ed49c12ddd90c6b17adcc91db979388d06e41860a593
+209/00/D112,direct,crossing,,0,0,1,2750,False,2750,0,0,1,12,False,False,stuck,0,0,0,
+209/00/D112,timing,crossing,,0,0,1,timing,False,3350,1,0,0,13,True,False,,1,1,1,adb49379abc61063fcdae38905a691f1917ecdd39100117080830079315fc367
+209/00/D112,wheels,crossing,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,1dd8c248d55c8cd48c62e6767b30e8eeb655959805836ca58f6018e608d4f0df
+209/00/D112,timeout,crossing,,0,0,1,timing,False,3350,1,0,0,13,True,False,,1,1,1,adb49379abc61063fcdae38905a691f1917ecdd39100117080830079315fc367
+209/00/D112,measure,crossing,,0,0,1,timing,False,3350,1,0,0,13,True,False,,1,1,1,adb49379abc61063fcdae38905a691f1917ecdd39100117080830079315fc367
+209/00/SF104,repeat,crossing,,0,0,1,3050,False,3050,0,0,0,12,True,False,,1,1,1,e88f86b1c035a14569f18c0c7c887371c6b0dbca45e9fb94772a9af6abd6649d
+209/00/SF104,direct,crossing,,0,0,1,2750,False,2750,0,0,1,12,False,False,stuck,0,0,0,
+209/00/SF104,timing,crossing,,0,0,1,timing,False,3350,1,0,0,13,True,False,,1,1,1,b89a209f91552a88134bcb29e4a6771fac5c59b5710e8671b81ad57bbbc3dc0b
+209/00/SF104,wheels,crossing,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,f6719337b42c806e73f10cc28dad8ab720881347c2a28b0741c058ec1a486422
+209/00/SF104,timeout,crossing,,0,0,1,timing,False,3350,1,0,0,13,True,False,,1,1,1,b89a209f91552a88134bcb29e4a6771fac5c59b5710e8671b81ad57bbbc3dc0b
+209/00/SF104,measure,crossing,,0,0,1,timing,False,3350,1,0,0,13,True,False,,1,1,1,b89a209f91552a88134bcb29e4a6771fac5c59b5710e8671b81ad57bbbc3dc0b
+209/01/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+209/01/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+209/01/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+209/01/D112,wheels,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,12d92115a4cc0134cfd61dca05a8390e83b7ba0f0d13525b895a31fbe1ecb1ba
+209/01/D112,timeout,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,12d92115a4cc0134cfd61dca05a8390e83b7ba0f0d13525b895a31fbe1ecb1ba
+209/01/D112,measure,timeout,169,1,0,1,timing,False,,1,0,1,14,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+209/01/SF104,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,08485b9185334e336aa3fa068a18333581a0b97a9e47c77c3264b66fc0b6e381
+209/01/SF104,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,08485b9185334e336aa3fa068a18333581a0b97a9e47c77c3264b66fc0b6e381
+209/01/SF104,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,08485b9185334e336aa3fa068a18333581a0b97a9e47c77c3264b66fc0b6e381
+209/01/SF104,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,08485b9185334e336aa3fa068a18333581a0b97a9e47c77c3264b66fc0b6e381
+209/01/SF104,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,08485b9185334e336aa3fa068a18333581a0b97a9e47c77c3264b66fc0b6e381
+209/01/SF104,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,08485b9185334e336aa3fa068a18333581a0b97a9e47c77c3264b66fc0b6e381
+209/02/D112,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,58ee7afb631e2774540628800adda56da4f43d7a3bff64e145ae465515de2113
+209/02/D112,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,58ee7afb631e2774540628800adda56da4f43d7a3bff64e145ae465515de2113
+209/02/D112,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,58ee7afb631e2774540628800adda56da4f43d7a3bff64e145ae465515de2113
+209/02/D112,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,58ee7afb631e2774540628800adda56da4f43d7a3bff64e145ae465515de2113
+209/02/D112,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,58ee7afb631e2774540628800adda56da4f43d7a3bff64e145ae465515de2113
+209/02/D112,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,58ee7afb631e2774540628800adda56da4f43d7a3bff64e145ae465515de2113
+209/02/SF104,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,43603b46bb7a28d04515d1bb97917cd495ab8919fd75cfab66e77d32ac68f208
+209/02/SF104,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,43603b46bb7a28d04515d1bb97917cd495ab8919fd75cfab66e77d32ac68f208
+209/02/SF104,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,43603b46bb7a28d04515d1bb97917cd495ab8919fd75cfab66e77d32ac68f208
+209/02/SF104,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,43603b46bb7a28d04515d1bb97917cd495ab8919fd75cfab66e77d32ac68f208
+209/02/SF104,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,43603b46bb7a28d04515d1bb97917cd495ab8919fd75cfab66e77d32ac68f208
+209/02/SF104,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,43603b46bb7a28d04515d1bb97917cd495ab8919fd75cfab66e77d32ac68f208
+209/03/D112,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,b5c68502e632652508f1509f2db9e85872d721ecd7b4ff00aa30257bda0d5716
+209/03/D112,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,b5c68502e632652508f1509f2db9e85872d721ecd7b4ff00aa30257bda0d5716
+209/03/D112,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,b5c68502e632652508f1509f2db9e85872d721ecd7b4ff00aa30257bda0d5716
+209/03/D112,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,b5c68502e632652508f1509f2db9e85872d721ecd7b4ff00aa30257bda0d5716
+209/03/D112,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,b5c68502e632652508f1509f2db9e85872d721ecd7b4ff00aa30257bda0d5716
+209/03/D112,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,b5c68502e632652508f1509f2db9e85872d721ecd7b4ff00aa30257bda0d5716
+209/03/SF104,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,78dc42aed096acf815c10dca9588d717092044da07815ffedd664f2b7cb46ddb
+209/03/SF104,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,78dc42aed096acf815c10dca9588d717092044da07815ffedd664f2b7cb46ddb
+209/03/SF104,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,78dc42aed096acf815c10dca9588d717092044da07815ffedd664f2b7cb46ddb
+209/03/SF104,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,78dc42aed096acf815c10dca9588d717092044da07815ffedd664f2b7cb46ddb
+209/03/SF104,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,78dc42aed096acf815c10dca9588d717092044da07815ffedd664f2b7cb46ddb
+209/03/SF104,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,78dc42aed096acf815c10dca9588d717092044da07815ffedd664f2b7cb46ddb
+209/04/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_r),0,0,0,
+209/04/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_r),0,0,0,
+209/04/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_r),0,0,0,
+209/04/D112,wheels,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,f643106e1d4de31dabe3578041c47f7898f7cfdccb5ea1bbf4882c059a367ce8
+209/04/D112,timeout,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,f643106e1d4de31dabe3578041c47f7898f7cfdccb5ea1bbf4882c059a367ce8
+209/04/D112,measure,timeout,169,1,0,1,timing,False,,1,0,1,14,False,False,broke (stud joint released: rear_motor/rail_r),0,0,0,
+209/04/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,True,False,,0,0,0,2c652369a39c649ddae046ef559e26e73a01293987ff5a33ca49065362e2c2c9
+209/04/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,True,False,,0,0,0,2bb3301299c99e450cf79edcf0d7017aa64b19cd3f9503bb5029babdd60631e1
+209/04/SF104,timing,timeout,,0,0,1,timing,False,2500,1,0,0,13,True,False,,1,1,1,a17385d99ec7598a12b84fb73e2647bb766d65b865caad11f126d5a43f31921e
+209/04/SF104,wheels,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,bc6f6a708a19963f3fe88657ca5849b3eff67423a1a5f0af4bca827745fddc92
+209/04/SF104,timeout,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,bc6f6a708a19963f3fe88657ca5849b3eff67423a1a5f0af4bca827745fddc92
+209/04/SF104,measure,timeout,169,1,0,1,timing,False,2500,1,0,0,14,True,False,,1,1,1,a17385d99ec7598a12b84fb73e2647bb766d65b865caad11f126d5a43f31921e
+209/05/D112,repeat,crossing,,0,0,1,3050,False,3050,0,0,0,12,True,False,,1,1,1,e5a314d6c6b066eeb5a6a7724afb823b5bfcccc838f142a4003f717797887d12
+209/05/D112,direct,crossing,,0,0,1,2750,False,2750,0,0,0,12,True,False,,1,1,1,9a1d97b7ceabebec1ca0c138f3aae92fadbd40173bc7646336c52efe68d577b4
+209/05/D112,timing,crossing,,0,0,1,timing,False,3000,1,0,0,13,True,False,,1,1,1,51675661f8ec2b8efcceb4f8fbb011398b979bbba3752bc2cd2df520952c5d7c
+209/05/D112,wheels,crossing,,0,0,1,wheels,True,3350,1,1,1,21,True,False,,1,1,0,aca90b1160ca4a5c2e60df13d75490747da3a0f69745855ec38766eee9bd88da
+209/05/D112,timeout,crossing,,0,0,1,timing,False,3000,1,0,0,13,True,False,,1,1,1,51675661f8ec2b8efcceb4f8fbb011398b979bbba3752bc2cd2df520952c5d7c
+209/05/D112,measure,crossing,,0,0,1,timing,False,3000,1,0,0,13,True,False,,1,1,1,51675661f8ec2b8efcceb4f8fbb011398b979bbba3752bc2cd2df520952c5d7c
+209/05/SF104,repeat,crossing,,0,0,1,3050,False,3050,0,0,0,12,True,False,,1,1,1,11f0aa25ded33d3800cb3b65a96febf60a996ed62a06d8c369486e1026b12756
+209/05/SF104,direct,crossing,,0,0,1,2750,False,2750,0,0,0,12,True,False,,1,1,1,111dd27d977bff9e1c4b10b8b8adb5dfd5756e60c2886ac071a67879c03699e8
+209/05/SF104,timing,crossing,,0,0,1,timing,False,3000,1,0,0,13,True,False,,1,1,1,7b569f430daf2dbe2db16153f45d67b9c6a16b2b59bf7b16be54c4b62d2dfa57
+209/05/SF104,wheels,crossing,,0,0,1,wheels,True,3350,1,1,1,21,True,False,,1,1,0,56c92b348896b7887c85798f413b167e592ca6e1ab8703aacf0a315364cb22b4
+209/05/SF104,timeout,crossing,,0,0,1,timing,False,3000,1,0,0,13,True,False,,1,1,1,7b569f430daf2dbe2db16153f45d67b9c6a16b2b59bf7b16be54c4b62d2dfa57
+209/05/SF104,measure,crossing,,0,0,1,timing,False,3000,1,0,0,13,True,False,,1,1,1,7b569f430daf2dbe2db16153f45d67b9c6a16b2b59bf7b16be54c4b62d2dfa57
+237/00/D112,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,4b769d8711cf2c0573467a8fdebce4b7f76924bd6bac4216ce6a1e663c0a26b8
+237/00/D112,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,4b769d8711cf2c0573467a8fdebce4b7f76924bd6bac4216ce6a1e663c0a26b8
+237/00/D112,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,4b769d8711cf2c0573467a8fdebce4b7f76924bd6bac4216ce6a1e663c0a26b8
+237/00/D112,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,4b769d8711cf2c0573467a8fdebce4b7f76924bd6bac4216ce6a1e663c0a26b8
+237/00/D112,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,4b769d8711cf2c0573467a8fdebce4b7f76924bd6bac4216ce6a1e663c0a26b8
+237/00/D112,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,4b769d8711cf2c0573467a8fdebce4b7f76924bd6bac4216ce6a1e663c0a26b8
+237/00/SF104,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,940311d0007b3b130b12067981e5368b7647971f3950564d09c01af828bd628a
+237/00/SF104,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,940311d0007b3b130b12067981e5368b7647971f3950564d09c01af828bd628a
+237/00/SF104,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,940311d0007b3b130b12067981e5368b7647971f3950564d09c01af828bd628a
+237/00/SF104,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,940311d0007b3b130b12067981e5368b7647971f3950564d09c01af828bd628a
+237/00/SF104,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,940311d0007b3b130b12067981e5368b7647971f3950564d09c01af828bd628a
+237/00/SF104,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,940311d0007b3b130b12067981e5368b7647971f3950564d09c01af828bd628a
+237/01/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,0,12,True,False,,1,1,1,15dde021e8a6a482500e602a1b509612729d5bddf972b2c9f3355d487a68a385
+237/01/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,True,simulation diverged,0,0,0,
+237/01/D112,timing,timeout,,0,0,1,timing,False,2900,1,0,0,13,True,False,,1,1,1,25f39da14e648b2ed60011753b5bdb6038e6d644bac206e3e1a6f8a6670a6b75
+237/01/D112,wheels,timeout,,0,0,1,wheels,True,3350,1,1,1,21,True,False,,1,1,0,7cf0a2244948cfe15478d9adbfa3899a1d93e1b371beed9d25bfbe6a2371a9e8
+237/01/D112,timeout,timeout,,0,0,1,wheels,True,3350,1,1,1,21,True,False,,1,1,0,7cf0a2244948cfe15478d9adbfa3899a1d93e1b371beed9d25bfbe6a2371a9e8
+237/01/D112,measure,timeout,190,1,0,1,timing,False,2900,1,0,0,14,True,False,,1,1,1,25f39da14e648b2ed60011753b5bdb6038e6d644bac206e3e1a6f8a6670a6b75
+237/01/SF104,repeat,crossing,,0,0,1,3050,False,3050,0,0,0,12,True,False,,1,1,1,b55fdc7b806ad781cd4f833a5eb21143d1ac1a54400467a6b55d9f6187d6f413
+237/01/SF104,direct,crossing,,0,0,1,2750,False,2750,0,0,0,12,True,False,,1,1,1,f1e47205de11cd28049670a3db6a940f9b84da2bbdbb5f9ae731d871c4dfa565
+237/01/SF104,timing,crossing,,0,0,1,timing,False,2900,1,0,0,13,True,False,,1,1,1,3d1a67d30edd6308fd30ecebdb5481678dd93410684bf6ea5c6e34d63d25aced
+237/01/SF104,wheels,crossing,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,bba1e546e6cff68d3b329435e698f578099648225a5e8a7b8103a508b88260f4
+237/01/SF104,timeout,crossing,,0,0,1,timing,False,2900,1,0,0,13,True,False,,1,1,1,3d1a67d30edd6308fd30ecebdb5481678dd93410684bf6ea5c6e34d63d25aced
+237/01/SF104,measure,crossing,,0,0,1,timing,False,2900,1,0,0,13,True,False,,1,1,1,3d1a67d30edd6308fd30ecebdb5481678dd93410684bf6ea5c6e34d63d25aced
+237/02/D112,repeat,crossing,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+237/02/D112,direct,crossing,,0,0,1,2750,False,2750,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+237/02/D112,timing,crossing,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+237/02/D112,wheels,crossing,,0,0,1,wheels,True,3120,1,1,2,21,True,False,,0,0,0,62be6356b8732b067c00e1b547496b92c34f7d19e1d7571ba25fbf3ad1a2956a
+237/02/D112,timeout,crossing,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+237/02/D112,measure,crossing,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+237/02/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,True,False,,0,0,0,7c261996730accde69e352ba3a575d2d8563df135441988e169d2c2fb4fa6f16
+237/02/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,True,False,,0,0,0,771ada647ebdca36a5895404b9e4ec03b6a6e117d2c5a1ed1fcab920f45b32c2
+237/02/SF104,timing,timeout,,0,0,1,timing,False,2400,1,0,0,13,True,False,,1,1,1,e5496fe92bd0c4cebe2d5825a25e630fff1302870ad2810154b2c27cd94aa850
+237/02/SF104,wheels,timeout,,0,0,1,wheels,True,3120,1,1,2,21,True,False,,0,0,0,ee18331b0bf9ffff2120c3bf26ca259bfa6b35356b451ff7dc87731358b61244
+237/02/SF104,timeout,timeout,,0,0,1,wheels,True,3120,1,1,2,21,True,False,,0,0,0,ee18331b0bf9ffff2120c3bf26ca259bfa6b35356b451ff7dc87731358b61244
+237/02/SF104,measure,timeout,188,1,0,1,timing,False,2400,1,0,0,14,True,False,,1,1,1,e5496fe92bd0c4cebe2d5825a25e630fff1302870ad2810154b2c27cd94aa850
+237/03/D112,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,2ed33d7d0d1fd539735e6c60050a12bfc03e974585adb564e0967df0b73f3a83
+237/03/D112,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,2ed33d7d0d1fd539735e6c60050a12bfc03e974585adb564e0967df0b73f3a83
+237/03/D112,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,2ed33d7d0d1fd539735e6c60050a12bfc03e974585adb564e0967df0b73f3a83
+237/03/D112,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,2ed33d7d0d1fd539735e6c60050a12bfc03e974585adb564e0967df0b73f3a83
+237/03/D112,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,2ed33d7d0d1fd539735e6c60050a12bfc03e974585adb564e0967df0b73f3a83
+237/03/D112,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,2ed33d7d0d1fd539735e6c60050a12bfc03e974585adb564e0967df0b73f3a83
+237/03/SF104,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,6fb67c0eaedeaf217ecf1f4338934df584faff30431e7562def1dc49b94ced75
+237/03/SF104,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,6fb67c0eaedeaf217ecf1f4338934df584faff30431e7562def1dc49b94ced75
+237/03/SF104,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,6fb67c0eaedeaf217ecf1f4338934df584faff30431e7562def1dc49b94ced75
+237/03/SF104,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,6fb67c0eaedeaf217ecf1f4338934df584faff30431e7562def1dc49b94ced75
+237/03/SF104,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,6fb67c0eaedeaf217ecf1f4338934df584faff30431e7562def1dc49b94ced75
+237/03/SF104,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,6fb67c0eaedeaf217ecf1f4338934df584faff30431e7562def1dc49b94ced75
+237/04/D112,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,616a8ee655ccec69763ce28d1e19645e2f1a6452fad0eb381da1b4c1daf1111a
+237/04/D112,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,616a8ee655ccec69763ce28d1e19645e2f1a6452fad0eb381da1b4c1daf1111a
+237/04/D112,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,616a8ee655ccec69763ce28d1e19645e2f1a6452fad0eb381da1b4c1daf1111a
+237/04/D112,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,616a8ee655ccec69763ce28d1e19645e2f1a6452fad0eb381da1b4c1daf1111a
+237/04/D112,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,616a8ee655ccec69763ce28d1e19645e2f1a6452fad0eb381da1b4c1daf1111a
+237/04/D112,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,616a8ee655ccec69763ce28d1e19645e2f1a6452fad0eb381da1b4c1daf1111a
+237/04/SF104,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,d1108e9ff4e426738719604ddecf4b4d7a0f7809cf05643ef9fde87c52da816c
+237/04/SF104,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,d1108e9ff4e426738719604ddecf4b4d7a0f7809cf05643ef9fde87c52da816c
+237/04/SF104,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,d1108e9ff4e426738719604ddecf4b4d7a0f7809cf05643ef9fde87c52da816c
+237/04/SF104,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,d1108e9ff4e426738719604ddecf4b4d7a0f7809cf05643ef9fde87c52da816c
+237/04/SF104,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,d1108e9ff4e426738719604ddecf4b4d7a0f7809cf05643ef9fde87c52da816c
+237/04/SF104,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,d1108e9ff4e426738719604ddecf4b4d7a0f7809cf05643ef9fde87c52da816c
+237/05/D112,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,32005c077506a80b3552af92ddf97ec436b82301b5e37f113d092168d660debe
+237/05/D112,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,32005c077506a80b3552af92ddf97ec436b82301b5e37f113d092168d660debe
+237/05/D112,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,32005c077506a80b3552af92ddf97ec436b82301b5e37f113d092168d660debe
+237/05/D112,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,32005c077506a80b3552af92ddf97ec436b82301b5e37f113d092168d660debe
+237/05/D112,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,32005c077506a80b3552af92ddf97ec436b82301b5e37f113d092168d660debe
+237/05/D112,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,32005c077506a80b3552af92ddf97ec436b82301b5e37f113d092168d660debe
+237/05/SF104,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,df2b0cda69c7f6d84a4e26e68a424d20508affd4a392536c64b96a371bd93045
+237/05/SF104,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,df2b0cda69c7f6d84a4e26e68a424d20508affd4a392536c64b96a371bd93045
+237/05/SF104,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,df2b0cda69c7f6d84a4e26e68a424d20508affd4a392536c64b96a371bd93045
+237/05/SF104,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,df2b0cda69c7f6d84a4e26e68a424d20508affd4a392536c64b96a371bd93045
+237/05/SF104,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,df2b0cda69c7f6d84a4e26e68a424d20508affd4a392536c64b96a371bd93045
+237/05/SF104,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,df2b0cda69c7f6d84a4e26e68a424d20508affd4a392536c64b96a371bd93045
+253/00/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,True,False,,0,0,0,8989d028f2ec9075574b29749d31eebc1aea1309301b10c0f62bd921b1c3e3d1
+253/00/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,True,False,,0,0,0,e7ab79fabf1a74918d692af233b4b2020bcac9832798cbb015246ac211e67f12
+253/00/D112,timing,timeout,,0,0,1,timing,False,2750,1,0,0,13,True,False,,1,1,1,afdc1d96874e353d0fc214651a621f888e72c2a13a9af263aaa4641734a8535e
+253/00/D112,wheels,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,d8e7932c63ec354641d4bc26a61b0404d5afc976673252c45bfc63e6359c168b
+253/00/D112,timeout,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,d8e7932c63ec354641d4bc26a61b0404d5afc976673252c45bfc63e6359c168b
+253/00/D112,measure,timeout,202,1,0,0,,,,0,0,1,11,,,,0,0,0,
+253/00/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+253/00/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+253/00/SF104,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+253/00/SF104,wheels,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,903bbf114e2737108f011bcdc9a00629dd6cf525ea6d9bf7a3f8be642048b287
+253/00/SF104,timeout,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,903bbf114e2737108f011bcdc9a00629dd6cf525ea6d9bf7a3f8be642048b287
+253/00/SF104,measure,timeout,202,1,0,0,,,,0,0,1,11,,,,0,0,0,
+253/01/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,stuck,0,0,0,
+253/01/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,0,12,True,False,,1,1,1,5a4c0b8f4fa3653d49a106d7b50a22d5c66cb6ce6818c4ec747b637db907dd89
+253/01/D112,timing,timeout,,0,0,1,timing,False,3650,1,0,0,13,True,False,,1,1,1,ed1f1cf3f1068ec195246e119ed3d64a80c98fa5139e055febc32797a15f3694
+253/01/D112,wheels,timeout,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,8ede79eff8dcd4d6212fe609e46e50a72dec91eba084aaa7342cd0e5d74fb82f
+253/01/D112,timeout,timeout,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,8ede79eff8dcd4d6212fe609e46e50a72dec91eba084aaa7342cd0e5d74fb82f
+253/01/D112,measure,timeout,200,1,0,0,,,,0,0,1,11,,,,0,0,0,
+253/01/SF104,repeat,crossing,,0,0,1,3050,False,3050,0,0,1,12,False,False,stuck,0,0,0,
+253/01/SF104,direct,crossing,,0,0,1,2750,False,2750,0,0,1,12,False,False,stuck,0,0,0,
+253/01/SF104,timing,crossing,,0,0,1,timing,False,3750,1,0,0,13,True,False,,1,1,1,2646424a13db7d3efdec5299c6a0e26d2223218464a786ee6372d3782e4d14f7
+253/01/SF104,wheels,crossing,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,6e15a686887fa6ce61d9bdc7574dbc7a2c827b64ee68a8f4dd138f5bcdd15b67
+253/01/SF104,timeout,crossing,,0,0,1,timing,False,3750,1,0,0,13,True,False,,1,1,1,2646424a13db7d3efdec5299c6a0e26d2223218464a786ee6372d3782e4d14f7
+253/01/SF104,measure,crossing,,0,0,1,timing,False,3750,1,0,0,13,True,False,,1,1,1,2646424a13db7d3efdec5299c6a0e26d2223218464a786ee6372d3782e4d14f7
+253/02/D112,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,241a0935efd4ee5fa78ffd89e334ad6b6d5834243529e9913bd3dd7046863ce9
+253/02/D112,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,241a0935efd4ee5fa78ffd89e334ad6b6d5834243529e9913bd3dd7046863ce9
+253/02/D112,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,241a0935efd4ee5fa78ffd89e334ad6b6d5834243529e9913bd3dd7046863ce9
+253/02/D112,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,241a0935efd4ee5fa78ffd89e334ad6b6d5834243529e9913bd3dd7046863ce9
+253/02/D112,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,241a0935efd4ee5fa78ffd89e334ad6b6d5834243529e9913bd3dd7046863ce9
+253/02/D112,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,241a0935efd4ee5fa78ffd89e334ad6b6d5834243529e9913bd3dd7046863ce9
+253/02/SF104,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,096ec4adaddfddbe1265211fd5b232c0d99738331ab0f1a1d9a05b4ca26b1420
+253/02/SF104,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,096ec4adaddfddbe1265211fd5b232c0d99738331ab0f1a1d9a05b4ca26b1420
+253/02/SF104,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,096ec4adaddfddbe1265211fd5b232c0d99738331ab0f1a1d9a05b4ca26b1420
+253/02/SF104,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,096ec4adaddfddbe1265211fd5b232c0d99738331ab0f1a1d9a05b4ca26b1420
+253/02/SF104,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,096ec4adaddfddbe1265211fd5b232c0d99738331ab0f1a1d9a05b4ca26b1420
+253/02/SF104,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,096ec4adaddfddbe1265211fd5b232c0d99738331ab0f1a1d9a05b4ca26b1420
+253/03/D112,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,1fece1ea3c83c52078621af161358e72772609e9fddb47ae06b75dd3c77bb1d2
+253/03/D112,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,1fece1ea3c83c52078621af161358e72772609e9fddb47ae06b75dd3c77bb1d2
+253/03/D112,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,1fece1ea3c83c52078621af161358e72772609e9fddb47ae06b75dd3c77bb1d2
+253/03/D112,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,1fece1ea3c83c52078621af161358e72772609e9fddb47ae06b75dd3c77bb1d2
+253/03/D112,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,1fece1ea3c83c52078621af161358e72772609e9fddb47ae06b75dd3c77bb1d2
+253/03/D112,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,1fece1ea3c83c52078621af161358e72772609e9fddb47ae06b75dd3c77bb1d2
+253/03/SF104,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,2eb415a8b50c07abaf42221a54a5ef8f06f20a86b64a9ee291c4807bb1b7b8ce
+253/03/SF104,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,2eb415a8b50c07abaf42221a54a5ef8f06f20a86b64a9ee291c4807bb1b7b8ce
+253/03/SF104,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,2eb415a8b50c07abaf42221a54a5ef8f06f20a86b64a9ee291c4807bb1b7b8ce
+253/03/SF104,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,2eb415a8b50c07abaf42221a54a5ef8f06f20a86b64a9ee291c4807bb1b7b8ce
+253/03/SF104,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,2eb415a8b50c07abaf42221a54a5ef8f06f20a86b64a9ee291c4807bb1b7b8ce
+253/03/SF104,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,2eb415a8b50c07abaf42221a54a5ef8f06f20a86b64a9ee291c4807bb1b7b8ce
+253/04/D112,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,3eb1b4352118c4f6536348b1b8d2ed32b0cfe209be6c5b4202f814bdfd02cfbe
+253/04/D112,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,3eb1b4352118c4f6536348b1b8d2ed32b0cfe209be6c5b4202f814bdfd02cfbe
+253/04/D112,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,3eb1b4352118c4f6536348b1b8d2ed32b0cfe209be6c5b4202f814bdfd02cfbe
+253/04/D112,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,3eb1b4352118c4f6536348b1b8d2ed32b0cfe209be6c5b4202f814bdfd02cfbe
+253/04/D112,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,3eb1b4352118c4f6536348b1b8d2ed32b0cfe209be6c5b4202f814bdfd02cfbe
+253/04/D112,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,3eb1b4352118c4f6536348b1b8d2ed32b0cfe209be6c5b4202f814bdfd02cfbe
+253/04/SF104,repeat,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,e2dd17c9304977ad70edbdfecf81ea3eb40537b74e99723dde3f1dbeb1a3d85c
+253/04/SF104,direct,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,e2dd17c9304977ad70edbdfecf81ea3eb40537b74e99723dde3f1dbeb1a3d85c
+253/04/SF104,timing,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,e2dd17c9304977ad70edbdfecf81ea3eb40537b74e99723dde3f1dbeb1a3d85c
+253/04/SF104,wheels,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,e2dd17c9304977ad70edbdfecf81ea3eb40537b74e99723dde3f1dbeb1a3d85c
+253/04/SF104,timeout,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,e2dd17c9304977ad70edbdfecf81ea3eb40537b74e99723dde3f1dbeb1a3d85c
+253/04/SF104,measure,crossing,,0,1,0,,False,3050,0,0,0,10,True,False,,0,1,1,e2dd17c9304977ad70edbdfecf81ea3eb40537b74e99723dde3f1dbeb1a3d85c
+253/05/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,0,12,True,False,,1,1,1,e317f535eb5e45732349aedd1e4ff1b7d73679a6b3c857128a124885e89f3b66
+253/05/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,0,12,True,False,,1,1,1,b52a049765d68fffb0e7d80c5055626e73f52d44a6ca9c3cbd583ef929a7470e
+253/05/D112,timing,timeout,,0,0,1,timing,False,3350,1,0,0,13,True,False,,1,1,1,b52a049765d68fffb0e7d80c5055626e73f52d44a6ca9c3cbd583ef929a7470e
+253/05/D112,wheels,timeout,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,a4392c9263404c5d997a8eeae090be1306fff0cafbf23d03949893f72769e477
+253/05/D112,timeout,timeout,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,a4392c9263404c5d997a8eeae090be1306fff0cafbf23d03949893f72769e477
+253/05/D112,measure,timeout,203,1,0,1,wheels,True,3660,1,1,1,22,True,False,,1,1,0,a4392c9263404c5d997a8eeae090be1306fff0cafbf23d03949893f72769e477
+253/05/SF104,repeat,crossing,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+253/05/SF104,direct,crossing,,0,0,1,2750,False,2750,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+253/05/SF104,timing,crossing,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+253/05/SF104,wheels,crossing,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,0203fbe6db50e1a1c63eba7b4c90c2c92044aa85d001d4e65c36a7a969bd245f
+253/05/SF104,timeout,crossing,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+253/05/SF104,measure,crossing,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/00/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/00/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/00/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/00/D112,wheels,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,22e8ee3e8704ebd1eeb6f31056ee0621d4e40c242bbe5a2c33479a93b1449e7e
+305/00/D112,timeout,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,22e8ee3e8704ebd1eeb6f31056ee0621d4e40c242bbe5a2c33479a93b1449e7e
+305/00/D112,measure,timeout,236,1,0,1,wheels,True,3120,1,1,1,22,True,False,,1,1,0,22e8ee3e8704ebd1eeb6f31056ee0621d4e40c242bbe5a2c33479a93b1449e7e
+305/00/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/00/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/00/SF104,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/00/SF104,wheels,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,32afbd8fc3cb2a9d6bce8885bb41cc1e7c606c84350204944bd95cd57f5746db
+305/00/SF104,timeout,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,32afbd8fc3cb2a9d6bce8885bb41cc1e7c606c84350204944bd95cd57f5746db
+305/00/SF104,measure,timeout,236,1,0,1,wheels,True,3120,1,1,1,22,True,False,,1,1,0,32afbd8fc3cb2a9d6bce8885bb41cc1e7c606c84350204944bd95cd57f5746db
+305/01/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/01/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/01/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/01/D112,wheels,timeout,,0,0,1,wheels,True,3350,1,1,1,21,True,False,,1,1,0,ca41dd0d6d08ef97fcd3224377f95552f4f42c3b1a3bf5ca0be6ff55257a3894
+305/01/D112,timeout,timeout,,0,0,1,wheels,True,3350,1,1,1,21,True,False,,1,1,0,ca41dd0d6d08ef97fcd3224377f95552f4f42c3b1a3bf5ca0be6ff55257a3894
+305/01/D112,measure,timeout,237,1,0,1,wheels,True,3350,1,1,1,22,True,False,,1,1,0,ca41dd0d6d08ef97fcd3224377f95552f4f42c3b1a3bf5ca0be6ff55257a3894
+305/01/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/01/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/01/SF104,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/01/SF104,wheels,timeout,,0,0,1,wheels,True,3350,1,1,1,21,True,False,,1,1,0,0a425093004025773565163ca475df3734cccf15cb3105be5490cad4f7d233b9
+305/01/SF104,timeout,timeout,,0,0,1,wheels,True,3350,1,1,1,21,True,False,,1,1,0,0a425093004025773565163ca475df3734cccf15cb3105be5490cad4f7d233b9
+305/01/SF104,measure,timeout,237,1,0,1,wheels,True,3350,1,1,1,22,True,False,,1,1,0,0a425093004025773565163ca475df3734cccf15cb3105be5490cad4f7d233b9
+305/02/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/02/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/02/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/02/D112,wheels,timeout,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,ce9563ca045dd517d1674f043172a6bc2171126070f0236ba1c30cdda740bf83
+305/02/D112,timeout,timeout,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,ce9563ca045dd517d1674f043172a6bc2171126070f0236ba1c30cdda740bf83
+305/02/D112,measure,timeout,235,1,0,1,wheels,True,3660,1,1,1,22,True,False,,1,1,0,ce9563ca045dd517d1674f043172a6bc2171126070f0236ba1c30cdda740bf83
+305/02/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/02/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/02/SF104,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/02/SF104,wheels,timeout,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,6841321e69b6761cf312d36529cb22193a38723522768848b98a2c41efb980a4
+305/02/SF104,timeout,timeout,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,6841321e69b6761cf312d36529cb22193a38723522768848b98a2c41efb980a4
+305/02/SF104,measure,timeout,235,1,0,1,wheels,True,3660,1,1,1,22,True,False,,1,1,0,6841321e69b6761cf312d36529cb22193a38723522768848b98a2c41efb980a4
+305/03/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_r),0,0,0,
+305/03/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_r),0,0,0,
+305/03/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_r),0,0,0,
+305/03/D112,wheels,timeout,,0,0,1,wheels,True,,1,1,2,21,True,False,,0,0,0,dfb2fb7fd7ef5df3508c520be8f2a026ae4098e839d2f6e771dc2bbf729ebba8
+305/03/D112,timeout,timeout,,0,0,1,wheels,True,,1,1,2,21,True,False,,0,0,0,dfb2fb7fd7ef5df3508c520be8f2a026ae4098e839d2f6e771dc2bbf729ebba8
+305/03/D112,measure,timeout,238,1,0,1,wheels,True,,1,1,2,22,True,False,,0,0,0,dfb2fb7fd7ef5df3508c520be8f2a026ae4098e839d2f6e771dc2bbf729ebba8
+305/03/SF104,repeat,crossing,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/03/SF104,direct,crossing,,0,0,1,2750,False,2750,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/03/SF104,timing,crossing,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/03/SF104,wheels,crossing,,0,0,1,wheels,True,,1,1,2,21,True,False,,0,0,0,9bbbf3361a533f9b9d33da6ebbc557bcbafc97d10e856f886c47fc1add57f79a
+305/03/SF104,timeout,crossing,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/03/SF104,measure,crossing,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/04/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: front_motor/rail_l),0,0,0,
+305/04/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: front_motor/rail_l),0,0,0,
+305/04/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: front_motor/rail_l),0,0,0,
+305/04/D112,wheels,timeout,,0,0,1,wheels,True,,1,1,2,21,True,False,,0,0,0,e76d76169cbfd2dbe780dcadb90c482d9b85a460a7f373be05f6c02ea4c5f989
+305/04/D112,timeout,timeout,,0,0,1,wheels,True,,1,1,2,21,True,False,,0,0,0,e76d76169cbfd2dbe780dcadb90c482d9b85a460a7f373be05f6c02ea4c5f989
+305/04/D112,measure,timeout,236,1,0,1,wheels,True,,1,1,2,22,True,False,,0,0,0,e76d76169cbfd2dbe780dcadb90c482d9b85a460a7f373be05f6c02ea4c5f989
+305/04/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/04/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/04/SF104,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/04/SF104,wheels,timeout,,0,0,1,wheels,True,,1,1,2,21,True,False,,0,0,0,54bb172df230f866aa4e3b53359ed11a3c5921d13c72675e4f87f0a8acaaf9c1
+305/04/SF104,timeout,timeout,,0,0,1,wheels,True,,1,1,2,21,True,False,,0,0,0,54bb172df230f866aa4e3b53359ed11a3c5921d13c72675e4f87f0a8acaaf9c1
+305/04/SF104,measure,timeout,236,1,0,1,wheels,True,,1,1,2,22,True,False,,0,0,0,54bb172df230f866aa4e3b53359ed11a3c5921d13c72675e4f87f0a8acaaf9c1
+305/05/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,True,False,,0,0,0,48f3d9a1050d799f5a5cba69506f63c940c3343d7e1e39b9d92e4eaba17200d0
+305/05/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,True,False,,0,0,0,b4d10d9f2f25a43924ffbcc44bcb2a46653963bdc0cb34570a6a489cc0dea85d
+305/05/D112,timing,timeout,,0,0,1,timing,False,2750,1,0,0,13,True,False,,1,1,1,999a193c46e353bbd0ef1757271e4a151d1fda992802eeb46f0d261a73b295d9
+305/05/D112,wheels,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,e85cf46da36aa6a8dd203292e3b40f07ecbfb6b038e5c3bad5ef364b44e833ea
+305/05/D112,timeout,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,e85cf46da36aa6a8dd203292e3b40f07ecbfb6b038e5c3bad5ef364b44e833ea
+305/05/D112,measure,timeout,238,1,0,1,wheels,True,3120,1,1,1,22,True,False,,1,1,0,e85cf46da36aa6a8dd203292e3b40f07ecbfb6b038e5c3bad5ef364b44e833ea
+305/05/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/05/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/05/SF104,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+305/05/SF104,wheels,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,742dbb33b0609d2cfcd601b02cda916685d8888d25216878fee76e5d93477b81
+305/05/SF104,timeout,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,742dbb33b0609d2cfcd601b02cda916685d8888d25216878fee76e5d93477b81
+305/05/SF104,measure,timeout,238,1,0,1,wheels,True,3120,1,1,1,22,True,False,,1,1,0,742dbb33b0609d2cfcd601b02cda916685d8888d25216878fee76e5d93477b81
+345/00/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/00/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/00/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/00/D112,wheels,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/00/D112,timeout,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/00/D112,measure,timeout,262,1,0,1,wheels,True,,1,1,2,22,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/00/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/00/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/00/SF104,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/00/SF104,wheels,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/00/SF104,timeout,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/00/SF104,measure,timeout,262,1,0,1,wheels,True,,1,1,2,22,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/01/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/01/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/01/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/01/D112,wheels,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/01/D112,timeout,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/01/D112,measure,timeout,264,1,0,1,wheels,True,,1,1,2,22,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/01/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/01/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/01/SF104,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/01/SF104,wheels,timeout,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,14d9ec59b03dcd36c8b600027f41f212c9138dde792667bd82e4c7db6fb2da27
+345/01/SF104,timeout,timeout,,0,0,1,wheels,True,3660,1,1,1,21,True,False,,1,1,0,14d9ec59b03dcd36c8b600027f41f212c9138dde792667bd82e4c7db6fb2da27
+345/01/SF104,measure,timeout,264,1,0,1,wheels,True,3660,1,1,1,22,True,False,,1,1,0,14d9ec59b03dcd36c8b600027f41f212c9138dde792667bd82e4c7db6fb2da27
+345/02/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/02/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/02/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/02/D112,wheels,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,stuck,0,0,0,
+345/02/D112,timeout,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,stuck,0,0,0,
+345/02/D112,measure,timeout,263,1,0,1,wheels,True,,1,1,2,22,False,False,stuck,0,0,0,
+345/02/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/02/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/02/SF104,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/02/SF104,wheels,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,f1df4a234e22d73749a7f8e0808f084e0c985ed55dfc81dd0e7cd747826b6777
+345/02/SF104,timeout,timeout,,0,0,1,wheels,True,3120,1,1,1,21,True,False,,1,1,0,f1df4a234e22d73749a7f8e0808f084e0c985ed55dfc81dd0e7cd747826b6777
+345/02/SF104,measure,timeout,263,1,0,1,wheels,True,3120,1,1,1,22,True,False,,1,1,0,f1df4a234e22d73749a7f8e0808f084e0c985ed55dfc81dd0e7cd747826b6777
+345/03/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/03/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/03/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/03/D112,wheels,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,stuck,0,0,0,
+345/03/D112,timeout,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,stuck,0,0,0,
+345/03/D112,measure,timeout,262,1,0,1,wheels,True,,1,1,2,22,False,False,stuck,0,0,0,
+345/03/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/03/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/03/SF104,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/03/SF104,wheels,timeout,,0,0,1,wheels,True,,1,1,2,21,True,False,,0,0,0,e950e608b6f4f512fb7bc611b33420ff01bb7c7946f534a2debe24689125afe6
+345/03/SF104,timeout,timeout,,0,0,1,wheels,True,,1,1,2,21,True,False,,0,0,0,e950e608b6f4f512fb7bc611b33420ff01bb7c7946f534a2debe24689125afe6
+345/03/SF104,measure,timeout,262,1,0,1,wheels,True,,1,1,2,22,True,False,,0,0,0,e950e608b6f4f512fb7bc611b33420ff01bb7c7946f534a2debe24689125afe6
+345/04/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/04/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/04/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/04/D112,wheels,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,stuck,0,0,0,
+345/04/D112,timeout,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,stuck,0,0,0,
+345/04/D112,measure,timeout,264,1,0,1,wheels,True,,1,1,2,22,False,False,stuck,0,0,0,
+345/04/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/04/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/04/SF104,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/04/SF104,wheels,timeout,,0,0,1,wheels,True,3660,1,1,2,21,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/04/SF104,timeout,timeout,,0,0,1,wheels,True,3660,1,1,2,21,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/04/SF104,measure,timeout,264,1,0,1,wheels,True,3660,1,1,2,22,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/05/D112,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/05/D112,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/05/D112,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/05/D112,wheels,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,stuck,0,0,0,
+345/05/D112,timeout,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,stuck,0,0,0,
+345/05/D112,measure,timeout,260,1,0,1,wheels,True,,1,1,2,22,False,False,stuck,0,0,0,
+345/05/SF104,repeat,timeout,,0,0,1,3050,False,3050,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/05/SF104,direct,timeout,,0,0,1,3350,False,3350,0,0,1,12,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/05/SF104,timing,timeout,,0,0,1,timing,False,,1,0,1,13,False,False,broke (stud joint released: rear_motor/rail_l),0,0,0,
+345/05/SF104,wheels,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,stuck,0,0,0,
+345/05/SF104,timeout,timeout,,0,0,1,wheels,True,,1,1,2,21,False,False,stuck,0,0,0,
+345/05/SF104,measure,timeout,260,1,0,1,wheels,True,,1,1,2,22,False,False,stuck,0,0,0,
