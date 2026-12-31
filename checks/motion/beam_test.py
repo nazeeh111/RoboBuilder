@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
 import math
 import shutil
 import subprocess
 import sys
 import tempfile
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -24,7 +26,7 @@ from checks.motion.slope_gate import draft as old_frame
 from forge.assembly import sequence
 from forge.design import inspect
 from forge.insertion import screen
-from forge.io import ROOT, digest, read, require, sha
+from forge.io import ROOT, digest, read, require, save, sha
 from forge.lab import LABEL
 from forge.repair.bare_frame import DEADLINE, FRAMES, INITIAL, WHEELS, robot
 from forge.repair.beam import LAST, TIMES, adjacent, decide, red_event
@@ -377,8 +379,74 @@ def preview(home):
     emit("dev-beam", data)
 
 
+def packed(raw):
+    require(len(raw) == 501 * 13 * 8, "short capture")
+    grid = np.frombuffer(raw, dtype=np.uint8).reshape(501, 13, 8)
+    return base64.b64encode(zlib.compress(grid.transpose(1, 2, 0).tobytes(), 9)).decode()
+
+
+def batch_ids(stage):
+    return ANGLES if stage == "first" else tuple(a * 10 + j for a in ANGLES for j in (0, 1))
+
+
+def belongs(stage, job, item):
+    s = round(item["angle"] * 10)
+    return job == (s if stage == "first" else s * 10 + item["index"] // 3)
+
+
+def run(stage, job, home):
+    require(job in batch_ids(stage), "unsupported batch")
+    state = {"lock": freeze(), "programs": checked(home / "designs"), "runs": {}}
+    windows = {}
+    if stage == "retry":
+        require(
+            subprocess.check_output(["git", "show", "HEAD:study/motion/beam-first.json"], cwd=ROOT)
+            == FIRST.read_bytes(),
+            "commit the first decisions before any retry",
+        )
+        first = read(FIRST)
+        require(first["lock"] == freeze() and first["programs"] == state["programs"], "prior actions changed")
+        state["first_sha256"] = sha(FIRST)
+    for key, item in plan().items():
+        if not belongs(stage, job, item):
+            continue
+        if stage == "retry":
+            v = first["runs"][key]
+            if v["held"]:
+                continue
+            actions = options(decide(v["patches"]))
+            require(actions == v["actions"], "changed proposal")
+        else:
+            actions = {"first": INITIAL}
+        cache = {}
+        result = {}
+        for arm, action in actions.items():
+            if action not in cache:
+                row, evidence = trial(home / key / arm, item, stage, action)
+                if evidence is not None:
+                    token = hashlib.sha256(evidence).hexdigest()
+                    windows[token] = packed(evidence)
+                    row["poses"] = token
+                cache[action] = row
+            result[arm] = cache[action]
+        if stage == "first":
+            result = result["first"]
+            result["actions"] = options(result["bare"])
+        state["runs"][key] = result
+        print("MEASURE", stage, key, len(windows), flush=True)
+    save(home / "batch.json", state)
+    save(home / "poses.json", windows)
+    emit("beam-" + stage, state)
+    emit("pose-" + stage, windows)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["preview"])
+    parser.add_argument("stage", choices=["preview", "first", "retry"])
+    parser.add_argument("--job", type=int)
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    preview(ROOT / "out/beam-preview")
+    if args.stage == "preview":
+        preview(args.out or ROOT / "out/beam-preview")
+    else:
+        run(args.stage, args.job, args.out or ROOT / "out" / ("beam-" + args.stage) / str(args.job))
