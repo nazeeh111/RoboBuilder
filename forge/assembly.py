@@ -189,9 +189,13 @@ def sequence(design, family, report):
             forward = parts["axle_f"]["pos_mm"][0]
             rear = parts["axle_r"]["pos_mm"][0]
             require((forward, rear) in ((56, -48), (48, -56), (48, -40), (40, -48)), "unknown offset frame")
-            code, length = ("3703", 16) if spacing == 104 else ("32018", 14)
+            inset = spacing == 88 and parts["row_f"]["part"] == "3703"
+            code, length = ("3703", 16) if spacing == 104 or inset else ("32018", 14)
             require(all(parts[n]["part"] == code for n in ("row_f", "row_b")), "mismatched rails")
             f, r = (1, 2) if forward > -rear else (2, 1)
+            if inset:
+                f += 1
+                r += 1
             steps[0].action = (
                 "With the battery disconnected, orient both L motor sockets to the right (negative Y). "
                 f"Place the front motor at X = {forward - 16} mm and rear at X = {rear + 16} mm. "
