@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, landmark-first, landmark-retry, window-gate, window-first, window-retry, hubs, optical-films, return-views, mount-first, mount-retry, mount-reference, rise-first, rise-retry, passage-gate, preload-gate, passage-films, beam-preview, beam-first, beam-retry, clock-first, clock-retry, clock-retro, slope-gate, slope-first, slope-retry, replay]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, landmark-first, landmark-retry, window-gate, window-first, window-retry, hubs, optical-films, return-views, mount-first, mount-retry, mount-reference, rise-first, rise-retry, passage-gate, preload-gate, preload-first, preload-retry, passage-films, beam-preview, beam-first, beam-retry, clock-first, clock-retry, clock-retro, slope-gate, slope-first, slope-retry, replay]
         required: true
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        frame: ${{ inputs.stage == 'new-edits' && fromJSON('["F104","R104","M112"]') || (inputs.stage == 'landmark-first' || inputs.stage == 'landmark-retry') && fromJSON('["24","27","31","34"]') || (inputs.stage == 'window-first' || inputs.stage == 'window-retry') && fromJSON('["23","26","28","32","33","35"]') || inputs.stage == 'return-views' && fromJSON('["210","235","275","315"]') || inputs.stage == 'slope-gate' && fromJSON('["180","200","220","245","265","295","300"]') || (inputs.stage == 'clock-first' || inputs.stage == 'clock-retro' || inputs.stage == 'slope-first' || inputs.stage == 'slope-retry') && fromJSON('["180","200","220","245","265","295"]') || inputs.stage == 'clock-retry' && fromJSON('["1800","1801","2000","2001","2200","2201","2450","2451","2650","2651","2950","2951"]') || inputs.stage == 'beam-first' && fromJSON('["195","215","238","255","285","325"]') || inputs.stage == 'beam-retry' && fromJSON('["1950","1951","2150","2151","2380","2381","2550","2551","2850","2851","3250","3251"]') || inputs.stage == 'mount-first' && fromJSON('["185","212","232","268","292","328"]') || inputs.stage == 'mount-retry' && fromJSON('["1850","1851","2120","2121","2320","2321","2680","2681","2920","2921","3280","3281"]') || inputs.stage == 'preload-gate' && fromJSON('["P88","P96"]') || inputs.stage == 'passage-gate' && fromJSON('["0","1","2","3","4","5","6","7","8","9","10","11"]') || inputs.stage == 'rise-first' && fromJSON('["170","209","237","253","305","345"]') || inputs.stage == 'rise-retry' && fromJSON('["1700","1701","2090","2091","2370","2371","2530","2531","3050","3051","3450","3451"]') || fromJSON('["other"]') }}
+        frame: ${{ inputs.stage == 'new-edits' && fromJSON('["F104","R104","M112"]') || (inputs.stage == 'landmark-first' || inputs.stage == 'landmark-retry') && fromJSON('["24","27","31","34"]') || (inputs.stage == 'window-first' || inputs.stage == 'window-retry') && fromJSON('["23","26","28","32","33","35"]') || inputs.stage == 'return-views' && fromJSON('["210","235","275","315"]') || inputs.stage == 'slope-gate' && fromJSON('["180","200","220","245","265","295","300"]') || (inputs.stage == 'clock-first' || inputs.stage == 'clock-retro' || inputs.stage == 'slope-first' || inputs.stage == 'slope-retry') && fromJSON('["180","200","220","245","265","295"]') || inputs.stage == 'clock-retry' && fromJSON('["1800","1801","2000","2001","2200","2201","2450","2451","2650","2651","2950","2951"]') || inputs.stage == 'beam-first' && fromJSON('["195","215","238","255","285","325"]') || inputs.stage == 'beam-retry' && fromJSON('["1950","1951","2150","2151","2380","2381","2550","2551","2850","2851","3250","3251"]') || inputs.stage == 'mount-first' && fromJSON('["185","212","232","268","292","328"]') || inputs.stage == 'mount-retry' && fromJSON('["1850","1851","2120","2121","2320","2321","2680","2681","2920","2921","3280","3281"]') || inputs.stage == 'preload-first' && fromJSON('["203","248","273","297","314","336"]') || inputs.stage == 'preload-retry' && fromJSON('["2030","2031","2480","2481","2730","2731","2970","2971","3140","3141","3360","3361"]') || inputs.stage == 'preload-gate' && fromJSON('["P88","P96"]') || inputs.stage == 'passage-gate' && fromJSON('["0","1","2","3","4","5","6","7","8","9","10","11"]') || inputs.stage == 'rise-first' && fromJSON('["170","209","237","253","305","345"]') || inputs.stage == 'rise-retry' && fromJSON('["1700","1701","2090","2091","2370","2371","2530","2531","3050","3051","3450","3451"]') || fromJSON('["other"]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 210
     env:
@@ -90,6 +90,11 @@ jobs:
           JOB: ${{ matrix.frame }}
           MUJOCO_GL: glfw
           LIBGL_ALWAYS_SOFTWARE: '1'
+      - if: inputs.stage == 'preload-first' || inputs.stage == 'preload-retry'
+        env:
+          MODE: ${{ inputs.stage == 'preload-first' && 'first' || 'retry' }}
+          JOB: ${{ matrix.frame }}
+        run: xvfb-run -a python -m checks.motion.preload_test "$MODE" --job "$JOB"
       - if: inputs.stage == 'preload-gate'
         env:
           CHASSIS: ${{ matrix.frame }}
