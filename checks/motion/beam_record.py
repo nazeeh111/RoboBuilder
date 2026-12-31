@@ -72,8 +72,21 @@ def normalize(row, item, witnesses, used):
     brakes = row["brakes"]
     mapping = NAMES[item["frame"]]
     require(brakes.keys() <= mapping.keys(), "unrecognized motor")
+    # An unstable MuJoCo step can reset d.time before the solver reports
+    # divergence. Keep the original clocks but never credit a reset.
+    end = row["end_s"]
+    if end < 0:
+        require(
+            row["diverged"]
+            and row["failure"] == "simulation diverged"
+            and not row["held"]
+            and not complete
+            and row["window"] is None,
+            "unexplained clock reset",
+        )
+        end = 10.0
     require(
-        all((row["ms"] or DEADLINE) / 1000 - 0.0001 <= t <= row["end_s"] + 0.001 for t in brakes.values()),
+        all((row["ms"] or DEADLINE) / 1000 - 0.0001 <= t <= end + 0.001 for t in brakes.values()),
         "brake out of time range",
     )
     goal = row["goal_s"]
