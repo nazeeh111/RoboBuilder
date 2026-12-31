@@ -319,7 +319,7 @@ async function main() {
    })()`);
     console.log('Desk motion', width, result);
     if (width !== 320) await capture('track-' + width);
-    if (width === 1440) {
+    {
       const review = await evaluate(String.raw`(async()=>{
         const original=JSON.stringify(Observe.output().measurements);
         if(!E('markReverse').disabled)throw Error("tracked points must not authorize a second anchor");
@@ -329,10 +329,15 @@ async function main() {
         if(!b||b.start!==34||b.measurements.length<4||b.measurements.at(-1).origin!=='example clicks')throw Error('review unavailable '+E("markHelp").textContent);
         const jump=b.measurements.filter(v=>v.status!=='anchor'&&v.difference_px!==null).sort((a,b)=>b.difference_px-a.difference_px)[0];
         if(!jump||+E('markRange').value!==jump.frame||!E('reviewRead').textContent.includes('px'))throw Error('bad peak audit');
+        for(const id of ['markReview','reviewStrip','reviewResults']){
+         const node=E(id),par=node.closest('.markCard');
+         if(node.scrollWidth>node.clientWidth+1||node.getBoundingClientRect().right>par.getBoundingClientRect().right+1)
+           throw Error('truncated check '+id);
+        }
         return [b.measurements.length,jump.frame,jump.difference_px];
       })()`);
       console.log('Desk backward', review);
-      await capture('backward');
+      await capture(width === 1440 ? 'backward' : 'backward-' + width);
       await evaluate(String.raw`(async()=>{
         E('reviewClear').click();
         await Observe.inspect(24);
