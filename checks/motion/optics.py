@@ -1,172 +1,354 @@
-"""A varied 24 Hz image formation model for the prospective camera test.
-No pose enters a decision. All observations pass through an MP4 decoder.
-"""
+"""Score marker-free decisions and the separate wheel intervention. Never imported by a controller."""
 
 from __future__ import annotations
 
-import math
-import os
-import shutil
-import subprocess
+import argparse
+import csv
+from collections import Counter
+from pathlib import Path
 from random import Random
 
-import numpy as np
+from checks.motion import (
+    beam_gallery,
+    beam_record,
+    beam_test,
+    height,
+    mount_record,
+    mount_test,
+)
+from forge.io import ROOT, digest, read, require, save, sha
+from forge.repair.mount import METHODS
 
-from forge.io import require
-from forge.lab import LABEL, MARK
-from forge.repair.video import sample
-from forge.tracker import red_track
+
+def ratio(n, d):
+    return round(n / d, 6) if d else None
 
 
-def setup(key, index):
-    rng = Random("sim-camera/1/" + key)
-    scale = round(rng.uniform(147, 255), 3)
-    direction = rng.choice(["left", "right"])
-    origin = rng.randint(50, 67)
-    if direction == "left":
-        origin = 319 - origin
-    go = rng.randrange(1, 8)
-    cam = {"go_s": go / 8, "pixels_per_m": scale, "direction": direction, "origin_fraction": origin / 320}
-    estimate = {
-        **cam,
-        "pixels_per_m": 2 * round(scale / 2),
-        "origin_fraction": (origin + rng.choice([-1, 1])) / 320,
-    }
+def method_cost(action):
+    return int(action in ("fixed", "wheels", "shift")), int(action in ("timing", "bare", "red", "wheels"))
+
+
+def camera(rows, key):
+    report = Counter()
+    deviations = []
+    for r in rows:
+        actual = r["midpoint_frame"]
+        e = r[key]
+        if e["reason"] == "crossing":
+            if actual is None:
+                report["unmatched"] += 1
+            else:
+                deviations.append(e["frame"] - actual)
+        elif actual is None:
+            report["both_absent"] += 1
+        else:
+            report["missed"] += 1
     return {
-        "camera": cam,
-        "estimate": estimate,
-        "crf": rng.randrange(15, 30),
-        "light": round(rng.uniform(0.79, 1.025), 4),
-        "radius": rng.randrange(7, 14),
-        "seed": rng.randrange(2**31),
-        "obstruct": index % 12 == 0,
+        "trials": len(rows),
+        "matched_events": len(deviations),
+        "missed": report["missed"],
+        "unmatched": report["unmatched"],
+        "both_absent": report["both_absent"],
+        "signed_frame_difference": dict(Counter(map(str, deviations))),
+        "within_one": sum(abs(x) <= 1 for x in deviations),
+        "mean_absolute_frames": ratio(sum(map(abs, deviations)), len(deviations)),
     }
 
 
-def frames(draw, model, poses, settings, *, display=False):
-    c = settings["camera"]
-    start = round(c["go_s"] * 8)
-    sign = 1 if c["direction"] == "right" else -1
-    scale = c["pixels_per_m"] * 0.002
-    origin = 0.5 + c["origin_fraction"] * 640
-    ground = 266
-    rows, cols = 360, 640
-    rng = np.random.default_rng(settings["seed"])
-    # Texture and shading stay stationary for each view. The camera is orthographic.
-    yy, xx = np.mgrid[:rows, :cols]
-    base = rng.uniform([181, 193, 191], [220, 231, 221])
-    background = base + (yy[:, :, None] / rows - 0.5) * 30 + rng.normal(0, 3, (rows, cols, 1))
-    plate = background.copy()
-    scene_x = (np.arange(cols) - origin) / (sign * scale)
-    heights = np.full(cols, -500.0)
-    for (x, z), (b, w) in draw.paths():
-        mask = (scene_x >= x) & (scene_x <= b)
-        heights[mask] = z + (scene_x[mask] - x) * (w - z) / (b - x)
-    for x, r in draw.ridges:
-        delta = abs(scene_x - x)
-        mask = delta <= r
-        heights[mask] = np.maximum(heights[mask], np.sqrt(r**2 - delta[mask] ** 2))
-    y = ground - heights * scale
-    plate[(yy >= y) & (yy <= y + 14)] = [67, 82, 85]
-    plate[abs(yy - y) < 1.6] = [248, 241, 225]
-    plate[yy > 333] *= 0.9
-    # The first and last long ticks are at X=0 and X=200 mm in the marker plane.
-    points = np.rint(origin + sign * scale * np.arange(0, 201, 10)).astype(int)
-    plate[51:54, min(points) : max(points) + 1] = [33, 55, 60]
-    for i, x in enumerate(points):
-        plate[39 if i % 10 == 0 else 45 : 54, x - 1 : x + 2] = [33, 55, 60]
-    plate[0:29] = [23, 56, 59]
-    for i, g in enumerate("SIM"):
-        for j, line in enumerate(LABEL[g]):
-            for a, on in enumerate(line):
-                if on == "1" or not display:
-                    plate[6 + j * 3 : 9 + j * 3, 12 + 14 * i + a * 3 : 15 + 14 * i + a * 3] = [250, 252, 221]
-    factor = settings["light"]
-    plate = np.clip(plate * factor, 0, 255).astype(np.uint8)
-    # Generate one perspective-independent luminance dither tile and translate it over time.
-    noise = rng.integers(-3, 4, size=(220, 240, 1), dtype=np.int16)
-    radius = model["radius"] * 1000
-    back = -model["front_weight"] * model["base"] * 1000
-    front = back + model["base"] * 1000
-    zoff = 1000 * model["height"] - radius
-    t = np.asarray(poses, dtype=float)
-    for frame in range(3 * (len(poses) + start)):
-        moment = max(0.0, min(len(poses) - 1.0, (frame - 1) / 3 - start))
-        i = math.floor(moment)
-        x, z, rot, _spin = t[i] * (1 - moment + i) + t[min(i + 1, len(poses) - 1)] * (moment - i)
-        u = origin + sign * x * 5 * scale
-        v = ground - z * 5 * scale
-        l, r = max(0, int(u) - 82), min(cols, int(u) + 82)
-        a, b = max(0, int(v) - 84), min(rows, int(v) + 84)
-        img = plate.copy()
-        if r > l and b > a:
-            patch = img[a:b, l:r].astype(np.int16)
-            dx = (xx[a:b, l:r] - u) * sign / scale
-            dz = (v - yy[a:b, l:r]) / scale
-            cs, sn = math.cos(rot / 1000), math.sin(rot / 1000)
-            fwd = dx * cs + dz * sn
-            up = dz * cs - dx * sn
-            patch[(back - 8 <= fwd) & (fwd <= front + 8) & (-zoff - 4 <= up) & (up < 9)] = [7, 91, 89]
-            patch[(abs(fwd) <= 20) & (up >= 9) & (up < 45)] = [42, 60, 69]
-            for axle in (back, front):
-                dist = (fwd - axle) ** 2 + (up + zoff) ** 2
-                patch[dist <= radius**2] = [23, 34, 37]
-                patch[dist < (0.62 * radius) ** 2] = [166, 180, 181]
-                patch[dist < (0.20 * radius) ** 2] = [46, 58, 54]
-            if not (settings["obstruct"] and 4 <= moment < 5):
-                patch[dx**2 + dz**2 <= (settings["radius"] / scale) ** 2] = np.array([244, 19, 25]) * factor
-            k = frame % 47
-            patch += noise[k : k + b - a, k : k + r - l]
-            img[a:b, l:r] = np.clip(patch, 0, 255)
-        yield img
+def table(starts, retries, arm, method):
+    effects = {}
+    for key, v in starts.items():
+        action = None
+        r = None
+        if key in retries:
+            candidate = retries[key][arm]
+            if "omitted" not in candidate:
+                r = candidate
+                action = v["actions"][arm]
+        added, read_cost = method_cost(action)
+        rescued = bool(r and height.held(r, method))
+        final = v["held"] or rescued
+        effects[key] = {
+            "first_failure": int(not v["held"]),
+            "first_pass": int(v["held"]),
+            "retry": int(r is not None),
+            "success": int(final),
+            "rescued": int(rescued),
+            "new_builds": added,
+            "unsuccessful": 1 + added - int(final),
+            "failed_changes": int(added and not rescued),
+            "extra_cameras": read_cost,
+            "charged": 10 + 8 * added + 2 * int(r is not None) + read_cost,
+        }
+    return effects
 
 
-def film(path, draw, model, poses, settings, *, display=False):
-    exe = os.environ.get("RB_ENCODER") or shutil.which("ffmpeg")
-    if not exe:
-        import imageio_ffmpeg
+def counts(effects, starts, retries, arm, keys):
+    counters = Counter()
+    for k in keys:
+        counters.update(effects[k])
+    g = dict(counters)
+    solved = g["success"]
+    attempted = [retries[k][arm] for k in keys if effects[k]["retry"]]
+    all_rows = [starts[k] for k in keys] + attempted
+    crosses = sum(v["crossed"] for v in all_rows)
+    require(g["first_pass"] + g["rescued"] == solved <= crosses, "bad credit")
+    require(g["unsuccessful"] == len(keys) - solved + g["new_builds"], "assembly accounting")
+    return {
+        **g,
+        "starts": len(keys),
+        "attempts": len(all_rows),
+        "omitted": g["first_failure"] - len(attempted),
+        "rescue_rate": ratio(g["rescued"], g["first_failure"]),
+        "attempts_per_hold": ratio(len(all_rows), solved),
+        "total_cost": g["charged"] / 10,
+        "cost_per_hold": ratio(g["charged"], 10 * solved),
+        "cost_without_camera_per_hold": ratio(g["charged"] - g["extra_cameras"], 10 * solved),
+        "crossed": crosses,
+        "crossed_without_hold": crosses - solved,
+        "retry_crossings_without_hold": sum(v["crossed"] for v in attempted) - g["rescued"],
+        "retry_no_timer": sum(v["ms"] is None for v in attempted),
+        "divergences": sum(v["diverged"] for v in all_rows),
+        "retry_breaks": sum((v["failure"] or "").startswith("broke") for v in attempted),
+        "retry_clocks_ms": dict(Counter(str(v["ms"]) for v in attempted if v["ms"] is not None)),
+    }
 
-        exe = imageio_ffmpeg.get_ffmpeg_exe()
-    require(not path.exists(), "use a fresh film name")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    flags = [
-        exe,
-        "-v",
-        "error",
-        "-nostdin",
-        "-n",
-        "-f",
-        "rawvideo",
-        "-s",
-        "640x360",
-        "-r",
-        "24",
-        "-pix_fmt",
-        "rgb24",
-        "-i",
-        "-",
-        "-c:v",
-        "libx264",
-        "-threads",
-        "1",
-        "-preset",
-        "veryfast",
-        "-crf",
-        str(settings["crf"]),
-        "-pix_fmt",
-        "yuv420p",
-        "-an",
-        "-metadata",
-        "comment=" + MARK,
-        "-movflags",
-        "+faststart",
-        str(path),
-    ]
-    with subprocess.Popen(flags, stdin=subprocess.PIPE) as writer:
-        for rgb in frames(draw, model, poses, settings, display=display):
-            writer.stdin.write(rgb.tobytes())
-        writer.stdin.close()
-        require(writer.wait(timeout=90) == 0, "MP4 encoder failed")
-    require(MARK.encode() in path.read_bytes()[:65536], "missing simulation label")
-    dots = red_track(path)
-    return tuple(sample(dots, settings[k]) for k in ("camera", "estimate"))
+
+def contrast(effects, methods, meta, name):
+    a, b = methods
+    results = []
+    groups = {}
+    for key, i in meta.items():
+        j = i["index"]
+        f = effects[a][key]
+        g = effects[b][key]
+        d = [
+            f["rescued"] - g["rescued"],
+            f["first_failure"],
+            f["unsuccessful"] - g["unsuccessful"],
+            f["charged"] - g["charged"],
+            f["new_builds"] - g["new_builds"],
+        ]
+        if d[1]:
+            results.append([key, d[0]])
+        value = groups.setdefault(i["angle"], {}).setdefault(j, [0] * 5)
+        for k, t in enumerate(d):
+            value[k] += t
+    areas = [list(panel.values()) for panel in groups.values()]
+    rng = Random(name + "-paired-v1")
+    samples = []
+    for _ in range(4096):
+        block = [rng.choice(x) for x in areas for _ in x]
+        wins, n, waste, price, builds = map(sum, zip(*block, strict=True))
+        if n:
+            samples.append((100 * wins / n, waste, price / 10, builds))
+
+    def interval(i):
+        z = sorted(row[i] for row in samples)
+        return [round(z[int(q * len(z))], 3) for q in (0.025, 0.975)] if z else None
+
+    return {
+        "a": a,
+        "b": b,
+        "only_a": [k for k, d in results if d == 1],
+        "only_b": [k for k, d in results if d == -1],
+        "difference_pp": ratio(100 * sum(v for _, v in results), len(results)),
+        "paired_rescue_pp": interval(0),
+        "paired_unsuccessful_count": interval(1),
+        "paired_total_cost": interval(2),
+        "paired_new_build_count": interval(3),
+        "valid_samples": len(samples),
+    }
+
+
+def grade(starts, retry, meta, arms, pairs, name, method):
+    effects = {a: table(starts, retry, a, method) for a in arms}
+
+    def totals(keys):
+        return {a: counts(effects[a], starts, retry, a, keys) for a in arms}
+
+    result = {
+        "totals": totals(list(starts)),
+        "angles": {
+            str(t): totals([k for k, v in meta.items() if v["angle"] == t])
+            for t in sorted({v["angle"] for v in meta.values()})
+        },
+        "frames": {
+            f: totals([k for k, v in meta.items() if v["frame"] == f])
+            for f in sorted({v["frame"] for v in meta.values()})
+        },
+        "comparisons": [contrast(effects, p, meta, name) for p in pairs],
+    }
+    if name == "mount":
+        solutions = {}
+        for k in retry:
+
+            def solved(a, k=k):
+                return bool(effects[a][k]["rescued"])
+
+            software = [a for a in ("repeat", "direct", "lower", "timing") if solved(a)]
+            switched = [a for a in ("fixed", "wheels") if solved(a)]
+            solutions[k] = {
+                "unchanged_assembly": software,
+                "move_rear": solved("shift"),
+                "wheel_changes": switched,
+                "changed_despite_software_win": bool(effects["conditional"][k]["new_builds"] and software),
+                "only_wheels": bool(switched and not software and not solved("shift")),
+            }
+        result["solutions"] = solutions
+        result["any_unchanged_assembly"] = sum(bool(v["unchanged_assembly"]) for v in solutions.values())
+        result["unnecessary_changes"] = sum(v["changed_despite_software_win"] for v in solutions.values())
+        result["only_wheels"] = sum(v["only_wheels"] for v in solutions.values())
+    return result, effects
+
+
+def run(out, group):
+    mount = group == "mount"
+    exp = mount_test if mount else beam_test
+    meta = exp.plan()
+    first, retry = read(exp.FIRST), read(exp.RETRY)
+    validate = mount_record.audit if mount else beam_record.check
+    validate("first", first)
+    validate("retry", retry)
+    starts, runs = first["runs"], retry["runs"]
+    require(runs.keys() == {k for k, r in starts.items() if not r["held"]}, "different failures")
+    arms = METHODS if mount else beam_test.ARMS
+    combos = (
+        [("conditional", a) for a in ("timing", "wheels", "fixed", "direct", "lower", "shift", "repeat")]
+        if mount
+        else [("bare", a) for a in ("first", "red", "repeat", "direct")]
+    )
+    methods = height.METHODS if mount else ("original",)
+    result = {
+        "scope": "Custom simulation only. No physical trials.",
+        "physical_trials": 0,
+        "physical_result": None,
+        "first": sha(exp.FIRST),
+        "retry": sha(exp.RETRY),
+        "settings": len({k.rsplit("/", 1)[0] for k in meta}),
+        "settings_with_failures": len({k.rsplit("/", 1)[0] for k in runs}),
+        "runs_executed": len(starts)
+        + sum(len({digest(v) for v in starts[k]["actions"].values() if v is not None}) for k in runs),
+        "first_divergences": sum(r["diverged"] for r in starts.values()),
+        "first_breaks": sum((r["failure"] or "").startswith("broke") for r in starts.values()),
+        "first_events": dict(Counter(v["event" if mount else "bare"]["reason"] for v in starts.values())),
+    }
+    if mount:
+        control = read(exp.REFERENCE)
+        validate("reference", control)
+        result["reference"] = sha(exp.REFERENCE)
+        result["unconditional_reference"] = {
+            s: {
+                m: sum(height.held(v, m) for k, v in control["runs"].items() if k.startswith(s + "/"))
+                for m in methods
+            }
+            for s in sorted({k.rsplit("/", 1)[0] for k in control["runs"]})
+        }
+        require(
+            all(height.held(r, m) == r["held"] for m in methods for r in starts.values()),
+            "different first failure cohorts. Do not pool",
+        )
+    else:
+        beam_gallery.assess(read(beam_gallery.RESULT))
+        result["first_detection"] = {k: camera(list(starts.values()), k) for k in ("bare", "red")}
+        result["live_detection"] = {k: camera([v[k] for v in runs.values()], k) for k in ("bare", "red")}
+        result["same_live_command"] = sum(
+            v["bare"]["ms"] == v["red"]["ms"] and v["bare"]["ms"] is not None for v in runs.values()
+        )
+        result["same_verdict"] = sum(v["bare"]["held"] == v["red"]["held"] for v in runs.values())
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / (group + ".csv")).open("w", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(
+            [
+                "case",
+                "arm",
+                "initial_hold",
+                "first_event",
+                "first_detect_frame",
+                "retry",
+                "action",
+                "live",
+                "new_build",
+                "issued_ms",
+                "first_fired_s",
+                "last_fired_s",
+                "camera_event",
+                "camera_frame",
+                "crossed",
+                "diverged",
+                "failure",
+                "lost_support_s",
+                "worst_edge_mm",
+                "final_min_height_mm",
+                "final_max_height_mm",
+                "final_range_mm",
+                "charged_tenths",
+                "original_hold",
+                "relative_hold",
+                "tight_hold",
+                "poses_sha256",
+            ]
+        )
+        for k, s in starts.items():
+            e = s["event" if mount else "bare"]
+            for a in arms:
+                row = runs[k][a] if k in runs else s
+                issued = k in runs and "omitted" not in row
+                act = s["actions"][a] if issued else None
+                changed, live = method_cost(act)
+                obs = row.get("event" if mount else "red" if a == "red" else "bare") or {}
+                win = row.get("window") or {}
+                brakes = (row.get("brakes") or {}).values()
+                w.writerow(
+                    [
+                        k,
+                        a,
+                        int(s["held"]),
+                        e["reason"],
+                        e["frame"],
+                        int(issued),
+                        act,
+                        live,
+                        changed,
+                        row.get("ms"),
+                        min(brakes, default=None),
+                        max(brakes, default=None),
+                        obs.get("reason"),
+                        obs.get("frame"),
+                        row.get("crossed"),
+                        row.get("diverged"),
+                        row.get("failure"),
+                        win.get("first_support_violation_s"),
+                        win.get("worst_edge_mm"),
+                        win.get("last_min_height_mm"),
+                        win.get("last_max_height_mm"),
+                        win.get("last_range_mm"),
+                        10 + 2 * int(issued) + 8 * changed + live,
+                        int(row["held"]),
+                        int(height.held(row, "relative")) if mount else "",
+                        int(height.held(row, "tight")) if mount else "",
+                        row.get("poses"),
+                    ]
+                )
+    for m in methods:
+        summary, _ = grade(starts, runs, meta, arms, combos, group, m)
+        result[m] = summary
+        print(
+            group,
+            m,
+            [(a, t["rescued"], t["new_builds"], t["unsuccessful"]) for a, t in summary["totals"].items()],
+        )
+        print("primary", summary["comparisons"][0])
+    save(out / (group + "-results.json"), result)
+    print(group, digest(result))
+    return result
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out", type=Path, default=ROOT / "out/optics")
+    p.add_argument("--group", choices=("beam", "mount"))
+    a = p.parse_args()
+    for group in [a.group] if a.group else ("beam", "mount"):
+        run(a.out, group)

@@ -1,0 +1,98 @@
+{
+  "launch": {
+    "arm": "first",
+    "calibration": {
+      "a": [
+        134.45188,
+        89.10753
+      ],
+      "b": [
+        75.58847,
+        89.10753
+      ],
+      "span_mm": 88
+    },
+    "case": "195/01/B88",
+    "decoded": {
+      "frame": 16,
+      "ms": 2250,
+      "reason": "crossing"
+    },
+    "first_frame": 16,
+    "program_ms": 3050,
+    "sha256": "97e3c8f9bbf6c5ea43b667d121fc20af0918141ad46160d78abdc82e7a0dbd77",
+    "stage": "first"
+  },
+  "miss": {
+    "arm": "first",
+    "calibration": {
+      "a": [
+        187.82215,
+        87.3102
+      ],
+      "b": [
+        258.33214,
+        87.3102
+      ],
+      "span_mm": 112
+    },
+    "case": "215/00/D112",
+    "decoded": {
+      "frame": 31,
+      "ms": null,
+      "reason": "timeout"
+    },
+    "first_frame": 31,
+    "program_ms": 3050,
+    "sha256": "a5962e44e168da864b4b41bee341c1b9bb4905d9bb38c6da4e66d91ae4e90819",
+    "stage": "first"
+  },
+  "stale": {
+    "arm": "first",
+    "calibration": {
+      "a": [
+        133.59394,
+        88.77231
+      ],
+      "b": [
+        68.58608,
+        88.77231
+      ],
+      "span_mm": 88
+    },
+    "case": "195/01/B88",
+    "decoded": {
+      "frame": 31,
+      "ms": null,
+      "reason": "timeout"
+    },
+    "first_frame": 31,
+    "program_ms": 2250,
+    "sha256": "0b180d8ead1f10b2da733ef6b16ea892b85397d95ee4a1fb96c1c9eaa0e52781",
+    "stage": "retry"
+  },
+  "watch": {
+    "arm": "bare",
+    "calibration": {
+      "a": [
+        133.59394,
+        88.77231
+      ],
+      "b": [
+        68.58608,
+        88.77231
+      ],
+      "span_mm": 88
+    },
+    "case": "195/01/B88",
+    "decoded": {
+      "frame": 21,
+      "ms": 2750,
+      "reason": "crossing"
+    },
+    "first_frame": 21,
+    "program_ms": 2750,
+    "sha256": "054654fa2f98f75dec271f8a5e9e1fef04605dcc269ad02bd8fe1ed92a0790a9",
+    "stage": "retry"
+  }
+}
