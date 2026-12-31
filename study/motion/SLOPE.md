@@ -46,7 +46,7 @@ for every live method. Only admission to the time menu changes.
 
 Of 96 starts, 95 earned crossing credit. Only **29 held**. All methods
 used 96 initial builds, 163 attempts and zero new assemblies. They all
-received the same 67 independent restarts. No reading was missing.
+received the same 67 paired restarts across 34 settings. No reading was missing.
 The unchanged repeat had one solver divergence, counted as a failure.
 
 | Screen or rule | Rescues / 67 | Final holds / 96 | Unsuccessful chassis | Crossings without hold / all crossings | Trials per hold | Cost per hold | Including live reading |
@@ -79,8 +79,9 @@ The primary paired change is **+32.84 percentage points** of failed
 starts, 95% interval [+17.24, +49.18]. J96 alone gained 11 and lost
 none, +33.33 points [+17.65, +50.00]. Use 4,096 resamples of the eight
 settings within each slope, retaining both frames and any empty failure
-blocks. These intervals describe repeat settings on these six drawings.
-The zero observed failures give no bound on transfer to another slope.
+blocks. Each input column used stratified sampling without replacement.
+These ranges describe the represented settings on six drawings.
+Zero observed failures gives no guarantee about other conditions.
 
 Of 67 successful measured times, **57 would have been excluded** by the
 stock test. Only 22 changed the final result. Different allowed sets can
@@ -96,8 +97,10 @@ drawings used 396. The budget per drawing is equal, the aggregate
 computation is higher for the measured approach. The 462 trajectories
 completed, with 392 crossings and 300 holds. All 11 G104 stock crossing
 decisions agree with the previous reference approvals. Add 96 starts and
-365 distinct retries after sharing identical policies, for **923 unique
-trajectories**. No simulator parameter, component, fabrication limit,
+365 retry simulations after sharing identical policies, for **923
+simulation executions**. Different policies can select the same command.
+There were 193 distinct retry outcomes when counted once per case and
+recorded result. No simulator parameter, component, fabrication limit,
 coding model or earlier stock approval changed in this comparison.
 
 The screen uses the public custom course interface and a separate

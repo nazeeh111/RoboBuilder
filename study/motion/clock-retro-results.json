@@ -1,0 +1,3433 @@
+{
+  "angle": {
+    "180": {
+      "actual_crossed": {
+        "additional_cameras": 16,
+        "attempts": 32,
+        "attempts_per_hold": 2.0,
+        "cases": 16,
+        "cost_per_hold": 1.2,
+        "cost_per_hold_with_camera": 1.3,
+        "crossed": 32,
+        "crossed_without_hold": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "failures": 16,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 16,
+        "retried": 16,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 16,
+        "timer_ms": {
+          "2250": 4,
+          "2400": 6,
+          "2500": 4,
+          "2650": 2
+        },
+        "timer_rejected_on_stock": 16,
+        "total": 19.2,
+        "with_camera": 20.8
+      },
+      "actual_held": {
+        "additional_cameras": 16,
+        "attempts": 32,
+        "attempts_per_hold": 2.0,
+        "cases": 16,
+        "cost_per_hold": 1.2,
+        "cost_per_hold_with_camera": 1.3,
+        "crossed": 32,
+        "crossed_without_hold": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "failures": 16,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 16,
+        "retried": 16,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 16,
+        "timer_ms": {
+          "2250": 4,
+          "2400": 6,
+          "2500": 4,
+          "2650": 2
+        },
+        "timer_rejected_on_stock": 16,
+        "total": 19.2,
+        "with_camera": 20.8
+      },
+      "all": {
+        "additional_cameras": 16,
+        "attempts": 32,
+        "attempts_per_hold": 2.0,
+        "cases": 16,
+        "cost_per_hold": 1.2,
+        "cost_per_hold_with_camera": 1.3,
+        "crossed": 32,
+        "crossed_without_hold": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "failures": 16,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 16,
+        "retried": 16,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 16,
+        "timer_ms": {
+          "2250": 4,
+          "2400": 6,
+          "2500": 4,
+          "2650": 2
+        },
+        "timer_rejected_on_stock": 16,
+        "total": 19.2,
+        "with_camera": 20.8
+      },
+      "centre": {
+        "additional_cameras": 0,
+        "attempts": 32,
+        "attempts_per_hold": 2.0,
+        "cases": 16,
+        "cost_per_hold": 1.2,
+        "cost_per_hold_with_camera": 1.2,
+        "crossed": 32,
+        "crossed_without_hold": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "failures": 16,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 16,
+        "retried": 16,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 16,
+        "timer_ms": {
+          "2500": 16
+        },
+        "timer_rejected_on_stock": 16,
+        "total": 19.2,
+        "with_camera": 19.2
+      },
+      "direct": {
+        "additional_cameras": 0,
+        "attempts": 32,
+        "attempts_per_hold": 3.2,
+        "cases": 16,
+        "cost_per_hold": 1.92,
+        "cost_per_hold_with_camera": 1.92,
+        "crossed": 32,
+        "crossed_without_hold": 22,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "failures": 16,
+        "holds": 10,
+        "missed_cases": 6,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.625,
+        "rescues": 10,
+        "retried": 16,
+        "retry_crossings_without_hold": 6,
+        "support_lost": 22,
+        "timer_ms": {
+          "2750": 16
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 19.2,
+        "with_camera": 19.2
+      },
+      "first": {
+        "additional_cameras": 0,
+        "attempts": 32,
+        "attempts_per_hold": 2.0,
+        "cases": 16,
+        "cost_per_hold": 1.2,
+        "cost_per_hold_with_camera": 1.2,
+        "crossed": 32,
+        "crossed_without_hold": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "failures": 16,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 16,
+        "retried": 16,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 16,
+        "timer_ms": {
+          "2250": 4,
+          "2400": 6,
+          "2500": 3,
+          "2650": 3
+        },
+        "timer_rejected_on_stock": 16,
+        "total": 19.2,
+        "with_camera": 19.2
+      },
+      "stock_crossed": {
+        "additional_cameras": 16,
+        "attempts": 32,
+        "attempts_per_hold": 3.2,
+        "cases": 16,
+        "cost_per_hold": 1.92,
+        "cost_per_hold_with_camera": 2.08,
+        "crossed": 32,
+        "crossed_without_hold": 22,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "failures": 16,
+        "holds": 10,
+        "missed_cases": 6,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.625,
+        "rescues": 10,
+        "retried": 16,
+        "retry_crossings_without_hold": 6,
+        "support_lost": 22,
+        "timer_ms": {
+          "2750": 16
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 19.2,
+        "with_camera": 20.8
+      },
+      "unchanged": {
+        "additional_cameras": 0,
+        "attempts": 32,
+        "attempts_per_hold": 16.0,
+        "cases": 16,
+        "cost_per_hold": 9.6,
+        "cost_per_hold_with_camera": 9.6,
+        "crossed": 32,
+        "crossed_without_hold": 30,
+        "diverged": 0,
+        "events": {
+          "crossing": 16
+        },
+        "failures": 16,
+        "holds": 2,
+        "missed_cases": 14,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.125,
+        "rescues": 2,
+        "retried": 16,
+        "retry_crossings_without_hold": 14,
+        "support_lost": 30,
+        "timer_ms": {
+          "3050": 16
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 19.2,
+        "with_camera": 19.2
+      }
+    },
+    "200": {
+      "actual_crossed": {
+        "additional_cameras": 14,
+        "attempts": 30,
+        "attempts_per_hold": 1.875,
+        "cases": 16,
+        "cost_per_hold": 1.175,
+        "cost_per_hold_with_camera": 1.2625,
+        "crossed": 30,
+        "crossed_without_hold": 14,
+        "diverged": 0,
+        "events": {
+          "crossing": 14
+        },
+        "failures": 14,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 14,
+        "retried": 14,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 14,
+        "timer_ms": {
+          "2400": 6,
+          "2500": 4,
+          "2650": 2,
+          "2750": 2
+        },
+        "timer_rejected_on_stock": 12,
+        "total": 18.8,
+        "with_camera": 20.2
+      },
+      "actual_held": {
+        "additional_cameras": 14,
+        "attempts": 30,
+        "attempts_per_hold": 1.875,
+        "cases": 16,
+        "cost_per_hold": 1.175,
+        "cost_per_hold_with_camera": 1.2625,
+        "crossed": 30,
+        "crossed_without_hold": 14,
+        "diverged": 0,
+        "events": {
+          "crossing": 14
+        },
+        "failures": 14,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 14,
+        "retried": 14,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 14,
+        "timer_ms": {
+          "2400": 6,
+          "2500": 4,
+          "2650": 2,
+          "2750": 2
+        },
+        "timer_rejected_on_stock": 12,
+        "total": 18.8,
+        "with_camera": 20.2
+      },
+      "all": {
+        "additional_cameras": 14,
+        "attempts": 30,
+        "attempts_per_hold": 1.875,
+        "cases": 16,
+        "cost_per_hold": 1.175,
+        "cost_per_hold_with_camera": 1.2625,
+        "crossed": 30,
+        "crossed_without_hold": 14,
+        "diverged": 0,
+        "events": {
+          "crossing": 14
+        },
+        "failures": 14,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 14,
+        "retried": 14,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 14,
+        "timer_ms": {
+          "2250": 2,
+          "2400": 4,
+          "2500": 4,
+          "2650": 2,
+          "2750": 2
+        },
+        "timer_rejected_on_stock": 12,
+        "total": 18.8,
+        "with_camera": 20.2
+      },
+      "centre": {
+        "additional_cameras": 0,
+        "attempts": 30,
+        "attempts_per_hold": 2.142857,
+        "cases": 16,
+        "cost_per_hold": 1.342857,
+        "cost_per_hold_with_camera": 1.342857,
+        "crossed": 30,
+        "crossed_without_hold": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 14
+        },
+        "failures": 14,
+        "holds": 14,
+        "missed_cases": 2,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.857143,
+        "rescues": 12,
+        "retried": 14,
+        "retry_crossings_without_hold": 2,
+        "support_lost": 16,
+        "timer_ms": {
+          "2650": 14
+        },
+        "timer_rejected_on_stock": 14,
+        "total": 18.8,
+        "with_camera": 18.8
+      },
+      "direct": {
+        "additional_cameras": 0,
+        "attempts": 30,
+        "attempts_per_hold": 3.0,
+        "cases": 16,
+        "cost_per_hold": 1.88,
+        "cost_per_hold_with_camera": 1.88,
+        "crossed": 30,
+        "crossed_without_hold": 20,
+        "diverged": 0,
+        "events": {
+          "crossing": 14
+        },
+        "failures": 14,
+        "holds": 10,
+        "missed_cases": 6,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.571429,
+        "rescues": 8,
+        "retried": 14,
+        "retry_crossings_without_hold": 6,
+        "support_lost": 20,
+        "timer_ms": {
+          "2750": 14
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 18.8,
+        "with_camera": 18.8
+      },
+      "first": {
+        "additional_cameras": 0,
+        "attempts": 30,
+        "attempts_per_hold": 2.142857,
+        "cases": 16,
+        "cost_per_hold": 1.342857,
+        "cost_per_hold_with_camera": 1.342857,
+        "crossed": 28,
+        "crossed_without_hold": 14,
+        "diverged": 0,
+        "events": {
+          "crossing": 12,
+          "timeout": 2
+        },
+        "failures": 14,
+        "holds": 14,
+        "missed_cases": 2,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.857143,
+        "rescues": 12,
+        "retried": 14,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 14,
+        "timer_ms": {
+          "2400": 8,
+          "2500": 4,
+          "2650": 2
+        },
+        "timer_rejected_on_stock": 14,
+        "total": 18.8,
+        "with_camera": 18.8
+      },
+      "stock_crossed": {
+        "additional_cameras": 14,
+        "attempts": 30,
+        "attempts_per_hold": 3.0,
+        "cases": 16,
+        "cost_per_hold": 1.88,
+        "cost_per_hold_with_camera": 2.02,
+        "crossed": 30,
+        "crossed_without_hold": 20,
+        "diverged": 0,
+        "events": {
+          "crossing": 14
+        },
+        "failures": 14,
+        "holds": 10,
+        "missed_cases": 6,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.571429,
+        "rescues": 8,
+        "retried": 14,
+        "retry_crossings_without_hold": 6,
+        "support_lost": 20,
+        "timer_ms": {
+          "2750": 14
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 18.8,
+        "with_camera": 20.2
+      },
+      "unchanged": {
+        "additional_cameras": 0,
+        "attempts": 30,
+        "attempts_per_hold": 7.5,
+        "cases": 16,
+        "cost_per_hold": 4.7,
+        "cost_per_hold_with_camera": 4.7,
+        "crossed": 30,
+        "crossed_without_hold": 26,
+        "diverged": 0,
+        "events": {
+          "crossing": 14
+        },
+        "failures": 14,
+        "holds": 4,
+        "missed_cases": 12,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.142857,
+        "rescues": 2,
+        "retried": 14,
+        "retry_crossings_without_hold": 12,
+        "support_lost": 26,
+        "timer_ms": {
+          "3050": 14
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 18.8,
+        "with_camera": 18.8
+      }
+    },
+    "220": {
+      "actual_crossed": {
+        "additional_cameras": 12,
+        "attempts": 28,
+        "attempts_per_hold": 1.75,
+        "cases": 16,
+        "cost_per_hold": 1.15,
+        "cost_per_hold_with_camera": 1.225,
+        "crossed": 28,
+        "crossed_without_hold": 12,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "failures": 12,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 12,
+        "retried": 12,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 12,
+        "timer_ms": {
+          "2400": 4,
+          "2500": 4,
+          "2650": 2,
+          "2750": 2
+        },
+        "timer_rejected_on_stock": 10,
+        "total": 18.4,
+        "with_camera": 19.6
+      },
+      "actual_held": {
+        "additional_cameras": 12,
+        "attempts": 28,
+        "attempts_per_hold": 1.75,
+        "cases": 16,
+        "cost_per_hold": 1.15,
+        "cost_per_hold_with_camera": 1.225,
+        "crossed": 28,
+        "crossed_without_hold": 12,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "failures": 12,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 12,
+        "retried": 12,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 12,
+        "timer_ms": {
+          "2400": 4,
+          "2500": 4,
+          "2650": 2,
+          "2750": 2
+        },
+        "timer_rejected_on_stock": 10,
+        "total": 18.4,
+        "with_camera": 19.6
+      },
+      "all": {
+        "additional_cameras": 12,
+        "attempts": 28,
+        "attempts_per_hold": 1.75,
+        "cases": 16,
+        "cost_per_hold": 1.15,
+        "cost_per_hold_with_camera": 1.225,
+        "crossed": 28,
+        "crossed_without_hold": 12,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "failures": 12,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 12,
+        "retried": 12,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 12,
+        "timer_ms": {
+          "2250": 2,
+          "2400": 2,
+          "2500": 4,
+          "2650": 2,
+          "2750": 2
+        },
+        "timer_rejected_on_stock": 10,
+        "total": 18.4,
+        "with_camera": 19.6
+      },
+      "centre": {
+        "additional_cameras": 0,
+        "attempts": 28,
+        "attempts_per_hold": 2.333333,
+        "cases": 16,
+        "cost_per_hold": 1.533333,
+        "cost_per_hold_with_camera": 1.533333,
+        "crossed": 28,
+        "crossed_without_hold": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "failures": 12,
+        "holds": 12,
+        "missed_cases": 4,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.666667,
+        "rescues": 8,
+        "retried": 12,
+        "retry_crossings_without_hold": 4,
+        "support_lost": 16,
+        "timer_ms": {
+          "2650": 12
+        },
+        "timer_rejected_on_stock": 12,
+        "total": 18.4,
+        "with_camera": 18.4
+      },
+      "direct": {
+        "additional_cameras": 0,
+        "attempts": 28,
+        "attempts_per_hold": 2.333333,
+        "cases": 16,
+        "cost_per_hold": 1.533333,
+        "cost_per_hold_with_camera": 1.533333,
+        "crossed": 28,
+        "crossed_without_hold": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "failures": 12,
+        "holds": 12,
+        "missed_cases": 4,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.666667,
+        "rescues": 8,
+        "retried": 12,
+        "retry_crossings_without_hold": 4,
+        "support_lost": 16,
+        "timer_ms": {
+          "2750": 12
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 18.4,
+        "with_camera": 18.4
+      },
+      "first": {
+        "additional_cameras": 0,
+        "attempts": 28,
+        "attempts_per_hold": 1.866667,
+        "cases": 16,
+        "cost_per_hold": 1.226667,
+        "cost_per_hold_with_camera": 1.226667,
+        "crossed": 28,
+        "crossed_without_hold": 13,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "failures": 12,
+        "holds": 15,
+        "missed_cases": 1,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.916667,
+        "rescues": 11,
+        "retried": 12,
+        "retry_crossings_without_hold": 1,
+        "support_lost": 13,
+        "timer_ms": {
+          "2400": 6,
+          "2500": 5,
+          "2650": 1
+        },
+        "timer_rejected_on_stock": 12,
+        "total": 18.4,
+        "with_camera": 18.4
+      },
+      "stock_crossed": {
+        "additional_cameras": 12,
+        "attempts": 28,
+        "attempts_per_hold": 2.333333,
+        "cases": 16,
+        "cost_per_hold": 1.533333,
+        "cost_per_hold_with_camera": 1.633333,
+        "crossed": 28,
+        "crossed_without_hold": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "failures": 12,
+        "holds": 12,
+        "missed_cases": 4,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.666667,
+        "rescues": 8,
+        "retried": 12,
+        "retry_crossings_without_hold": 4,
+        "support_lost": 16,
+        "timer_ms": {
+          "2750": 12
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 18.4,
+        "with_camera": 19.6
+      },
+      "unchanged": {
+        "additional_cameras": 0,
+        "attempts": 28,
+        "attempts_per_hold": 4.666667,
+        "cases": 16,
+        "cost_per_hold": 3.066667,
+        "cost_per_hold_with_camera": 3.066667,
+        "crossed": 28,
+        "crossed_without_hold": 22,
+        "diverged": 0,
+        "events": {
+          "crossing": 12
+        },
+        "failures": 12,
+        "holds": 6,
+        "missed_cases": 10,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.166667,
+        "rescues": 2,
+        "retried": 12,
+        "retry_crossings_without_hold": 10,
+        "support_lost": 22,
+        "timer_ms": {
+          "3050": 12
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 18.4,
+        "with_camera": 18.4
+      }
+    },
+    "245": {
+      "actual_crossed": {
+        "additional_cameras": 10,
+        "attempts": 26,
+        "attempts_per_hold": 1.625,
+        "cases": 16,
+        "cost_per_hold": 1.125,
+        "cost_per_hold_with_camera": 1.1875,
+        "crossed": 25,
+        "crossed_without_hold": 9,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 10,
+        "retried": 10,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 9,
+        "timer_ms": {
+          "2400": 4,
+          "2500": 4,
+          "2650": 2
+        },
+        "timer_rejected_on_stock": 10,
+        "total": 18.0,
+        "with_camera": 19.0
+      },
+      "actual_held": {
+        "additional_cameras": 10,
+        "attempts": 26,
+        "attempts_per_hold": 1.625,
+        "cases": 16,
+        "cost_per_hold": 1.125,
+        "cost_per_hold_with_camera": 1.1875,
+        "crossed": 25,
+        "crossed_without_hold": 9,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 10,
+        "retried": 10,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 9,
+        "timer_ms": {
+          "2400": 4,
+          "2500": 4,
+          "2650": 2
+        },
+        "timer_rejected_on_stock": 10,
+        "total": 18.0,
+        "with_camera": 19.0
+      },
+      "all": {
+        "additional_cameras": 10,
+        "attempts": 26,
+        "attempts_per_hold": 1.625,
+        "cases": 16,
+        "cost_per_hold": 1.125,
+        "cost_per_hold_with_camera": 1.1875,
+        "crossed": 25,
+        "crossed_without_hold": 9,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 10,
+        "retried": 10,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 9,
+        "timer_ms": {
+          "2400": 4,
+          "2500": 4,
+          "2650": 2
+        },
+        "timer_rejected_on_stock": 10,
+        "total": 18.0,
+        "with_camera": 19.0
+      },
+      "centre": {
+        "additional_cameras": 0,
+        "attempts": 26,
+        "attempts_per_hold": 2.0,
+        "cases": 16,
+        "cost_per_hold": 1.384615,
+        "cost_per_hold_with_camera": 1.384615,
+        "crossed": 25,
+        "crossed_without_hold": 12,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 13,
+        "missed_cases": 3,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.7,
+        "rescues": 7,
+        "retried": 10,
+        "retry_crossings_without_hold": 3,
+        "support_lost": 12,
+        "timer_ms": {
+          "2650": 5,
+          "2750": 5
+        },
+        "timer_rejected_on_stock": 5,
+        "total": 18.0,
+        "with_camera": 18.0
+      },
+      "direct": {
+        "additional_cameras": 0,
+        "attempts": 26,
+        "attempts_per_hold": 2.166667,
+        "cases": 16,
+        "cost_per_hold": 1.5,
+        "cost_per_hold_with_camera": 1.5,
+        "crossed": 25,
+        "crossed_without_hold": 13,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 12,
+        "missed_cases": 4,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.6,
+        "rescues": 6,
+        "retried": 10,
+        "retry_crossings_without_hold": 4,
+        "support_lost": 13,
+        "timer_ms": {
+          "2750": 10
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 18.0,
+        "with_camera": 18.0
+      },
+      "first": {
+        "additional_cameras": 0,
+        "attempts": 26,
+        "attempts_per_hold": 1.625,
+        "cases": 16,
+        "cost_per_hold": 1.125,
+        "cost_per_hold_with_camera": 1.125,
+        "crossed": 25,
+        "crossed_without_hold": 9,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 10,
+        "retried": 10,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 9,
+        "timer_ms": {
+          "2400": 4,
+          "2500": 6
+        },
+        "timer_rejected_on_stock": 10,
+        "total": 18.0,
+        "with_camera": 18.0
+      },
+      "stock_crossed": {
+        "additional_cameras": 10,
+        "attempts": 26,
+        "attempts_per_hold": 2.166667,
+        "cases": 16,
+        "cost_per_hold": 1.5,
+        "cost_per_hold_with_camera": 1.583333,
+        "crossed": 25,
+        "crossed_without_hold": 13,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 12,
+        "missed_cases": 4,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.6,
+        "rescues": 6,
+        "retried": 10,
+        "retry_crossings_without_hold": 4,
+        "support_lost": 13,
+        "timer_ms": {
+          "2750": 10
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 18.0,
+        "with_camera": 19.0
+      },
+      "unchanged": {
+        "additional_cameras": 0,
+        "attempts": 26,
+        "attempts_per_hold": 3.714286,
+        "cases": 16,
+        "cost_per_hold": 2.571429,
+        "cost_per_hold_with_camera": 2.571429,
+        "crossed": 24,
+        "crossed_without_hold": 17,
+        "diverged": 1,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 7,
+        "missed_cases": 9,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.1,
+        "rescues": 1,
+        "retried": 10,
+        "retry_crossings_without_hold": 8,
+        "support_lost": 17,
+        "timer_ms": {
+          "3050": 10
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 18.0,
+        "with_camera": 18.0
+      }
+    },
+    "265": {
+      "actual_crossed": {
+        "additional_cameras": 10,
+        "attempts": 26,
+        "attempts_per_hold": 1.625,
+        "cases": 16,
+        "cost_per_hold": 1.125,
+        "cost_per_hold_with_camera": 1.1875,
+        "crossed": 26,
+        "crossed_without_hold": 10,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 10,
+        "retried": 10,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 10,
+        "timer_ms": {
+          "2500": 4,
+          "2650": 3,
+          "2750": 3
+        },
+        "timer_rejected_on_stock": 7,
+        "total": 18.0,
+        "with_camera": 19.0
+      },
+      "actual_held": {
+        "additional_cameras": 10,
+        "attempts": 26,
+        "attempts_per_hold": 1.625,
+        "cases": 16,
+        "cost_per_hold": 1.125,
+        "cost_per_hold_with_camera": 1.1875,
+        "crossed": 26,
+        "crossed_without_hold": 10,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 10,
+        "retried": 10,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 10,
+        "timer_ms": {
+          "2500": 4,
+          "2650": 3,
+          "2750": 3
+        },
+        "timer_rejected_on_stock": 7,
+        "total": 18.0,
+        "with_camera": 19.0
+      },
+      "all": {
+        "additional_cameras": 10,
+        "attempts": 26,
+        "attempts_per_hold": 1.625,
+        "cases": 16,
+        "cost_per_hold": 1.125,
+        "cost_per_hold_with_camera": 1.1875,
+        "crossed": 26,
+        "crossed_without_hold": 10,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 10,
+        "retried": 10,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 10,
+        "timer_ms": {
+          "2400": 2,
+          "2500": 2,
+          "2650": 3,
+          "2750": 3
+        },
+        "timer_rejected_on_stock": 7,
+        "total": 18.0,
+        "with_camera": 19.0
+      },
+      "centre": {
+        "additional_cameras": 0,
+        "attempts": 26,
+        "attempts_per_hold": 2.0,
+        "cases": 16,
+        "cost_per_hold": 1.384615,
+        "cost_per_hold_with_camera": 1.384615,
+        "crossed": 26,
+        "crossed_without_hold": 13,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 13,
+        "missed_cases": 3,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.7,
+        "rescues": 7,
+        "retried": 10,
+        "retry_crossings_without_hold": 3,
+        "support_lost": 13,
+        "timer_ms": {
+          "2750": 5,
+          "2850": 5
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 18.0,
+        "with_camera": 18.0
+      },
+      "direct": {
+        "additional_cameras": 0,
+        "attempts": 26,
+        "attempts_per_hold": 1.857143,
+        "cases": 16,
+        "cost_per_hold": 1.285714,
+        "cost_per_hold_with_camera": 1.285714,
+        "crossed": 26,
+        "crossed_without_hold": 12,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 14,
+        "missed_cases": 2,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.8,
+        "rescues": 8,
+        "retried": 10,
+        "retry_crossings_without_hold": 2,
+        "support_lost": 12,
+        "timer_ms": {
+          "2750": 10
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 18.0,
+        "with_camera": 18.0
+      },
+      "first": {
+        "additional_cameras": 0,
+        "attempts": 26,
+        "attempts_per_hold": 1.625,
+        "cases": 16,
+        "cost_per_hold": 1.125,
+        "cost_per_hold_with_camera": 1.125,
+        "crossed": 26,
+        "crossed_without_hold": 10,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 10,
+        "retried": 10,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 10,
+        "timer_ms": {
+          "2500": 6,
+          "2650": 4
+        },
+        "timer_rejected_on_stock": 10,
+        "total": 18.0,
+        "with_camera": 18.0
+      },
+      "stock_crossed": {
+        "additional_cameras": 10,
+        "attempts": 26,
+        "attempts_per_hold": 1.857143,
+        "cases": 16,
+        "cost_per_hold": 1.285714,
+        "cost_per_hold_with_camera": 1.357143,
+        "crossed": 26,
+        "crossed_without_hold": 12,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 14,
+        "missed_cases": 2,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.8,
+        "rescues": 8,
+        "retried": 10,
+        "retry_crossings_without_hold": 2,
+        "support_lost": 12,
+        "timer_ms": {
+          "2750": 10
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 18.0,
+        "with_camera": 19.0
+      },
+      "unchanged": {
+        "additional_cameras": 0,
+        "attempts": 26,
+        "attempts_per_hold": 2.6,
+        "cases": 16,
+        "cost_per_hold": 1.8,
+        "cost_per_hold_with_camera": 1.8,
+        "crossed": 26,
+        "crossed_without_hold": 16,
+        "diverged": 0,
+        "events": {
+          "crossing": 10
+        },
+        "failures": 10,
+        "holds": 10,
+        "missed_cases": 6,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.4,
+        "rescues": 4,
+        "retried": 10,
+        "retry_crossings_without_hold": 6,
+        "support_lost": 16,
+        "timer_ms": {
+          "3050": 10
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 18.0,
+        "with_camera": 18.0
+      }
+    },
+    "295": {
+      "actual_crossed": {
+        "additional_cameras": 5,
+        "attempts": 21,
+        "attempts_per_hold": 1.3125,
+        "cases": 16,
+        "cost_per_hold": 1.0625,
+        "cost_per_hold_with_camera": 1.09375,
+        "crossed": 21,
+        "crossed_without_hold": 5,
+        "diverged": 0,
+        "events": {
+          "crossing": 5
+        },
+        "failures": 5,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 5,
+        "retried": 5,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 5,
+        "timer_ms": {
+          "2650": 2,
+          "2750": 1,
+          "3150": 2
+        },
+        "timer_rejected_on_stock": 2,
+        "total": 17.0,
+        "with_camera": 17.5
+      },
+      "actual_held": {
+        "additional_cameras": 5,
+        "attempts": 21,
+        "attempts_per_hold": 1.3125,
+        "cases": 16,
+        "cost_per_hold": 1.0625,
+        "cost_per_hold_with_camera": 1.09375,
+        "crossed": 21,
+        "crossed_without_hold": 5,
+        "diverged": 0,
+        "events": {
+          "crossing": 5
+        },
+        "failures": 5,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 5,
+        "retried": 5,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 5,
+        "timer_ms": {
+          "2650": 2,
+          "2750": 1,
+          "3150": 2
+        },
+        "timer_rejected_on_stock": 2,
+        "total": 17.0,
+        "with_camera": 17.5
+      },
+      "all": {
+        "additional_cameras": 5,
+        "attempts": 21,
+        "attempts_per_hold": 1.3125,
+        "cases": 16,
+        "cost_per_hold": 1.0625,
+        "cost_per_hold_with_camera": 1.09375,
+        "crossed": 21,
+        "crossed_without_hold": 5,
+        "diverged": 0,
+        "events": {
+          "crossing": 5
+        },
+        "failures": 5,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 5,
+        "retried": 5,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 5,
+        "timer_ms": {
+          "2650": 3,
+          "3150": 2
+        },
+        "timer_rejected_on_stock": 3,
+        "total": 17.0,
+        "with_camera": 17.5
+      },
+      "centre": {
+        "additional_cameras": 0,
+        "attempts": 21,
+        "attempts_per_hold": 1.5,
+        "cases": 16,
+        "cost_per_hold": 1.214286,
+        "cost_per_hold_with_camera": 1.214286,
+        "crossed": 21,
+        "crossed_without_hold": 7,
+        "diverged": 0,
+        "events": {
+          "crossing": 5
+        },
+        "failures": 5,
+        "holds": 14,
+        "missed_cases": 2,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.6,
+        "rescues": 3,
+        "retried": 5,
+        "retry_crossings_without_hold": 2,
+        "support_lost": 7,
+        "timer_ms": {
+          "2900": 3,
+          "3050": 2
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 17.0,
+        "with_camera": 17.0
+      },
+      "direct": {
+        "additional_cameras": 0,
+        "attempts": 21,
+        "attempts_per_hold": 1.5,
+        "cases": 16,
+        "cost_per_hold": 1.214286,
+        "cost_per_hold_with_camera": 1.214286,
+        "crossed": 19,
+        "crossed_without_hold": 5,
+        "diverged": 0,
+        "events": {
+          "crossing": 3,
+          "timeout": 2
+        },
+        "failures": 5,
+        "holds": 14,
+        "missed_cases": 2,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.6,
+        "rescues": 3,
+        "retried": 5,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 5,
+        "timer_ms": {
+          "2750": 5
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 17.0,
+        "with_camera": 17.0
+      },
+      "first": {
+        "additional_cameras": 0,
+        "attempts": 21,
+        "attempts_per_hold": 1.5,
+        "cases": 16,
+        "cost_per_hold": 1.214286,
+        "cost_per_hold_with_camera": 1.214286,
+        "crossed": 19,
+        "crossed_without_hold": 5,
+        "diverged": 0,
+        "events": {
+          "crossing": 3,
+          "timeout": 2
+        },
+        "failures": 5,
+        "holds": 14,
+        "missed_cases": 2,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.6,
+        "rescues": 3,
+        "retried": 5,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 5,
+        "timer_ms": {
+          "2650": 3,
+          "2750": 2
+        },
+        "timer_rejected_on_stock": 3,
+        "total": 17.0,
+        "with_camera": 17.0
+      },
+      "stock_crossed": {
+        "additional_cameras": 5,
+        "attempts": 21,
+        "attempts_per_hold": 1.3125,
+        "cases": 16,
+        "cost_per_hold": 1.0625,
+        "cost_per_hold_with_camera": 1.09375,
+        "crossed": 21,
+        "crossed_without_hold": 5,
+        "diverged": 0,
+        "events": {
+          "crossing": 5
+        },
+        "failures": 5,
+        "holds": 16,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 5,
+        "retried": 5,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 5,
+        "timer_ms": {
+          "2750": 3,
+          "3150": 2
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 17.0,
+        "with_camera": 17.5
+      },
+      "unchanged": {
+        "additional_cameras": 0,
+        "attempts": 21,
+        "attempts_per_hold": 1.615385,
+        "cases": 16,
+        "cost_per_hold": 1.307692,
+        "cost_per_hold_with_camera": 1.307692,
+        "crossed": 21,
+        "crossed_without_hold": 8,
+        "diverged": 0,
+        "events": {
+          "crossing": 5
+        },
+        "failures": 5,
+        "holds": 13,
+        "missed_cases": 3,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.4,
+        "rescues": 2,
+        "retried": 5,
+        "retry_crossings_without_hold": 3,
+        "support_lost": 8,
+        "timer_ms": {
+          "3050": 5
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 17.0,
+        "with_camera": 17.0
+      }
+    }
+  },
+  "computed_new_retries": 195,
+  "computed_new_starts": 0,
+  "contrasts": [
+    {
+      "a": "actual_crossed",
+      "b": "all",
+      "difference_pp": 0.0,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [],
+      "only_b": [],
+      "paired_interval_pp": [
+        0.0,
+        0.0
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_held",
+      "b": "actual_crossed",
+      "difference_pp": 0.0,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [],
+      "only_b": [],
+      "paired_interval_pp": [
+        0.0,
+        0.0
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_crossed",
+      "b": "stock_crossed",
+      "difference_pp": 32.835821,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "265/05/G104",
+        "265/05/J96"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        17.241,
+        49.18
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_held",
+      "b": "centre",
+      "difference_pp": 20.895522,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "200/05/G104",
+        "200/05/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "265/06/J96",
+        "295/05/J96",
+        "295/06/G104"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        9.091,
+        33.333
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_held",
+      "b": "first",
+      "difference_pp": 7.462687,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "200/04/G104",
+        "200/04/J96",
+        "220/00/G104",
+        "295/00/G104",
+        "295/00/J96"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        0.0,
+        16.129
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_held",
+      "b": "direct",
+      "difference_pp": 35.820896,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "295/00/G104",
+        "295/00/J96"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        19.355,
+        51.948
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_held",
+      "b": "unchanged",
+      "difference_pp": 80.597015,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/00/G104",
+        "180/00/J96",
+        "180/01/G104",
+        "180/01/J96",
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/04/G104",
+        "180/04/J96",
+        "180/06/G104",
+        "180/06/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/02/G104",
+        "200/02/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "200/06/G104",
+        "200/06/J96",
+        "200/07/G104",
+        "200/07/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/01/G104",
+        "220/01/J96",
+        "220/03/G104",
+        "220/03/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "220/07/G104",
+        "220/07/J96",
+        "245/01/G104",
+        "245/01/J96",
+        "245/02/G104",
+        "245/02/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "245/07/G104",
+        "265/01/G104",
+        "265/01/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "265/06/G104",
+        "265/06/J96",
+        "295/05/G104",
+        "295/05/J96",
+        "295/06/G104"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        67.143,
+        92.754
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "centre",
+      "b": "first",
+      "difference_pp": -13.432836,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "200/04/G104",
+        "200/04/J96",
+        "295/00/G104",
+        "295/00/J96"
+      ],
+      "only_b": [
+        "200/05/G104",
+        "200/05/J96",
+        "220/00/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "265/06/J96",
+        "295/05/J96",
+        "295/06/G104"
+      ],
+      "paired_interval_pp": [
+        -28.333,
+        1.471
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "centre",
+      "b": "direct",
+      "difference_pp": 14.925373,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "245/03/G104",
+        "295/00/G104",
+        "295/00/J96"
+      ],
+      "only_b": [
+        "265/06/J96",
+        "295/05/J96",
+        "295/06/G104"
+      ],
+      "paired_interval_pp": [
+        1.562,
+        29.577
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "all",
+      "b": "stock_crossed",
+      "difference_pp": 32.835821,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "265/05/G104",
+        "265/05/J96"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        17.241,
+        49.18
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_crossed",
+      "b": "direct",
+      "difference_pp": 35.820896,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "295/00/G104",
+        "295/00/J96"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        19.355,
+        51.948
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_crossed",
+      "b": "first",
+      "difference_pp": 7.462687,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "200/04/G104",
+        "200/04/J96",
+        "220/00/G104",
+        "295/00/G104",
+        "295/00/J96"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        0.0,
+        16.129
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_crossed",
+      "b": "centre",
+      "difference_pp": 20.895522,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "200/05/G104",
+        "200/05/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "265/06/J96",
+        "295/05/J96",
+        "295/06/G104"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        9.091,
+        33.333
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "actual_crossed",
+      "b": "unchanged",
+      "difference_pp": 80.597015,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/00/G104",
+        "180/00/J96",
+        "180/01/G104",
+        "180/01/J96",
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/04/G104",
+        "180/04/J96",
+        "180/06/G104",
+        "180/06/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/02/G104",
+        "200/02/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "200/06/G104",
+        "200/06/J96",
+        "200/07/G104",
+        "200/07/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/01/G104",
+        "220/01/J96",
+        "220/03/G104",
+        "220/03/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "220/07/G104",
+        "220/07/J96",
+        "245/01/G104",
+        "245/01/J96",
+        "245/02/G104",
+        "245/02/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "245/07/G104",
+        "265/01/G104",
+        "265/01/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "265/06/G104",
+        "265/06/J96",
+        "295/05/G104",
+        "295/05/J96",
+        "295/06/G104"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        67.143,
+        92.754
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "all",
+      "b": "direct",
+      "difference_pp": 35.820896,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "295/00/G104",
+        "295/00/J96"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        19.355,
+        51.948
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "all",
+      "b": "first",
+      "difference_pp": 7.462687,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "200/04/G104",
+        "200/04/J96",
+        "220/00/G104",
+        "295/00/G104",
+        "295/00/J96"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        0.0,
+        16.129
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "all",
+      "b": "centre",
+      "difference_pp": 20.895522,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "200/05/G104",
+        "200/05/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "265/06/J96",
+        "295/05/J96",
+        "295/06/G104"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        9.091,
+        33.333
+      ],
+      "valid_draws": 4096
+    },
+    {
+      "a": "all",
+      "b": "unchanged",
+      "difference_pp": 80.597015,
+      "failures": 67,
+      "layouts": [
+        "G104",
+        "J96"
+      ],
+      "only_a": [
+        "180/00/G104",
+        "180/00/J96",
+        "180/01/G104",
+        "180/01/J96",
+        "180/02/G104",
+        "180/02/J96",
+        "180/03/G104",
+        "180/03/J96",
+        "180/04/G104",
+        "180/04/J96",
+        "180/06/G104",
+        "180/06/J96",
+        "180/07/G104",
+        "180/07/J96",
+        "200/01/G104",
+        "200/01/J96",
+        "200/02/G104",
+        "200/02/J96",
+        "200/03/G104",
+        "200/03/J96",
+        "200/05/G104",
+        "200/05/J96",
+        "200/06/G104",
+        "200/06/J96",
+        "200/07/G104",
+        "200/07/J96",
+        "220/00/G104",
+        "220/00/J96",
+        "220/01/G104",
+        "220/01/J96",
+        "220/03/G104",
+        "220/03/J96",
+        "220/06/G104",
+        "220/06/J96",
+        "220/07/G104",
+        "220/07/J96",
+        "245/01/G104",
+        "245/01/J96",
+        "245/02/G104",
+        "245/02/J96",
+        "245/03/G104",
+        "245/03/J96",
+        "245/06/G104",
+        "245/06/J96",
+        "245/07/G104",
+        "265/01/G104",
+        "265/01/J96",
+        "265/05/G104",
+        "265/05/J96",
+        "265/06/G104",
+        "265/06/J96",
+        "295/05/G104",
+        "295/05/J96",
+        "295/06/G104"
+      ],
+      "only_b": [],
+      "paired_interval_pp": [
+        67.143,
+        92.754
+      ],
+      "valid_draws": 4096
+    }
+  ],
+  "distinct_outcomes_in_new_retries": 165,
+  "first_events": {
+    "crossing": 96
+  },
+  "frame": {
+    "G104": {
+      "actual_crossed": {
+        "additional_cameras": 34,
+        "attempts": 82,
+        "attempts_per_hold": 1.708333,
+        "cases": 48,
+        "cost_per_hold": 1.141667,
+        "cost_per_hold_with_camera": 1.2125,
+        "crossed": 81,
+        "crossed_without_hold": 33,
+        "diverged": 0,
+        "events": {
+          "crossing": 34
+        },
+        "failures": 34,
+        "holds": 48,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 34,
+        "retried": 34,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 33,
+        "timer_ms": {
+          "2250": 2,
+          "2400": 10,
+          "2500": 10,
+          "2650": 8,
+          "2750": 3,
+          "3150": 1
+        },
+        "timer_rejected_on_stock": 30,
+        "total": 54.8,
+        "with_camera": 58.2
+      },
+      "actual_held": {
+        "additional_cameras": 34,
+        "attempts": 82,
+        "attempts_per_hold": 1.708333,
+        "cases": 48,
+        "cost_per_hold": 1.141667,
+        "cost_per_hold_with_camera": 1.2125,
+        "crossed": 81,
+        "crossed_without_hold": 33,
+        "diverged": 0,
+        "events": {
+          "crossing": 34
+        },
+        "failures": 34,
+        "holds": 48,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 34,
+        "retried": 34,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 33,
+        "timer_ms": {
+          "2250": 2,
+          "2400": 10,
+          "2500": 10,
+          "2650": 8,
+          "2750": 3,
+          "3150": 1
+        },
+        "timer_rejected_on_stock": 30,
+        "total": 54.8,
+        "with_camera": 58.2
+      },
+      "all": {
+        "additional_cameras": 34,
+        "attempts": 82,
+        "attempts_per_hold": 1.708333,
+        "cases": 48,
+        "cost_per_hold": 1.141667,
+        "cost_per_hold_with_camera": 1.2125,
+        "crossed": 81,
+        "crossed_without_hold": 33,
+        "diverged": 0,
+        "events": {
+          "crossing": 34
+        },
+        "failures": 34,
+        "holds": 48,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 34,
+        "retried": 34,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 33,
+        "timer_ms": {
+          "2250": 4,
+          "2400": 9,
+          "2500": 9,
+          "2650": 8,
+          "2750": 3,
+          "3150": 1
+        },
+        "timer_rejected_on_stock": 30,
+        "total": 54.8,
+        "with_camera": 58.2
+      },
+      "centre": {
+        "additional_cameras": 0,
+        "attempts": 82,
+        "attempts_per_hold": 1.952381,
+        "cases": 48,
+        "cost_per_hold": 1.304762,
+        "cost_per_hold_with_camera": 1.304762,
+        "crossed": 81,
+        "crossed_without_hold": 39,
+        "diverged": 0,
+        "events": {
+          "crossing": 34
+        },
+        "failures": 34,
+        "holds": 42,
+        "missed_cases": 6,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.823529,
+        "rescues": 28,
+        "retried": 34,
+        "retry_crossings_without_hold": 6,
+        "support_lost": 39,
+        "timer_ms": {
+          "2500": 8,
+          "2650": 18,
+          "2750": 5,
+          "2900": 3
+        },
+        "timer_rejected_on_stock": 26,
+        "total": 54.8,
+        "with_camera": 54.8
+      },
+      "direct": {
+        "additional_cameras": 0,
+        "attempts": 82,
+        "attempts_per_hold": 2.277778,
+        "cases": 48,
+        "cost_per_hold": 1.522222,
+        "cost_per_hold_with_camera": 1.522222,
+        "crossed": 80,
+        "crossed_without_hold": 44,
+        "diverged": 0,
+        "events": {
+          "crossing": 33,
+          "timeout": 1
+        },
+        "failures": 34,
+        "holds": 36,
+        "missed_cases": 12,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.647059,
+        "rescues": 22,
+        "retried": 34,
+        "retry_crossings_without_hold": 11,
+        "support_lost": 44,
+        "timer_ms": {
+          "2750": 34
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 54.8,
+        "with_camera": 54.8
+      },
+      "first": {
+        "additional_cameras": 0,
+        "attempts": 82,
+        "attempts_per_hold": 1.822222,
+        "cases": 48,
+        "cost_per_hold": 1.217778,
+        "cost_per_hold_with_camera": 1.217778,
+        "crossed": 79,
+        "crossed_without_hold": 34,
+        "diverged": 0,
+        "events": {
+          "crossing": 32,
+          "timeout": 2
+        },
+        "failures": 34,
+        "holds": 45,
+        "missed_cases": 3,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.911765,
+        "rescues": 31,
+        "retried": 34,
+        "retry_crossings_without_hold": 1,
+        "support_lost": 34,
+        "timer_ms": {
+          "2250": 2,
+          "2400": 12,
+          "2500": 11,
+          "2650": 9
+        },
+        "timer_rejected_on_stock": 34,
+        "total": 54.8,
+        "with_camera": 54.8
+      },
+      "stock_crossed": {
+        "additional_cameras": 34,
+        "attempts": 82,
+        "attempts_per_hold": 2.216216,
+        "cases": 48,
+        "cost_per_hold": 1.481081,
+        "cost_per_hold_with_camera": 1.572973,
+        "crossed": 81,
+        "crossed_without_hold": 44,
+        "diverged": 0,
+        "events": {
+          "crossing": 34
+        },
+        "failures": 34,
+        "holds": 37,
+        "missed_cases": 11,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.676471,
+        "rescues": 23,
+        "retried": 34,
+        "retry_crossings_without_hold": 11,
+        "support_lost": 44,
+        "timer_ms": {
+          "2750": 33,
+          "3150": 1
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 54.8,
+        "with_camera": 58.2
+      },
+      "unchanged": {
+        "additional_cameras": 0,
+        "attempts": 82,
+        "attempts_per_hold": 4.1,
+        "cases": 48,
+        "cost_per_hold": 2.74,
+        "cost_per_hold_with_camera": 2.74,
+        "crossed": 81,
+        "crossed_without_hold": 61,
+        "diverged": 0,
+        "events": {
+          "crossing": 34
+        },
+        "failures": 34,
+        "holds": 20,
+        "missed_cases": 28,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.176471,
+        "rescues": 6,
+        "retried": 34,
+        "retry_crossings_without_hold": 28,
+        "support_lost": 61,
+        "timer_ms": {
+          "3050": 34
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 54.8,
+        "with_camera": 54.8
+      }
+    },
+    "J96": {
+      "actual_crossed": {
+        "additional_cameras": 33,
+        "attempts": 81,
+        "attempts_per_hold": 1.6875,
+        "cases": 48,
+        "cost_per_hold": 1.1375,
+        "cost_per_hold_with_camera": 1.20625,
+        "crossed": 81,
+        "crossed_without_hold": 33,
+        "diverged": 0,
+        "events": {
+          "crossing": 33
+        },
+        "failures": 33,
+        "holds": 48,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 33,
+        "retried": 33,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 33,
+        "timer_ms": {
+          "2250": 2,
+          "2400": 10,
+          "2500": 10,
+          "2650": 5,
+          "2750": 5,
+          "3150": 1
+        },
+        "timer_rejected_on_stock": 27,
+        "total": 54.6,
+        "with_camera": 57.9
+      },
+      "actual_held": {
+        "additional_cameras": 33,
+        "attempts": 81,
+        "attempts_per_hold": 1.6875,
+        "cases": 48,
+        "cost_per_hold": 1.1375,
+        "cost_per_hold_with_camera": 1.20625,
+        "crossed": 81,
+        "crossed_without_hold": 33,
+        "diverged": 0,
+        "events": {
+          "crossing": 33
+        },
+        "failures": 33,
+        "holds": 48,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 33,
+        "retried": 33,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 33,
+        "timer_ms": {
+          "2250": 2,
+          "2400": 10,
+          "2500": 10,
+          "2650": 5,
+          "2750": 5,
+          "3150": 1
+        },
+        "timer_rejected_on_stock": 27,
+        "total": 54.6,
+        "with_camera": 57.9
+      },
+      "all": {
+        "additional_cameras": 33,
+        "attempts": 81,
+        "attempts_per_hold": 1.6875,
+        "cases": 48,
+        "cost_per_hold": 1.1375,
+        "cost_per_hold_with_camera": 1.20625,
+        "crossed": 81,
+        "crossed_without_hold": 33,
+        "diverged": 0,
+        "events": {
+          "crossing": 33
+        },
+        "failures": 33,
+        "holds": 48,
+        "missed_cases": 0,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 1.0,
+        "rescues": 33,
+        "retried": 33,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 33,
+        "timer_ms": {
+          "2250": 4,
+          "2400": 9,
+          "2500": 9,
+          "2650": 6,
+          "2750": 4,
+          "3150": 1
+        },
+        "timer_rejected_on_stock": 28,
+        "total": 54.6,
+        "with_camera": 57.9
+      },
+      "centre": {
+        "additional_cameras": 0,
+        "attempts": 81,
+        "attempts_per_hold": 2.025,
+        "cases": 48,
+        "cost_per_hold": 1.365,
+        "cost_per_hold_with_camera": 1.365,
+        "crossed": 81,
+        "crossed_without_hold": 41,
+        "diverged": 0,
+        "events": {
+          "crossing": 33
+        },
+        "failures": 33,
+        "holds": 40,
+        "missed_cases": 8,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.757576,
+        "rescues": 25,
+        "retried": 33,
+        "retry_crossings_without_hold": 8,
+        "support_lost": 41,
+        "timer_ms": {
+          "2500": 8,
+          "2650": 13,
+          "2750": 5,
+          "2850": 5,
+          "3050": 2
+        },
+        "timer_rejected_on_stock": 21,
+        "total": 54.6,
+        "with_camera": 54.6
+      },
+      "direct": {
+        "additional_cameras": 0,
+        "attempts": 81,
+        "attempts_per_hold": 2.25,
+        "cases": 48,
+        "cost_per_hold": 1.516667,
+        "cost_per_hold_with_camera": 1.516667,
+        "crossed": 80,
+        "crossed_without_hold": 44,
+        "diverged": 0,
+        "events": {
+          "crossing": 32,
+          "timeout": 1
+        },
+        "failures": 33,
+        "holds": 36,
+        "missed_cases": 12,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.636364,
+        "rescues": 21,
+        "retried": 33,
+        "retry_crossings_without_hold": 11,
+        "support_lost": 44,
+        "timer_ms": {
+          "2750": 33
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 54.6,
+        "with_camera": 54.6
+      },
+      "first": {
+        "additional_cameras": 0,
+        "attempts": 81,
+        "attempts_per_hold": 1.76087,
+        "cases": 48,
+        "cost_per_hold": 1.186957,
+        "cost_per_hold_with_camera": 1.186957,
+        "crossed": 79,
+        "crossed_without_hold": 33,
+        "diverged": 0,
+        "events": {
+          "crossing": 31,
+          "timeout": 2
+        },
+        "failures": 33,
+        "holds": 46,
+        "missed_cases": 2,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.939394,
+        "rescues": 31,
+        "retried": 33,
+        "retry_crossings_without_hold": 0,
+        "support_lost": 33,
+        "timer_ms": {
+          "2250": 2,
+          "2400": 12,
+          "2500": 13,
+          "2650": 4,
+          "2750": 2
+        },
+        "timer_rejected_on_stock": 31,
+        "total": 54.6,
+        "with_camera": 54.6
+      },
+      "stock_crossed": {
+        "additional_cameras": 33,
+        "attempts": 81,
+        "attempts_per_hold": 2.189189,
+        "cases": 48,
+        "cost_per_hold": 1.475676,
+        "cost_per_hold_with_camera": 1.564865,
+        "crossed": 81,
+        "crossed_without_hold": 44,
+        "diverged": 0,
+        "events": {
+          "crossing": 33
+        },
+        "failures": 33,
+        "holds": 37,
+        "missed_cases": 11,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.666667,
+        "rescues": 22,
+        "retried": 33,
+        "retry_crossings_without_hold": 11,
+        "support_lost": 44,
+        "timer_ms": {
+          "2750": 32,
+          "3150": 1
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 54.6,
+        "with_camera": 57.9
+      },
+      "unchanged": {
+        "additional_cameras": 0,
+        "attempts": 81,
+        "attempts_per_hold": 3.681818,
+        "cases": 48,
+        "cost_per_hold": 2.481818,
+        "cost_per_hold_with_camera": 2.481818,
+        "crossed": 80,
+        "crossed_without_hold": 58,
+        "diverged": 1,
+        "events": {
+          "crossing": 33
+        },
+        "failures": 33,
+        "holds": 22,
+        "missed_cases": 26,
+        "missing_timer": 0,
+        "new_assemblies": 0,
+        "omissions": {},
+        "per_failure": 0.212121,
+        "rescues": 7,
+        "retried": 33,
+        "retry_crossings_without_hold": 25,
+        "support_lost": 58,
+        "timer_ms": {
+          "3050": 33
+        },
+        "timer_rejected_on_stock": 0,
+        "total": 54.6,
+        "with_camera": 54.6
+      }
+    }
+  },
+  "historical_comparison": {
+    "by_kind": {
+      "exact": 95,
+      "last_unit": 12,
+      "post_loss": 3
+    },
+    "case_timer_pairs": 77,
+    "differences": {
+      "180/01/J96/all": {
+        "changes": [
+          {
+            "field": "last_centres_mm.0.0",
+            "new": 636.73018,
+            "original": 636.73019
+          }
+        ],
+        "kind": "last_unit",
+        "prior_arms": [
+          "actual_crossed",
+          "actual_held"
+        ]
+      },
+      "220/03/J96/all": {
+        "changes": [
+          {
+            "field": "last_centres_mm.1.0",
+            "new": 674.21016,
+            "original": 674.21015
+          },
+          {
+            "field": "last_centres_mm.3.0",
+            "new": 578.21022,
+            "original": 578.21021
+          }
+        ],
+        "kind": "last_unit",
+        "prior_arms": [
+          "actual_crossed",
+          "actual_held"
+        ]
+      },
+      "220/03/J96/centre": {
+        "changes": [
+          {
+            "field": "last_centres_mm.1.0",
+            "new": 674.21016,
+            "original": 674.21015
+          },
+          {
+            "field": "last_centres_mm.3.0",
+            "new": 578.21022,
+            "original": 578.21021
+          }
+        ],
+        "kind": "last_unit",
+        "prior_arms": [
+          "actual_crossed",
+          "actual_held"
+        ]
+      },
+      "245/01/J96/centre": {
+        "changes": [
+          {
+            "field": "last_centres_mm.0.0",
+            "new": 712.41155,
+            "original": 712.41156
+          },
+          {
+            "field": "final_edge_mm",
+            "new": 61.84461,
+            "original": 61.8446
+          }
+        ],
+        "kind": "last_unit",
+        "prior_arms": [
+          "direct",
+          "stock_crossed",
+          "stock_held"
+        ]
+      },
+      "245/03/J96/centre": {
+        "changed_window_fields": [
+          "edge_10hz_mm",
+          "final_edge_mm",
+          "last_centres_mm",
+          "last_max_height_mm",
+          "last_min_height_mm",
+          "last_range_mm",
+          "worst_edge_mm",
+          "worst_height_mm"
+        ],
+        "first_different_saved_edge_s": 3.42,
+        "first_loss_s": 2.9,
+        "kind": "post_loss",
+        "max_final_coordinate_difference_mm": 1.50697,
+        "new_min_mm": -180.00749,
+        "original_min_mm": -180.10382,
+        "prior_arms": [
+          "direct",
+          "stock_crossed",
+          "stock_held"
+        ]
+      },
+      "245/06/J96/centre": {
+        "changed_window_fields": [
+          "edge_10hz_mm",
+          "final_edge_mm",
+          "last_centres_mm",
+          "last_max_height_mm",
+          "last_min_height_mm",
+          "last_range_mm",
+          "worst_edge_mm",
+          "worst_height_mm"
+        ],
+        "first_different_saved_edge_s": 3.42,
+        "first_loss_s": 2.78,
+        "kind": "post_loss",
+        "max_final_coordinate_difference_mm": 1.10265,
+        "new_min_mm": -270.48582,
+        "original_min_mm": -270.48553,
+        "prior_arms": [
+          "direct",
+          "stock_crossed",
+          "stock_held"
+        ]
+      },
+      "245/07/J96/centre": {
+        "changes": [
+          {
+            "field": "last_centres_mm.1.0",
+            "new": 667.20664,
+            "original": 667.20663
+          }
+        ],
+        "kind": "last_unit",
+        "prior_arms": [
+          "direct",
+          "stock_crossed",
+          "stock_held"
+        ]
+      },
+      "265/01/J96/all": {
+        "changes": [
+          {
+            "field": "final_edge_mm",
+            "new": 97.96213,
+            "original": 97.96212
+          }
+        ],
+        "kind": "last_unit",
+        "prior_arms": [
+          "actual_crossed",
+          "actual_held"
+        ]
+      },
+      "265/01/J96/first": {
+        "changes": [
+          {
+            "field": "final_edge_mm",
+            "new": 97.96213,
+            "original": 97.96212
+          }
+        ],
+        "kind": "last_unit",
+        "prior_arms": [
+          "actual_crossed",
+          "actual_held"
+        ]
+      },
+      "265/04/J96/all": {
+        "changes": [
+          {
+            "field": "last_centres_mm.0.0",
+            "new": 630.97983,
+            "original": 630.97984
+          }
+        ],
+        "kind": "last_unit",
+        "prior_arms": [
+          "actual_crossed",
+          "actual_held",
+          "direct",
+          "stock_crossed",
+          "stock_held"
+        ]
+      },
+      "265/05/G104/centre": {
+        "changed_window_fields": [
+          "edge_10hz_mm",
+          "final_edge_mm",
+          "last_centres_mm",
+          "last_max_height_mm",
+          "last_min_height_mm",
+          "last_range_mm",
+          "worst_edge_mm",
+          "worst_height_mm"
+        ],
+        "first_different_saved_edge_s": 3.37,
+        "first_loss_s": 2.81,
+        "kind": "post_loss",
+        "max_final_coordinate_difference_mm": 9.41909,
+        "new_min_mm": -209.94673,
+        "original_min_mm": -211.23855,
+        "prior_arms": [
+          "direct",
+          "stock_crossed",
+          "stock_held"
+        ]
+      },
+      "265/06/G104/all": {
+        "changes": [
+          {
+            "field": "last_centres_mm.0.1",
+            "new": -47.27697,
+            "original": -47.27698
+          },
+          {
+            "field": "last_centres_mm.1.0",
+            "new": 657.65284,
+            "original": 657.65283
+          },
+          {
+            "field": "last_centres_mm.1.1",
+            "new": 47.22282,
+            "original": 47.22281
+          },
+          {
+            "field": "last_centres_mm.3.0",
+            "new": 553.65294,
+            "original": 553.65293
+          },
+          {
+            "field": "last_range_mm",
+            "new": 0.02013,
+            "original": 0.02014
+          }
+        ],
+        "kind": "last_unit",
+        "prior_arms": [
+          "actual_crossed",
+          "actual_held"
+        ]
+      },
+      "265/06/G104/centre": {
+        "changes": [
+          {
+            "field": "last_centres_mm.0.0",
+            "new": 748.39974,
+            "original": 748.39973
+          },
+          {
+            "field": "last_centres_mm.2.0",
+            "new": 644.40018,
+            "original": 644.40017
+          },
+          {
+            "field": "final_edge_mm",
+            "new": 18.00626,
+            "original": 18.00627
+          }
+        ],
+        "kind": "last_unit",
+        "prior_arms": [
+          "direct",
+          "stock_crossed",
+          "stock_held"
+        ]
+      },
+      "265/07/G104/all": {
+        "changes": [
+          {
+            "field": "last_centres_mm.1.0",
+            "new": 657.37606,
+            "original": 657.37607
+          }
+        ],
+        "kind": "last_unit",
+        "prior_arms": [
+          "actual_crossed",
+          "actual_held",
+          "direct",
+          "stock_crossed",
+          "stock_held"
+        ]
+      },
+      "265/07/G104/centre": {
+        "changes": [
+          {
+            "field": "last_centres_mm.1.0",
+            "new": 657.37606,
+            "original": 657.37607
+          }
+        ],
+        "kind": "last_unit",
+        "prior_arms": [
+          "actual_crossed",
+          "actual_held",
+          "direct",
+          "stock_crossed",
+          "stock_held"
+        ]
+      }
+    },
+    "logical_comparisons": 110,
+    "new_executions": 107
+  },
+  "original_screen": "ab05344c678749207e69ed6ceba09340e9820ab353e965bbff583467af96d1cb",
+  "physical_result": null,
+  "physical_trials": 0,
+  "prior_retries": "3cdbf766eaf8653358b12e5af9258eb19375c3e09c79e185f71aa84b6b5183ab",
+  "proposal_digest": "6ac59cf114c365ab38ca9b81eaced8793631a1f3891e31e6520a9f55ff75adde",
+  "record": "cba3f75b8e850aaa99ec006fe4d3cbdf66311aa6c1b1f9b180cfaa371ff881e5",
+  "required_cached_screens": {
+    "actual_crossed": 396,
+    "actual_held": 396,
+    "all": 0,
+    "centre": 396,
+    "direct": 0,
+    "first": 396,
+    "stock_crossed": 66,
+    "unchanged": 0
+  },
+  "same_clock_as_drawing": {
+    "actual_crossed": 67,
+    "actual_held": 67,
+    "all": 60,
+    "centre": 10,
+    "direct": 8,
+    "first": 28,
+    "stock_crossed": 10,
+    "unchanged": 0
+  },
+  "scope": "Post-hoc on original restarts",
+  "settings": "27fed62cb0c301bcfda33369b5182da123f3ef77504c138c0019bf82d5ed5838",
+  "settings_with_failures": 34,
+  "start_digest": "8f605d510d5aa5913313ba33639de17d25d605f0c03ea06fedd4311812e20f64",
+  "totals": {
+    "actual_crossed": {
+      "additional_cameras": 67,
+      "attempts": 163,
+      "attempts_per_hold": 1.697917,
+      "cases": 96,
+      "cost_per_hold": 1.139583,
+      "cost_per_hold_with_camera": 1.209375,
+      "crossed": 162,
+      "crossed_without_hold": 66,
+      "diverged": 0,
+      "events": {
+        "crossing": 67
+      },
+      "failures": 67,
+      "holds": 96,
+      "missed_cases": 0,
+      "missing_timer": 0,
+      "new_assemblies": 0,
+      "omissions": {},
+      "per_failure": 1.0,
+      "rescues": 67,
+      "retried": 67,
+      "retry_crossings_without_hold": 0,
+      "support_lost": 66,
+      "timer_ms": {
+        "2250": 4,
+        "2400": 20,
+        "2500": 20,
+        "2650": 13,
+        "2750": 8,
+        "3150": 2
+      },
+      "timer_rejected_on_stock": 57,
+      "total": 109.4,
+      "with_camera": 116.1
+    },
+    "actual_held": {
+      "additional_cameras": 67,
+      "attempts": 163,
+      "attempts_per_hold": 1.697917,
+      "cases": 96,
+      "cost_per_hold": 1.139583,
+      "cost_per_hold_with_camera": 1.209375,
+      "crossed": 162,
+      "crossed_without_hold": 66,
+      "diverged": 0,
+      "events": {
+        "crossing": 67
+      },
+      "failures": 67,
+      "holds": 96,
+      "missed_cases": 0,
+      "missing_timer": 0,
+      "new_assemblies": 0,
+      "omissions": {},
+      "per_failure": 1.0,
+      "rescues": 67,
+      "retried": 67,
+      "retry_crossings_without_hold": 0,
+      "support_lost": 66,
+      "timer_ms": {
+        "2250": 4,
+        "2400": 20,
+        "2500": 20,
+        "2650": 13,
+        "2750": 8,
+        "3150": 2
+      },
+      "timer_rejected_on_stock": 57,
+      "total": 109.4,
+      "with_camera": 116.1
+    },
+    "all": {
+      "additional_cameras": 67,
+      "attempts": 163,
+      "attempts_per_hold": 1.697917,
+      "cases": 96,
+      "cost_per_hold": 1.139583,
+      "cost_per_hold_with_camera": 1.209375,
+      "crossed": 162,
+      "crossed_without_hold": 66,
+      "diverged": 0,
+      "events": {
+        "crossing": 67
+      },
+      "failures": 67,
+      "holds": 96,
+      "missed_cases": 0,
+      "missing_timer": 0,
+      "new_assemblies": 0,
+      "omissions": {},
+      "per_failure": 1.0,
+      "rescues": 67,
+      "retried": 67,
+      "retry_crossings_without_hold": 0,
+      "support_lost": 66,
+      "timer_ms": {
+        "2250": 8,
+        "2400": 18,
+        "2500": 18,
+        "2650": 14,
+        "2750": 7,
+        "3150": 2
+      },
+      "timer_rejected_on_stock": 58,
+      "total": 109.4,
+      "with_camera": 116.1
+    },
+    "centre": {
+      "additional_cameras": 0,
+      "attempts": 163,
+      "attempts_per_hold": 1.987805,
+      "cases": 96,
+      "cost_per_hold": 1.334146,
+      "cost_per_hold_with_camera": 1.334146,
+      "crossed": 162,
+      "crossed_without_hold": 80,
+      "diverged": 0,
+      "events": {
+        "crossing": 67
+      },
+      "failures": 67,
+      "holds": 82,
+      "missed_cases": 14,
+      "missing_timer": 0,
+      "new_assemblies": 0,
+      "omissions": {},
+      "per_failure": 0.791045,
+      "rescues": 53,
+      "retried": 67,
+      "retry_crossings_without_hold": 14,
+      "support_lost": 80,
+      "timer_ms": {
+        "2500": 16,
+        "2650": 31,
+        "2750": 10,
+        "2850": 5,
+        "2900": 3,
+        "3050": 2
+      },
+      "timer_rejected_on_stock": 47,
+      "total": 109.4,
+      "with_camera": 109.4
+    },
+    "direct": {
+      "additional_cameras": 0,
+      "attempts": 163,
+      "attempts_per_hold": 2.263889,
+      "cases": 96,
+      "cost_per_hold": 1.519444,
+      "cost_per_hold_with_camera": 1.519444,
+      "crossed": 160,
+      "crossed_without_hold": 88,
+      "diverged": 0,
+      "events": {
+        "crossing": 65,
+        "timeout": 2
+      },
+      "failures": 67,
+      "holds": 72,
+      "missed_cases": 24,
+      "missing_timer": 0,
+      "new_assemblies": 0,
+      "omissions": {},
+      "per_failure": 0.641791,
+      "rescues": 43,
+      "retried": 67,
+      "retry_crossings_without_hold": 22,
+      "support_lost": 88,
+      "timer_ms": {
+        "2750": 67
+      },
+      "timer_rejected_on_stock": 0,
+      "total": 109.4,
+      "with_camera": 109.4
+    },
+    "first": {
+      "additional_cameras": 0,
+      "attempts": 163,
+      "attempts_per_hold": 1.791209,
+      "cases": 96,
+      "cost_per_hold": 1.202198,
+      "cost_per_hold_with_camera": 1.202198,
+      "crossed": 158,
+      "crossed_without_hold": 67,
+      "diverged": 0,
+      "events": {
+        "crossing": 63,
+        "timeout": 4
+      },
+      "failures": 67,
+      "holds": 91,
+      "missed_cases": 5,
+      "missing_timer": 0,
+      "new_assemblies": 0,
+      "omissions": {},
+      "per_failure": 0.925373,
+      "rescues": 62,
+      "retried": 67,
+      "retry_crossings_without_hold": 1,
+      "support_lost": 67,
+      "timer_ms": {
+        "2250": 4,
+        "2400": 24,
+        "2500": 24,
+        "2650": 13,
+        "2750": 2
+      },
+      "timer_rejected_on_stock": 65,
+      "total": 109.4,
+      "with_camera": 109.4
+    },
+    "stock_crossed": {
+      "additional_cameras": 67,
+      "attempts": 163,
+      "attempts_per_hold": 2.202703,
+      "cases": 96,
+      "cost_per_hold": 1.478378,
+      "cost_per_hold_with_camera": 1.568919,
+      "crossed": 162,
+      "crossed_without_hold": 88,
+      "diverged": 0,
+      "events": {
+        "crossing": 67
+      },
+      "failures": 67,
+      "holds": 74,
+      "missed_cases": 22,
+      "missing_timer": 0,
+      "new_assemblies": 0,
+      "omissions": {},
+      "per_failure": 0.671642,
+      "rescues": 45,
+      "retried": 67,
+      "retry_crossings_without_hold": 22,
+      "support_lost": 88,
+      "timer_ms": {
+        "2750": 65,
+        "3150": 2
+      },
+      "timer_rejected_on_stock": 0,
+      "total": 109.4,
+      "with_camera": 116.1
+    },
+    "unchanged": {
+      "additional_cameras": 0,
+      "attempts": 163,
+      "attempts_per_hold": 3.880952,
+      "cases": 96,
+      "cost_per_hold": 2.604762,
+      "cost_per_hold_with_camera": 2.604762,
+      "crossed": 161,
+      "crossed_without_hold": 119,
+      "diverged": 1,
+      "events": {
+        "crossing": 67
+      },
+      "failures": 67,
+      "holds": 42,
+      "missed_cases": 54,
+      "missing_timer": 0,
+      "new_assemblies": 0,
+      "omissions": {},
+      "per_failure": 0.19403,
+      "rescues": 13,
+      "retried": 67,
+      "retry_crossings_without_hold": 53,
+      "support_lost": 119,
+      "timer_ms": {
+        "3050": 67
+      },
+      "timer_rejected_on_stock": 0,
+      "total": 109.4,
+      "with_camera": 109.4
+    }
+  }
+}
