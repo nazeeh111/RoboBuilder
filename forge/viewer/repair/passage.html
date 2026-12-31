@@ -1,0 +1,201 @@
+<section class="workpage" id="landingDesk" hidden aria-labelledby="landingName">
+  <div class="panelLead">
+    <div>
+      <span class="eyebrow">Unmarked side view · 8 frames per second</span>
+      <h1 id="landingName">When should the wheels stop?</h1>
+      <p>
+        Mark the two ends of a level landing. See when the tyre arrives and whether the camera position changes
+        the answer.
+      </p>
+    </div>
+    <button id="wheelMine" class="strong dark">Use my recordings</button>
+  </div>
+  <nav class="tray wheelCases" aria-label="Wheel camera examples">
+    <button id="wheelPace" aria-pressed="true">B88 · slower restart</button>
+    <button id="wheelMiss" aria-pressed="false">D112 · missed line</button>
+    <span id="wheelOrigin" class="eyebrow">Simulation · no hardware</span>
+  </nav>
+  <article id="wheelInputs" class="padded" hidden>
+    <div class="wheelPick">
+      <label
+        >1. Exact 3.05 s design.json<input type="file" accept=".json,application/json" id="wheelDesign"
+      /></label>
+      <label>2. Failed start · MP4<input type="file" accept=".mp4,video/mp4" id="wheelFirst" disabled /></label>
+      <label
+        >3. Separate retry · MP4<input type="file" accept=".mp4,video/mp4" id="wheelSecond" disabled
+      /></label>
+    </div>
+    <div class="tray" id="wheelSpecs">
+      <label class="wheelConfirm"
+        ><input type="checkbox" id="wheelConfirmed" /> I observed failure and checked the design, wheel size and
+        25 mm start gap.</label
+      >
+      <span class="hint" id="wheelFound"></span>
+    </div>
+    <p class="hint">
+      Use the exact B88, D112 or SF104 source. Keep the landing clear at GO. Record a bright, static, square
+      16∶9 view with 4 seconds after GO and at most 60 seconds total. An independent check of the mount comes
+      before a smaller-wheel comparison. For custom inventory, use the command line.
+    </p>
+  </article>
+  <div class="toolGrid">
+    <article class="wheelPhoto">
+      <div class="wheelOverline">
+        <div class="tray">
+          <button id="wheelViewStart" disabled>First run</button
+          ><button id="wheelViewNext" disabled>Restart</button>
+        </div>
+        <output id="wheelClock">Choose a film</output>
+      </div>
+      <div class="wheelShot">
+        <canvas
+          id="wheelPicture"
+          width="960"
+          height="540"
+          aria-label="Camera and sampling strips. Enter positions numerically below."
+        ></canvas>
+        <video id="wheelDecoder" muted playsinline preload="auto" hidden></video>
+      </div>
+      <div class="wheelBelow">
+        <input
+          aria-label="Move through four seconds after GO"
+          id="wheelScrub"
+          type="range"
+          min="0"
+          max="31"
+          value="0"
+          step="1"
+          disabled
+        />
+        <div id="wheelLegend">
+          <span>Approach <b id="wheelApproach">–</b></span>
+          <span>Line <b id="wheelVotes">–</b></span>
+          <span>Light shift <b id="wheelLight">–</b></span>
+        </div>
+        <div class="tray">
+          <button id="wheelPlace" disabled>Mark A and B</button>
+          <button id="wheelJump" disabled>Jump to decision</button>
+          <label
+            >Click error
+            <select id="wheelError" disabled>
+              <option value="1">±1 px</option>
+              <option value="2">±2 px</option>
+              <option value="3">±3 px</option>
+            </select></label
+          >
+        </div>
+        <p id="wheelHow" class="hint">
+          A starts the level section. B ends it 352 mm along the direction of travel. Use the projected
+          near-wheel plane.
+        </p>
+        <details id="wheelCalibration">
+          <summary>Check GO and exact points</summary>
+          <div id="wheelArgs">
+            <label
+              >GO frame<input id="wheelGo" type="number" min="0" max="448" step="1" value="0" disabled
+            /></label>
+            <label>A · x<input id="wheelAx" type="number" min="0" max="319.99999" step="any" disabled /></label>
+            <label>A · y<input id="wheelAy" type="number" min="0" max="179.99999" step="any" disabled /></label>
+            <label>B · x<input id="wheelBx" type="number" min="0" max="319.99999" step="any" disabled /></label>
+            <label>B · y<input id="wheelBy" type="number" min="0" max="179.99999" step="any" disabled /></label>
+          </div>
+          <label class="wheelRange"
+            >Find GO <input id="wheelSeek" type="range" min="0" max="0" value="0" step="1" disabled
+          /></label>
+          <p class="hint">
+            Read coordinates from the top left at 320 × 180. GO is frame zero of the run, in units of 0.125
+            seconds from the start of the film.
+          </p>
+          <button id="wheelRead" disabled>Read these points</button>
+        </details>
+      </div>
+    </article>
+    <article class="padded wheelSummary">
+      <div class="wheelVerdict">
+        <span class="eyebrow" id="wheelLabel">Dry decision</span>
+        <h2 id="wheelTitle">Check a side view</h2>
+        <p id="wheelWhy">Load a camera example or your own recording.</p>
+      </div>
+      <div id="wheelTimeline" hidden>
+        <div class="wheelStamp"><span>First view</span><span id="wheelTimeFirst"></span></div>
+        <div class="wheelStamp"><span>Restart</span><span id="wheelTimeNext"></span></div>
+        <div class="wheelStamp"><span>Change</span><span id="wheelTimeDiff"></span></div>
+      </div>
+      <div id="wheelRobust" hidden>
+        <div class="wheelStamp"><strong>Placement check</strong><strong id="wheelStable"></strong></div>
+        <div id="wheelStrip" aria-hidden="true"></div>
+        <p id="wheelFind" class="hint"></p>
+      </div>
+      <div id="wheelInspect" hidden>
+        <label class="wheelConfirm"
+          ><input id="wheelIntact" type="checkbox" /><span id="wheelConfirmText"
+            >I inspected both motor mounts and the wheel paths with power disconnected.</span
+          ></label
+        >
+        <label id="wheelRiseLabel" hidden
+          >Vertical rise in mm · ±3 mm
+          <input id="wheelRise" type="number" min="1" max="500" step="any" inputmode="decimal"
+        /></label>
+      </div>
+      <div class="tray wheelActions">
+        <button id="wheelContinue" class="strong dark" hidden>Read the restart</button>
+        <button id="wheelPacket" disabled>Save decision ZIP</button>
+      </div>
+      <output id="wheelNotice" role="status" aria-live="polite"></output>
+      <p class="hint">
+        The check uses upstream stock. It never sends a motor command. Wheel passage alone cannot certify a
+        stop.
+      </p>
+    </article>
+  </div>
+  <article id="wheelCompare" class="padded" hidden>
+    <span class="eyebrow">After the decision · matched simulation</span>
+    <h2>What if we copied the first time?</h2>
+    <p>
+      The restart starts slower. Scrub both films together to see why one command stops short. The outcome comes
+      from the independent simulator trace.
+    </p>
+    <div class="wheelDuo">
+      <figure>
+        <video id="wheelStale" muted playsinline preload="auto" aria-label="Copied timer stops short"></video>
+        <figcaption>Copy 2.25 s <strong>Short of the landing</strong></figcaption>
+      </figure>
+      <figure>
+        <video id="wheelLive" muted playsinline preload="auto" aria-label="New measurement holds"></video>
+        <figcaption>Read again at 2.75 s <strong>Held for 5 s</strong></figcaption>
+      </figure>
+    </div>
+    <div class="wheelSync">
+      <output id="wheelPairTime"></output
+      ><input
+        aria-label="Compare two simulated restarts"
+        type="range"
+        id="wheelPair"
+        min="0"
+        max="31"
+        step="1"
+        value="30"
+      />
+    </div>
+  </article>
+  <details id="wheelExplain">
+    <summary>How the trigger works and when to stop</summary>
+    <p>
+      The camera samples three vertical strips, 15 pixels each. At least five must darken near the approach and
+      five at the line within four frames. The third strip checks background brightness. A change in the light,
+      a moving background or an early trigger can invalidate the reading. A shadow can still mimic a tyre.
+    </p>
+    <p>
+      The first event chooses the next available time at least 125 ms later. Delivered brake delays can differ.
+      The green marks below the timing table count tested placements that keep the same action. We shift A and B
+      horizontally and both together vertically by zero or the selected error. This grid checks sensitivity. It
+      is not a probability or a guarantee between grid points.
+    </p>
+    <p>
+      On the M drives a timeout can mean joint damage. Inspect first. Only compare four smaller wheels if there
+      is enough rise, all joints are intact and stock permits it. The original simulator screen fails for those
+      wheels. Check clearance, loaded radius, lateral support and braking on an authorized bench before any
+      powered use.
+    </p>
+  </details>
+</section>

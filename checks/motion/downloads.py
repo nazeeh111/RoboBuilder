@@ -119,6 +119,24 @@ def check(folder):
                 require(len(json.loads(z.read("paths.json"))["placements"]) == 31, "missing parts")
                 print("Verified G104 timing", ms)
 
+    from forge.repair import passage_pack
+
+    for name, action in (("landing", "patch"), ("recheck", "remeasure"), ("missed", "wheel")):
+        with ZipFile(folder / (name + ".zip")) as z, tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            require(z.testzip() is None and len(z.namelist()) == len(set(z.namelist())), "bad camera packet")
+            for file in z.namelist():
+                dest = (base / file).resolve()
+                require(dest.is_relative_to(base.resolve()), "unexpected member")
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(z.read(file))
+            d = passage_pack.audit(base)
+            require(d["action"] == action and d["physical_pass"] is None, "different browser decision")
+            if action == "patch":
+                require(d["ms"] == 2750 and d["stock_holds"] == 3, "wrong clock")
+            else:
+                require(not (base / "program.json").exists(), "premature program")
+            print("Replayed wheel decision", name, action)
     from forge.repair import ruler
 
     for sample, status in (("ambiguous", "ambiguous"), ("drawing", "compare")):

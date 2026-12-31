@@ -588,9 +588,10 @@ const Timing = (() => {
 })();
 (() => {
   const { el } = Room;
-  const pages = ['workspace', 'observeDesk', 'timingDesk', 'drawingDesk'];
+  const pages = ['workspace', 'observeDesk', 'timingDesk', 'drawingDesk', 'landingDesk'];
   let started = false;
   const sw = (i) => {
+    if (i !== 4) Landing.cancel();
     if (i !== 1) Observe.cancel();
     if (i !== 2) Timing.cancel();
     else Timing.loadVideos();
@@ -601,7 +602,8 @@ const Timing = (() => {
       el('workModes').children[n].setAttribute('aria-pressed', i === n);
     });
     el('upload').hidden = i !== 0;
-    el('jump').href = ['#answer', '#observeName', '#timingName', '#drawingName'][i];
+    el('jump').href = ['#answer', '#observeName', '#timingName', '#drawingName', '#landingName'][i];
+    if (i === 4) Landing.open();
     if (i === 1 && !started) {
       started = true;
       Observe.load();
@@ -609,10 +611,16 @@ const Timing = (() => {
     window.dispatchEvent(new Event('resize'));
   };
   pages.forEach((_, i) => (el('workModes').children[i].onclick = () => sw(i)));
+  if (location.hash === '#landing') window.addEventListener('load', () => sw(4), { once: true });
   document.addEventListener(
     'drop',
     (e) => {
-      if (!el('drawingDesk').hidden) {
+      if (!el('landingDesk').hidden) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        document.body.classList.remove('drag');
+        if (e.dataTransfer.files[0]) Landing.drop(e.dataTransfer.files[0]);
+      } else if (!el('drawingDesk').hidden) {
         e.preventDefault();
         e.stopImmediatePropagation();
         document.body.classList.remove('drag');

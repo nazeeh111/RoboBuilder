@@ -11,6 +11,7 @@
 @desk.css@
 @tools.css@
 @ruler.css@
+@passage.css@
 </style>
 </head>
 <body>
@@ -26,6 +27,7 @@
   <button aria-pressed="false" aria-controls="observeDesk">Measure motion</button>
   <button aria-pressed="false" aria-controls="timingDesk">Time a retry</button>
   <button aria-pressed="false" aria-controls="drawingDesk">Check a ramp</button>
+  <button aria-pressed="false" aria-controls="landingDesk">Wheel camera</button>
  </nav>
  <div id="boot" role="status">Opening the local repair desk…</div>
  <div id="workspace" hidden>
@@ -148,6 +150,7 @@
  </div>
 @tools.html@
 @ruler.html@
+@passage.html@
 </main>
 <dialog id="importer" aria-labelledby="importTitle">
  <div class="dialogHead"><h2 id="importTitle">Read a failed run</h2><button id="cancel" aria-label="Close">×</button></div>
@@ -196,6 +199,8 @@
 <script>@hubs.js@</script>
 <script>@retry.js@</script>
 <script>@observe.js@</script>
+<script>@passage-reader.js@</script>
+<script>@passage.js@</script>
 <script>@timing.js@</script>
 <script>@ruler.js@</script>
 </body>

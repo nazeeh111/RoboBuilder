@@ -1,0 +1,342 @@
+#landingDesk {
+  --teal: #006953;
+}
+#landingDesk button[aria-pressed='true'] {
+  background: var(--light);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.wheelCases {
+  padding-bottom: 16px;
+}
+#wheelOrigin {
+  margin-left: auto;
+}
+#wheelInputs {
+  margin-bottom: 16px;
+}
+.wheelPick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.wheelPick input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 5px;
+  font-size: 14px;
+}
+#wheelSpecs {
+  margin: 16px 0 10px;
+}
+#landingDesk .wheelPhoto {
+  align-self: start;
+}
+.wheelOverline,
+.wheelStamp,
+.wheelSync,
+#wheelLegend,
+.wheelDuo figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.wheelOverline {
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 18px;
+  flex-wrap: wrap;
+}
+.wheelOverline button {
+  background: none;
+  color: #e7eee5;
+  border-color: #688881;
+  padding: 6px 12px;
+}
+#landingDesk .wheelOverline button[aria-pressed='true'] {
+  background: var(--mint);
+  color: var(--ink);
+}
+.wheelOverline .tray {
+  gap: 5px;
+}
+#wheelClock,
+#wheelPairTime,
+.wheelStamp span + span,
+#wheelStable,
+#wheelLegend b {
+  font: 500 14px var(--mono);
+}
+#wheelPicture {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16/9;
+  background: #d4e2db;
+}
+#wheelPicture.placing {
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.wheelBelow {
+  padding: 0 20px 18px;
+}
+#wheelScrub,
+#wheelSeek,
+#wheelPair {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  accent-color: var(--accent);
+  margin: 10px 0;
+}
+#wheelLegend {
+  font-size: 14px;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 13px;
+  margin-bottom: 14px;
+}
+#wheelLegend span:before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 13px;
+  vertical-align: -2px;
+  margin-right: 6px;
+  background: #ce6426;
+}
+#wheelLegend span:nth-child(2):before {
+  background: #008455;
+}
+#wheelLegend span:nth-child(3):before {
+  background: #4069c4;
+}
+#wheelLegend b {
+  margin-left: 4px;
+}
+#landingDesk select {
+  padding: 7px;
+}
+.wheelBelow .tray label {
+  margin-left: auto;
+  font-size: 14px;
+}
+#wheelHow {
+  margin-top: 10px;
+}
+#wheelCalibration {
+  margin: 12px 0 0;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+#landingDesk details summary {
+  font-weight: 600;
+  color: var(--accent);
+}
+#wheelArgs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 14px;
+  margin: 14px 0;
+}
+#wheelArgs input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+}
+.wheelRange {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+#wheelRead {
+  margin-top: 12px;
+}
+.wheelVerdict h2 {
+  margin: 6px 0 10px;
+}
+.wheelVerdict .eyebrow {
+  color: var(--accent);
+}
+.wheelSummary {
+  align-self: start;
+}
+.wheelSummary[data-stop='true'] {
+  box-shadow: inset 0 4px #bb5a27;
+}
+.wheelSummary[data-stop='true'] .eyebrow {
+  color: #97451a;
+}
+#wheelTimeline {
+  margin: 18px 0;
+}
+.wheelStamp {
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+.wheelStamp span + span {
+  text-align: right;
+}
+#wheelRobust .wheelStamp {
+  border: 0;
+}
+#wheelStrip {
+  display: grid;
+  grid-template-columns: repeat(27, 1fr);
+  gap: 3px;
+  margin: 2px 0 8px;
+}
+#wheelStrip i {
+  background: #0d815d;
+  height: 14px;
+  border-radius: 2px;
+}
+#wheelStrip i.diff {
+  background: repeating-linear-gradient(135deg, #b95517 0px, #b95517 3px, #ffd8a2 3px, #ffd8a2 5px);
+}
+#wheelInspect {
+  padding: 14px;
+  border-radius: 9px;
+  background: #f7f2df;
+  margin-top: 18px;
+}
+.wheelConfirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+}
+.wheelConfirm input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  margin: 3px 0 0;
+}
+#wheelRiseLabel {
+  display: block;
+  margin-top: 12px;
+}
+#wheelRise {
+  width: 96px;
+}
+.wheelActions {
+  margin: 22px 0 10px;
+}
+#wheelNotice {
+  display: block;
+  color: #873911;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+#wheelNotice:not(:empty) {
+  margin-bottom: 10px;
+}
+#wheelCompare,
+#wheelExplain {
+  margin-top: 18px;
+}
+#wheelCompare h2 {
+  margin: 6px 0 10px;
+}
+.wheelDuo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.wheelDuo video {
+  display: block;
+  aspect-ratio: 16/9;
+  width: 100%;
+  border-radius: 10px;
+  background: var(--light);
+}
+.wheelDuo figure {
+  margin: 0;
+}
+.wheelDuo figcaption {
+  padding: 9px 0;
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+#wheelPairTime {
+  white-space: nowrap;
+}
+#wheelExplain {
+  padding: 14px 0;
+  max-width: 830px;
+}
+#wheelExplain p {
+  margin-top: 12px;
+}
+@media (max-width: 780px) {
+  #workModes {
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .wheelPick {
+    grid-template-columns: 1fr;
+  }
+  .wheelBelow .tray label {
+    margin-left: 0;
+  }
+  #wheelOrigin {
+    width: 100%;
+    margin: 2px 0 0;
+  }
+  #landingDesk .toolGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 635px) {
+  #workModes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 10px;
+  }
+  #workModes button {
+    font-size: 14px;
+    padding: 10px 2px;
+  }
+  #workModes button:last-child {
+    grid-column: 1/-1;
+  }
+  .wheelOverline,
+  .wheelBelow {
+    padding-inline: 13px;
+  }
+  #wheelArgs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #wheelArgs label:first-child {
+    grid-column: 1/-1;
+  }
+  .wheelStamp {
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .wheelStamp span + span {
+    font-size: 13px;
+  }
+  #wheelStrip {
+    gap: 2px;
+  }
+  .wheelDuo {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  #landingDesk .panelLead {
+    display: block;
+  }
+  #wheelMine {
+    margin-top: 14px;
+  }
+}

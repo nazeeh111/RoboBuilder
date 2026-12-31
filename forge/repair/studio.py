@@ -207,6 +207,24 @@ def brake_data():
         }
 
 
+def wheel_data(books=None):
+    from forge.repair import passage_pack as pp
+
+    if books is None:
+        with tempfile.TemporaryDirectory() as tmp:
+            books = {k: pp.bank(Path(tmp) / k, k) for k in pp.SPAN}
+    films = {}
+    for name in ("launch", "watch", "stale", "miss"):
+        path, camera = pp.demo_inputs(name)
+        films[name] = {"video": encoded(path.read_bytes()), "settings": camera}
+    return {
+        "films": films,
+        "books": books,
+        "reasons": pp.REASONS,
+        "times": {"large": list(pp.TIMES), "small": list(pp.SMALL)},
+    }
+
+
 def extras(retry_zip):
     """Bundle examples, aggregate comparisons and drawing screens. Keep the test ledgers out."""
     from forge.repair import restart, ruler
@@ -240,6 +258,7 @@ def extras(retry_zip):
         require(sha(clip) == row["sha256"], "changed demonstration")
         films[key] = {"video": encoded(clip.read_bytes()), "camera": row["camera"]}
     return {
+        "passage": wheel_data(),
         "ruler": ruler.catalogue(packets=("G104", "J96")),
         "unmarked": {
             "anchors": reference["initial_only"],
@@ -280,6 +299,10 @@ def html_file(data, *, lab=None, more=None):
         "desk.css",
         "tools.html",
         "tools.css",
+        "passage.html",
+        "passage.css",
+        "passage-reader.js",
+        "passage.js",
         "ruler.html",
         "ruler.css",
         "ruler.js",

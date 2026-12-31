@@ -17,6 +17,23 @@ def parser():
         epilog="Start with 'build --out out/Ridge96' or 'replay'. These commands do not operate hardware.",
     )
     sub = cmd.add_subparsers(required=True, dest="command")
+    p = sub.add_parser("passage", help="check an unmarked wheel video and export a dry change or stop")
+    source = p.add_mutually_exclusive_group(required=True)
+    source.add_argument("--example", choices=("pace", "ask", "joint"), help="simulated camera example")
+    source.add_argument("--design", type=Path, help="exact B88, D112 or SF104 3.05 s starting file")
+    for k in ("video", "camera", "retry-video", "retry-camera", "inventory", "zip"):
+        p.add_argument("--" + k, type=Path)
+    p.add_argument(
+        "--intact",
+        action="store_true",
+        help="operator checked motor joints and wheel paths",
+    )
+    p.add_argument("--rise-mm", type=float, help="measured vertical rise, accurate to 3 mm")
+    p.add_argument("--out", type=Path, required=True)
+    p = sub.add_parser("check-passage", help="replay a dry wheel decision and verify all files")
+    p.add_argument("folder", type=Path)
+    p.add_argument("--video", type=Path)
+    p.add_argument("--retry-video", type=Path)
     p = sub.add_parser("brake", help="export the dry 8 Hz axle-marker controller and all approved branches")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--inventory", type=Path)
@@ -143,6 +160,11 @@ def parser():
 
 
 def handle(a):
+    if a.command in ("passage", "check-passage"):
+        from .repair.passage_pack import command
+
+        command(a)
+        return
     if a.command in ("brake", "check-brake"):
         from .repair import event
 

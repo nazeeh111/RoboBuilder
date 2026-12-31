@@ -103,7 +103,7 @@ async function capture(title) {
 }
 async function download(name, tool = 'Desk') {
   const zip = await evaluate(
-    '(async()=>{const b=new Uint8Array(await FieldKit.zip(' +
+    '(async()=>{const b=new Uint8Array(await FieldKit.zip(await ' +
       tool +
       '.packet()).arrayBuffer());let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);})()',
   );
@@ -474,6 +474,80 @@ async function main() {
       );
       await capture('ramp-table');
     }
+    await evaluate('scrollTo(0,0);E("workModes").children[4].click();true');
+    await waitFor(
+      'Landing.inspect()?.action==="watch" || !!E("wheelNotice").textContent.match(/cannot|Unable/) || E("wheelTitle").textContent==="Inspect both motor mounts"',
+    );
+    if (width !== 1440) await evaluate('Landing.demo().then(()=>true)');
+    const wheelResult = await evaluate(String.raw`(async()=>{
+     const ok=(v,s)=>{if(!v)throw Error(s+' · '+E("wheelNotice").textContent)};
+     const check=()=>ok(document.documentElement.scrollWidth<=innerWidth+1,"wheel overflow "+document.documentElement.scrollWidth+" / "+innerWidth);
+     let d=Landing.inspect();ok(d&&d.action==='watch'&&!d.ms,'a fresh view is required');
+     ok(Landing.trace().first.nominal.frame===16 && Landing.trace().first.ms===2250,'wrong first frame');
+     ok(!(await Landing.packet())['program.json'],'first event promoted');
+     check();
+     await Landing.demo('watch'); d=Landing.inspect();
+     ok(d&&d.action==='patch'&&d.ms===2750&&d.stock_holds===3,'bad retry '+JSON.stringify(d)?.slice(0,110));
+     ok(Landing.trace().retry.nominal.frame===21&&Landing.trace().retry.sensitive===0,'bad trigger');
+     ok(!E('wheelCompare').hidden&&E('wheelStale').currentTime===E('wheelLive').currentTime,'lost pair');
+     ok(E('wheelNotice').textContent==='','uncleared warning');
+     check(); return [d.frame,d.ms,d.physical_pass];
+    })()`);
+    assert.deepEqual(wheelResult, ['B88', 2750, null]);
+    if (width !== 320) await capture('landing-' + width);
+    if (width === 1440) {
+      await download('landing', 'Landing');
+      await evaluate('E("wheelCompare").scrollIntoView({block:"center"});true');
+      await capture('copy');
+      const guard = await evaluate(String.raw`(async()=>{
+       pick('wheelError','3');
+       const e=Landing.inspect(),t=Landing.trace().retry;
+       if(!e||e.action!=='remeasure'||!t.recheck.length||(await Landing.packet())['program.json'])throw Error('uncertainty gate '+JSON.stringify(e));
+       return [t.sensitive,t.recheck];
+      })()`);
+      console.log('Click sensitivity', guard);
+      await download('recheck', 'Landing');
+      await evaluate('scrollTo(0,0);true');
+      await capture('placement');
+      const checks = await evaluate(String.raw`(async()=>{
+       const ok=(v,s)=>{if(!v)throw Error(s+' · '+E('wheelNotice').textContent)};
+       E('wheelAx').value='';E('wheelAx').dispatchEvent(new Event('input'));
+       ok(!Landing.inspect()&&E('wheelPacket').disabled,'stale calibration');
+       await Landing.demo('miss');ok(Landing.inspect()?.action==='inspect','missed time granted');
+       E('wheelIntact').click();ok(Landing.inspect()?.action==='height','did not request a measurement');
+       E('wheelRise').value='201';E('wheelRise').dispatchEvent(new Event('input'));
+       ok(Landing.inspect()?.action==='height'&&!(await Landing.packet())['WHEELS.md'],'threshold ambiguity');
+       E('wheelRise').value='211';E('wheelRise').dispatchEvent(new Event('input'));
+       const kit=await Landing.packet();ok(kit['WHEELS.md']&&kit['revised/ASSEMBLY.md']&&!kit['program.json'],'unsupported wheel command');
+       return Landing.inspect().action;
+      })()`);
+      assert.equal(checks, 'wheel');
+      await download('missed', 'Landing');
+      await capture('missed');
+      const local = await evaluate(String.raw`(async()=>{
+       const ok=(v,s)=>{if(!v)throw Error(s+' · '+E("wheelNotice").textContent)};
+       const kit=Room.assets.passage,original=kit.books.B88.common['before.json'];
+       const film=k=>new File([Uint8Array.from(atob(kit.films[k].video),x=>x.charCodeAt(0))],'private.mp4',{type:'video/mp4'});
+       const enter=k=>{
+        const p=kit.films[k].settings;
+        ['Ax','Ay','Bx','By'].forEach((id,i)=>{E('wheel'+id).value=[...p.a,...p.b][i]});Landing.read();
+       };
+       await Landing.identify(new File([original+' '],'design.json'));
+       ok(E('wheelFirst').disabled&&!Landing.inspect(),'altered design accepted');
+       await Landing.identify(new File([original],'test.json'));
+       E('wheelConfirmed').click();await Landing.imported('first',film('launch'));enter('launch');
+       ok(Landing.inspect()?.action==='watch','bad local first');
+       await Landing.imported('retry',film('launch'));
+       ok(Landing.inspect()?.action==='watch'&&E('wheelNotice').textContent.includes('different'),'reused recording accepted');
+       await Landing.imported('retry',film('watch'));enter('watch');
+       ok(Landing.inspect()?.action==='patch'&&E('wheelCompare').hidden,'outcome leaked into local preview');
+       const t=Landing.inspect().ms;
+       E('wheelViewStart').click();E('wheelPlace').click();
+       ok(!Landing.inspect()&&!Landing.trace().retry&&E('wheelPacket').disabled,'retry survived invalidation');
+       await Landing.demo('miss');return t;
+      })()`);
+      assert.equal(local, 2750);
+    } else await evaluate('Landing.demo("miss").then(()=>true)');
     await evaluate('scrollTo(0,0);true');
     await evaluate('E("workModes").children[0].click();true');
   }
