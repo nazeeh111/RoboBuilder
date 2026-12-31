@@ -61,7 +61,7 @@ def unpack(blob, token):
     return m[:, 0], m[:, 1:].reshape(501, 4, 3)
 
 
-def normalize(row, item, witnesses, used):
+def normalize(row, item, witnesses, used, *, bound=False):
     """Recover native brake names for the two motor families before applying the common test."""
     require("native_hold" not in row, "correction applied twice")
     if "omitted" in row:
@@ -70,7 +70,9 @@ def normalize(row, item, witnesses, used):
     complete = row["complete"]
     require(complete == bool(not row["diverged"] and row["end_s"] >= 9.999), "incorrect run status")
     brakes = row["brakes"]
-    mapping = NAMES[item["frame"]]
+    mapping = NAMES["D112"] if bound else NAMES[item["frame"]]
+    if bound:
+        require(item["frame"] in ("D112", "SF104"), "expected a twin M-drive layout")
     require(brakes.keys() <= mapping.keys(), "unrecognized motor")
     # An unstable MuJoCo step can reset d.time before the solver reports
     # divergence. Keep the original clocks but never credit a reset.
@@ -113,8 +115,8 @@ def normalize(row, item, witnesses, used):
     def replay(events):
         return measure(xyz, times, goal, item["crest_mm"] / 1000, item["height_mm"] / 1000, events)
 
-    require(replay(brakes) == window, "changed hold telemetry")
     corrected = replay({mapping[k]: v for k, v in brakes.items()})
+    require((corrected if bound else replay(brakes)) == window, "changed hold telemetry")
     if corrected == window:
         return row
     require(
