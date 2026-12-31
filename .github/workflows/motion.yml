@@ -79,7 +79,7 @@ jobs:
           MUJOCO_GL: glfw
           LIBGL_ALWAYS_SOFTWARE: '1'
       - if: inputs.stage == 'mount-reference'
-        run: xvfb-run -a python -m checks.motion.mount_test reference
+        run: xvfb-run -a python -m checks.motion.mount_reference
         env:
           MUJOCO_GL: glfw
           LIBGL_ALWAYS_SOFTWARE: '1'
