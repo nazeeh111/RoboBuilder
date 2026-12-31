@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, landmark-first, landmark-retry, window-gate, window-first, window-retry, hubs, optical-films, return-views, clock-first, clock-retry, clock-retro, slope-gate, slope-first, slope-retry, replay]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, landmark-first, landmark-retry, window-gate, window-first, window-retry, hubs, optical-films, return-views, beam-preview, clock-first, clock-retry, clock-retro, slope-gate, slope-first, slope-retry, replay]
         required: true
 permissions:
   contents: read
@@ -62,6 +62,11 @@ jobs:
         env:
           STAGE: ${{ inputs.stage }}
           JOB: ${{ matrix.frame }}
+          MUJOCO_GL: glfw
+          LIBGL_ALWAYS_SOFTWARE: '1'
+      - if: inputs.stage == 'beam-preview'
+        run: xvfb-run -a python -m checks.motion.beam_test preview
+        env:
           MUJOCO_GL: glfw
           LIBGL_ALWAYS_SOFTWARE: '1'
       - if: inputs.stage == 'return-views'
