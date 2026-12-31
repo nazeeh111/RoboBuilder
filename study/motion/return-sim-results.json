@@ -1,0 +1,2223 @@
+{
+  "additional_pairs": 24,
+  "border_exits": 1,
+  "cases": {
+    "210/0/G104": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.598,
+          "median": 0.645,
+          "p95": 1.512
+        },
+        "checkpoints": 39,
+        "correct": 32,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.628,
+          "median": 0.74,
+          "p95": 3.959
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 34,
+        "missing": 5,
+        "pairs_over_5px": 2,
+        "unscored_responses": 0,
+        "visible": 39
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.598,
+          "median": 0.645,
+          "p95": 1.512
+        },
+        "checkpoints": 39,
+        "correct": 32,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.628,
+          "median": 0.74,
+          "p95": 3.959
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 34,
+        "missing": 5,
+        "pairs_over_5px": 2,
+        "unscored_responses": 0,
+        "visible": 39
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.598,
+          "median": 0.645,
+          "p95": 1.512
+        },
+        "checkpoints": 39,
+        "correct": 32,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.628,
+          "median": 0.74,
+          "p95": 3.959
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 34,
+        "missing": 5,
+        "pairs_over_5px": 2,
+        "unscored_responses": 0,
+        "visible": 39
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.598,
+          "median": 0.645,
+          "p95": 1.512
+        },
+        "checkpoints": 39,
+        "correct": 32,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.628,
+          "median": 0.74,
+          "p95": 3.959
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 34,
+        "missing": 5,
+        "pairs_over_5px": 2,
+        "unscored_responses": 0,
+        "visible": 39
+      }
+    },
+    "210/0/J96": {
+      "forward": {
+        "angle_deg": {
+          "max": 2.626,
+          "median": 0.752,
+          "p95": 2.48
+        },
+        "checkpoints": 47,
+        "correct": 36,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.435,
+          "median": 0.641,
+          "p95": 1.47
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 36,
+        "missing": 11,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 2.626,
+          "median": 0.752,
+          "p95": 2.48
+        },
+        "checkpoints": 47,
+        "correct": 36,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.435,
+          "median": 0.641,
+          "p95": 1.47
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 36,
+        "missing": 11,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 2.626,
+          "median": 0.752,
+          "p95": 2.48
+        },
+        "checkpoints": 47,
+        "correct": 36,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.435,
+          "median": 0.641,
+          "p95": 1.47
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 36,
+        "missing": 11,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 2.626,
+          "median": 0.752,
+          "p95": 2.48
+        },
+        "checkpoints": 47,
+        "correct": 36,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.435,
+          "median": 0.641,
+          "p95": 1.47
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 36,
+        "missing": 11,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "210/1/G104": {
+      "forward": {
+        "angle_deg": {
+          "max": 2.178,
+          "median": 0.621,
+          "p95": 1.917
+        },
+        "checkpoints": 47,
+        "correct": 37,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.224,
+          "median": 0.629,
+          "p95": 5.221
+        },
+        "errors_over_5px": 10,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 10,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 2.178,
+          "median": 0.621,
+          "p95": 1.917
+        },
+        "checkpoints": 47,
+        "correct": 37,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.224,
+          "median": 0.629,
+          "p95": 5.221
+        },
+        "errors_over_5px": 10,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 10,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 2.056,
+          "median": 0.344,
+          "p95": 1.901
+        },
+        "checkpoints": 47,
+        "correct": 28,
+        "disagreements": 19,
+        "endpoint_px": {
+          "max": 2.162,
+          "median": 0.48,
+          "p95": 2.002
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 28,
+        "missing": 19,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 2.056,
+          "median": 0.344,
+          "p95": 1.901
+        },
+        "checkpoints": 47,
+        "correct": 28,
+        "disagreements": 19,
+        "endpoint_px": {
+          "max": 2.162,
+          "median": 0.48,
+          "p95": 2.002
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 28,
+        "missing": 19,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "210/1/J96": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.507,
+          "median": 0.434,
+          "p95": 1.224
+        },
+        "checkpoints": 47,
+        "correct": 34,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.44,
+          "median": 0.528,
+          "p95": 1.813
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 34,
+        "missing": 13,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.507,
+          "median": 0.258,
+          "p95": 1.148
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 3.313,
+          "median": 0.655,
+          "p95": 2.554
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.507,
+          "median": 0.31,
+          "p95": 1.158
+        },
+        "checkpoints": 47,
+        "correct": 44,
+        "disagreements": 3,
+        "endpoint_px": {
+          "max": 1.631,
+          "median": 0.393,
+          "p95": 1.343
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 44,
+        "missing": 3,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.507,
+          "median": 0.31,
+          "p95": 1.158
+        },
+        "checkpoints": 47,
+        "correct": 44,
+        "disagreements": 3,
+        "endpoint_px": {
+          "max": 1.631,
+          "median": 0.393,
+          "p95": 1.343
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 44,
+        "missing": 3,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "210/2/G104": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.707,
+          "median": 0.512,
+          "p95": 1.623
+        },
+        "checkpoints": 47,
+        "correct": 31,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.059,
+          "median": 0.702,
+          "p95": 3.561
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 32,
+        "missing": 15,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.707,
+          "median": 0.512,
+          "p95": 1.623
+        },
+        "checkpoints": 47,
+        "correct": 31,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.059,
+          "median": 0.702,
+          "p95": 3.561
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 32,
+        "missing": 15,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.707,
+          "median": 0.47,
+          "p95": 1.606
+        },
+        "checkpoints": 47,
+        "correct": 36,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.059,
+          "median": 0.589,
+          "p95": 3.369
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 37,
+        "missing": 10,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.707,
+          "median": 0.47,
+          "p95": 1.606
+        },
+        "checkpoints": 47,
+        "correct": 36,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.059,
+          "median": 0.589,
+          "p95": 3.369
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 37,
+        "missing": 10,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "210/2/J96": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.817,
+          "median": 0.64,
+          "p95": 1.738
+        },
+        "checkpoints": 47,
+        "correct": 34,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.404,
+          "median": 0.618,
+          "p95": 1.833
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 34,
+        "missing": 13,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.817,
+          "median": 0.64,
+          "p95": 1.738
+        },
+        "checkpoints": 47,
+        "correct": 34,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.404,
+          "median": 0.618,
+          "p95": 1.833
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 34,
+        "missing": 13,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.817,
+          "median": 0.42,
+          "p95": 1.728
+        },
+        "checkpoints": 47,
+        "correct": 42,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.404,
+          "median": 0.552,
+          "p95": 1.74
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 42,
+        "missing": 5,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.817,
+          "median": 0.42,
+          "p95": 1.728
+        },
+        "checkpoints": 47,
+        "correct": 42,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.404,
+          "median": 0.552,
+          "p95": 1.74
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 42,
+        "missing": 5,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "235/0/G104": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.783,
+          "median": 0.295,
+          "p95": 1.536
+        },
+        "checkpoints": 47,
+        "correct": 37,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.567,
+          "median": 0.772,
+          "p95": 5.316
+        },
+        "errors_over_5px": 10,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 10,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.783,
+          "median": 0.295,
+          "p95": 1.536
+        },
+        "checkpoints": 47,
+        "correct": 37,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.567,
+          "median": 0.772,
+          "p95": 5.316
+        },
+        "errors_over_5px": 10,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 10,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.783,
+          "median": 0.405,
+          "p95": 1.589
+        },
+        "checkpoints": 47,
+        "correct": 32,
+        "disagreements": 15,
+        "endpoint_px": {
+          "max": 2.005,
+          "median": 0.494,
+          "p95": 1.48
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 32,
+        "missing": 15,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.783,
+          "median": 0.405,
+          "p95": 1.589
+        },
+        "checkpoints": 47,
+        "correct": 32,
+        "disagreements": 15,
+        "endpoint_px": {
+          "max": 2.005,
+          "median": 0.494,
+          "p95": 1.48
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 32,
+        "missing": 15,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "235/0/J96": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.824,
+          "median": 0.75,
+          "p95": 1.518
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.671,
+          "median": 0.734,
+          "p95": 1.666
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.824,
+          "median": 0.75,
+          "p95": 1.518
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.671,
+          "median": 0.734,
+          "p95": 1.666
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.111,
+          "median": 0.294,
+          "p95": 1.016
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.319,
+          "median": 0.314,
+          "p95": 1.031
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.111,
+          "median": 0.294,
+          "p95": 1.016
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.319,
+          "median": 0.314,
+          "p95": 1.031
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "235/1/G104": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.607,
+          "median": 0.385,
+          "p95": 1.298
+        },
+        "checkpoints": 47,
+        "correct": 33,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.813,
+          "median": 0.725,
+          "p95": 3.946
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 35,
+        "missing": 12,
+        "pairs_over_5px": 2,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.607,
+          "median": 0.385,
+          "p95": 1.298
+        },
+        "checkpoints": 47,
+        "correct": 33,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.813,
+          "median": 0.725,
+          "p95": 3.946
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 35,
+        "missing": 12,
+        "pairs_over_5px": 2,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.607,
+          "median": 0.233,
+          "p95": 1.192
+        },
+        "checkpoints": 47,
+        "correct": 41,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.813,
+          "median": 0.633,
+          "p95": 3.52
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 43,
+        "missing": 4,
+        "pairs_over_5px": 2,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.607,
+          "median": 0.233,
+          "p95": 1.192
+        },
+        "checkpoints": 47,
+        "correct": 41,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.813,
+          "median": 0.633,
+          "p95": 3.52
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 43,
+        "missing": 4,
+        "pairs_over_5px": 2,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "235/1/J96": {
+      "forward": {
+        "angle_deg": {
+          "max": 2.307,
+          "median": 0.45,
+          "p95": 1.695
+        },
+        "checkpoints": 47,
+        "correct": 37,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.265,
+          "median": 0.625,
+          "p95": 1.636
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 37,
+        "missing": 10,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 2.307,
+          "median": 0.45,
+          "p95": 1.695
+        },
+        "checkpoints": 47,
+        "correct": 37,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.265,
+          "median": 0.625,
+          "p95": 1.636
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 37,
+        "missing": 10,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 2.307,
+          "median": 0.45,
+          "p95": 1.695
+        },
+        "checkpoints": 47,
+        "correct": 37,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.265,
+          "median": 0.625,
+          "p95": 1.636
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 37,
+        "missing": 10,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 2.307,
+          "median": 0.45,
+          "p95": 1.695
+        },
+        "checkpoints": 47,
+        "correct": 37,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.265,
+          "median": 0.625,
+          "p95": 1.636
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 37,
+        "missing": 10,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "235/2/G104": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.864,
+          "median": 0.366,
+          "p95": 1.769
+        },
+        "checkpoints": 47,
+        "correct": 32,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.273,
+          "median": 0.724,
+          "p95": 3.654
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 33,
+        "missing": 14,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.864,
+          "median": 0.366,
+          "p95": 1.769
+        },
+        "checkpoints": 47,
+        "correct": 32,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.273,
+          "median": 0.724,
+          "p95": 3.654
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 33,
+        "missing": 14,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.864,
+          "median": 0.279,
+          "p95": 1.748
+        },
+        "checkpoints": 47,
+        "correct": 40,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.273,
+          "median": 0.599,
+          "p95": 3.15
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 41,
+        "missing": 6,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.864,
+          "median": 0.279,
+          "p95": 1.748
+        },
+        "checkpoints": 47,
+        "correct": 40,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.273,
+          "median": 0.599,
+          "p95": 3.15
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 41,
+        "missing": 6,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "235/2/J96": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.786,
+          "median": 0.682,
+          "p95": 1.52
+        },
+        "checkpoints": 47,
+        "correct": 35,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.107,
+          "median": 0.581,
+          "p95": 1.491
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 35,
+        "missing": 12,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.786,
+          "median": 0.682,
+          "p95": 1.52
+        },
+        "checkpoints": 47,
+        "correct": 35,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.107,
+          "median": 0.581,
+          "p95": 1.491
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 35,
+        "missing": 12,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.786,
+          "median": 0.656,
+          "p95": 1.516
+        },
+        "checkpoints": 47,
+        "correct": 42,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.107,
+          "median": 0.575,
+          "p95": 1.502
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 42,
+        "missing": 5,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.786,
+          "median": 0.656,
+          "p95": 1.516
+        },
+        "checkpoints": 47,
+        "correct": 42,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.107,
+          "median": 0.575,
+          "p95": 1.502
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 42,
+        "missing": 5,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "275/0/G104": {
+      "forward": {
+        "angle_deg": {
+          "max": 2.913,
+          "median": 0.923,
+          "p95": 2.836
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 4.421,
+          "median": 0.504,
+          "p95": 4.393
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 2.913,
+          "median": 0.923,
+          "p95": 2.836
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 4.421,
+          "median": 0.504,
+          "p95": 4.393
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.924,
+          "median": 0.629,
+          "p95": 1.803
+        },
+        "checkpoints": 47,
+        "correct": 34,
+        "disagreements": 13,
+        "endpoint_px": {
+          "max": 2.161,
+          "median": 0.511,
+          "p95": 1.647
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 34,
+        "missing": 13,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.924,
+          "median": 0.629,
+          "p95": 1.803
+        },
+        "checkpoints": 47,
+        "correct": 34,
+        "disagreements": 13,
+        "endpoint_px": {
+          "max": 2.161,
+          "median": 0.511,
+          "p95": 1.647
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 34,
+        "missing": 13,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "275/0/J96": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.842,
+          "median": 1.103,
+          "p95": 1.717
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.94,
+          "median": 0.496,
+          "p95": 1.932
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.842,
+          "median": 1.103,
+          "p95": 1.717
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.94,
+          "median": 0.496,
+          "p95": 1.932
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.776,
+          "median": 0.516,
+          "p95": 1.385
+        },
+        "checkpoints": 47,
+        "correct": 45,
+        "disagreements": 2,
+        "endpoint_px": {
+          "max": 1.639,
+          "median": 0.378,
+          "p95": 1.205
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 45,
+        "missing": 2,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.776,
+          "median": 0.516,
+          "p95": 1.385
+        },
+        "checkpoints": 47,
+        "correct": 45,
+        "disagreements": 2,
+        "endpoint_px": {
+          "max": 1.639,
+          "median": 0.378,
+          "p95": 1.205
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 45,
+        "missing": 2,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "275/1/G104": {
+      "forward": {
+        "angle_deg": {
+          "max": 2.903,
+          "median": 0.929,
+          "p95": 2.177
+        },
+        "checkpoints": 47,
+        "correct": 35,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.125,
+          "median": 0.543,
+          "p95": 3.229
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 36,
+        "missing": 11,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 2.903,
+          "median": 0.929,
+          "p95": 2.177
+        },
+        "checkpoints": 47,
+        "correct": 35,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.125,
+          "median": 0.543,
+          "p95": 3.229
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 36,
+        "missing": 11,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 2.903,
+          "median": 0.929,
+          "p95": 2.177
+        },
+        "checkpoints": 47,
+        "correct": 35,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.125,
+          "median": 0.543,
+          "p95": 3.229
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 36,
+        "missing": 11,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 2.903,
+          "median": 0.929,
+          "p95": 2.177
+        },
+        "checkpoints": 47,
+        "correct": 35,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 5.125,
+          "median": 0.543,
+          "p95": 3.229
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 36,
+        "missing": 11,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "275/1/J96": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.972,
+          "median": 0.541,
+          "p95": 1.75
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.502,
+          "median": 0.489,
+          "p95": 1.331
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.972,
+          "median": 0.541,
+          "p95": 1.75
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.502,
+          "median": 0.489,
+          "p95": 1.331
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.972,
+          "median": 0.312,
+          "p95": 1.446
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.251,
+          "median": 0.354,
+          "p95": 1.077
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.972,
+          "median": 0.312,
+          "p95": 1.446
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.251,
+          "median": 0.354,
+          "p95": 1.077
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "275/2/G104": {
+      "forward": {
+        "angle_deg": {
+          "max": 3.002,
+          "median": 1.236,
+          "p95": 2.7
+        },
+        "checkpoints": 47,
+        "correct": 33,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 6.629,
+          "median": 0.819,
+          "p95": 4.405
+        },
+        "errors_over_5px": 3,
+        "measured_pairs": 36,
+        "missing": 11,
+        "pairs_over_5px": 3,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 3.002,
+          "median": 1.236,
+          "p95": 2.7
+        },
+        "checkpoints": 47,
+        "correct": 33,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 6.629,
+          "median": 0.819,
+          "p95": 4.405
+        },
+        "errors_over_5px": 3,
+        "measured_pairs": 36,
+        "missing": 11,
+        "pairs_over_5px": 3,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 8.555,
+          "median": 1.152,
+          "p95": 2.862
+        },
+        "checkpoints": 47,
+        "correct": 39,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 6.629,
+          "median": 0.778,
+          "p95": 4.596
+        },
+        "errors_over_5px": 4,
+        "measured_pairs": 43,
+        "missing": 4,
+        "pairs_over_5px": 4,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 8.555,
+          "median": 1.152,
+          "p95": 2.862
+        },
+        "checkpoints": 47,
+        "correct": 39,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 6.629,
+          "median": 0.778,
+          "p95": 4.596
+        },
+        "errors_over_5px": 4,
+        "measured_pairs": 43,
+        "missing": 4,
+        "pairs_over_5px": 4,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "275/2/J96": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.916,
+          "median": 0.863,
+          "p95": 1.645
+        },
+        "checkpoints": 47,
+        "correct": 38,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.647,
+          "median": 0.566,
+          "p95": 1.494
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 38,
+        "missing": 9,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.916,
+          "median": 0.863,
+          "p95": 1.645
+        },
+        "checkpoints": 47,
+        "correct": 38,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.647,
+          "median": 0.566,
+          "p95": 1.494
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 38,
+        "missing": 9,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.916,
+          "median": 0.863,
+          "p95": 1.645
+        },
+        "checkpoints": 47,
+        "correct": 38,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.647,
+          "median": 0.566,
+          "p95": 1.494
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 38,
+        "missing": 9,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.916,
+          "median": 0.863,
+          "p95": 1.645
+        },
+        "checkpoints": 47,
+        "correct": 38,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.647,
+          "median": 0.566,
+          "p95": 1.494
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 38,
+        "missing": 9,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "315/0/G104": {
+      "forward": {
+        "angle_deg": {
+          "max": 6.619,
+          "median": 4.154,
+          "p95": 6.361
+        },
+        "checkpoints": 47,
+        "correct": 21,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 6.792,
+          "median": 0.704,
+          "p95": 6.509
+        },
+        "errors_over_5px": 5,
+        "measured_pairs": 26,
+        "missing": 21,
+        "pairs_over_5px": 5,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 6.619,
+          "median": 4.229,
+          "p95": 6.353
+        },
+        "checkpoints": 47,
+        "correct": 21,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 7.029,
+          "median": 0.753,
+          "p95": 6.561
+        },
+        "errors_over_5px": 6,
+        "measured_pairs": 27,
+        "missing": 20,
+        "pairs_over_5px": 6,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 5.119,
+          "median": 0.328,
+          "p95": 4.657
+        },
+        "checkpoints": 47,
+        "correct": 34,
+        "disagreements": 13,
+        "endpoint_px": {
+          "max": 3.955,
+          "median": 0.39,
+          "p95": 2.831
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 34,
+        "missing": 13,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 5.119,
+          "median": 0.404,
+          "p95": 4.652
+        },
+        "checkpoints": 47,
+        "correct": 35,
+        "disagreements": 12,
+        "endpoint_px": {
+          "max": 3.955,
+          "median": 0.39,
+          "p95": 2.812
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 35,
+        "missing": 12,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "315/0/J96": {
+      "forward": {
+        "angle_deg": {
+          "max": 2.626,
+          "median": 0.674,
+          "p95": 2.525
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.717,
+          "median": 0.753,
+          "p95": 1.705
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 2.626,
+          "median": 0.674,
+          "p95": 2.525
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.717,
+          "median": 0.753,
+          "p95": 1.705
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 2.568,
+          "median": 0.559,
+          "p95": 2.249
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.817,
+          "median": 0.442,
+          "p95": 1.423
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 2.568,
+          "median": 0.559,
+          "p95": 2.249
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.817,
+          "median": 0.442,
+          "p95": 1.423
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "315/1/G104": {
+      "forward": {
+        "angle_deg": {
+          "max": 4.619,
+          "median": 2.123,
+          "p95": 4.378
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.459,
+          "median": 1.068,
+          "p95": 2.105
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 4.619,
+          "median": 2.123,
+          "p95": 4.378
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.459,
+          "median": 1.068,
+          "p95": 2.105
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 3.812,
+          "median": 1.206,
+          "p95": 3.665
+        },
+        "checkpoints": 47,
+        "correct": 42,
+        "disagreements": 5,
+        "endpoint_px": {
+          "max": 2.33,
+          "median": 0.512,
+          "p95": 1.636
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 42,
+        "missing": 5,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 3.812,
+          "median": 1.206,
+          "p95": 3.665
+        },
+        "checkpoints": 47,
+        "correct": 42,
+        "disagreements": 5,
+        "endpoint_px": {
+          "max": 2.33,
+          "median": 0.512,
+          "p95": 1.636
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 42,
+        "missing": 5,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "315/1/J96": {
+      "forward": {
+        "angle_deg": {
+          "max": 2.5,
+          "median": 1.639,
+          "p95": 2.306
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.502,
+          "median": 0.737,
+          "p95": 1.407
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 2.5,
+          "median": 1.639,
+          "p95": 2.306
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.502,
+          "median": 0.737,
+          "p95": 1.407
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 2.315,
+          "median": 0.473,
+          "p95": 2.026
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.502,
+          "median": 0.357,
+          "p95": 1.125
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 2.315,
+          "median": 0.473,
+          "p95": 2.026
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.502,
+          "median": 0.357,
+          "p95": 1.125
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "315/2/G104": {
+      "forward": {
+        "angle_deg": {
+          "max": 5.775,
+          "median": 3.894,
+          "p95": 5.73
+        },
+        "checkpoints": 47,
+        "correct": 17,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 6.681,
+          "median": 0.776,
+          "p95": 6.176
+        },
+        "errors_over_5px": 6,
+        "measured_pairs": 23,
+        "missing": 24,
+        "pairs_over_5px": 6,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 5.775,
+          "median": 3.894,
+          "p95": 5.73
+        },
+        "checkpoints": 47,
+        "correct": 17,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 6.681,
+          "median": 0.776,
+          "p95": 6.176
+        },
+        "errors_over_5px": 6,
+        "measured_pairs": 23,
+        "missing": 24,
+        "pairs_over_5px": 6,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 4.972,
+          "median": 0.564,
+          "p95": 4.64
+        },
+        "checkpoints": 47,
+        "correct": 41,
+        "disagreements": 6,
+        "endpoint_px": {
+          "max": 4.428,
+          "median": 0.552,
+          "p95": 3.008
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 41,
+        "missing": 6,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 4.972,
+          "median": 0.564,
+          "p95": 4.64
+        },
+        "checkpoints": 47,
+        "correct": 41,
+        "disagreements": 6,
+        "endpoint_px": {
+          "max": 4.428,
+          "median": 0.552,
+          "p95": 3.008
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 41,
+        "missing": 6,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    },
+    "315/2/J96": {
+      "forward": {
+        "angle_deg": {
+          "max": 2.243,
+          "median": 0.657,
+          "p95": 2.08
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.66,
+          "median": 0.811,
+          "p95": 1.445
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review": {
+        "angle_deg": {
+          "max": 2.243,
+          "median": 0.657,
+          "p95": 2.08
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.66,
+          "median": 0.811,
+          "p95": 1.445
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 2.243,
+          "median": 0.461,
+          "p95": 1.978
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.251,
+          "median": 0.378,
+          "p95": 1.129
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 2.243,
+          "median": 0.461,
+          "p95": 1.978
+        },
+        "checkpoints": 47,
+        "correct": 47,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.251,
+          "median": 0.378,
+          "p95": 1.129
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 47,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 47
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "a": "review",
+      "b": "forward",
+      "change_pp": 1.161,
+      "interval_pp": [
+        0.0,
+        3.457
+      ],
+      "resamples": 4096
+    },
+    {
+      "a": "two_anchors",
+      "b": "forward",
+      "change_pp": 5.0,
+      "interval_pp": [
+        -0.634,
+        10.284
+      ],
+      "resamples": 4096
+    },
+    {
+      "a": "review_two",
+      "b": "review",
+      "change_pp": 3.75,
+      "interval_pp": [
+        -2.411,
+        9.732
+      ],
+      "resamples": 4096
+    },
+    {
+      "a": "review_two",
+      "b": "two_anchors",
+      "change_pp": -0.089,
+      "interval_pp": [
+        -0.268,
+        0.0
+      ],
+      "resamples": 4096
+    }
+  ],
+  "dataset": "sim",
+  "divergences": 0,
+  "initial_pairs": 24,
+  "physical_trials": 0,
+  "reader": {
+    "checks/motion/hub_test.py": "7de2b84739ad986b88b058d43c43ea2874a6803b897a932e63f0712a4271f59a",
+    "checks/motion/landmark_test.py": "5635a70d003982b74cc4eecdbeace3f84d330b3109b58d94a9cc9d1f43175f28",
+    "checks/motion/return_test.py": "bff354580864a544a33ca9f774656046ed81756e02b2b706b9cfc9f3a023381b",
+    "checks/motion/return_track.cjs": "b0fbbaff15f8e4046039f2fc9fe403949e6fdb6e0fc5058e9a5ac0109d3a05b8",
+    "checks/motion/slope_gate.py": "a241c351a495dc26e28919bf491985f9e6c02b77599786836b3ccd1e04f6d353",
+    "checks/motion/unmarked.py": "85deb5d709560188b46918c1b28c821f2c5eadc777a8b08d3a9a6b0f7a65bf2d",
+    "forge/viewer/repair/hubs.js": "6db341b6644d017264b8b08413e7705ba21c642b8955d1ddc9d66115c35223b6",
+    "forge/viewer/repair/return.js": "c02f0c109ff53c55e65b891e24a27688bf11e5be9104436dc9b13954fd2cc154",
+    "robobuilder/sim/params/learned.json": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+    "study/motion/RETURN_PLAN.md": "defe4a15e1c392bd186c060ed41bbb6bd000073229c115c2d12c14c346e6799e"
+  },
+  "source": "22085bab28c47ea991b5dff05432d231f2ea16475b7ec443f0cc58badd6ec95d",
+  "totals": {
+    "forward": {
+      "all_visible_correct": 8,
+      "angle_deg": {
+        "max": 6.619,
+        "median": 0.742,
+        "p95": 3.078
+      },
+      "checkpoints": 1120,
+      "correct": 898,
+      "disagreements": 0,
+      "endpoint_px": {
+        "max": 6.792,
+        "median": 0.673,
+        "p95": 3.015
+      },
+      "errors_over_5px": 41,
+      "full_clips": 8,
+      "measured_pairs": 939,
+      "missing": 181,
+      "pairs_over_5px": 41,
+      "unscored_responses": 0,
+      "visible": 1120
+    },
+    "review": {
+      "all_visible_correct": 9,
+      "angle_deg": {
+        "max": 6.619,
+        "median": 0.732,
+        "p95": 3.088
+      },
+      "checkpoints": 1120,
+      "correct": 911,
+      "disagreements": 0,
+      "endpoint_px": {
+        "max": 7.029,
+        "median": 0.687,
+        "p95": 3.032
+      },
+      "errors_over_5px": 42,
+      "full_clips": 9,
+      "measured_pairs": 953,
+      "missing": 167,
+      "pairs_over_5px": 42,
+      "unscored_responses": 0,
+      "visible": 1120
+    },
+    "review_two": {
+      "all_visible_correct": 5,
+      "angle_deg": {
+        "max": 8.555,
+        "median": 0.479,
+        "p95": 2.404
+      },
+      "checkpoints": 1120,
+      "correct": 953,
+      "disagreements": 76,
+      "endpoint_px": {
+        "max": 6.629,
+        "median": 0.497,
+        "p95": 1.941
+      },
+      "errors_over_5px": 11,
+      "full_clips": 5,
+      "measured_pairs": 964,
+      "missing": 156,
+      "pairs_over_5px": 11,
+      "unscored_responses": 0,
+      "visible": 1120
+    },
+    "two_anchors": {
+      "all_visible_correct": 5,
+      "angle_deg": {
+        "max": 8.555,
+        "median": 0.48,
+        "p95": 2.404
+      },
+      "checkpoints": 1120,
+      "correct": 954,
+      "disagreements": 75,
+      "endpoint_px": {
+        "max": 6.629,
+        "median": 0.497,
+        "p95": 1.94
+      },
+      "errors_over_5px": 11,
+      "full_clips": 5,
+      "measured_pairs": 965,
+      "missing": 155,
+      "pairs_over_5px": 11,
+      "unscored_responses": 0,
+      "visible": 1120
+    }
+  }
+}

@@ -1,0 +1,847 @@
+{
+  "additional_pairs": 5,
+  "border_exits": null,
+  "cases": {
+    "bridge-l3-astra": {
+      "forward": {
+        "angle_deg": {
+          "max": null,
+          "median": null,
+          "p95": null
+        },
+        "checkpoints": 5,
+        "correct": 0,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": null,
+          "median": null,
+          "p95": null
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 0,
+        "missing": 5,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "review": {
+        "angle_deg": {
+          "max": null,
+          "median": null,
+          "p95": null
+        },
+        "checkpoints": 5,
+        "correct": 0,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": null,
+          "median": null,
+          "p95": null
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 0,
+        "missing": 5,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": null,
+          "median": null,
+          "p95": null
+        },
+        "checkpoints": 5,
+        "correct": 0,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": null,
+          "median": null,
+          "p95": null
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 0,
+        "missing": 5,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": null,
+          "median": null,
+          "p95": null
+        },
+        "checkpoints": 5,
+        "correct": 0,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": null,
+          "median": null,
+          "p95": null
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 0,
+        "missing": 5,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      }
+    },
+    "bridge-l3-opus": {
+      "forward": {
+        "angle_deg": {
+          "max": 0.263,
+          "median": 0.263,
+          "p95": 0.263
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.645,
+          "median": 1.546,
+          "p95": 1.635
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 1,
+        "missing": 4,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "review": {
+        "angle_deg": {
+          "max": 0.263,
+          "median": 0.263,
+          "p95": 0.263
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.645,
+          "median": 1.546,
+          "p95": 1.635
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 1,
+        "missing": 4,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 0.263,
+          "median": 0.263,
+          "p95": 0.263
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.645,
+          "median": 1.546,
+          "p95": 1.635
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 1,
+        "missing": 4,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 0.263,
+          "median": 0.263,
+          "p95": 0.263
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.645,
+          "median": 1.546,
+          "p95": 1.635
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 1,
+        "missing": 4,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      }
+    },
+    "gap-l1-astra": {
+      "forward": {
+        "angle_deg": {
+          "max": 0.133,
+          "median": 0.133,
+          "p95": 0.133
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.017,
+          "median": 0.549,
+          "p95": 0.97
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 1,
+        "missing": 4,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "review": {
+        "angle_deg": {
+          "max": 0.133,
+          "median": 0.133,
+          "p95": 0.133
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.017,
+          "median": 0.549,
+          "p95": 0.97
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 1,
+        "missing": 4,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 0.133,
+          "median": 0.133,
+          "p95": 0.133
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.017,
+          "median": 0.549,
+          "p95": 0.97
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 1,
+        "missing": 4,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 0.133,
+          "median": 0.133,
+          "p95": 0.133
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.017,
+          "median": 0.549,
+          "p95": 0.97
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 1,
+        "missing": 4,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      }
+    },
+    "gap-l1-sol": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.191,
+          "median": 0.796,
+          "p95": 1.151
+        },
+        "checkpoints": 5,
+        "correct": 2,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 8.251,
+          "median": 1.968,
+          "p95": 6.873
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 3,
+        "missing": 1,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 4
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.191,
+          "median": 0.964,
+          "p95": 1.182
+        },
+        "checkpoints": 5,
+        "correct": 2,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 9.958,
+          "median": 2.566,
+          "p95": 9.361
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 4,
+        "missing": 0,
+        "pairs_over_5px": 2,
+        "unscored_responses": 0,
+        "visible": 4
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.191,
+          "median": 0.964,
+          "p95": 1.182
+        },
+        "checkpoints": 5,
+        "correct": 2,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 9.958,
+          "median": 2.566,
+          "p95": 9.361
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 4,
+        "missing": 0,
+        "pairs_over_5px": 2,
+        "unscored_responses": 0,
+        "visible": 4
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.191,
+          "median": 0.796,
+          "p95": 1.151
+        },
+        "checkpoints": 5,
+        "correct": 2,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 8.251,
+          "median": 1.968,
+          "p95": 6.873
+        },
+        "errors_over_5px": 1,
+        "measured_pairs": 3,
+        "missing": 1,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 4
+      }
+    },
+    "gapdrop-l2-opus": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.219,
+          "median": 0.969,
+          "p95": 1.194
+        },
+        "checkpoints": 5,
+        "correct": 2,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 0.771,
+          "median": 0.59,
+          "p95": 0.754
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 2,
+        "missing": 3,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.219,
+          "median": 0.969,
+          "p95": 1.194
+        },
+        "checkpoints": 5,
+        "correct": 2,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 0.771,
+          "median": 0.59,
+          "p95": 0.754
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 2,
+        "missing": 3,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.804,
+          "median": 1.111,
+          "p95": 1.687
+        },
+        "checkpoints": 5,
+        "correct": 5,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.676,
+          "median": 0.833,
+          "p95": 1.561
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 5,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.804,
+          "median": 1.111,
+          "p95": 1.687
+        },
+        "checkpoints": 5,
+        "correct": 5,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.676,
+          "median": 0.833,
+          "p95": 1.561
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 5,
+        "missing": 0,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      }
+    },
+    "gapdrop-l2-sonnet": {
+      "forward": {
+        "angle_deg": {
+          "max": 2.285,
+          "median": 2.285,
+          "p95": 2.285
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 0.728,
+          "median": 0.728,
+          "p95": 0.728
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 1,
+        "missing": 4,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "review": {
+        "angle_deg": {
+          "max": 2.285,
+          "median": 2.285,
+          "p95": 2.285
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 0.728,
+          "median": 0.728,
+          "p95": 0.728
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 1,
+        "missing": 4,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 4.12,
+          "median": 0.934,
+          "p95": 3.753
+        },
+        "checkpoints": 5,
+        "correct": 4,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 21.101,
+          "median": 0.664,
+          "p95": 20.838
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 5,
+        "missing": 0,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 4.12,
+          "median": 1.171,
+          "p95": 3.845
+        },
+        "checkpoints": 5,
+        "correct": 3,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 21.101,
+          "median": 0.631,
+          "p95": 20.896
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 4,
+        "missing": 1,
+        "pairs_over_5px": 1,
+        "unscored_responses": 0,
+        "visible": 5
+      }
+    },
+    "wall-l1-sol": {
+      "forward": {
+        "angle_deg": {
+          "max": 0.442,
+          "median": 0.442,
+          "p95": 0.442
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.879,
+          "median": 2.061,
+          "p95": 2.797
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 1,
+        "missing": 3,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 4
+      },
+      "review": {
+        "angle_deg": {
+          "max": 0.442,
+          "median": 0.442,
+          "p95": 0.442
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 2.879,
+          "median": 2.061,
+          "p95": 2.797
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 1,
+        "missing": 3,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 4
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 4.853,
+          "median": 2.424,
+          "p95": 4.61
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 11.126,
+          "median": 3.559,
+          "p95": 10.227
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 3,
+        "missing": 1,
+        "pairs_over_5px": 2,
+        "unscored_responses": 0,
+        "visible": 4
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 4.853,
+          "median": 2.424,
+          "p95": 4.61
+        },
+        "checkpoints": 5,
+        "correct": 1,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 11.126,
+          "median": 3.559,
+          "p95": 10.227
+        },
+        "errors_over_5px": 2,
+        "measured_pairs": 3,
+        "missing": 1,
+        "pairs_over_5px": 2,
+        "unscored_responses": 0,
+        "visible": 4
+      }
+    },
+    "wall-l1-sonnet": {
+      "forward": {
+        "angle_deg": {
+          "max": 1.158,
+          "median": 0.344,
+          "p95": 1.077
+        },
+        "checkpoints": 5,
+        "correct": 3,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.848,
+          "median": 1.01,
+          "p95": 1.736
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 3,
+        "missing": 2,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "review": {
+        "angle_deg": {
+          "max": 1.158,
+          "median": 0.344,
+          "p95": 1.077
+        },
+        "checkpoints": 5,
+        "correct": 3,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.848,
+          "median": 1.01,
+          "p95": 1.736
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 3,
+        "missing": 2,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "review_two": {
+        "angle_deg": {
+          "max": 1.158,
+          "median": 0.344,
+          "p95": 1.077
+        },
+        "checkpoints": 5,
+        "correct": 3,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.848,
+          "median": 1.01,
+          "p95": 1.736
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 3,
+        "missing": 2,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      },
+      "two_anchors": {
+        "angle_deg": {
+          "max": 1.158,
+          "median": 0.344,
+          "p95": 1.077
+        },
+        "checkpoints": 5,
+        "correct": 3,
+        "disagreements": 0,
+        "endpoint_px": {
+          "max": 1.848,
+          "median": 1.01,
+          "p95": 1.736
+        },
+        "errors_over_5px": 0,
+        "measured_pairs": 3,
+        "missing": 2,
+        "pairs_over_5px": 0,
+        "unscored_responses": 0,
+        "visible": 5
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "a": "review",
+      "b": "forward",
+      "change_pp": 0.0,
+      "interval_pp": [
+        0.0,
+        0.0
+      ],
+      "resamples": 4096
+    },
+    {
+      "a": "two_anchors",
+      "b": "forward",
+      "change_pp": 13.158,
+      "interval_pp": [
+        0.0,
+        38.462
+      ],
+      "resamples": 4096
+    },
+    {
+      "a": "review_two",
+      "b": "review",
+      "change_pp": 15.789,
+      "interval_pp": [
+        0.0,
+        46.154
+      ],
+      "resamples": 4096
+    },
+    {
+      "a": "review_two",
+      "b": "two_anchors",
+      "change_pp": 2.632,
+      "interval_pp": [
+        0.0,
+        7.692
+      ],
+      "resamples": 4096
+    }
+  ],
+  "dataset": "gallery",
+  "divergences": null,
+  "initial_pairs": 8,
+  "physical_trials": 0,
+  "reader": {
+    "checks/motion/hub_test.py": "7de2b84739ad986b88b058d43c43ea2874a6803b897a932e63f0712a4271f59a",
+    "checks/motion/landmark_test.py": "5635a70d003982b74cc4eecdbeace3f84d330b3109b58d94a9cc9d1f43175f28",
+    "checks/motion/return_test.py": "bff354580864a544a33ca9f774656046ed81756e02b2b706b9cfc9f3a023381b",
+    "checks/motion/return_track.cjs": "b0fbbaff15f8e4046039f2fc9fe403949e6fdb6e0fc5058e9a5ac0109d3a05b8",
+    "checks/motion/slope_gate.py": "a241c351a495dc26e28919bf491985f9e6c02b77599786836b3ccd1e04f6d353",
+    "checks/motion/unmarked.py": "85deb5d709560188b46918c1b28c821f2c5eadc777a8b08d3a9a6b0f7a65bf2d",
+    "forge/viewer/repair/hubs.js": "6db341b6644d017264b8b08413e7705ba21c642b8955d1ddc9d66115c35223b6",
+    "forge/viewer/repair/return.js": "c02f0c109ff53c55e65b891e24a27688bf11e5be9104436dc9b13954fd2cc154",
+    "robobuilder/sim/params/learned.json": "bdbcc8e3213a05768a048bddc84a59b5c89c04d3650515eee6ac42cd46c5036f",
+    "study/motion/RETURN_PLAN.md": "defe4a15e1c392bd186c060ed41bbb6bd000073229c115c2d12c14c346e6799e"
+  },
+  "source": "08dc71bc0469df052f324537505e7ce0d240f7cfa2a8a2b359b13e0ae0861fa8",
+  "totals": {
+    "forward": {
+      "all_visible_correct": 0,
+      "angle_deg": {
+        "max": 2.285,
+        "median": 0.58,
+        "p95": 1.699
+      },
+      "checkpoints": 40,
+      "correct": 11,
+      "disagreements": 0,
+      "endpoint_px": {
+        "max": 8.251,
+        "median": 1.002,
+        "p95": 2.858
+      },
+      "errors_over_5px": 1,
+      "full_clips": 0,
+      "measured_pairs": 12,
+      "missing": 26,
+      "pairs_over_5px": 1,
+      "unscored_responses": 0,
+      "visible": 38
+    },
+    "review": {
+      "all_visible_correct": 0,
+      "angle_deg": {
+        "max": 2.285,
+        "median": 0.718,
+        "p95": 1.645
+      },
+      "checkpoints": 40,
+      "correct": 11,
+      "disagreements": 0,
+      "endpoint_px": {
+        "max": 9.958,
+        "median": 1.024,
+        "p95": 7.127
+      },
+      "errors_over_5px": 2,
+      "full_clips": 0,
+      "measured_pairs": 13,
+      "missing": 25,
+      "pairs_over_5px": 2,
+      "unscored_responses": 0,
+      "visible": 38
+    },
+    "review_two": {
+      "all_visible_correct": 1,
+      "angle_deg": {
+        "max": 4.853,
+        "median": 0.865,
+        "p95": 4.035
+      },
+      "checkpoints": 40,
+      "correct": 17,
+      "disagreements": 0,
+      "endpoint_px": {
+        "max": 21.101,
+        "median": 1.05,
+        "p95": 10.951
+      },
+      "errors_over_5px": 6,
+      "full_clips": 1,
+      "measured_pairs": 22,
+      "missing": 16,
+      "pairs_over_5px": 5,
+      "unscored_responses": 0,
+      "visible": 38
+    },
+    "two_anchors": {
+      "all_visible_correct": 1,
+      "angle_deg": {
+        "max": 4.853,
+        "median": 0.776,
+        "p95": 4.157
+      },
+      "checkpoints": 40,
+      "correct": 16,
+      "disagreements": 0,
+      "endpoint_px": {
+        "max": 21.101,
+        "median": 1.024,
+        "p95": 11.595
+      },
+      "errors_over_5px": 5,
+      "full_clips": 1,
+      "measured_pairs": 20,
+      "missing": 18,
+      "pairs_over_5px": 4,
+      "unscored_responses": 0,
+      "visible": 38
+    }
+  }
+}
