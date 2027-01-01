@@ -194,7 +194,7 @@
     put('goalValue', deg(d.goal[step]));
     rotate('ghost', old[step]);
     rotate('arm', trajectory[step]);
-    if (revealed) rotate('gate', 53 + 0.139 / rad + trial[judge].push[step]);
+    if (revealed) rotate('gate', (trial.onset ?? 53) + 0.139 / rad + trial[judge].push[step]);
     trial.program.eyes.forEach((e, j) => spring(e, j, trajectory[step]));
     move('cursor', px(step), 0);
     move('originalTrack', 0, py(old[step]));
@@ -218,12 +218,50 @@
     graph();
     frame(step);
   }
+  // Two workpieces beyond the stall can produce the same reading at one angle.
+  // Draw the compatible static laws, independently of either dynamic solver.
+  function crossing() {
+    const { angle_deg: angle, Nm: reading } = trial.reading;
+    const endAngle = end(d.goal);
+    const candidates = d.trials.slice(0, 2).map((t) => t.onset);
+    const torque = (a, q) => (reading * Math.max(0, q - a)) / (angle - a);
+    const cap = Math.max(...candidates.map((a) => torque(a, endAngle)));
+    const x = (q) =>
+      12 + (206 * (q - d.task.workpiece.onset_deg[0])) / (endAngle - d.task.workpiece.onset_deg[0]);
+    const y = (v) => 80 - (v * 64) / cap;
+    const dotX = x(angle),
+      dotY = y(reading);
+    $('torques').innerHTML = `
+      <path d="M12 80H218 M${dotX} 8V80" fill="none" stroke="#b7c6c4"/>
+      <path d="M12 ${dotY} H${dotX}" stroke-dasharray="3 3" stroke="#698682"/>
+      <text x="12" y="${dotY - 6}">${reading.toFixed(3)} N·m</text>
+      ${candidates
+        .map((a, i) => {
+          const active = trial.onset === a;
+          return `<path d="M${x(a)} 80L218 ${y(torque(a, endAngle))}" stroke="${active ? ink : '#7a918d'}"
+          stroke-width="${active ? 2.6 : 1.7}" stroke-dasharray="${active ? '' : '4 3'}"/>
+          <text class="${active ? 'current' : ''}" x="226" y="${y(torque(a, endAngle)) + 4}">${i ? 'Late' : 'Early'}</text>`;
+        })
+        .join('')}
+      <circle cx="${dotX}" cy="${dotY}" r="4.6" stroke="white" stroke-width="1.4" fill="${ink}"/>
+      ${[...candidates, angle, endAngle].map((q) => `<text x="${x(q)}" text-anchor="middle" y="98">${q}°</text>`).join('')}`;
+  }
   function result() {
     $('grade').hidden = !revealed;
     $('method').hidden = revealed;
     $('reveal').setAttribute('aria-expanded', String(revealed));
     put('reveal', revealed ? 'Return to prediction' : 'Reveal simulation results');
+    const challenge = task === 'challenge';
+    $('lesson').hidden = $('alternate').hidden = !challenge || !revealed;
+    put(
+      'method',
+      challenge
+        ? `Reveal the ${names[judge]} and ${names[judge === 'box' ? 'mj' : 'box']} tests, then switch the design at the same contact angle.`
+        : 'Box2D and MuJoCo test the same proposal independently of the planner.',
+    );
     if (!revealed) {
+      put('lesson', '');
+      put('alternate', '');
       put('load', '');
       put('verdict', '');
       put('metrics', '');
@@ -234,6 +272,22 @@
     press('mj', judge === 'mj');
     const g = trial[judge].after;
     put('load', trial.load.toFixed(2) + ' N·m');
+    if (challenge) {
+      const early = index % 2 === 0;
+      const first = index < 2;
+      const reason = early
+        ? 'The earlier contact builds resistance more gradually.'
+        : 'Later contact needs a stiffer workpiece to produce the same reading.';
+      const explanation = first
+        ? g.passed
+          ? 'The original repair clears this case.'
+          : 'The first search overlooked this load. Its proposed repair misses a limit.'
+        : g.passed
+          ? 'The revised geometry and control clear this case.'
+          : 'The revised proposal misses a limit.';
+      put('lesson', reason + ' ' + explanation);
+      put('alternate', `Try ${first ? 'two springs' : 'one spring'} at ${trial.onset}° →`);
+    }
     $('verdict').className = g.passed ? 'good' : 'bad';
     put('verdict', names[judge] + (g.passed ? ' passed' : ' failed'));
     const goal = d.task.goal;
@@ -264,33 +318,56 @@
   function guide() {
     const { task: t, ask: q } = d;
     const { program: p, reading } = trial;
-    const all = q.options;
-    put(
-      'question',
-      `A ${t.link.load_g} g payload stalls near ${Math.round(end(d.observed))}°. Can the arm reach ${end(d.goal)}° and hold?`,
-    );
-    put('bound', `0–${t.workpiece.max_Nm.toFixed(2)} N·m`);
-    put(
-      'same',
-      `All four loads give the same failed run. Possible contact begins at ${t.workpiece.onset_deg[0]}°, beyond the stall.`,
-    );
-    put('strategy', q.requested ? `Measure at ${q.read_deg}°` : 'One design for all four');
-    put(
-      'why',
-      q.requested
-        ? `A simulated gauge reads ${reading.Nm.toFixed(3)} ± ${q.precision_Nm.toFixed(3)} N·m. This leaves ${trial.active.length} of ${d.prior.length} models. The planner chose ${p.eyes.length === 1 ? 'one spring' : 'two springs'}.`
-        : `The raised spring and revised motor program pass all ${trial.active.length} model checks. No gauge reading would reduce expected cost.`,
-    );
-    $('choices').innerHTML = all
-      .map(
-        (a) =>
-          `<tr class="${q.requested && a.angle_deg === q.read_deg ? 'good' : ''}"><td>${a.angle_deg}°</td><td>${a.cost.toFixed(2)}</td><td>${a.expected_cost.toFixed(2)}</td><td>${a.net_saving.toFixed(2)}</td></tr>`,
-      )
-      .join('');
-    put(
-      'priceInfo',
-      `¹ Expected cost in task units, including the gauge and any parts or penalty for stopping. Without a reading, the estimate is ${q.unmeasured_cost.toFixed(2)}.`,
-    );
+    const challenge = task === 'challenge';
+    $('readings').hidden = challenge;
+    $('intersection').hidden = !challenge;
+    $('inspectCase').hidden = !(task === 'press' && index === 2);
+    put('scenario', challenge ? 'Springs and contact' : 'Hidden load');
+    put('change', challenge ? (index < 2 ? 'Press C · original' : 'Press C · second pass') : 'Proposed change');
+    if (challenge) {
+      put('question', 'Press C revisited. Can two workpieces agree at 65° and behave differently at 81°?');
+      put('bound', trial.onset + '° contact');
+      put(
+        'same',
+        `Same stall. Both loads read ${reading.Nm.toFixed(6)} N·m at ${reading.angle_deg}°. Solid shows the selected resistance.`,
+      );
+      crossing();
+      put('strategy', index < 2 ? 'Test the original design' : 'Test the two-spring design');
+      put(
+        'why',
+        index < 2
+          ? 'A reviewer moved contact from 53° to 59° while holding the gauge reading fixed. Reveal this test, then try two springs.'
+          : 'The second search checks more combinations of drive strength and resistance. Compare both contact angles.',
+      );
+    } else {
+      const all = q.options;
+      put(
+        'question',
+        `A ${t.link.load_g} g payload stalls near ${Math.round(end(d.observed))}°. Can the arm reach ${end(d.goal)}° and hold?`,
+      );
+      put('bound', `0–${t.workpiece.max_Nm.toFixed(2)} N·m`);
+      put(
+        'same',
+        `First pass · All four loads give the same failed run. Contact can start at ${t.workpiece.onset_deg[0]}°, beyond the stall.`,
+      );
+      put('strategy', q.requested ? `Measure at ${q.read_deg}°` : 'One design for all four');
+      put(
+        'why',
+        q.requested
+          ? `A simulated gauge reads ${reading.Nm.toFixed(3)} ± ${q.precision_Nm.toFixed(3)} N·m. This leaves ${trial.active.length} of ${d.prior.length} models. The planner chose ${p.eyes.length === 1 ? 'one spring' : 'two springs'}.`
+          : `The raised spring and revised motor program pass all ${trial.active.length} model checks. No gauge reading would reduce expected cost.`,
+      );
+      $('choices').innerHTML = all
+        .map(
+          (a) =>
+            `<tr class="${q.requested && a.angle_deg === q.read_deg ? 'good' : ''}"><td>${a.angle_deg}°</td><td>${a.cost.toFixed(2)}</td><td>${a.expected_cost.toFixed(2)}</td><td>${a.net_saving.toFixed(2)}</td></tr>`,
+        )
+        .join('');
+      put(
+        'priceInfo',
+        `¹ Expected cost in task units, including the gauge and any parts or penalty for stopping. Without a reading, the estimate is ${q.unmeasured_cost.toFixed(2)}.`,
+      );
+    }
     put('partsCost', `${money(trial.cost)} / ${money(t.fixture.budget)} units`);
     $('layout').innerHTML = p.eyes
       .map(
@@ -313,7 +390,18 @@
     trial = d.trials[index];
     press('lift', task === 'lift');
     press('press', task === 'press');
-    d.trials.forEach((_, i) => press('trial' + i, i === index));
+    press('challenge', task === 'challenge');
+    d.trials.forEach((test, i) => {
+      const id = 'trial' + i;
+      press(id, i === index);
+      put(id, task === 'challenge' ? `${test.program.eyes.length} · ${i % 2 ? 'Late' : 'Early'}` : 'ABCD'[i]);
+      $(id).setAttribute(
+        'aria-label',
+        task === 'challenge'
+          ? `${test.program.eyes.length} ${i < 2 ? 'spring' : 'springs'}, ${test.onset} degrees contact`
+          : 'Hidden load ' + 'ABCD'[i],
+      );
+    });
     $('model').innerHTML =
       '<option value="-1">All forecasts</option>' +
       trial.active.map((id, j) => `<option value="${j}">${id + 1} · ${d.laws[id]}</option>`).join('');
@@ -374,11 +462,21 @@
   $('plot').onpointermove = (e) => {
     if ($('plot').hasPointerCapture(e.pointerId)) seek(e);
   };
-  ['lift', 'press'].forEach(
+  $('inspectCase').onclick = () => {
+    $('challenge').click();
+    $('trial1').focus();
+  };
+  $('alternate').onclick = () => {
+    index = (index + 2) % 4;
+    revealed = false;
+    load();
+    $('reveal').focus();
+  };
+  ['lift', 'press', 'challenge'].forEach(
     (name) =>
       ($(name).onclick = () => {
         task = name;
-        index = 3;
+        index = name === 'challenge' ? 1 : 3;
         revealed = false;
         judge = 'box';
         load();

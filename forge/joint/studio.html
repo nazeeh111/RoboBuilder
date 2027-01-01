@@ -29,7 +29,8 @@
           <p id="question"></p>
         </div>
         <div class="toggle" role="group" aria-label="Task">
-          <button id="lift">Lift</button><button id="press">Press</button>
+          <button id="lift">Lift</button><button id="press">Press</button
+          ><button id="challenge">Same reading</button>
         </div>
       </div>
       <div class="bench">
@@ -69,7 +70,7 @@
         <aside>
           <section class="decision">
             <div class="row">
-              <h2>Hidden load</h2>
+              <h2 id="scenario">Hidden load</h2>
               <span id="bound"></span>
             </div>
             <div class="toggle trials" role="group" aria-label="Hidden load to test">
@@ -77,8 +78,17 @@
               ><button id="trial3">D</button>
             </div>
             <p id="same"></p>
+            <div id="intersection" hidden>
+              <svg
+                id="torques"
+                viewBox="0 0 280 104"
+                role="img"
+                aria-label="Two possible resisting torques intersect at the observed gauge angle"
+              ></svg>
+            </div>
             <h3 id="strategy"></h3>
             <p id="why"></p>
+            <button class="jump" id="inspectCase" hidden>Challenge Press C →</button>
             <details id="readings">
               <summary>Compare measurement costs</summary>
               <table>
@@ -97,7 +107,7 @@
           </section>
           <section class="parts">
             <div class="row">
-              <h2>Proposed change</h2>
+              <h2 id="change">Proposed change</h2>
               <span id="partsCost"></span>
             </div>
             <div id="layout"></div>
@@ -114,6 +124,8 @@
                 <h2 aria-live="polite" id="verdict"></h2>
                 <span id="load"></span>
               </div>
+              <p id="lesson" hidden></p>
+              <button class="jump" id="alternate" hidden></button>
               <div class="toggle" role="group" aria-label="Show simulation">
                 <button id="box">Box2D</button><button id="mj">MuJoCo</button>
               </div>

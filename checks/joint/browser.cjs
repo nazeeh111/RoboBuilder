@@ -128,7 +128,7 @@ async function main() {
       mobile: false,
     });
     await pause(200);
-    for (const task of ['lift', 'press']) {
+    for (const task of ['lift', 'press', 'challenge']) {
       await evaluate('C("' + task + '");true');
       for (let trial = 0; trial < 4; trial++) {
         await evaluate(
@@ -144,7 +144,7 @@ async function main() {
           await evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'),
           'overflow ' + width,
         );
-        if (task === 'press' && trial === 3 && width === 1440) await capture('press' + width);
+        if (task === 'challenge' && trial === 1 && [1440,390].includes(width)) await capture('challenge'+width);
         await evaluate('C("box");C("reveal");true');
       }
     }

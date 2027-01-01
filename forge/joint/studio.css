@@ -565,3 +565,69 @@ footer {
     gap: 6px;
   }
 }
+
+/* The comparison has a common gauge and two distinct contact angles. */
+.heading .toggle {
+  flex-shrink: 0;
+}
+.heading #challenge {
+  flex: 1.5;
+  min-width: 128px;
+  white-space: nowrap;
+}
+#challenge[aria-pressed='true'] {
+  font-weight: 600;
+}
+#intersection {
+  margin-top: 10px;
+}
+#torques {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 125px;
+  font:
+    12px Plex,
+    system-ui,
+    sans-serif;
+  fill: var(--sub);
+}
+#torques .current {
+  fill: var(--ink);
+  font-weight: 600;
+}
+#lesson {
+  font-size: 14px;
+  margin-top: 10px;
+}
+.jump {
+  margin-top: 8px;
+  padding: 3px 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.jump:hover {
+  text-decoration-thickness: 2px;
+}
+.trials button {
+  padding-inline: 3px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+@media (max-width: 1079px) {
+  .trials button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .heading .toggle button {
+    min-width: 0;
+    padding-inline: 6px;
+  }
+  .heading #challenge {
+    min-width: 116px;
+  }
+}

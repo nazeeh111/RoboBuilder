@@ -72,6 +72,9 @@ def data():
             "ask": first.inquiry,
             "trials": arr,
         }
+    from checks.joint.twins import exhibit
+
+    d["challenge"] = exhibit(d["press"])
     return d
 
 

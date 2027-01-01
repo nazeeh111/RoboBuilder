@@ -36,7 +36,7 @@ def draw(folder, seed):
         for j in range(6):
             item, truth = make(seed, f, j)
             task = item["task"]
-            side = np.sign(task["motion_s_deg"][-1][1])
+            side = int(np.sign(task["motion_s_deg"][-1][1]))
             target = abs(task["motion_s_deg"][-1][1])
             c = task["workpiece"]
             c["onset_deg"] = [side * 50, side * 59]

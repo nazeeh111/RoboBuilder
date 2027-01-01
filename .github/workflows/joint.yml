@@ -5,7 +5,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [pilot, cell, judge, browser, twins]
+        options: [pilot, cell, judge, browser, twins, second]
         required: true
 permissions:
   contents: read
@@ -44,3 +44,5 @@ jobs:
           RB_PREVIEW=1 node checks/joint/browser.cjs out/studio/index.html out/screens
       - if: inputs.stage == 'twins'
         run: python -m checks.joint.twins mj
+      - if: inputs.stage == 'second'
+        run: python -m checks.joint.unseen mj study/joint
