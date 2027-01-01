@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>RoboBuilder · Joint redesign</title>
+    <style>
+      __STYLE__
+    </style>
+  </head>
+  <body>
+    <header class="wrap">
+      <div class="brand">
+        <svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">
+          <path d="M8 27L12 10A5 5 0 0 1 20 7L29 15L25 20L18 15L13 28Z" fill="currentColor" />
+          <path d="M2 29H19M23 22L27 25L32 19" stroke="currentColor" fill="none" stroke-width="2.8" />
+          <circle cx="16" cy="10" r="2.1" fill="white" />
+        </svg>
+        RoboBuilder
+      </div>
+      <div class="evidence">Simulation only</div>
+      <a href="physical.html">Recorded trials <span aria-hidden="true">↗</span></a>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <h1>Beyond the stall</h1>
+          <p id="question"></p>
+        </div>
+        <div class="toggle" role="group" aria-label="Task">
+          <button id="lift">Lift</button><button id="press">Press</button>
+        </div>
+      </div>
+      <div class="bench">
+        <section class="stage" aria-label="Motion replay">
+          <div class="legend">
+            <div><span>Failed run</span><strong id="oldValue"></strong></div>
+            <div><span id="source">Prediction</span><strong id="newValue"></strong></div>
+            <div><span>Target</span><strong id="goalValue"></strong></div>
+          </div>
+          <div id="paper">
+            <svg
+              id="drawing"
+              role="img"
+              aria-label="Front view of the servo and raised spring, overlaid on the failed lift"
+            ></svg>
+          </div>
+          <div class="transport">
+            <button id="play" aria-label="Play motion">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                <path id="glyph" d="M4 2L16 9L4 16Z" />
+              </svg>
+            </button>
+            <input aria-label="Replay time" type="range" min="0" step="1" id="time" />
+            <span id="stamp"></span><button id="speed" aria-label="Change playback speed"></button>
+          </div>
+          <div class="plotTitle">
+            <h2>Joint angle</h2>
+            <select id="model" aria-label="Choose a fitted hypothesis"></select>
+          </div>
+          <svg
+            id="plot"
+            aria-label="Angle over time for the first run, target, and proposed change"
+            role="img"
+          ></svg>
+          <p id="modelInfo"></p>
+        </section>
+        <aside>
+          <section class="decision">
+            <div class="row">
+              <h2>Hidden load</h2>
+              <span id="bound"></span>
+            </div>
+            <div class="toggle trials" role="group" aria-label="Hidden load to test">
+              <button id="trial0">A</button><button id="trial1">B</button><button id="trial2">C</button
+              ><button id="trial3">D</button>
+            </div>
+            <p id="same"></p>
+            <h3 id="strategy"></h3>
+            <p id="why"></p>
+            <details id="readings">
+              <summary>Compare measurement costs</summary>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Read at</th>
+                    <th>Test</th>
+                    <th>Total¹</th>
+                    <th>Saving</th>
+                  </tr>
+                </thead>
+                <tbody id="choices"></tbody>
+              </table>
+              <p id="priceInfo"></p>
+            </details>
+          </section>
+          <section class="parts">
+            <div class="row">
+              <h2>Proposed change</h2>
+              <span id="partsCost"></span>
+            </div>
+            <div id="layout"></div>
+            <details id="controls">
+              <summary>Motor settings</summary>
+              <div id="motor"></div>
+            </details>
+          </section>
+          <section class="judge">
+            <button id="reveal" aria-expanded="false" aria-controls="grade">Reveal simulation results</button>
+            <p id="method">Box2D and MuJoCo test the same proposal independently of the planner.</p>
+            <div id="grade" hidden>
+              <div class="row">
+                <h2 aria-live="polite" id="verdict"></h2>
+                <span id="load"></span>
+              </div>
+              <div class="toggle" role="group" aria-label="Show simulation">
+                <button id="box">Box2D</button><button id="mj">MuJoCo</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Full run</th>
+                    <th>Limit</th>
+                    <th>Box2D</th>
+                    <th>MuJoCo</th>
+                  </tr>
+                </thead>
+                <tbody id="metrics"></tbody>
+              </table>
+              <p id="fine"></p>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <footer>
+        Development cases · All motion on this page is simulated. The proposed mechanisms have no physical test
+        results.
+      </footer>
+    </main>
+    <script>
+      const DATA = __DATA__;
+      __SCRIPT__
+    </script>
+  </body>
+</html>
