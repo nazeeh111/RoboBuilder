@@ -10,6 +10,8 @@ from pathlib import Path
 from checks.motion import (
     beam_test,
     clock_report,
+    commission_bank,
+    commission_challenge,
     early,
     mount_test,
     passage_gate,
@@ -33,6 +35,8 @@ from forge.repair.chassis import HERE
 PAIRS = ("clock-retro", "clock-retry", "return-sim", "return-gallery", "beam", "mount", "rise", "preload")
 TABLES = (
     "slope.csv",
+    "commission-results.json",
+    "commission.csv",
     "unused.csv",
     "unused-results.json",
     "prefix-results.json",
@@ -62,7 +66,7 @@ def chronology():
 
     @cache
     def files(prefix):
-        rows = git("ls-tree", "-r", full(prefix), "--", "checks", "forge", "robobuilder", "study")
+        rows = git("ls-tree", "-r", full(prefix), "--", "checks", "examples", "forge", "robobuilder", "study")
         return {line.split("\t")[1]: line.split()[2] for line in rows if line.startswith("100")}
 
     def same(rev, paths, before=None):
@@ -151,6 +155,25 @@ def chronology():
         "unused.csv",
         *["unused-centres/" + str(a) + ".json" for a in preload_test.ANGLES],
     )
+    plan, screen, challenge = "3252932", "4f885e0", "82a23d6"
+    require(order[full(plan)] > order[full(screen)] > order[full(challenge)], "incorrect commissioning order")
+    same(plan, commission_bank.SOURCES)
+    deposit(
+        screen,
+        plan,
+        "commission-screen.json",
+        "commission-choices.json",
+        *[f"commission-centres/screen-{a}.json" for a in commission_bank.ANGLES],
+    )
+    deposit(
+        challenge,
+        screen,
+        "commission-challenge.json",
+        "commission-results.json",
+        "commission.csv",
+        *[f"commission-centres/challenge-{a}.json" for a in commission_bank.ANGLES],
+    )
+    records["commission"] = [full(ref) for ref in (plan, screen, challenge)]
     names = sorted(checked)
     require(all((ROOT / n).is_file() and not (ROOT / n).is_symlink() for n in names), "missing evidence")
     actual = git("hash-object", "--stdin-paths", data=("\n".join(names) + "\n").encode())
@@ -178,6 +201,7 @@ def recreate(out: Path, history_check=True):
     unused.grade(out)
     prefix.inspect(read(prefix.LEDGER), out)
     early.check(read(early.EARLY), out)
+    commission_challenge.report(out)
     for name in TABLES:
         require((out / name).read_bytes() == (HERE / name).read_bytes(), "different result · " + name)
     result["tables"] = {n: sha(out / n) for n in TABLES}

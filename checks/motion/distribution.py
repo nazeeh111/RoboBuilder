@@ -80,6 +80,10 @@ selects whether to measure again. See study/motion/WINDOW.md for costs.
   ruler and every lost rescue, including decisions to withhold a trial.
 - preload gives the camera an installed brake and permits only earlier
   stock-screened times. The extra margin is a separate diagnostic.
+- commission compares every layout and brake in six new settings per
+  drawing. The original decisions use three earlier checks per option.
+  Count only the issued layout and program for the selected score.
+  The drawing with no issued plan stays in the assignment total.
 
 These are different experiments. In each, use the plan, the corresponding
 JSON summary and the per-method CSV together. See the linked repository for
