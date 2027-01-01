@@ -3,7 +3,8 @@
 **Turn a failed robot run into a specific change, or a reason to stop.** Open the
 offline repair desk, compare the motion, inspect the part that might catch,
 then save the motor proposal, parts to exchange and revised assembly order.
-For a new robot, [start with a task and a parts bin](#start-with-a-task-and-a-parts-bin).
+For a new robot, [measure a ramp and pick a build](docs/commission.md) or
+[start with a task and a parts bin](#start-with-a-task-and-a-parts-bin).
 
 [Download the repair desk](https://github.com/nazeeh111/RoboBuilder/raw/main/builds/repair/RepairDesk.zip) · [Builder's guide](docs/repair.md) · [Use a wheel video](docs/wheel-camera.md) · [Results](study/motion/README.md) · [Reproduce](docs/reproduce.md)
 
@@ -40,6 +41,21 @@ and simulator. The audit is kept outside the controller.
 **Bench status** · All new repairs are dry comparisons. The historical
 videos below test only the recorded builds. No new robot ran and no
 physical transfer benefit is confirmed.
+
+## Starting with parts and a ramp?
+
+Open **Choose a build** in the same desk. Count the stock on hand.
+Leave every plausible ramp checked. One rise measurement can separate
+a stop, a fixed timer and a camera-controlled brake. Save the chosen
+kit, drawing and parts check together. [Try a different panel](docs/commission.md)
+with fresh simulation on Linux.
+
+![A 218 mm reading selects P88 with a 2.75 second timer and shows the smallest stopping margin](docs/figures/choose.jpg)
+
+The three design checks can be optimistic. On [new simulated settings](study/motion/COMMISSION.md)
+the original choices met every stop criterion in **8 of 12 attempts**.
+The camera on the same frames met them in **10 of 12**. Six more
+assignments belonged to a drawing where the desk issued no plan.
 
 ## Two failures that look the same at first
 
@@ -179,6 +195,8 @@ For a fresh three-trajectory simulation, install the full dependencies on Linux 
 ### Start with a task and a parts bin
 
 ```sh
+python -m forge commission examples/landing.json --rise-mm 218 --out out/Fixed
+python -m forge check-commission out/Fixed
 python -m forge design examples/limited.json --out out/my-build
 python -m forge screen examples/task.json --out out/candidate-search
 python -m forge catalog examples/wall.json --screen-only --out out/wall

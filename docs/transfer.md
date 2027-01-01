@@ -27,6 +27,7 @@ a new timer, wheel swap or visual brake.
 
 | Proposed use | What must be measured independently |
 |---|---|
+| Choose P88 or P96 from the measured rise | Independently measure the rise, horizontal crest distance, level section and surface. Check hinge repeatability and physical tolerances. Reserve complete new panels. Record measurement errors, no-build decisions and real assembly time. Randomize the issued plan against the fixed and camera alternatives on matched hardware. Grade every failed hold and missed margin. |
 | Advance a preloaded brake on P88 or P96 | Independently assemble the staggered frames. Verify the physical axle spacing, receiver stacking, cable slack and insertion access. Measure command delivery, including packet loss and camera failure. A timing edit in the simulation cannot guarantee an installed brake survives a hardware fault. |
 | Use the tyre without a dot | Hold back independent cameras and complete ramps. Blindly annotate GO, first tyre arrival, loaded contact and final support. Test shadows, floor colour, motion blur, shake, glare, exposure jumps and perspective. The three historical checks used assisted marks. |
 | Change to four small wheels after a timeout | Confirm the motor joints stayed attached. Compare fixed power and wheel diameter separately, measure loaded radius and height and grade support against an independent contact measurement. The new height test changed a scoring threshold, not the underlying physics. Record ruler error and labor. |

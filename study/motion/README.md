@@ -16,6 +16,12 @@ camera measurement is available on the retry, ask whether the brake can
 respond to what the robot is doing now. These are different information
 budgets. Each comparison below stays within one budget.
 
+If you have yet to build, try [choosing a drive from a measured ramp](../../docs/commission.md).
+In [a separate comparison](COMMISSION.md), two new settings exposed
+a weakness of preferring the simpler timer when both options passed.
+Every figure there includes the unserved drawing in the assignment count
+or explicitly restricts the comparison to selected frames.
+
 ## Which measurement would change the decision?
 
 * [Measure a different ramp](SLOPE.md). The drawing improved the

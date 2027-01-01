@@ -30,6 +30,7 @@ studies deliberately reuse cases. Never pool all rows as independent.
 | [Wheel exchange](MOUNT.md) | `bc7edde` | `f1340c9` | `9983612` | `999a7e5` |
 | [Rise measurement](RISE.md) | `564c02e` | `94b1fe5` | `f1e7ed9` | `ca55c4d` |
 | [Preloaded stop](PRELOAD.md) | `ba9cf3b` | `050fac9` | `79b9036` | `780bd94` |
+| [Drive selection](COMMISSION.md) | `3252932` | `3252932` | `4f885e0` | `82a23d6` |
 
 The original [tyre timing references](beam-annotations.json) were
 deposited at `8ec71bc` before their assisted physical readings at
@@ -86,6 +87,13 @@ must retain the first choices before evaluating fresh alternatives.
 | Does a ruler save builds? | `rise-first`, `rise-retry` | `python -m checks.motion.rise_report` |
 | Can a camera advance an installed brake? | `preload-gate`, `preload-first`, `preload-retry` | `python -m checks.motion.preload_report` |
 | What useful times were skipped? | `unused`, `prefix`, `early` | `python -m checks.motion.unused`, `python -m checks.motion.prefix`, `python -m checks.motion.early` |
+| Can the design checks pick a reliable build? | `commission-screen`, `commission-challenge` | `python -m checks.motion.commission_challenge` |
+
+To reacquire the drawing tests with the Linux environment above, run
+`xvfb-run -a python -m checks.motion.commission_bank screen --angle 278`
+and use `challenge` in place of `screen` for the six additional settings.
+Repeat with `224` and `306`. The challenge requires the locked choices.
+For a panel outside this list use the [fresh drawing command](../../docs/commission.md#simulate-a-different-drawing).
 
 A rerun can differ with CPU, decoder or rendering library. Preserve
 the mismatch and the original evidence. The chronological checks,

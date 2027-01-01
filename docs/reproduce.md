@@ -33,10 +33,34 @@ python -m forge check-repair out/rails
 ```
 
 Use `python -m checks.motion.distribution --build out/new-release` to
-regenerate the eight downloads together, including the desk, the two staggered drives, the B88 comparison and the score archive.
+regenerate the nine downloads together, including the desk, three P88 and P96 packages, the B88 comparison and the score archive.
 Different H.264 encoders and ZIP libraries may change file bytes.
 The archive verifier independently checks the source, decoded tracks,
 schedules, part geometry, instructions, evidence and checksums.
+
+## Choose a build and check later failures
+
+In [the measured ramp example](commission.md), the first call asks
+for the rise. The other three give a stop, a fixed brake and a camera
+brake. Inspect `DECISION.md` in each folder.
+
+```sh
+python -m forge commission examples/landing.json --out out/Question
+for rise in 179 218 237
+do
+  python -m forge commission examples/landing.json --rise-mm "$rise" \
+    --out "out/Ramp$rise" --zip "out/Ramp$rise.zip"
+  python -m forge check-commission "out/Ramp$rise"
+done
+python out/Ramp218/kit/control.py --dry-run
+python -m checks.motion.commission_challenge --out out/test-ramp
+cmp out/test-ramp/commission.csv study/motion/commission.csv
+cmp out/test-ramp/commission-results.json study/motion/commission-results.json
+```
+
+The separate [fourth drawing](commission.md#simulate-a-different-drawing)
+needs fresh simulation. The [full replay](../study/motion/REPLAY.md)
+checks the ordering of choices and outcomes against Git history.
 
 ## Replay the preloaded camera
 
