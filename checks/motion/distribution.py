@@ -185,8 +185,9 @@ def verify_desk(files, brakes, stage, restart_path):
     html = files["index.html"].decode()
     db, lab = (embedded(html, k) for k in ("data", "brakedata"))
     more = embedded(html, "moredata")
-    require(more == studio.extras(restart_path), "timing kit or unmarked video differs")
-    require(html == studio.html_file(db, lab=lab, more=more), "page differs from source")
+    expected_more = studio.extras(restart_path)
+    require(more == expected_more, "timing kit or unmarked video differs")
+    require(html == studio.html_file(db, lab=lab, more=expected_more), "page differs from source")
     require([r["name"] for r in db["examples"]] == read(HERE / "desk.json"), "unexpected video")
     for c in db["examples"]:
         key, draw, _, record, failed = handoff.example(c["name"])

@@ -6,6 +6,14 @@
 same cases. The movies in the desk are generated. The separate image
 checks on historical films cannot establish a physical improvement.
 
+**Inspect a failure side by side.** Open `Approach.html` in the
+[offline study](../../builds/repair/MotionStudy.zip). In a [new paired
+test](APPROACH.md) the camera rescued 53 of 92 simulated failures with
+screened programs. Testing earlier times raised that count to 76.
+Those early commands failed the stock screen. The [V96 player](APPROACH.md#what-a-builder-can-use)
+withholds them. Use the comparison to check where the joint or timing
+failed.
+
 Start with [the preloaded camera](PRELOAD.md) and the [five-time audit](UNUSED.md).
 The camera recovered 26 of 38 failures. No tested time held in the
 other 12. [Run and verify the studies](REPLAY.md).
@@ -27,6 +35,9 @@ or explicitly restricts the comparison to selected frames.
 * [Measure a different ramp](SLOPE.md). The drawing improved the
   eligible times, but [a simpler test](CLOCK.md) traced the main gain
   to earlier brake times. A measured drawing alone adds no proven gain.
+* [Check a track from just two clicks](LOCATE.md). Compare two
+  forward readers. See where one recovers a missing measurement
+  and where it matches the wrong point.
 * [Look back at a stall](RETURN.md). A second anchor recovers some
   unmarked positions at the price of additional wrong correspondences.
 * [Watch a tyre](BEAM.md). A single arrival can be easier to read than

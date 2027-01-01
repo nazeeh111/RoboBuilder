@@ -9,6 +9,7 @@ these files operates hardware.
 
 | What you have | Open | What the desk can return |
 |---|---|---|
+| A ramp drawing and parts on hand | [Choose a build](commission.md) | Identify the measurement that separates a build, another program and a stop. |
 | An unmarked wheel on B88, D112, SF104, P88 or P96 | [Wheel camera](wheel-camera.md) | Read the tyre crossing on a 352 mm landing and save the exact decision or the missing measurement. |
 | A drawing of the ramp, or two similar candidates | [Check a ramp](../study/motion/SLOPE.md) | Narrow down the drawing and see which brake times passed on each. |
 | A side view with two visible points and no marker | [Measure motion](#measure-a-run-without-a-marker) | Travel in screen pixels, tilt and a trace with explicit gaps |
@@ -33,6 +34,21 @@ these files operates hardware.
    pair again. Keep gaps in the record. **Save trace** stores the
    measurements and labels each manual anchor. It supplies no motor program.
 
+![The second reader marks a candidate pair and points out disagreements](figures/pair-search.jpg)
+
+Choose **Check this track** to run a second search from the same two
+clicks. Blue diamonds mark its candidate pair. If either point differs
+by more than four pixels, the desk groups nearby disagreements and
+jumps to the largest one. **Next check** visits the remaining sections,
+including gaps. **Save trace** keeps the separate findings in
+`search_check`. Check a stationary reference in the background if
+the camera moved.
+
+On [12 more historical clips](../study/motion/LOCATE.md), the second
+search found 44 of 57 readable pairs against 34 originally. It also
+gave five wrong answers against one. Keep a gap if you cannot decide
+which feature you are looking at.
+
 On four [published physical views](../study/motion/UNMARKED.md) the
 automatic pass recovered both landmarks at only 4 of 10 readable checks.
 Treat a smooth trace as something to inspect. An incorrect correspondence
@@ -52,6 +68,21 @@ For an unmarked approach to a 352 mm landing, the [wheel reader](wheel-camera.md
 asks a smaller question. When does the tyre reach a specified line?
 It can use the pixels of a partial view without claiming that it
 recovered the full trajectory.
+
+## Watch a brake arrive too late
+
+Download [the study](../builds/repair/MotionStudy.zip) and open
+**Approach.html**. Scrub the two restarts together. Choose **A loose
+joint** to see the front connection fail even after advancing the brake.
+Choose **One stud forward** for the same disturbance on a shifted
+drive. The earlier program is a simulation experiment.
+
+The [V88 and V96 kits](../study/motion/APPROACH.md) run from the
+command line. They return a screened schedule when the observation
+allows one. An arrival by frame 18 triggers a stop. Record launch
+and motor response on the same clock, inspect the front spacers and
+check the landing measurement. Do not move the motor based on a
+crossing alone.
 
 ## One frame hides two different failures
 
