@@ -13,13 +13,14 @@ from forge.io import digest, read, require, save, sha
 from forge.joint.challenge import check
 from forge.joint.design import Program, initial
 from forge.joint.evidence import explain
+from forge.joint.rating import protect
 from forge.joint.rescue import revise
 from forge.joint.session import Rig, analyze, audit, parse_trace
 
 METHODS = ("original", "review", "repeat", "atlas")
 
 
-def file(path):
+def file(path, ratings=False):
     item = read(path)
     r = Rig.parse(item["task"])
     s = analyze(r, parse_trace(r, item["trace"]))
@@ -46,6 +47,15 @@ def file(path):
             work[method] = [
                 result.report.get(k, 0) for k in ("combinations", "additional_runs", "verification")
             ]
+        if ratings:
+            original = outputs["atlas"]
+            protected = protect(s, result, 7.0, fits=fits)
+            record("atlas", protected.decision)
+            outputs["nominal"] = original
+            outputs["veto"] = None if "overload" in protected.report else original
+            work["atlas"] = [
+                protected.report.get(k, 0) for k in ("combinations", "additional_runs", "verification")
+            ]
         return {"fee": (d.inquiry or {}).get("cost", 0.0), "outputs": outputs, "effort": work}
 
     # Don't load the fixed gauge experiment. Each reply is processed in isolation.
@@ -60,7 +70,11 @@ def submit(path):
     return path.stem, file(path)
 
 
-def grade(folder, engine):
+def rated(path):
+    return path.stem, file(path, True)
+
+
+def grade(folder, engine, ratings=False):
     rows = {}
     truth = read(folder / "worlds.json")["cases"]
     with ZipFile(folder / "Branches.zip") as z:
@@ -73,8 +87,8 @@ def grade(folder, engine):
                 w = World(**test["world"])
                 old, _ = watch(r, initial(r), w, engine)
                 scores = {}
-                for name in METHODS:
-                    value = opt["outputs"][name]
+                for name in ("original", "nominal", "veto", "atlas") if ratings else METHODS:
+                    value = opt["outputs"].get(name)
                     p = Program.restore(value) if value else None
                     if p and digest(value) not in scores:
                         scores[digest(value)] = watch(r, p, w, engine)[0]
@@ -101,13 +115,14 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int)
     p.add_argument("--workers", type=int, default=2)
     p.add_argument("--out", type=Path)
+    p.add_argument("--ratings", action="store_true")
     a = p.parse_args()
     if a.action == "draw":
         draw(a.folder, a.seed)
     elif a.action == "file":
-        execute(a.folder, a.workers, submit)
+        execute(a.folder, a.workers, rated if a.ratings else submit)
     else:
-        value = grade(a.folder, a.action)
+        value = grade(a.folder, a.action, a.ratings)
         if a.out:
             require(not a.out.exists(), "use a fresh file")
             save(a.out, value)
