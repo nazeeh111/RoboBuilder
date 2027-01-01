@@ -1,0 +1,474 @@
+{
+  "V88": {
+    "extra": {
+      "187/00/V88": {
+        "gain": 0,
+        "held": true,
+        "previous": true,
+        "strict": true
+      },
+      "187/03/V88": {
+        "gain": 1,
+        "held": true,
+        "previous": false,
+        "strict": false
+      },
+      "187/04/V88": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "187/07/V88": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "187/08/V88": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "207/02/V88": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "207/05/V88": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "207/06/V88": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "207/07/V88": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "226/03/V88": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "226/04/V88": {
+        "gain": 0,
+        "held": true,
+        "previous": true,
+        "strict": false
+      },
+      "226/08/V88": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "226/11/V88": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "308/06/V88": {
+        "gain": 1,
+        "held": true,
+        "previous": false,
+        "strict": false
+      }
+    },
+    "fast_cases": 14,
+    "qualified": true,
+    "stock": {
+      "0/0": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "0/1": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "0/2": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "1/0": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "1/1": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "1/2": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "2/0": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "2/1": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "2/2": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      }
+    }
+  },
+  "V96": {
+    "extra": {
+      "187/00/V96": {
+        "gain": 0,
+        "held": true,
+        "previous": true,
+        "strict": true
+      },
+      "187/03/V96": {
+        "gain": 1,
+        "held": true,
+        "previous": false,
+        "strict": false
+      },
+      "187/04/V96": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "187/07/V96": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "187/08/V96": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "207/02/V96": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "207/05/V96": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "207/06/V96": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "207/07/V96": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "226/03/V96": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "226/04/V96": {
+        "gain": 0,
+        "held": true,
+        "previous": true,
+        "strict": false
+      },
+      "226/08/V96": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "226/11/V96": {
+        "gain": 0,
+        "held": false,
+        "previous": false,
+        "strict": false
+      },
+      "308/06/V96": {
+        "gain": 1,
+        "held": true,
+        "previous": false,
+        "strict": false
+      }
+    },
+    "fast_cases": 14,
+    "qualified": true,
+    "stock": {
+      "0/0": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "0/1": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "0/2": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "1/0": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "1/1": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "1/2": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "2/0": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "2/1": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      },
+      "2/2": {
+        "conditional": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        },
+        "stock": {
+          "frame": 23,
+          "held": true,
+          "ms": 3000,
+          "qualified": true,
+          "strict": true
+        }
+      }
+    }
+  }
+}
