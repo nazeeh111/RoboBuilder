@@ -720,6 +720,44 @@ async function main() {
     }
     console.log('Timing audit covers 190 alternatives with separate solver failures.');
   }
+  if (process.argv[5]) {
+    await send('Page.navigate', { url: pathToFileURL(path.resolve(process.argv[5])).href });
+    await waitFor('document.readyState==="complete"&&document.querySelectorAll("#tiles button").length===92');
+    await evaluate('document.fonts.ready.then(()=>true)');
+    for (const width of [1440, 900, 390, 320]) {
+      await send('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 1000,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      for (const i of [1, 2, 3, 0]) {
+        await evaluate("document.querySelectorAll('#views button')[" + i + '].click();true');
+        await waitFor(
+          '["l","r"].every(k=>$(k).readyState>=2&&!$(k).seeking&&Math.abs($(k).currentTime-(+$(\'clock\').value+0.5)/8)<0.001)',
+        );
+        assert.equal(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'), true);
+      }
+      const result = await evaluate(String.raw`(()=>{
+        const ok=(v,k)=>{if(!v)throw Error(k)};
+        ok($('ls').textContent.includes("Did not hold")&&$('rs').textContent.includes('Research only'),'bad early case');
+        ok($('results').textContent.includes('2.789')&&$('results').textContent.includes('2.439'),'lost actual times');
+        for(const [key,count] of [['saved',23],['failed',16],['extra',28],['all',92]]){
+          $('filter').value=key;$('filter').dispatchEvent(new Event('change'));
+          ok($('tiles').children.length===count,'wrong group '+key);
+        }
+        $('tiles').firstElementChild.click();
+        $('next').click();ok(+$('clock').value===32,'bad next');
+        $('prev').click();ok(+$('clock').value===31,'bad previous');
+        scrollTo(0,0);
+        return Array.from($('bars').querySelectorAll('b'),b=>Number(b.textContent));
+      })()`);
+      assert.deepEqual(result, [30, 47, 51, 53, 76]);
+      await waitFor('["l","r"].every(k=>$(k).readyState>=2&&!$(k).seeking)');
+      if ([1440, 390].includes(width)) await capture('approach-' + width);
+    }
+    console.log('Verified all 92 camera records and synchronized comparisons');
+  }
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
   console.log('Desk offline and responsive. No network requests.');

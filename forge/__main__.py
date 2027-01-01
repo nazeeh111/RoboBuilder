@@ -29,7 +29,7 @@ def parser():
     p = sub.add_parser("check-commission", help="reproduce a ramp selection and all emitted files")
     p.add_argument("folder", type=Path)
     p = sub.add_parser("preload", help="build a dry camera kit with an installed stop and earlier options")
-    p.add_argument("--frame", choices=("P88", "P96"), required=True)
+    p.add_argument("--frame", choices=("P88", "P96", "V88", "V96"), required=True)
     p.add_argument("--inventory", type=Path)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--zip", type=Path)

@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; media-src data:; font-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'"
+    />
+    <title>When the brake arrives · RoboBuilder</title>
+    <style>
+      @font-face {
+        font-family: Plex;
+        src: url(data:font/ttf;base64,@SANS@);
+      }
+      @font-face {
+        font-family: Clock;
+        src: url(data:font/ttf;base64,@MONO@);
+      }
+      :root {
+        --edge: #d1dcd5;
+        --ink: #102f2c;
+        --green: #006954;
+        --red: #a24012;
+        --dark: #082e2b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f5f5ed;
+        color: var(--ink);
+        font:
+          16px/1.45 Plex,
+          system-ui,
+          sans-serif;
+      }
+      main,
+      nav {
+        max-width: 1150px;
+        margin: auto;
+        padding: 0 28px;
+      }
+      header {
+        background: var(--dark);
+        color: white;
+      }
+      nav,
+      .line,
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      nav {
+        min-height: 66px;
+      }
+      nav strong {
+        font-size: 20px;
+      }
+      nav span {
+        color: #a8e7c0;
+      }
+      small,
+      nav span,
+      .kicker {
+        font:
+          13px Clock,
+          monospace;
+      }
+      .kicker {
+        color: var(--green);
+        text-transform: uppercase;
+        letter-spacing: 0.055em;
+      }
+      h1 {
+        font-size: clamp(30px, 4vw, 49px);
+        line-height: 1.14;
+        margin: 26px 0 8px;
+        letter-spacing: -0.045em;
+      }
+      p {
+        margin: 7px 0 14px;
+        max-width: 80ch;
+      }
+      h2 {
+        margin: 4px 0 8px;
+        font-size: 24px;
+        line-height: 1.17;
+        letter-spacing: -0.025em;
+      }
+      button,
+      select {
+        font:
+          600 15px Plex,
+          system-ui;
+        min-height: 40px;
+        padding: 8px 13px;
+        color: var(--ink);
+        background: #fff;
+        border: 1px solid #bac7be;
+        border-radius: 7px;
+        cursor: pointer;
+        max-width: 100%;
+      }
+      button:hover {
+        border-color: var(--green);
+        background: #eff8f3;
+      }
+      button[aria-pressed='true'],
+      button.chosen {
+        color: white;
+        background: var(--green);
+        border-color: var(--green);
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #e58236;
+        outline-offset: 2px;
+      }
+      [data-group] {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin: 20px 0 13px;
+      }
+      .wall {
+        background: white;
+        border: 1px solid var(--edge);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .pair,
+      .analysis {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 1fr 1fr;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      figcaption {
+        margin-bottom: 8px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: #163331;
+        border-radius: 8px;
+      }
+      .status {
+        padding-top: 7px;
+        color: var(--red);
+        font-weight: 600;
+      }
+      .status.good {
+        color: var(--green);
+      }
+      .controls {
+        padding: 13px 0;
+        flex-wrap: nowrap;
+      }
+      input[type='range'] {
+        width: 100%;
+        min-width: 52px;
+        accent-color: var(--green);
+      }
+      output {
+        font: 16px Clock;
+        white-space: nowrap;
+      }
+      .reason {
+        border-top: 1px solid var(--edge);
+        padding-top: 15px;
+      }
+      .reason p {
+        max-width: 100ch;
+        margin-bottom: 4px;
+      }
+      .analysis {
+        grid-template-columns: minmax(0, 2fr) minmax(275px, 1fr);
+        margin: 19px 0;
+      }
+      .barGroup {
+        display: grid;
+        grid-template-columns: 120px 1fr 46px;
+        gap: 10px;
+        align-items: center;
+        margin: 10px 0;
+        font-size: 14px;
+      }
+      .barGroup b {
+        font: 14px Clock;
+      }
+      .bar {
+        background: #ecf1ec;
+        height: 17px;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .bar span {
+        display: inline-block;
+        height: 100%;
+        vertical-align: top;
+        background: #007760;
+      }
+      .bar .exp {
+        background: repeating-linear-gradient(135deg, #d56d2c 0px, #d56d2c 3px, #f1aa66 3px, #f1aa66 6px);
+      }
+      .note {
+        font-size: 14px;
+        color: #49615c;
+      }
+      .warning {
+        border-left: 4px solid #cb631d;
+        padding: 4px 0 4px 15px;
+        margin: 15px 0;
+      }
+      .tiles {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        margin: 12px 0 20px;
+      }
+      .tiles button {
+        font: 14px Clock;
+        padding: 6px;
+      }
+      .tiles button[data-win='true']:not(.chosen) {
+        background: #e7f7ef;
+        color: #005441;
+        border-color: #80ac98;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        text-align: right;
+        border-collapse: collapse;
+        white-space: nowrap;
+        font: 14px Clock;
+      }
+      td,
+      th {
+        padding: 12px 8px;
+        border-bottom: 1px solid var(--edge);
+      }
+      th {
+        font: 600 15px Plex;
+      }
+      td:first-child,
+      th:first-child {
+        text-align: left;
+      }
+      tr.extra {
+        background: #fff4e8;
+      }
+      footer {
+        margin: 20px auto 44px;
+        font-size: 13px;
+        color: #50665b;
+        overflow-wrap: anywhere;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      details summary {
+        cursor: pointer;
+      }
+      pre {
+        white-space: pre-wrap;
+      }
+      @media (max-width: 730px) {
+        main,
+        nav {
+          padding-inline: 13px;
+        }
+        .analysis {
+          grid-template-columns: 1fr;
+        }
+        .pair {
+          gap: 8px;
+        }
+        .tiles {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .wall {
+          padding: 12px;
+        }
+        .controls {
+          gap: 5px;
+        }
+        .controls button {
+          padding: 6px 9px;
+        }
+        output {
+          font-size: 13px;
+        }
+        nav {
+          gap: 2px;
+          padding-block: 12px;
+        }
+        nav span {
+          font-size: 11px;
+        }
+        figcaption {
+          font-size: 14px;
+        }
+        .status {
+          font-size: 13px;
+        }
+        button {
+          font-size: 13px;
+          padding: 7px;
+        }
+        h2 {
+          font-size: 20px;
+        }
+        .barGroup {
+          grid-template-columns: 94px 1fr 35px;
+          gap: 6px;
+        }
+        .tiles button {
+          font-size: 12px;
+          padding: 5px;
+        }
+        p {
+          font-size: 15px;
+        }
+        .line select {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav><strong>RoboBuilder / Run review</strong><span>SIMULATION ONLY · NO MOTOR OUTPUT</span></nav>
+    </header>
+    <main>
+      <h1>What would have saved this run?</h1>
+      <p>
+        Scrub two simulations together. Compare the requested brake with its arrival at the motors. A crossing
+        counts only if the robot stays on the landing for five seconds.
+      </p>
+      <div data-group id="views">
+        <button data-i="0">A faster approach</button><button data-i="1">A loose joint</button
+        ><button data-i="2">One stud forward</button><button data-i="3">A screened patch</button>
+      </div>
+      <section class="wall">
+        <div class="pair">
+          <figure>
+            <figcaption id="lt"></figcaption>
+            <video id="l" playsinline muted preload="auto"></video>
+            <div id="ls" class="status"></div>
+          </figure>
+          <figure>
+            <figcaption id="rt"></figcaption>
+            <video id="r" playsinline muted preload="auto"></video>
+            <div id="rs" class="status"></div>
+          </figure>
+        </div>
+        <div class="controls">
+          <button id="prev" aria-label="Previous frame">−</button
+          ><input
+            id="clock"
+            type="range"
+            min="0"
+            max="79"
+            step="1"
+            value="31"
+            aria-label="Shared clock from GO"
+          /><button id="next" aria-label="Next frame">+</button><output id="stamp"></output>
+        </div>
+        <div class="reason">
+          <div class="kicker" id="context"></div>
+          <h2 id="headline"></h2>
+          <p id="copy"></p>
+        </div>
+      </section>
+      <div class="analysis">
+        <article class="wall">
+          <div class="kicker">Same 92 simulated failures</div>
+          <h2>Rescued on the next attempt</h2>
+          <div id="bars"></div>
+          <p class="note">
+            Green counts holds with a stock-qualified file. Orange stripes count additional holds with a program
+            that failed the standard ramp screen. No method replaced a part.
+          </p>
+        </article>
+        <aside class="wall">
+          <div class="kicker">Builder decision</div>
+          <h2 id="decision"></h2>
+          <p id="guide"></p>
+          <div class="warning note">
+            The replay has later evidence the controller never sees. It cannot approve an untested build or a
+            physical launch.
+          </div>
+        </aside>
+      </div>
+      <section class="wall">
+        <div class="line">
+          <h2>Compare all attempts</h2>
+          <select id="filter" aria-label="Filter restarts">
+            <option value="all">All 92 restarts</option>
+            <option value="saved">Only early camera gained</option>
+            <option value="failed">Early camera failed</option>
+            <option value="extra">2.70 s retested later</option>
+          </select>
+        </div>
+        <p class="note">
+          Each label gives nominal angle, paired setting and frame. Green marks an extra hold over the original
+          camera. Both layouts share each setting. Select a row for its measured events.
+        </p>
+        <div id="tiles" class="tiles"></div>
+        <div class="kicker" id="chosen"></div>
+        <h2 id="events"></h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Attempt</th>
+                <th>Request</th>
+                <th>At motors</th>
+                <th>Goal</th>
+                <th>First loss</th>
+                <th>Result</th>
+                <th>Stock check</th>
+              </tr>
+            </thead>
+            <tbody id="results"></tbody>
+          </table>
+        </div>
+        <p id="explain"></p>
+        <p class="note">
+          All times are seconds from GO. At motors uses the later of the two actuators. A dash indicates no
+          recorded event. A blank support interval does not prove stable contact. The 2.70 s comparison came
+          after scoring.
+        </p>
+      </section>
+      <footer>
+        Source table · approach.csv · <span id="digest"></span>
+        <p>
+          Unmarked tyre observations at 8 Hz. The figure uses one attempt per method on the same restart. No
+          experiment here has measured physical success.
+        </p>
+        <details>
+          <summary>Font license</summary>
+          <pre>@OFL@</pre>
+        </details>
+      </footer>
+    </main>
+    <script type="application/json" id="payload">
+      @DATA@
+    </script>
+    <script>
+      'use strict';
+      const data = JSON.parse(document.getElementById('payload').textContent),
+        $ = (id) => document.getElementById(id),
+        keys = Object.keys(data.cases);
+      const text = (id, value) => ($(id).textContent = value);
+      const timing = (t) => (t == null ? '—' : t.toFixed(3));
+      const views = [
+        [
+          'fast-stock',
+          'fast-early',
+          31,
+          'The camera agreed. The clock was too late.',
+          'Both runs saw the tyre at frame 17. The screened 2.75 s request reached the motors at 2.789 s. The first lost support sample was at 2.790 s. The 2.40 s program held here but failed the stock test.',
+          'Stop for a timing check',
+          'Confirm the camera clock, receiver delay and landing dimensions. Do not copy the 2.40 s command.',
+        ],
+        [
+          'joint-stock',
+          'joint-early',
+          34,
+          'An earlier brake did not repair this joint.',
+          'Both runs report a released joint between the front spacer and the right rail. The footage alone cannot identify the joint. The simulator provides that detail.',
+          'Inspect the front spacer',
+          'Disconnect power. Check sp_row_f against row_f, then inspect both front pins and wheel paths. Stop if the joint is loose or damaged.',
+        ],
+        [
+          'joint-early',
+          'moved-early',
+          33,
+          'Same setting, one stud of difference.',
+          'V96 moves the complete front drive forward 8 mm. The two simulations used the same 2.40 s request and the same restart setting. Only V96 held. This comparison was selected after scoring.',
+          'Review the move only',
+          'Both use the same 31 pieces. See MOVE.md in the V96 kit for the exact 11 placements. The 2.40 s timing is excluded from both kits.',
+        ],
+        [
+          'steady-start',
+          'steady-stock',
+          35,
+          'The next run arrived sooner.',
+          'These are different attempts on V96. The first stalled. The next approach confirmed all optical windows at frame 20. The 2.75 s request arrived at 2.810 s and held.',
+          'Check the 300 ms patch',
+          'Keep all 31 pieces in place. The V96 kit contains the checked design, program and patch in programs/2750. This decision applies to the observed retry alone.',
+        ],
+      ];
+      const names = {
+        repeat: 'Repeat',
+        direct: 'Direct video',
+        stock: 'Stock camera',
+        conditional: 'Early camera',
+        fixed: 'Fixed 2.40 s',
+        tick: 'Later diagnostic',
+        first: 'First start',
+      };
+      function status(v) {
+        return v.diverged
+          ? 'Solver failure'
+          : v.held
+            ? 'Held 5 s'
+            : v.error?.startsWith('broke')
+              ? 'Joint released'
+              : v.crossed
+                ? 'Did not hold'
+                : 'Short';
+      }
+      let selected,
+        view,
+        token = 0;
+      function seek() {
+        const value = +$('clock').value;
+        text('stamp', (value / 8).toFixed(3) + ' s');
+        for (const key of ['l', 'r']) {
+          const video = $(key);
+          if (video.readyState >= 1) video.currentTime = Math.min(video.duration - 0.001, (value + 0.5) / 8);
+        }
+        $('prev').disabled = value === 0;
+        $('next').disabled = value === 79;
+      }
+      function example(i) {
+        view = i;
+        const [left, right, frame, title, why, decision, guide] = views[i];
+        const current = ++token;
+        for (const [side, which] of [
+          ['l', left],
+          ['r', right],
+        ]) {
+          const film = data.films[which],
+            value = data.cases[film.case][film.arm];
+          text(side + 't', film.case.split('/')[2] + ' · ' + (value.ms / 1000).toFixed(2) + ' s');
+          text(side + 's', status(value) + ' · ' + (value.eligible ? 'Stock file' : 'Research only'));
+          $(side + 's').classList.toggle('good', value.held);
+          const video = $(side);
+          video.setAttribute('aria-label', $(side + 't').textContent + ' · ' + status(value));
+          video.onloadedmetadata = () => {
+            if (current === token) seek();
+          };
+          video.src = 'data:video/mp4;base64,' + film.video;
+        }
+        $('clock').value = frame;
+        seek();
+        text('headline', title);
+        text('copy', why);
+        text('decision', decision);
+        text('guide', guide);
+        text(
+          'context',
+          left === 'steady-start'
+            ? 'First start and separate retry'
+            : 'Matched restart · ' + data.films[left].case.slice(0, 6),
+        );
+        for (const b of $('views').children) b.setAttribute('aria-pressed', +b.dataset.i === i);
+        $('filter').value = 'all';
+        filter(data.films[right].case);
+      }
+      function detail(k) {
+        selected = k;
+        const c = data.cases[k];
+        for (const node of $('tiles').children) node.classList.toggle('chosen', node.dataset.case === k);
+        text('chosen', k + ' · first observation at frame ' + c.start_event.frame);
+        text(
+          'events',
+          'Retry frame ' + c.event.frame + ' · ' + c.event.events + ' / ' + c.event.windows + ' confirmed',
+        );
+        $('results').replaceChildren();
+        for (const name of ['first', 'repeat', 'direct', 'fixed', 'stock', 'conditional', 'tick']) {
+          const v = c[name];
+          if (!v) continue;
+          const row = $('results').insertRow();
+          if (!v.eligible) row.className = 'extra';
+          for (const x of [
+            names[name],
+            (v.ms / 1000).toFixed(2),
+            timing(v.receiver),
+            timing(v.goal),
+            timing(v.lost),
+            status(v),
+            v.eligible ? 'Pass' : 'Fail',
+          ])
+            row.insertCell().textContent = x;
+        }
+        text(
+          'explain',
+          c.conditional.error ||
+            (c.conditional.held && !c.stock.held
+              ? 'Only the earlier of the two camera requests held here.'
+              : c.conditional.held
+                ? 'Both camera policies held.'
+                : 'Neither camera policy held. Check the recorded outcome before spending another experiment.'),
+        );
+      }
+      function filter(wanted) {
+        const q = $('filter').value;
+        $('tiles').replaceChildren();
+        for (const k of keys) {
+          const c = data.cases[k],
+            gain = c.conditional.held && !c.stock.held;
+          if ((q === 'saved' && !gain) || (q === 'failed' && c.conditional.held) || (q === 'extra' && !c.tick))
+            continue;
+          const b = document.createElement('button');
+          b.dataset.case = k;
+          b.dataset.win = gain;
+          b.textContent = k.slice(0, 2) + '.' + k[2] + '° ' + k.slice(4).replace('/', ' ');
+          b.onclick = () => detail(k);
+          $('tiles').appendChild(b);
+        }
+        const list = Array.from($('tiles').children, (v) => v.dataset.case);
+        detail(list.includes(wanted) ? wanted : list[0]);
+      }
+      for (const a of ['repeat', 'direct', 'fixed', 'stock', 'conditional']) {
+        const rows = keys.map((k) => data.cases[k][a]).filter((v) => v.held);
+        const eligible = rows.filter((v) => v.eligible).length;
+        $('bars').innerHTML +=
+          '<div class="barGroup"><span>' +
+          names[a] +
+          '</span><div class="bar"><span style="width:' +
+          (100 * eligible) / keys.length +
+          '%"></span><span class="exp" style="width:' +
+          (100 * (rows.length - eligible)) / keys.length +
+          '%"></span></div><b>' +
+          rows.length +
+          '</b></div>';
+      }
+      $('clock').oninput = seek;
+      $('prev').onclick = () => {
+        $('clock').stepDown();
+        seek();
+      };
+      $('next').onclick = () => {
+        $('clock').stepUp();
+        seek();
+      };
+      $('filter').onchange = () => filter(selected);
+      $('views').onclick = (e) => {
+        if (e.target.dataset.i !== undefined) example(+e.target.dataset.i);
+      };
+      text('digest', data.digest);
+      example(0);
+    </script>
+  </body>
+</html>

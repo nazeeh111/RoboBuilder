@@ -225,7 +225,9 @@ jobs:
           python -m unittest -q checks.test_ruler
           python -c 'from zipfile import ZipFile; ZipFile("builds/repair/RepairDesk.zip").extract("index.html","out/Repair")'
           python -m checks.motion.timing_audit --out out/TimingAudit.html
-          RB_PREVIEW=1 node checks/motion/browser.cjs out/Repair/index.html out/webcheck out/TimingAudit.html
+          node checks/motion/locate_controls.cjs
+          python -m checks.motion.approach_view --out out/Approach.html
+          RB_PREVIEW=1 node checks/motion/browser.cjs out/Repair/index.html out/webcheck out/TimingAudit.html out/Approach.html
           python -m checks.motion.downloads out/webcheck
           python -m checks.motion.pixel_parity
           python -m checks.motion.parity

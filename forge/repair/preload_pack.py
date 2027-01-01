@@ -133,19 +133,32 @@ that the proposed time succeeded in the recording or on hardware.
 
 
 def populate(home, frame, stock="upstream", *, viewer=True):
-    require(frame in AXLES, "choose P88 or P96")
+    from forge.repair import approach_kit
+
     req = task(stock)
-    gate = read(GATE)
-    times = eligible(approved(gate, frame))
+    extended = frame in approach_kit.FRAMES
+    if extended:
+        gate, allowed, centers = approach_kit.qualified(frame)
+        make = approach_kit.machine
+    else:
+        require(frame in AXLES, "choose P88, P96, V88 or V96")
+        gate = read(GATE)
+        verify(gate, full=False)
+        allowed, centers = approved(gate, frame), AXLES[frame]
+
+        def make(name, ms, folder):
+            return machine(name, ms, folder)[1]
+
+    times = eligible(allowed)
     home.mkdir(parents=True, exist_ok=False)
     before = home / "design.json"
-    _, path = machine(frame, BASE, home)
+    path = make(frame, BASE, home)
     d = read(path)
     info = inspect(path, req)
     require(
         info["ok"] and not info["warnings"] and sum(info["bom"].values()) == 31, "check part counts and fit"
     )
-    steps = drawing(frame, path, info)
+    steps = (approach_kit.steps if extended else drawing)(frame, path, info)
     access = screen(path, steps)
     require(len(access["placements"]) == 31, "incomplete installation")
     items = inventory(info, req)
@@ -157,7 +170,9 @@ def populate(home, frame, stock="upstream", *, viewer=True):
     save(home / "program.json", info["schedule"])
     (home / "ASSEMBLY.md").write_text(assembly(frame, d, steps, access, info["schedule"]))
     (home / "TEST.md").write_text(TEST)
-    (home / "START.md").write_text(start_text(frame, times, AXLES[frame]))
+    if extended:
+        approach_kit.relocation(home, frame)
+    (home / "START.md").write_text((approach_kit.start if extended else start_text)(frame, times, centers))
     for f in NOTICE:
         shutil.copyfile(ROOT / f, home / f)
     for src, dest in [
@@ -168,7 +183,7 @@ def populate(home, frame, stock="upstream", *, viewer=True):
         shutil.copyfile(Path(__file__).with_name(src), home / dest)
     for ms in times:
         folder = home / "programs" / str(ms)
-        _, path = machine(frame, ms, folder)
+        path = make(frame, ms, folder)
         target = read(path)
         check = inspect(path, req)
         require(
@@ -197,7 +212,7 @@ def populate(home, frame, stock="upstream", *, viewer=True):
     meta = {
         "title": frame + " · preloaded brake",
         "frame": frame,
-        "span_mm": AXLES[frame][0] - AXLES[frame][1],
+        "span_mm": centers[0] - centers[1],
         "design_sha256": sha(before),
         "stock_sha256": info["stock_digest"],
         "eligible_ms": list(times),
@@ -230,7 +245,6 @@ def build(dest, frame, inventory="upstream", archive=None):
             and not archive.resolve().is_relative_to(dest.resolve()),
             "choose a new ZIP outside the packet",
         )
-    verify(read(GATE), full=False)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "kit"
         meta = populate(work, frame, inventory)
@@ -255,7 +269,6 @@ def fail_if_changed(home):
 
 def audit(home):
     m = fail_if_changed(home)
-    verify(read(GATE), full=False)
     with tempfile.TemporaryDirectory() as tmp:
         target = Path(tmp) / "packet"
         populate(target, m["frame"], read(home / "counts.json"))

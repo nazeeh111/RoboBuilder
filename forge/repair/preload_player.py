@@ -131,6 +131,11 @@ def resolve(reader, frames):
     return reader.finish("incomplete")
 
 
+def rapid(m, event, first):
+    # The V kits expose no motor edit for the unqualified early branch.
+    return m["frame"] in ("V88", "V96") and not first and event and event["crossed"] and event["frame"] <= 18
+
+
 def show(m, event, first):
     print("DRY ONLY ·", m["frame"], "· no device or transmission")
     print(
@@ -142,6 +147,10 @@ def show(m, event, first):
         print("All branch files agree. Check ASSEMBLY.md and TEST.md before interpreting a clip.")
         return
     print(f"Frame {event['frame']} · {event['reason']} · {event['events']}/{event['windows']} views")
+    if rapid(m, event, first):
+        print("STOP · Early arrival. No stock-qualified edit for this branch.")
+        print("Check GO, receiver delay, the ramp and both front spacer joints. Keep power disconnected.")
+        return
     if first:
         print(
             "First recording only. Keep the assembly and 3.05 s simulation brake. Recheck the camera on the restart."
@@ -230,7 +239,8 @@ def check_record(m, path, verify_first=None, verify_retry=None):
             )
             fail(sha(film) == h, "recording changed during decode")
     first = "retry" not in obs
-    fail(same_json(data["program_ms"], None if first else latest["ms"]), "program differs from trigger")
+    expected = None if first or rapid(m, latest, first) else latest["ms"]
+    fail(same_json(data["program_ms"], expected), "program differs from trigger")
     return latest, first
 
 
@@ -285,7 +295,14 @@ def main():
                     "dry_only": True,
                     "physical_pass": None,
                     "observation": event,
-                    "program_ms": event["ms"] if event and not a.first else None,
+                    "program_ms": event["ms"]
+                    if event and not a.first and not rapid(m, event, a.first)
+                    else None,
+                    **(
+                        {"stop": "early arrival outside stock qualification"}
+                        if rapid(m, event, a.first)
+                        else {}
+                    ),
                 },
                 sort_keys=True,
             )

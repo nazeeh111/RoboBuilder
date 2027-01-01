@@ -12,7 +12,7 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from checks.motion import timing_audit
+from checks.motion import approach_view, timing_audit
 from checks.motion.after import TABLES
 from forge.io import ROOT, digest, read, require, sha
 from forge.repair import event, handoff, passage_pack, preload_pack, restart, studio
@@ -26,7 +26,7 @@ DATA = "MotionStudy.zip"
 RESTART = "Restart.zip"
 LANDING = "LandingB88.zip"
 FIXED = "P88Fixed.zip"
-PRELOAD = ("P88.zip", "P96.zip")
+PRELOAD = ("P88.zip", "P96.zip", "V88.zip", "V96.zip")
 FILES = (BRAKE, JOINT, DATA, DESK, RESTART, LANDING, FIXED, *PRELOAD)
 EXTRA = ("landmark.csv", "landmark.json", "window.csv", "window.json", *TABLES)
 SCORES = ("attempts.csv", "scores.json", "braking.json", "streaming.json")
@@ -39,6 +39,12 @@ The two return-gallery files describe measurement coverage and errors on
 historical imagery only. Keep them separate from simulated results.
 For experiment plans, source code and interpretation see
 https://github.com/nazeeh111/RoboBuilder/tree/main/study/motion
+
+Open Approach.html to watch the V drives. Scrub two films at a time.
+Select any of the 92 failures to inspect actual brake times. The
+striped segment counts additional simulated holds with files that
+failed the fixed-program stock test. Those times are absent from
+the build kits. The later 2.70 s diagnostic is separate.
 
 Open TimingAudit.html in a browser. It runs offline. Start with the two
 clocks on P88. Compare the 3.05 s request to the time the brake actually
@@ -69,6 +75,11 @@ with attempts.csv. Window compares a repeated timer, a timer inferred
 from the first film, two versions of a camera brake and a rule that
 selects whether to measure again. See study/motion/WINDOW.md for costs.
 
+- locate compares two one-way readers from the same clicks. The
+  historical references are approximate visual annotations. Count
+  wrong pairs alongside extra coverage.
+- approach compares two camera menus, a repeat, a fixed earlier brake
+  and direct video correction. Tick checks the remaining 50 ms step.
 - slope and clock compare measured drawings, fixed times and camera
   decisions. clock-retro revisits the slope starts. clock-retry uses new
   draws. Timers that win on another ramp can fail the original screen.
@@ -143,6 +154,7 @@ def verify_study(files):
         "expected.json": (HERE / "expected.json").read_bytes(),
         **{k: (HERE / k).read_bytes() for k in EXTRA},
         timing_audit.NAME: timing_audit.html().encode(),
+        approach_view.NAME: approach_view.html().encode(),
         "OFL.txt": (studio.VIEWER / "fonts/OFL.txt").read_bytes(),
     }
     require(
@@ -337,6 +349,7 @@ def build(folder):
             "expected.json": (HERE / "expected.json").read_bytes(),
             **{k: (scores / k).read_bytes() for k in (*SCORES, *EXTRA)},
             timing_audit.NAME: timing_audit.html().encode(),
+            approach_view.NAME: approach_view.html().encode(),
             "OFL.txt": (studio.VIEWER / "fonts/OFL.txt").read_bytes(),
         },
     )

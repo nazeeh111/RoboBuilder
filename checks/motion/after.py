@@ -8,11 +8,16 @@ from itertools import pairwise
 from pathlib import Path
 
 from checks.motion import (
+    approach_films,
+    approach_report,
+    approach_test,
     beam_test,
     clock_report,
     commission_bank,
     commission_challenge,
     early,
+    locate_report,
+    locate_test,
     mount_test,
     passage_gate,
     passage_report,
@@ -27,14 +32,28 @@ from checks.motion import (
     rise_test,
     slope_report,
     slope_test,
+    tick,
     unused,
 )
 from forge.io import ROOT, read, require, sha
 from forge.repair.chassis import HERE
 
-PAIRS = ("clock-retro", "clock-retry", "return-sim", "return-gallery", "beam", "mount", "rise", "preload")
+PAIRS = (
+    "clock-retro",
+    "clock-retry",
+    "return-sim",
+    "return-gallery",
+    "beam",
+    "mount",
+    "rise",
+    "preload",
+    "approach",
+    "locate-sim",
+    "locate-gallery",
+)
 TABLES = (
     "slope.csv",
+    "tick-results.json",
     "commission-results.json",
     "commission.csv",
     "unused.csv",
@@ -88,13 +107,13 @@ def chronology():
         records[name] = chain
         same(plan, ["study/motion/" + name.upper() + "_PLAN.md"])
         same(policy, paths)
-        if name == "return":
-            deposit(first, policy, "return-annotations.json")
-            deposit(last, first, "return-sim.json", "return-gallery.json")
+        if name in ("return", "locate"):
+            deposit(first, policy, name + "-annotations.json")
+            deposit(last, first, name + "-sim.json", name + "-gallery.json")
         else:
             deposit(first, policy, name + "-first.json")
             deposit(last, first, name + "-retry.json")
-        if name in ("beam", "mount", "rise", "preload"):
+        if name in ("beam", "mount", "rise", "preload", "approach"):
             poses = "wheel-centres" if name == "beam" else name + "-centres"
             for prefix, rev, previous in [("first", first, policy), ("retry", last, first)]:
                 paths = [n for n in files(rev) if n.startswith("study/motion/" + poses + "/" + prefix + "-")]
@@ -174,6 +193,26 @@ def chronology():
         *[f"commission-centres/challenge-{a}.json" for a in commission_bank.ANGLES],
     )
     records["commission"] = [full(ref) for ref in (plan, screen, challenge)]
+    sequence("locate", "e077d11", "4d66df1", "b8e0b96", "2f9e937", locate_test.SOURCES)
+    sequence("approach", "10c129d", "89e16b9", "02aad70", "73978b9", approach_test.SOURCES)
+    deposit("89e16b9", "10c129d", "approach-gate.json")
+    same("89e16b9", ["checks/motion/approach_report.py"])
+    same("10c129d", ["forge/repair/approach.py", "checks/motion/approach_gate.py"])
+    revisions = [full(r) for r in ("73978b9", "a42fac3", "5e6509b", "753a99d")]
+    require(all(order[a] > order[b] for a, b in pairwise(revisions)), "incorrect diagnostic order")
+    records["tick"] = revisions
+    same("a42fac3", ["checks/motion/approach_films.py"])
+    same("5e6509b", tick.FILES)
+    deposit(
+        "753a99d",
+        "5e6509b",
+        "tick.json",
+        "tick-results.json",
+        "tick-centres/V88.json",
+        "tick-centres/V96.json",
+        "approach-films.json",
+        *[n + "-SIM.mp4" for n in approach_films.TASKS],
+    )
     names = sorted(checked)
     require(all((ROOT / n).is_file() and not (ROOT / n).is_symlink() for n in names), "missing evidence")
     actual = git("hash-object", "--stdin-paths", data=("\n".join(names) + "\n").encode())
@@ -202,6 +241,11 @@ def recreate(out: Path, history_check=True):
     prefix.inspect(read(prefix.LEDGER), out)
     early.check(read(early.EARLY), out)
     commission_challenge.report(out)
+    for physical in (False, True):
+        locate_report.report(out, physical)
+    approach_report.report(out)
+    tick.report(out)
+    approach_films.check()
     for name in TABLES:
         require((out / name).read_bytes() == (HERE / name).read_bytes(), "different result · " + name)
     result["tables"] = {n: sha(out / n) for n in TABLES}
