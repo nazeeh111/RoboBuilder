@@ -592,6 +592,42 @@ async function main() {
     await evaluate('scrollTo(0,0);true');
     await evaluate('E("workModes").children[0].click();true');
   }
+  if (process.argv[4]) {
+    await send('Page.navigate', { url: pathToFileURL(path.resolve(process.argv[4])).href });
+    await waitFor('document.readyState==="complete"&&document.querySelectorAll("#rows tr").length===38');
+    await evaluate('document.fonts.ready.then(()=>true)');
+    for (const width of [1440, 900, 390, 320]) {
+      await send('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 1000,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      const info = await evaluate(String.raw`(()=>{
+        const ok=(v,k)=>{if(!v)throw Error(k)};
+        $('frame').value='both';filter='all';filterCases();jump('314/00/P88',3050);
+        ok(document.documentElement.scrollWidth<=innerWidth+1,'inspection table overflow');
+        ok($('title').textContent.includes('before braking')&&$('explain').textContent.includes('130 ms'),'late brake missing');
+        ok($('goal').textContent==='2.430 s'&&$('fired').textContent==='3.230 s','wrong receipt');
+        ok($('rows').querySelectorAll('td button').length===228&&$('rows').querySelectorAll('.guarded').length===38,'incomplete comparison');
+        $('selected').click();ok(time===2750&&$('title').textContent.includes("Held")&&$('viol').disabled,'camera missed');
+        $('direct').click();$('viol').click();
+        ok($('instant').textContent==='3.100 s','wrong loss');
+        for(const [name,n] of [['different',4],['single',8],['none',12]]){
+         document.querySelector('[data-filter="'+name+'"]').click();
+         ok(shown.length===n&&document.documentElement.scrollWidth<=innerWidth+1,'filter '+name);
+        }
+        $('frame').value='P96';filterCases();ok(shown.length===6,'wrong paired filter');
+        jump('273/05/P96',3050);ok(!$('missing').hidden&&$('title').textContent.includes('solver'),'divergence hidden');
+        jump('297/03/P96',2750);ok(!$('missing').hidden&&$('title').textContent.includes('short'),'wrong stalled case');
+        $('frame').value='both';filter='all';filterCases();jump('314/00/P88',3050);
+        scrollTo(0,0);return [keys.length,$('digest').textContent.length];
+      })()`);
+      assert.deepEqual(info, [38, 64]);
+      if ([1440, 390].includes(width)) await capture('audit-' + width);
+    }
+    console.log('Timing audit covers 190 alternatives with separate solver failures.');
+  }
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
   console.log('Desk offline and responsive. No network requests.');
