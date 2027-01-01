@@ -511,6 +511,43 @@ def run(
     return d
 
 
+def compare_decode(saved, decoded):
+    """Keep file identity and every placement decision exact across colour decoders."""
+    require(saved["sha256"] == decoded["sha256"], "recording bytes changed")
+
+    def signature(r):
+        return {
+            **r,
+            "trials": [{k: v for k, v in t.items() if k not in ("patches", "votes")} for t in r["trials"]],
+        }
+
+    require(
+        encode(signature(saved)) == encode(signature(decoded)),
+        "another decoder changed a trigger or placement decision. Recheck the recording, GO and camera marks",
+    )
+    peak = 0
+    changed = 0
+    count = 0
+    for a, b in zip(saved["trials"], decoded["trials"], strict=True):
+        for frame_a, frame_b in zip(a.get("patches", []), b.get("patches", []), strict=True):
+            for u, v in zip(frame_a, frame_b, strict=True):
+                for x, y in zip(u, v, strict=True):
+                    count += 1
+                    peak = max(peak, abs(x - y))
+                    changed += int(x != y)
+    if changed:
+        print(
+            "DECODE",
+            changed,
+            "of",
+            count,
+            "brightness samples differ, peak",
+            peak,
+            "· all trigger frames and actions agree",
+        )
+    return peak
+
+
 def audit(path, video=None, retry=None):
     require(
         path.is_dir() and not path.is_symlink() and all(not f.is_symlink() for f in path.rglob("*")),
@@ -524,10 +561,8 @@ def audit(path, video=None, retry=None):
         require(bool(retry) == ("retry" in tracks), "supply every original film")
         for key, p in (("first", video), ("retry", retry)):
             if p:
-                require(
-                    capture(p, tracks[key]["settings"], d["frame"], tracks[key]["small"]) == tracks[key],
-                    "changed recording",
-                )
+                decoded = capture(p, tracks[key]["settings"], d["frame"], tracks[key]["small"])
+                compare_decode(tracks[key], decoded)
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
         new = make(t, d["frame"], tracks, stock, d["rise_mm"], d["intact"])
