@@ -33,10 +33,82 @@ python -m forge check-repair out/rails
 ```
 
 Use `python -m checks.motion.distribution --build out/new-release` to
-regenerate the desk, camera brake, raised-drive retry kit, wheel exchange and original score archive together.
+regenerate the eight downloads together, including the desk, the two staggered drives, the B88 comparison and the score archive.
 Different H.264 encoders and ZIP libraries may change file bytes.
 The archive verifier independently checks the source, decoded tracks,
 schedules, part geometry, instructions, evidence and checksums.
+
+## Replay the preloaded camera
+
+The preloaded programs use stock parts and the same 25 mm start gap.
+All clips below are simulated. Use `--first` to diagnose a failed
+start. Omit it when checking a separate restart. Samples are at 8 Hz
+in a 320 × 180 view.
+
+```sh
+python -m forge preload --frame P88 --out out/NewP88 --zip out/NewP88.zip
+python -m forge check-preload out/NewP88
+python out/NewP88/control.py --dry-run --first \
+  --video study/motion/p88-start-SIM.mp4 --points 181.2245 72.97825 256.03408 72.97825
+python out/NewP88/control.py --dry-run \
+  --video study/motion/p88-guard-SIM.mp4 --points 182.60721 72.37753 255.10366 72.37753
+python -m forge preload --frame P96 --out out/NewP96 --zip out/NewP96.zip
+python -m forge check-preload out/NewP96
+```
+
+For P88 the first command reports no trigger. The second selects 2.75 s
+using only the first 21 samples of the retry. P96 keeps 3.05 s on
+the paired restart. See [all six calibrations](../study/motion/preload-films.json)
+and [the builder workflow](wheel-camera.md). Browser exports store the
+observed prefix and file hashes. The dry player can recheck both.
+
+```sh
+python -m forge passage --example pace --out out/B88 --zip out/B88.zip
+python -m forge check-passage out/B88 --video study/motion/passage-launch-SIM.mp4 \
+  --retry-video study/motion/passage-watch-SIM.mp4
+python out/B88/control.py --dry-run
+python -m forge passage --design out/B88/before.json \
+  --video study/motion/passage-launch-SIM.mp4 --camera examples/wheel-start.json \
+  --retry-video study/motion/passage-watch-SIM.mp4 --retry-camera examples/wheel-retry.json \
+  --out out/B88fromVideo
+cmp out/B88/design.json out/B88fromVideo/design.json
+python -m forge passage --example joint --out out/Inspect
+python -m forge passage --example joint --intact --rise-mm 211 --out out/Exchange
+python -m forge check-passage out/Exchange
+```
+
+The last example assumes a hypothetical intact chassis and a 211 mm
+reading for the software demonstration. Do not infer either from the
+film. The supplied wheel map is a dry fit exercise. With real recordings,
+report a rise only after inspecting a timeout. A count file must include
+installed pieces. The B88 verifier requires the same file hashes and
+the same decision at every tested placement. It reports decoder rounding
+differences in pixel brightness separately.
+
+## Recheck timing and tracking
+
+```sh
+python -m checks.motion.pixel_parity
+python -m checks.motion.timing_audit --out out/TimingAudit.html
+python -m checks.motion.unused --out out/menu-check
+python -m checks.motion.prefix --out out/prefix-check
+```
+
+The first command replays the same inputs in JavaScript and Python.
+The timing audit is for inspection after scoring. It contains the other
+programs' outcomes. Keep it separate from the controller. Commands
+for fresh Linux acquisition are in [the study guide](../study/motion/REPLAY.md).
+
+With a checkout of the public gallery at revision
+`ce606cd11281edab7dc90966fa21b02cc3a639a4`, set `GALLERY` to its path.
+These commands read the actual films from that directory. Output
+contains derived measurements only.
+
+```sh
+python -m checks.motion.hub_test --gallery "$GALLERY" --out out/first-tracker
+python -m checks.motion.return_test --gallery "$GALLERY" --out out/two-anchors.json
+python -m checks.motion.beam_gallery --gallery "$GALLERY" --out out/line-check.json
+```
 
 ## Replay two camera recordings
 

@@ -1,10 +1,14 @@
 # Which failures are worth another build?
 
-[Try the offline desk](../../builds/repair/RepairDesk.zip) · [Read the builder's guide](../../docs/repair.md) · [Download all 15,084 method rows](../../builds/repair/MotionStudy.zip) · [Physical evidence](../RESULTS.md)
+[Try the offline desk](../../builds/repair/RepairDesk.zip) · [Read the builder's guide](../../docs/repair.md) · [Download the timing audit and method tables](../../builds/repair/MotionStudy.zip) · [Physical evidence](../RESULTS.md)
 
-**Every result on this page is a simulation.** Some are cuts of the same
-cases. The movies in the desk are generated. The independent test of a
-physical improvement remains open.
+**All new repair scores come from simulation.** Some are cuts of the
+same cases. The movies in the desk are generated. The separate image
+checks on historical films cannot establish a physical improvement.
+
+Start with [the preloaded camera](PRELOAD.md) and the [five-time audit](UNUSED.md).
+The camera recovered 26 of 38 failures. No tested time held in the
+other 12. [Run and verify the studies](REPLAY.md).
 
 There are two decisions. With just the first video, decide whether a
 different program or a small parts change is worth trying. If another
@@ -13,6 +17,18 @@ respond to what the robot is doing now. These are different information
 budgets. Each comparison below stays within one budget.
 
 ## Which measurement would change the decision?
+
+* [Measure a different ramp](SLOPE.md). The drawing improved the
+  eligible times, but [a simpler test](CLOCK.md) traced the main gain
+  to earlier brake times. A measured drawing alone adds no proven gain.
+* [Look back at a stall](RETURN.md). A second anchor recovers some
+  unmarked positions at the price of additional wrong correspondences.
+* [Watch a tyre](BEAM.md). A single arrival can be easier to read than
+  a full path. Keep the [motor-name correction](BEAM_CLOCKS.md) separate
+  from score improvements.
+* [Inspect a missed arrival](MOUNT.md). Different wheel sizes need
+  independent height checks. A [fresh test of one additional ruler
+  measurement](RISE.md) saved exchanges but also lost rescues.
 
 * [Keep the camera on or use the first film](WINDOW.md). On six new
   ramps, selectively requesting another measurement after a timeout

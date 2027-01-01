@@ -5,12 +5,48 @@ offline repair desk, compare the motion, inspect the part that might catch,
 then save the motor proposal, parts to exchange and revised assembly order.
 For a new robot, [start with a task and a parts bin](#start-with-a-task-and-a-parts-bin).
 
-[Download the repair desk](https://github.com/nazeeh111/RoboBuilder/raw/main/builds/repair/RepairDesk.zip) · [Builder's guide](docs/repair.md) · [Camera brake](builds/repair/CameraBrake.zip) · [Wheel swap](builds/repair/Joint-K88.zip) · [Retry kit](builds/repair/Restart.zip) · [Results and reproduction](study/motion/README.md)
+[Download the repair desk](https://github.com/nazeeh111/RoboBuilder/raw/main/builds/repair/RepairDesk.zip) · [Builder's guide](docs/repair.md) · [Use a wheel video](docs/wheel-camera.md) · [Results](study/motion/README.md) · [Reproduce](docs/reproduce.md)
+
+## Watch the same robot stop or fall
+
+Unzip the desk, open **index.html** and choose **Wheel camera → P88 →
+Read the restart**. The first run stopped short. The next one is faster.
+Waiting for the original brake lets the robot roll off the far edge.
+Reading the tyre as it arrives advances the brake by 300 ms. No parts
+change. Drag the shared clock to watch both simulated outcomes.
+
+![The same simulated restart. The first-film correction loses support before its brake and the camera stops the robot on the landing.](docs/figures/preload-pair.jpg)
+
+On [two new layouts and six ramp drawings](study/motion/PRELOAD.md),
+the camera rescued **26 of 38 simulated failures**, against 22 for
+direct video correction and 16 for an unchanged repeat. All three
+used zero rebuilds. The four extra wins over direct came from two
+paired settings. The 95% interval includes a tie. Both the single-line
+and the more conservative camera rescued the same 26.
+
+**When is another timing edit a waste?** A [separate audit](study/motion/UNUSED.md)
+checked every one of the five screened times on all 38 restarts.
+No time held in the remaining 12. This result applies to this menu
+and simulator. The audit is kept outside the controller.
+
+| Open | What to try |
+|---|---|
+| [P88 kit](https://github.com/nazeeh111/RoboBuilder/raw/main/builds/repair/P88.zip) | Inspect all 31 pieces in 3D. Replay the camera decision to advance from 3.05 to 2.75 s. |
+| [P96 kit](https://github.com/nazeeh111/RoboBuilder/raw/main/builds/repair/P96.zip) | On a slower restart, keep the original brake. The earlier time would stop short. |
+| [B88 patch](builds/repair/LandingB88.zip) | Inspect an exact before-and-after motor edit. Raise the click error to ±3 pixels in the desk to see the measurement rejected. |
+| [Wheel exchange](builds/repair/Joint-K88.zip) | Inspect the wheel paths, retained parts, revised assembly and independent stop review. |
+| [All timing alternatives](https://github.com/nazeeh111/RoboBuilder/raw/main/builds/repair/MotionStudy.zip) | Open `TimingAudit.html` for the complete table, including stuck runs and numerical failures. |
+
+**Bench status** · All new repairs are dry comparisons. The historical
+videos below test only the recorded builds. No new robot ran and no
+physical transfer benefit is confirmed.
+
+## Two failures that look the same at first
 
 ![A failed first run in RoboBuilder, showing a later timer rejected because it loses support](docs/figures/repair.jpg)
 
-Unzip the desk and open **index.html**. It runs locally without a server.
-Try **Deck 02** and **Deck 07**. They both read short at frame 15. One stays
+In **Repair a run**, try **Deck 02** and **Deck 07**. They both read
+short at frame 15. One stays
 at 480 mm. The other peaks at 425 mm and rolls back 45 mm. Choose **Checked
 menu only** to see why one proposes two longer rails and the other keeps
 the robot untouched.
@@ -45,17 +81,18 @@ rescued **64 with 76 readings**, without a rebuild. The last three wins
 all came from one setting. Move the cost slider in the desk to see what
 a reading would have to cost to change the choice.
 
-For plain footage without a red marker, start in **Measure motion**.
-Click two fixed points. The desk tracks them until the view becomes
-uncertain. [Check the limits](study/motion/UNMARKED.md) before drawing
-conclusions about a physical robot.
+For an unmarked wheel on one of the five supported layouts, use
+[Wheel camera](docs/wheel-camera.md). For other plain footage, use
+**Measure motion**. Click two fixed points. Check a doubtful section
+[backward from a later frame](study/motion/RETURN.md). Both traces stay
+visible. The desk leaves missing positions empty.
 
 | Start here | What you get |
 |---|---|
 | [Repair a failed run](docs/repair.md) | Import a side-view MP4 and the exact starting design. Calibrate two points. Inspect the camera track, equipment and proposed change. |
 | [Build Ridge 96](builds/Ridge96.zip) | Checked parts, 3D instructions, insertion paths, command schedule and inspection plan. |
 | [Replay a real discrepancy](#watch-a-discrepancy) | Match the authors’ simulation, recording and replacement to the correct designs. |
-| [Inspect the original repair decisions](builds/repair/MotionStudy.zip) | Per-method CSV, paired intervals and camera-brake checks. [Download hashes](builds/repair/SHA256SUMS) |
+| [Inspect the repair decisions](builds/repair/MotionStudy.zip) | Per-method CSV, paired intervals and camera-brake checks. [Download hashes](builds/repair/SHA256SUMS) |
 
 ## Existing builds and physical evidence
 

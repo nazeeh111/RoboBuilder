@@ -20,12 +20,17 @@ simulator. No real trials of the extension have been authorized or run.
 
 ## What the repair desk still needs from a bench
 
-Every new result in the [motion experiments](../study/motion/README.md)
-comes from rendered video or simulation. The older physical recordings
-cannot grade a new timer, wheel swap or visual brake.
+Every new **intervention** result in the [motion experiments](../study/motion/README.md)
+comes from rendered video or simulation. Physical image checks measure
+landmark recovery and the timing of visible changes. They cannot grade
+a new timer, wheel swap or visual brake.
 
 | Proposed use | What must be measured independently |
 |---|---|
+| Advance a preloaded brake on P88 or P96 | Independently assemble the staggered frames. Verify the physical axle spacing, receiver stacking, cable slack and insertion access. Measure command delivery, including packet loss and camera failure. A timing edit in the simulation cannot guarantee an installed brake survives a hardware fault. |
+| Use the tyre without a dot | Hold back independent cameras and complete ramps. Blindly annotate GO, first tyre arrival, loaded contact and final support. Test shadows, floor colour, motion blur, shake, glare, exposure jumps and perspective. The three historical checks used assisted marks. |
+| Change to four small wheels after a timeout | Confirm the motor joints stayed attached. Compare fixed power and wheel diameter separately, measure loaded radius and height and grade support against an independent contact measurement. The new height test changed a scoring threshold, not the underlying physics. Record ruler error and labor. |
+| Decide no time can work | The offline timing audit covers five commands under matching simulated conditions. A new battery, drive level, controller, surface or frame needs a separate experiment. Record the first actual loss of contact against both received motor events. |
 | Use motion after a stall to decide whether to rebuild | Matched first and alternative trials of the exact programs. Hold out complete boards and chassis. Film approach, roll, contact and rebound, even on failures. Check sensitivity to calibration, frame drops and GO synchronization. |
 | Substitute the larger wheels | Confirm the contact location, loaded tyre radius, grip, gear clearance, actual rise and retention. Count unsuccessful exchanges and minutes spent, including diagnosis and rejected changes. |
 | Replace the solid collision box with the placed parts | Measure underside gaps and force or contact witnesses on independent robots. Register both predictions before filming. Score timing, support and calibration on untouched attempts. |

@@ -9,6 +9,8 @@ these files operates hardware.
 
 | What you have | Open | What the desk can return |
 |---|---|---|
+| An unmarked wheel on B88, D112, SF104, P88 or P96 | [Wheel camera](wheel-camera.md) | Read the tyre crossing on a 352 mm landing and save the exact decision or the missing measurement. |
+| A drawing of the ramp, or two similar candidates | [Check a ramp](../study/motion/SLOPE.md) | Narrow down the drawing and see which brake times passed on each. |
 | A side view with two visible points and no marker | [Measure motion](#measure-a-run-without-a-marker) | Travel in screen pixels, tilt and a trace with explicit gaps |
 | A red centre-of-mass marker and a supported starting program | [Repair a run](#bring-a-local-first-video) | An inspected timer or parts change, or what to check next |
 | A dot between the wheel hubs on the 29-piece d2 drive | [Camera brake](#take-a-second-measurement-during-the-retry) inside Repair a run | A separate dry retry experiment |
@@ -34,7 +36,22 @@ these files operates hardware.
 On four [published physical views](../study/motion/UNMARKED.md) the
 automatic pass recovered both landmarks at only 4 of 10 readable checks.
 Treat a smooth trace as something to inspect. An incorrect correspondence
-can still look smooth. A calibrated marker is required for a repair.
+can still look smooth. These two-point traces alone cannot justify
+a repair.
+
+![Checking a pair of landmarks from a second anchor without erasing the forward measurement](figures/backward.jpg)
+
+For a second opinion, mark the same two features on a later clear
+frame. Select **Check backward**. The desk keeps the original trace
+and stores this review separately. In [eight more gallery views](../study/motion/RETURN.md),
+using both anchors recovered five correct readings and added three
+wrong ones. Inspect the two overlays at their largest disagreement.
+The backward pass sees the future and cannot drive a live brake.
+
+For an unmarked approach to a 352 mm landing, the [wheel reader](wheel-camera.md)
+asks a smaller question. When does the tyre reach a specified line?
+It can use the pixels of a partial view without claiming that it
+recovered the full trajectory.
 
 ## One frame hides two different failures
 
