@@ -12,6 +12,9 @@ from checks.motion import (
     approach_report,
     approach_test,
     beam_test,
+    cause_observe,
+    cause_probe,
+    cause_report,
     clock_report,
     commission_bank,
     commission_challenge,
@@ -85,7 +88,18 @@ def chronology():
 
     @cache
     def files(prefix):
-        rows = git("ls-tree", "-r", full(prefix), "--", "checks", "examples", "forge", "robobuilder", "study")
+        rows = git(
+            "ls-tree",
+            "-r",
+            full(prefix),
+            "--",
+            "checks",
+            "examples",
+            "forge",
+            "robobuilder",
+            "study",
+            "reference_results/designs/sonnet-5.5/rope_L1/cross.json",
+        )
         return {line.split("\t")[1]: line.split()[2] for line in rows if line.startswith("100")}
 
     def same(rev, paths, before=None):
@@ -213,6 +227,37 @@ def chronology():
         "approach-films.json",
         *[n + "-SIM.mp4" for n in approach_films.TASKS],
     )
+    # The original-only selector, two video readers and simulation inputs predate
+    # the separate comparison. Pin the raw rows, not a hash of the derived plot.
+    chain = ("3c902b2", "27eb5ec", "f57f54b", "eb8087c", "dfae229", "ef840b8", "34b7d73", "d73cea1")
+    records["cause"] = [full(x) for x in chain]
+    require(all(order[a] > order[b] for a, b in pairwise(records["cause"])), "incorrect nomination order")
+    same("3c902b2", ["study/cause/PLAN.md", "forge/cause.py"])
+    same("27eb5ec", cause_probe.SOURCES)
+    same("f57f54b", cause_observe.READERS)
+    same("f57f54b", ["study/cause/launch.json"], "27eb5ec")
+    same(
+        "eb8087c",
+        [
+            "checks/motion/cause_select.py",
+            "study/cause/rope-grid.json",
+            "study/cause/nomination.json",
+            "study/cause/separate-inputs.json",
+        ],
+        "f57f54b",
+    )
+    same("ef840b8", ["checks/motion/cause_recover.py"])
+    same("34b7d73", ["checks/motion/cause_long.py", "study/cause/LIMITS.md"], "ef840b8")
+    same(
+        "d73cea1",
+        [
+            "study/cause/reruns.json",
+            "study/cause/separate.json",
+            "study/cause/results.json",
+            "study/cause/designs.csv",
+        ],
+        "34b7d73",
+    )
     names = sorted(checked)
     require(all((ROOT / n).is_file() and not (ROOT / n).is_symlink() for n in names), "missing evidence")
     actual = git("hash-object", "--stdin-paths", data=("\n".join(names) + "\n").encode())
@@ -249,6 +294,10 @@ def recreate(out: Path, history_check=True):
     for name in TABLES:
         require((out / name).read_bytes() == (HERE / name).read_bytes(), "different result · " + name)
     result["tables"] = {n: sha(out / n) for n in TABLES}
+    cause_report.report(out / "cause")
+    result["investigation"] = {
+        p.name: sha(out / "cause" / p.name) for p in (cause_report.RESULTS, cause_report.DETAIL)
+    }
     print("VERIFIED REPLAYS", len(TABLES), "tables", flush=True)
     return result
 

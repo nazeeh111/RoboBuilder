@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' file:; font-src data:; style-src 'unsafe-inline'"
+    />
+    <title>RoboBuilder · Offline workshop</title>
+    <style>
+      @font-face {
+        font-family: Plex;
+        src: url(PlexSans.ttf);
+      }
+      @font-face {
+        font-family: Clock;
+        src: url(PlexMono.ttf);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font:
+          16px/1.5 Plex,
+          system-ui,
+          sans-serif;
+        margin: 0;
+        color: #103633;
+        background: #f6f5ee;
+      }
+      header {
+        background: #0c302d;
+        color: white;
+      }
+      main,
+      nav,
+      footer {
+        max-width: 1120px;
+        padding: 0 22px;
+        margin: auto;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding-block: 16px;
+      }
+      nav b {
+        font-size: 21px;
+        letter-spacing: -0.02em;
+      }
+      small {
+        font:
+          13px Clock,
+          monospace;
+        color: #07644e;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      nav small {
+        color: #9de5cb;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 1.18fr 1fr;
+        align-items: center;
+        margin-top: 24px;
+        padding: 30px 36px;
+        border-radius: 16px;
+        border: 1px solid #cdd9d1;
+        background: #f4f7f4;
+      }
+      img {
+        display: block;
+        width: 100%;
+        mix-blend-mode: multiply;
+      }
+      h1 {
+        font-size: clamp(32px, 4vw, 50px);
+        letter-spacing: -0.04em;
+        line-height: 1.06;
+        margin: 12px 0 14px;
+      }
+      p {
+        margin: 0 0 14px;
+        max-width: 55ch;
+        color: #344f49;
+      }
+      a {
+        color: #005946;
+        text-underline-offset: 3px;
+        font-weight: 600;
+      }
+      a:hover {
+        text-decoration-thickness: 2px;
+      }
+      a:focus-visible {
+        outline: 3px solid #ba4421;
+        outline-offset: 4px;
+      }
+      .links {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .links a {
+        background: white;
+        border: 1px solid #86a399;
+        text-decoration: none;
+        padding: 10px 14px;
+        border-radius: 7px;
+      }
+      .links a:first-child,
+      .links a:hover {
+        background: #006852;
+        color: white;
+        border-color: #006852;
+      }
+      .links a:first-child:hover {
+        background: #08533f;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin: 18px 0;
+      }
+      article {
+        background: white;
+        border-radius: 11px;
+        border: 1px solid #cdd9d1;
+        padding: 20px 22px;
+        display: flex;
+        flex-direction: column;
+      }
+      article p {
+        flex-grow: 1;
+      }
+      h2 {
+        font-size: 23px;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        margin: 7px 0 10px;
+      }
+      details {
+        border-block: 1px solid #c5d1ca;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 19px;
+        font-weight: 600;
+        padding: 14px 0;
+      }
+      ul {
+        margin: 0 0 16px;
+        list-style: none;
+        padding: 0;
+      }
+      li {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 12px 0;
+        border-top: 1px solid #d2dcd5;
+        align-items: baseline;
+      }
+      li b {
+        width: 180px;
+      }
+      footer {
+        padding-block: 16px 34px;
+        font-size: 14px;
+      }
+      footer p {
+        max-width: none;
+      }
+      @media (max-width: 810px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        section {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+        img {
+          width: min(82%, 360px);
+          margin: 10px auto -10px;
+        }
+        main,
+        nav,
+        footer {
+          padding-inline: 14px;
+        }
+        li b {
+          width: 100%;
+        }
+        .links {
+          gap: 7px;
+        }
+        .links a {
+          padding: 10px;
+        }
+        nav small {
+          font-size: 11px;
+        }
+        article {
+          padding: 17px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav><b>RoboBuilder / Workshop</b><small>Offline · Dry review only</small></nav>
+    </header>
+    <main>
+      <section>
+        <div>
+          <small>Parts · Motion · Assembly</small>
+          <h1>What should change after a failed run?</h1>
+          <p>
+            Open the desk. Compare Deck 02 and Deck 07 at frame 15, then jump to the last sample. Only one rolls
+            back. Inspect the proposed change and see why it was withheld.
+          </p>
+          <div class="links">
+            <a href="RepairDesk/index.html">Open repair desk →</a
+            ><a href="Ridge96/viewer.html">Build Ridge 96</a>
+          </div>
+        </div>
+        <img
+          src="ridge96.png"
+          alt="The four-wheel Ridge 96 assembly with two motors and a removable upper stack"
+        />
+      </section>
+      <div class="grid">
+        <article>
+          <small>Simulation · 92 retries</small>
+          <h2>Did the brake arrive late?</h2>
+          <p>
+            Scrub two runs together. Compare the command to its arrival at the motors and the first loss of
+            support.
+          </p>
+          <a href="MotionStudy/Approach.html">Compare restarts →</a>
+        </article>
+        <article>
+          <small>Simulation · 38 retries</small>
+          <h2>Is any timing left to try?</h2>
+          <p>
+            See all five screened programs on each restart. Keep the inconclusive runs separate from the
+            failures.
+          </p>
+          <a href="MotionStudy/TimingAudit.html">Check every time →</a>
+        </article>
+        <article>
+          <small>Recorded trials · Rope 1</small>
+          <h2>Which explanation fits?</h2>
+          <p>
+            Two models match the crossing counts and disagree about a motor edit. Inspect what the camera
+            missed.
+          </p>
+          <a href="Investigation/index.html">Inspect the discrepancy →</a>
+        </article>
+      </div>
+      <details>
+        <summary>All build guides, changes and test plans</summary>
+        <ul>
+          <li>
+            <b>Ridge 96</b><a href="Ridge96/viewer.html">29-piece guide</a
+            ><a href="Ridge96/inventory.csv">Inventory</a><a href="Ridge96/TEST.md">Test plan</a
+            ><a href="Ridge112/viewer.html">Longer frame</a>
+          </li>
+          <li>
+            <b>Preloaded brake</b><a href="P88/viewer.html">P88</a><a href="P96/viewer.html">P96</a
+            ><a href="P88Fixed/viewer.html">Fixed P88</a><a href="P88/START.md">Camera setup</a>
+          </li>
+          <li>
+            <b>Move one stud</b><a href="V88/viewer.html">V88</a><a href="V96/viewer.html">V96</a
+            ><a href="V96/MOVE.md">Move the front drive</a>
+          </li>
+          <li>
+            <b>Wheel change</b><a href="Joint-K88/CHANGE.md">K88 exchange</a
+            ><a href="Joint-K88/after/viewer.html">Revised guide</a
+            ><a href="LandingB88/CHANGE.md">B88 timing edit</a>
+          </li>
+          <li>
+            <b>Video measurements</b><a href="CameraBrake/README.md">Camera brake</a
+            ><a href="Restart/README.md">Second measurement</a>
+          </li>
+          <li>
+            <b>Other assemblies</b><a href="Star8/viewer.html">Printed wheels</a
+            ><a href="RopeRetest/viewer.html">Recorded rope redesign</a>
+          </li>
+          <li>
+            <b>Evidence</b><a href="MotionStudy/README.md">Study notes</a
+            ><a href="Investigation/designs.csv">23 recorded designs</a
+            ><a href="MotionStudy/attempts.csv">Repair trials</a>
+          </li>
+        </ul>
+      </details>
+    </main>
+    <footer>
+      <p>
+        Keep power disconnected. The new repairs have no physical trials. Video examples are simulated.
+        Historical outcomes apply only to the exact recorded builds. Open the extracted folder to find the
+        control files, plans and licenses.
+      </p>
+    </footer>
+  </body>
+</html>

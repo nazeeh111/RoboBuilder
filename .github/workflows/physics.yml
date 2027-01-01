@@ -126,6 +126,7 @@ jobs:
           python -m unittest discover -s checks -p 'test_*.py'
           python -m pip install --only-binary=:all: pyserial==3.5
           python checks/bridge.py --serial
+          python -I checks/offline.py --out out/Offline --zip out/RoboBuilder-Offline.zip
           python checks/release.py
           python checks/observations.py out/release/Ridge96
           pilot=$(python -m forge.pilot register out/release/Ridge96 examples/pilot.json --out out/example-pilot)
@@ -144,6 +145,14 @@ jobs:
         run: python checks/physics.py
         env:
           RB_SUITE: ${{ inputs.suite }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: inputs.suite == 'release'
+        with:
+          name: RoboBuilder-Offline
+          path: out/RoboBuilder-Offline.zip
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: inputs.suite == 'release'
         with:

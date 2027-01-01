@@ -135,6 +135,10 @@ def parser():
     p.add_argument("--rerun", action="store_true")
     p = sub.add_parser("verify", help="verify a package and dry-run the IR commands")
     p.add_argument("package", type=Path)
+    p = sub.add_parser("investigate", help="inspect the rope mismatch, motor swaps and independent model test")
+    p.add_argument("--gallery", type=Path, help="optional local copy of the pinned gallery")
+    p.add_argument("--zip", type=Path, help="save an offline reader without the source video")
+    p.add_argument("--out", type=Path, required=True)
     p = sub.add_parser("replay", help="review a simulated rope crossing and its physical failure")
     p.add_argument("--gallery", type=Path, help="check out or use the pinned gallery and re-decode the clips")
     p.add_argument("--out", type=Path, default=Path("out/discrepancy.json"))
@@ -178,6 +182,11 @@ def parser():
 
 
 def handle(a):
+    if a.command == "investigate":
+        from checks.motion.cause_report import investigation
+
+        investigation(a.out, a.gallery, a.zip)
+        return
     if a.command in ("commission", "check-commission"):
         from .repair.commission_pack import cli
 

@@ -758,6 +758,85 @@ async function main() {
     }
     console.log('Verified all 92 camera records and synchronized comparisons');
   }
+  if (process.argv[6]) {
+    await send('Page.navigate', { url: pathToFileURL(path.resolve(process.argv[6])).href });
+    await waitFor('document.readyState==="complete"&&document.querySelectorAll("#designs tr").length===23');
+    await evaluate('document.fonts.ready.then(()=>true)');
+    for (const width of [1440, 900, 390, 320]) {
+      await send('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 1000,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      const info = await evaluate(String.raw`(()=>{
+        const ok=(v,k)=>{if(!v)throw Error(k)};
+        ok(db.results.probe==='supply60'&&$('model').options.length===7,'changed nomination');
+        const choose=m=>{$('model').value=m;$('model').dispatchEvent(new Event('change'))};
+        for(const v of $('model').options) {
+          choose(v.value);
+          ok($('matrix').children.length===4&&document.querySelectorAll('.virtual').length===2,'missing combinations');
+          ok([...document.querySelectorAll('.virtual')].every(e=>e.textContent.includes('No physical trial')),'invented physical score');
+          ok(document.documentElement.scrollWidth<=innerWidth+1,'rope overflow '+v.value+' '+innerWidth);
+        }
+        document.querySelector('[data-model=cord60]').click();
+        ok($('model').value==='cord60'&&$('conflict').textContent.includes('0 crossings out of three'),'unresolved counterexample');
+        ok($('matrix').children[1].textContent.includes('0 / 3 sim'),'cord intervention');
+        document.querySelector('[data-model=both]').click();
+        const total=$('totals').textContent;
+        ok(total.includes('10 / 22')&&total.includes('12 / 22'),'unpaired denominators');
+        $('omit').value='steps';$('omit').dispatchEvent(new Event('change'));
+        ok($('partial').textContent.includes('16 cases')&&$('partial').textContent.includes('9 right and the probe got 6 right'),'unpaired subset');
+        $('omit').value='';$('omit').dispatchEvent(new Event('change'));
+        for(const choice of $('witness').options){
+          $('witness').value=choice.value;$('witness').dispatchEvent(new Event('change'));
+          ok($('diagnosis').textContent.length>50&&$('totals').textContent===total,'diagnostic leak');
+          ok(document.documentElement.scrollWidth<=innerWidth+1,'witness overflow');
+        }
+        ok($('matrix').children[1].textContent.includes('3 / 3 sim'),'motor intervention');
+        $('time').value=83;$('time').dispatchEvent(new Event('input'));
+        ok($('caption').textContent.startsWith('Image unavailable'),'invented observation');
+        $('time').value=60;$('time').dispatchEvent(new Event('input'));
+        ok(!$('caption').textContent.includes('unavailable'),'lost visible position');
+        $('casesTitle').click();ok(document.documentElement.scrollWidth<=innerWidth+1,'table overflow');
+        $('casesTitle').click();
+        choose(db.results.probe);
+        ok($('missing').textContent.includes('unresolved')&&$('recommend').textContent.includes('measurement'),'lost exclusion');
+        scrollTo(0,0);
+        return [$('totals').children.length,$('designs').children.length,$('chart').querySelectorAll('polyline').length];
+      })()`);
+      assert.deepEqual(info, [2, 23, 2]);
+      if ([1440, 390].includes(width)) await capture('investigate-' + width);
+    }
+    console.log('Verified rope motion, two unbuilt combinations and 23 recorded comparisons.');
+  }
+  if (process.argv[7]) {
+    await send('Page.navigate', { url: pathToFileURL(path.resolve(process.argv[7])).href });
+    await waitFor('document.readyState==="complete"&&document.querySelector("img")?.naturalWidth>0');
+    await evaluate('document.fonts.ready.then(()=>true)');
+    for (const width of [1440, 900, 390, 320]) {
+      await send('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 1000,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      await evaluate(String.raw`(()=>{
+        const ok=(v,k)=>{if(!v) throw Error(k)};
+        const details=document.querySelector('details');
+        details.open=true;
+        const links=[...document.links];
+        ok(links.every(a=>a.protocol==='file:'&&a.textContent.trim()&&a.clientHeight>0),'missing offline link');
+        ok(links.length>=20&&links[0].getAttribute('href')==='RepairDesk/index.html','wrong route');
+        ok([...document.fonts].every(f=>f.status==='loaded'),'local type');
+        ok(document.documentElement.scrollWidth<=innerWidth+1,'library overflow');
+        details.open=false;scrollTo(0,0);
+        return true;
+      })()`);
+      if ([1440, 390].includes(width)) await capture('offline-' + width);
+    }
+    console.log('Verified the extracted offline workshop.');
+  }
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
   console.log('Desk offline and responsive. No network requests.');

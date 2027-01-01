@@ -227,7 +227,9 @@ jobs:
           python -m checks.motion.timing_audit --out out/TimingAudit.html
           node checks/motion/locate_controls.cjs
           python -m checks.motion.approach_view --out out/Approach.html
-          RB_PREVIEW=1 node checks/motion/browser.cjs out/Repair/index.html out/webcheck out/TimingAudit.html out/Approach.html
+          python -m forge investigate --out out/Inquiry
+          python -I checks/offline.py --out out/Offline
+          RB_PREVIEW=1 node checks/motion/browser.cjs out/Repair/index.html out/webcheck out/TimingAudit.html out/Approach.html out/Inquiry/index.html out/Offline/index.html
           python -m checks.motion.downloads out/webcheck
           python -m checks.motion.pixel_parity
           python -m checks.motion.parity

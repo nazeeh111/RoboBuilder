@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; font-src data:; script-src 'unsafe-inline';style-src 'unsafe-inline'"
+    />
+    <title>Where did the simulation go wrong? · RoboBuilder</title>
+    <style>
+      @font-face {
+        font-family: Plex;
+        src: url(data:font/ttf;base64,@SANS@);
+      }
+      @font-face {
+        font-family: Clock;
+        src: url(data:font/ttf;base64,@MONO@);
+      }
+      :root {
+        --ink: #102e2a;
+        --mid: #425b53;
+        --teal: #006953;
+        --border: #d0dbd3;
+        --red: #943813;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font:
+          16px/1.48 Plex,
+          system-ui,
+          sans-serif;
+        background: #f4f5ee;
+        color: var(--ink);
+        margin: 0;
+      }
+      main,
+      nav {
+        max-width: 1160px;
+        margin: auto;
+        padding: 0 26px;
+      }
+      header {
+        background: #0d302e;
+        color: white;
+      }
+      nav,
+      .spread {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      nav {
+        min-height: 64px;
+      }
+      nav b {
+        font-size: 20px;
+      }
+      small,
+      nav span,
+      .kicker,
+      output {
+        font:
+          13px Clock,
+          monospace;
+      }
+      .kicker {
+        color: var(--teal);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      nav span {
+        color: #bde8cb;
+      }
+      h1 {
+        font-size: clamp(32px, 4vw, 48px);
+        line-height: 1.13;
+        letter-spacing: -0.044em;
+        margin: 27px 0 9px;
+      }
+      h2 {
+        font-size: 23px;
+        letter-spacing: -0.025em;
+        line-height: 1.18;
+        margin: 6px 0 10px;
+      }
+      p {
+        margin: 6px 0 15px;
+        max-width: 83ch;
+      }
+      p:last-child {
+        margin-bottom: 0;
+      }
+      .layout,
+      .compare {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+        gap: 16px;
+        margin: 19px 0;
+      }
+      article,
+      section {
+        background: white;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        min-width: 0;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      select,
+      input {
+        font: inherit;
+        max-width: 100%;
+        accent-color: var(--teal);
+      }
+      select {
+        background: white;
+        color: var(--ink);
+        padding: 8px 12px;
+        border: 1px solid #a6bcb1;
+        border-radius: 6px;
+        width: 100%;
+      }
+      a {
+        color: var(--teal);
+      }
+      .note {
+        font-size: 14px;
+        color: var(--mid);
+      }
+      .warning {
+        border-left: 4px solid #c56021;
+        padding: 2px 0 2px 13px;
+        color: #753113;
+        margin: 15px 0;
+      }
+      #chart {
+        width: 100%;
+        margin: 10px 0 0;
+      }
+      #chart text {
+        font: 14px Clock;
+        fill: var(--mid);
+      }
+      #time {
+        flex: 1;
+        min-width: 130px;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      .legend span:before {
+        content: '';
+        display: inline-block;
+        width: 13px;
+        height: 4px;
+        background: var(--c);
+        margin: 0 6px 3px 0;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: right;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+      td,
+      th {
+        padding: 10px 7px;
+        border-bottom: 1px solid #dae3dc;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      td.pass {
+        font-weight: 600;
+        color: var(--teal);
+      }
+      td.fail {
+        color: var(--red);
+      }
+      tr.hot {
+        background: #fff3e7;
+      }
+      #matrix {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin: 14px 0;
+      }
+      .cell {
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        background: #f0f7f3;
+        border-radius: 8px;
+      }
+      .buttons {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 10px 0;
+      }
+      button {
+        padding: 9px 12px;
+        border-radius: 7px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        background: #fff;
+        color: var(--teal);
+        border: 1px solid #8aa09c;
+      }
+      button[aria-pressed='true'],
+      button:hover {
+        background: var(--teal);
+        color: white;
+      }
+      #diagnosis {
+        margin-top: 12px;
+      }
+      .cell.virtual {
+        background: #fff;
+        border-style: dashed;
+        border-color: #9fafad;
+      }
+      .cell b {
+        font-size: 22px;
+        display: block;
+        letter-spacing: -0.02em;
+      }
+      .cell small {
+        font-family: Plex;
+        display: block;
+      }
+      .cell span {
+        font-size: 13px;
+        color: var(--mid);
+      }
+      #events {
+        font-size: 14px;
+      }
+      section {
+        margin: 16px 0;
+      }
+      footer {
+        margin: 18px 0 54px;
+        color: var(--mid);
+        font-size: 14px;
+      }
+      details {
+        margin: 14px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .compare {
+        grid-template-columns: 1fr 1fr;
+      }
+      #recommend {
+        font-size: 23px;
+        font-weight: 600;
+      }
+      .accent {
+        color: var(--teal);
+      }
+      #numbers {
+        padding-top: 8px;
+      }
+      .trip {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 16px 0 0;
+      }
+      .metric {
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      .spell {
+        color: var(--mid);
+        font-size: 14px;
+      }
+      .metric + .spell {
+        margin-bottom: 9px;
+      }
+      @media (max-width: 790px) {
+        main,
+        nav {
+          padding-inline: 13px;
+        }
+        .layout,
+        .compare {
+          display: block;
+        }
+        article,
+        section {
+          margin: 12px auto;
+          padding: 14px;
+        }
+        nav {
+          padding-block: 10px;
+          gap: 3px;
+        }
+        nav span {
+          font-size: 11px;
+        }
+        .cell {
+          padding: 9px;
+        }
+        h2 {
+          font-size: 20px;
+        }
+        .cell b {
+          font-size: 19px;
+        }
+        .legend {
+          gap: 9px;
+        }
+        #chart text {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav><b>RoboBuilder / Discrepancy</b><span>ROPE 1 · HISTORICAL REPLAY</span></nav>
+    </header>
+    <main>
+      <h1>Why did the robot stay at the edge?</h1>
+      <p>
+        The original simulation predicted a crossing in 5.639 s. The recorded robot failed three times. The
+        authors changed both the mechanism and the motor program. Could the same evidence justify a different
+        explanation?
+      </p>
+      <div class="layout">
+        <article>
+          <span class="kicker" id="source"></span>
+          <h2>Travel from the first position</h2>
+          <p class="note">
+            Each trace uses its own starting separation as one unit. The camera measures screen motion. The
+            simulator measures the drum centres in space.
+          </p>
+          <div class="legend">
+            <span style="--c: #08795c">Image range</span><span style="--c: #465d93">Original model</span
+            ><span style="--c: #bd4b12">Selected model</span>
+          </div>
+          <svg
+            id="chart"
+            viewBox="0 0 600 263"
+            role="img"
+            aria-label="Displacement traces scaled by their own initial separation"
+          ></svg>
+          <div class="spread">
+            <label for="time">Sample</label
+            ><input id="time" type="range" min="0" max="83" step="1" value="66" /><output id="readout"></output>
+          </div>
+          <div class="note" id="caption" role="status"></div>
+          <p class="warning" id="uncertainty"></p>
+          <p class="note">
+            Sample zero is the beginning of the clip or the simulated launch. Exact physical GO is unknown. The
+            clocks are independent. Missing pairs leave a gap.
+          </p>
+        </article>
+        <article>
+          <label for="model">Compare assumptions</label
+          ><select id="model"></select>
+          <p class="note" id="modelNote"></p>
+          <h2>Separate the two changes</h2>
+          <p class="note">
+            Each box shows simulated crossings out of three. Dashed boxes have no matching hardware
+            observations.
+          </p>
+          <div id="matrix"></div>
+          <p id="events"></p>
+          <p class="note" id="missing"></p>
+        </article>
+      </div>
+      <section>
+        <div class="kicker">Two explanations, opposite predictions</div>
+        <h2>Would a motor edit alone have worked?</h2>
+        <p id="conflict"></p>
+        <div class="buttons">
+          <button type="button" data-model="cord60">See the cord model</button>
+          <button type="button" data-model="both">See the motor and axle model</button>
+          <button type="button" data-model="supply60">Return to the stress test</button>
+        </div>
+        <p class="note">
+          We chose this contrast after scoring. Neither model explains the full motion. The three-loop body is
+          outside the current rules.
+        </p>
+      </section>
+      <section>
+        <div class="kicker">Independent designs · fixed nomination</div>
+        <h2>Does the proposed change improve the other predictions?</h2>
+        <p id="probe"></p>
+        <p class="note">
+          Every paired check uses the same submitted file and the numbered first attempt. The model selector saw
+          none of these outcomes. Labels were already public.
+        </p>
+        <div id="numbers" class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Correct / paired</th>
+                <th>False passes / predicted</th>
+                <th>Missed crossings</th>
+              </tr>
+            </thead>
+            <tbody id="totals"></tbody>
+          </table>
+        </div>
+        <p id="trade"></p>
+        <label for="omit">Check sensitivity to a single obstacle</label>
+        <select id="omit">
+          <option value="">All paired designs</option>
+          <option value="steps">Leave out Steps</option>
+          <option value="seesaw">Leave out Seesaw</option>
+          <option value="bridge">Leave out Bridge</option>
+          <option value="bumps">Leave out Bumps</option>
+        </select>
+        <p class="warning" role="status" id="partial"></p>
+        <p id="change" class="note"></p>
+        <p id="bounds" class="note" hidden></p>
+        <details>
+          <summary id="casesTitle"></summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Design</th>
+                  <th>Try zero</th>
+                  <th>Original</th>
+                  <th>Probe</th>
+                </tr>
+              </thead>
+              <tbody id="designs"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <div class="compare">
+        <article>
+          <div class="kicker">Decision</div>
+          <p id="recommend"></p>
+          <ul id="reasons"></ul>
+        </article>
+        <article>
+          <div class="kicker">Next evidence to request</div>
+          <h2>Watch the drive before replacing it</h2>
+          <p>
+            Keep the original robot unpowered. Inspect the gear mesh and independently check the cord geometry.
+            Request a calibrated side recording of the motor shaft, front drum and rail edge with the command
+            clock visible.
+          </p>
+          <label for="witness">What can an independent recording resolve?</label>
+          <select id="witness">
+            <option value="unknown">The existing view is inconclusive</option>
+            <option value="shaft">The motor shaft stays still</option>
+            <option value="drum">The shaft turns but the drum stays still</option>
+            <option value="slip">The drum turns but the chassis stays still</option>
+            <option value="travel">The chassis travels and stops later</option>
+          </select>
+          <p id="diagnosis" role="status"></p>
+          <p class="note">
+            This checklist changes no scores or model parameters. No trial is requested on the out-of-rule body.
+          </p>
+        </article>
+      </div>
+      <footer>
+        The original three-loop design is outside the current two-loop rule. No hardware was operated. No new
+        program inherits a physical result. See results.json and designs.csv for exact digests, trial identities
+        and exclusions.
+        <details>
+          <summary>How were timeouts handled?</summary>
+          <p id="coverage"></p>
+        </details>
+        <details>
+          <summary>Font license</summary>
+          <pre>@OFL@</pre>
+        </details>
+      </footer>
+    </main>
+    <script id="data" type="application/json">
+      @DATA@
+    </script>
+    <script>
+      'use strict';
+      const $ = (s) => document.getElementById(s);
+      const db = JSON.parse($('data').textContent),
+        res = db.results,
+        comparison = res.comparison;
+      const modelNames = {
+        released: 'Released model',
+        supply80: 'Motor scale × 0.80',
+        axle2: 'Axle friction × 2',
+        cord60: 'Cord tension × 0.60',
+        supply60: 'Motor scale × 0.60',
+        axle4: 'Axle friction × 4',
+        both: 'Motor scale × 0.80 and friction × 2',
+      };
+      const bodies = ['original/original', 'original/redesign', 'redesign/original', 'redesign/redesign'];
+      const set = (k, v) => ($(k).textContent = v),
+        fmt = (v) => (v == null ? 'unavailable' : v.toFixed(2));
+      for (const [k, v] of Object.entries(modelNames)) $('model').add(new Option(v, k));
+      $('model').value = res.probe;
+      set('source', db.fresh ? 'Two readers · decoded local clip' : 'Two readers · stored measurements');
+      set(
+        'uncertainty',
+        db.camera.gaps.length +
+          ' of 84 frames lack an agreed pair. The complete travel test is inconclusive. This leaves the nomination as a stress test only.',
+      );
+      function chart() {
+        const m = $('model').value,
+          n = +$('time').value,
+          x = (i) => 51 + i * 6.38,
+          y = (v) => 226 - 19.5 * v,
+          raw = res.plain_travel.released,
+          alt = res.plain_travel[m],
+          e = db.camera.envelope;
+        let s = '';
+        for (let j = 0; j <= 10; j += 2)
+          s +=
+            '<path d="M51 ' +
+            y(j) +
+            ' H581" stroke="#dae1da"/><text text-anchor="end" x="41" y="' +
+            (y(j) + 5) +
+            '">' +
+            j +
+            '</text>';
+        for (let i = 0; i <= 6; i++)
+          s += '<text x="' + x(12 * i) + '" y="249" text-anchor="middle">' + i + 's</text>';
+        for (let i = 0; i < e.length; i++)
+          if (e[i])
+            s +=
+              '<path d="M' +
+              x(i) +
+              ' ' +
+              y(e[i][0]) +
+              ' V' +
+              y(e[i][1]) +
+              '" stroke="#08795c" stroke-opacity=".62" stroke-width="6.5"/>';
+        function path(row, c, dash) {
+          if (!row) return '';
+          return (
+            '<polyline points="' +
+            row.map((v, i) => x(i) + ',' + y(v)).join(' ') +
+            '" fill="none" stroke="' +
+            c +
+            '" stroke-width="3" stroke-dasharray="' +
+            dash +
+            '"/>'
+          );
+        }
+        s += path(raw, '#465d93', 'none') + path(alt, '#bd4b12', '7 4');
+        s += '<path d="M' + x(n) + ' 15 V231" stroke="#0a332c" stroke-width="1.6"/>';
+        $('chart').innerHTML = s;
+        set('readout', n + ' / 83 · ' + (n / 12).toFixed(2) + ' s');
+        set(
+          'caption',
+          (e[n] ? 'Image ' + fmt(e[n][0]) + ' – ' + fmt(e[n][1]) : 'Image unavailable') +
+            ' · Original ' +
+            fmt(raw[n]) +
+            ' · Selected ' +
+            fmt(alt?.[n]),
+        );
+      }
+      const swaps = res.unbuilt_predictions_given_matches['original/redesign'];
+      set(
+        'conflict',
+        'Both models reproduce zero original crossings and three redesign crossings. On the original body with the revised program, the cord model predicts ' +
+          swaps.cord60 +
+          ' crossings out of three. The motor and axle model predicts ' +
+          swaps.both +
+          '. No one tested that combination in the recorded trials.',
+      );
+      const nextEvidence = {
+        unknown:
+          'Find a view that shows the shaft, drum and chassis in the same frames. No motor edit or model change is supported.',
+        shaft:
+          'Verify the command receipt and launch marker first. Inspect the isolated drivetrain for binding before interpreting a supply change.',
+        drum: 'Check that the two marks are on the driven path. Inspect the pinion, shaft engagement and gear mesh with power isolated. More motor time cannot restore a disconnected shaft.',
+        slip: 'Compare rim travel with motion against a fixed scale. Check cord contact, sag and alignment before blaming the motor.',
+        travel:
+          'Locate the first lost support or contact in the fixed side view. Align that frame with command receipt and check the gap to the obstacle edge.',
+      };
+      $('witness').onchange = () => set('diagnosis', nextEvidence[$('witness').value]);
+      $('witness').onchange();
+      for (const button of document.querySelectorAll('[data-model]'))
+        button.onclick = () => {
+          $('model').value = button.dataset.model;
+          render();
+          $('model').focus({ preventScroll: true });
+          $('model').closest('article').scrollIntoView({ block: 'start' });
+        };
+      function render() {
+        const m = $('model').value,
+          panel = res.motor_and_body[m];
+        for (const b of document.querySelectorAll('[data-model]'))
+          b.setAttribute('aria-pressed', String(b.dataset.model === m));
+        const change = db.nomination.original[m];
+        set(
+          'modelNote',
+          change
+            ? change.crossings +
+                ' of 3 simulated passes for the original build. Maximum travel across conditions was ' +
+                fmt(change.worst_travel) +
+                ' drum spacings.'
+            : 'Incomplete comparison.',
+        );
+        $('matrix').replaceChildren();
+        for (const k of bodies) {
+          const r = panel[k],
+            b = k.split('/'),
+            node = document.createElement('div');
+          node.className = 'cell' + (r.physical_crossings === null ? ' virtual' : '');
+          const label = b[0] === 'original' ? 'Original body' : 'Rebuilt body';
+          for (const [tag, text] of [
+            ['small', label],
+            ['small', b[1] === 'original' ? 'Original program' : 'Revised program'],
+            ['b', r.missing === 3 ? 'Unresolved' : r.passed + ' / ' + (3 - r.missing) + ' sim'],
+            [
+              'span',
+              r.physical_crossings === null ? 'No physical trial' : r.physical_crossings + ' / 3 recorded',
+            ],
+          ]) {
+            const el = document.createElement(tag);
+            el.textContent = text;
+            node.append(el);
+          }
+          $('matrix').append(node);
+        }
+        set(
+          'events',
+          'Original control used level 6 and a 7.30 s brake. Revised control used level 7 and a 16.00 s brake. Counts use the nominal, offset and delayed conditions.',
+        );
+        const missing = Object.values(panel).reduce((count, cell) => count + cell.missing, 0);
+        set(
+          'missing',
+          missing
+            ? missing +
+                ' of 12 runs remain unresolved for this model. Excluded attempts are absent from both counts.'
+            : 'All 12 runs have usable results for this model.',
+        );
+        chart();
+      }
+      function row(table, values, highlight) {
+        const el = $(table).insertRow();
+        if (highlight) el.className = 'hot';
+        for (const value of values) {
+          const cell = el.insertCell();
+          cell.textContent = value;
+          if (value === 'Pass' || value === 'Fail') cell.className = value.toLowerCase();
+        }
+      }
+      const label = (x) => (x == null ? 'Unknown' : x ? 'Pass' : 'Fail');
+      set(
+        'probe',
+        modelNames[res.probe] +
+          ' was fixed before running the comparison. Changing the model above affects the rope display only.',
+      );
+      const paired = db.designs.filter((d) => d.released !== null && d.probe !== null);
+      const numberCorrect = (a, k) => a.filter((d) => d[k] === d.crossed).length;
+      for (const m of ['released', 'probe']) {
+        const passes = paired.filter((d) => d[m]);
+        row('totals', [
+          m === 'released' ? 'Original' : 'Probe',
+          numberCorrect(paired, m) + ' / ' + paired.length,
+          passes.length
+            ? passes.filter((d) => !d.crossed).length + ' / ' + passes.length
+            : 'No passes predicted',
+          paired.filter((d) => !d[m] && d.crossed).length,
+        ]);
+      }
+      $('omit').onchange = () => {
+        const rows = paired.filter((d) => d.obstacle !== $('omit').value);
+        const correct = numberCorrect(rows, 'released'),
+          proposed = numberCorrect(rows, 'probe');
+        set(
+          'partial',
+          'On these ' +
+            rows.length +
+            ' cases the original model got ' +
+            correct +
+            ' right and the probe got ' +
+            proposed +
+            ' right. ' +
+            ($('omit').value
+              ? 'Only this line changes. The full comparison stays above.'
+              : 'Try leaving out Steps. The direction of the gain reverses.'),
+        );
+      };
+      $('omit').onchange();
+      set(
+        'trade',
+        'On the paired designs, the probe withdrew ' +
+          comparison.prevented_false_passes.length +
+          ' false passes. It also rejected ' +
+          comparison.new_misses.length +
+          ' actual crossings that the original model predicted correctly.',
+      );
+      if (comparison.excluded.length) {
+        $('bounds').hidden = false;
+        const [lo, hi] = comparison.difference_bounds_pp;
+        set(
+          'bounds',
+          'If every missing prediction could be right or wrong, the accuracy change on all ' +
+            comparison.assigned +
+            ' designs ranges from ' +
+            fmt(lo) +
+            ' to ' +
+            fmt(hi) +
+            ' points.',
+        );
+      }
+      set(
+        'change',
+        comparison.paired +
+          ' of ' +
+          comparison.assigned +
+          ' builds had both predictions. Paired accuracy changed by ' +
+          fmt(comparison.paired_difference_pp) +
+          ' percentage points. The descriptive 95% interval runs from ' +
+          fmt(comparison.paired_interval_pp?.[0]) +
+          ' to ' +
+          fmt(comparison.paired_interval_pp?.[1]) +
+          ' points across four obstacle groups.',
+      );
+      set(
+        'casesTitle',
+        'Review all ' + comparison.assigned + ' recorded builds · ' + comparison.paired + ' paired',
+      );
+      for (const d of db.designs)
+        row('designs', [d.case, label(d.crossed), label(d.released), label(d.probe)], d.probe !== d.released);
+      set(
+        'coverage',
+        res.reruns +
+          ' of the ' +
+          res.total_simulations +
+          ' rope simulations reached the elapsed-time cap. ' +
+          res.completed_timeouts +
+          ' received a full verdict after all 84 drum samples matched exactly. An earlier failed comparison also disqualifies a result. ' +
+          res.missing +
+          ' unresolved. See prefix_checks in results.json.',
+      );
+      set('recommend', res.recommendation);
+      for (const message of res.reasons) {
+        const li = document.createElement('li');
+        li.textContent = message;
+        $('reasons').append(li);
+      }
+      $('time').oninput = chart;
+      $('model').onchange = render;
+      render();
+    </script>
+  </body>
+</html>
