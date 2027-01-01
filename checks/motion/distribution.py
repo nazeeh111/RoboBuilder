@@ -12,6 +12,7 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from checks.motion import timing_audit
 from checks.motion.after import TABLES
 from forge.io import ROOT, digest, read, require, sha
 from forge.repair import event, handoff, passage_pack, preload_pack, restart, studio
@@ -37,6 +38,13 @@ The two return-gallery files describe measurement coverage and errors on
 historical imagery only. Keep them separate from simulated results.
 For experiment plans, source code and interpretation see
 https://github.com/nazeeh111/RoboBuilder/tree/main/study/motion
+
+Open TimingAudit.html in a browser. It runs offline. Start with the two
+clocks on P88. Compare the 3.05 s request to the time the brake actually
+arrived. Select No time held for the 12 remaining failures. The interactive
+view covers all 190 case and program combinations and displays a question
+mark wherever the solver failed. See unused.csv, prefix-results.json and
+early-results.json for the post-score diagnostics.
 
 - attempts.csv has one row per case and method. Always compare methods
   within a study. Several studies reuse first starts. Never pool these rows
@@ -129,6 +137,8 @@ def verify_study(files):
         "README.md": INTRO.encode(),
         "expected.json": (HERE / "expected.json").read_bytes(),
         **{k: (HERE / k).read_bytes() for k in EXTRA},
+        timing_audit.NAME: timing_audit.html().encode(),
+        "OFL.txt": (studio.VIEWER / "fonts/OFL.txt").read_bytes(),
     }
     require(
         set(files) == set(required) | set(SCORES) and all(files[k] == v for k, v in required.items()),
@@ -299,6 +309,8 @@ def build(folder):
             "README.md": INTRO.encode(),
             "expected.json": (HERE / "expected.json").read_bytes(),
             **{k: (scores / k).read_bytes() for k in (*SCORES, *EXTRA)},
+            timing_audit.NAME: timing_audit.html().encode(),
+            "OFL.txt": (studio.VIEWER / "fonts/OFL.txt").read_bytes(),
         },
     )
     data = studio.payload(read(HERE / "desk.json"))

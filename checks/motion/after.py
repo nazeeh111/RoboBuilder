@@ -10,9 +10,11 @@ from pathlib import Path
 from checks.motion import (
     beam_test,
     clock_report,
+    early,
     mount_test,
     passage_gate,
     passage_report,
+    prefix,
     preload_films,
     preload_gate,
     preload_report,
@@ -23,6 +25,7 @@ from checks.motion import (
     rise_test,
     slope_report,
     slope_test,
+    unused,
 )
 from forge.io import ROOT, read, require, sha
 from forge.repair.chassis import HERE
@@ -30,6 +33,10 @@ from forge.repair.chassis import HERE
 PAIRS = ("clock-retro", "clock-retry", "return-sim", "return-gallery", "beam", "mount", "rise", "preload")
 TABLES = (
     "slope.csv",
+    "unused.csv",
+    "unused-results.json",
+    "prefix-results.json",
+    "early-results.json",
     "slope.json",
     *(f"{name}{suffix}" for name in PAIRS for suffix in (".csv", "-results.json")),
 )
@@ -126,6 +133,24 @@ def chronology():
     same("a819dad", ["checks/motion/passage_gate.py"])
     sequence("preload", "ba9cf3b", "050fac9", "79b9036", "780bd94", preload_test.FILES)
     deposit("050fac9", "ba9cf3b", "preload-gate.json")
+    deposit(
+        "8e95402", "780bd94", "preload-films.json", *[n + "-SIM.mp4" for n, k, arm in preload_films.tasks()]
+    )
+    for old, start, last, stem, study in (
+        ("780bd94", "b9fa4c2", "5712e5c", "unused", "UNUSED_PLAN.md"),
+        ("5712e5c", "a1c2a2a", "b173202", "prefix", "PREFIX_PLAN.md"),
+        ("b173202", "f8be5dd", "1cef2a6", "early", "EARLY_PLAN.md"),
+    ):
+        require(order[full(old)] > order[full(start)] > order[full(last)], "unexpected diagnostic chronology")
+        same(start, ["checks/motion/" + stem + ".py", "study/motion/" + study])
+        deposit(last, start, stem + ".json", stem + "-results.json")
+        records[stem] = [full(start), full(last)]
+    deposit(
+        "5712e5c",
+        "b9fa4c2",
+        "unused.csv",
+        *["unused-centres/" + str(a) + ".json" for a in preload_test.ANGLES],
+    )
     names = sorted(checked)
     require(all((ROOT / n).is_file() and not (ROOT / n).is_symlink() for n in names), "missing evidence")
     actual = git("hash-object", "--stdin-paths", data=("\n".join(names) + "\n").encode())
@@ -150,6 +175,9 @@ def recreate(out: Path, history_check=True):
     preload_gate.verify(read(preload_gate.GATE))
     preload_report.report(out)
     preload_films.check()
+    unused.grade(out)
+    prefix.inspect(read(prefix.LEDGER), out)
+    early.check(read(early.EARLY), out)
     for name in TABLES:
         require((out / name).read_bytes() == (HERE / name).read_bytes(), "different result · " + name)
     result["tables"] = {n: sha(out / n) for n in TABLES}
