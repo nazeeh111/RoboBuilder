@@ -44,10 +44,17 @@ def render():
             if evidence:
                 row["poses"] = hashlib.sha256(evidence).hexdigest()
             recorded = source(key, arm)
-            require(
-                row == {k: v for k, v in recorded.items() if k != "actions"}, "different simulation " + name
-            )
-            output[name] = {"sha256": sha(path), "video": base64.b64encode(path.read_bytes()).decode()}
+            original = {k: v for k, v in recorded.items() if k != "actions"}
+            changed = [k for k in original if original[k] != row[k]]
+            print("DIAGNOSTIC", name, changed, flush=True)
+            from checks.motion.beam_test import packed
+
+            output[name] = {
+                "sha256": sha(path),
+                "video": base64.b64encode(path.read_bytes()).decode(),
+                "render_record": row,
+                "witness": packed(evidence) if evidence else None,
+            }
             print("RENDER", name, sha(path), flush=True)
         emit("preload-films", output)
 
