@@ -1,0 +1,99 @@
+{
+  "cases": {
+    "248/00/P96": {
+      "loss_seen_at_all_times": false,
+      "same_prefix_bytes": true,
+      "times": {
+        "2750": {
+          "first_loss_s": 2.87,
+          "independent_goal": null,
+          "no_brake": true,
+          "observed": false,
+          "same_as_first": false,
+          "samples": 295
+        },
+        "2850": {
+          "first_loss_s": 2.87,
+          "independent_goal": null,
+          "no_brake": true,
+          "observed": false,
+          "same_as_first": false,
+          "samples": 295
+        },
+        "2900": {
+          "first_loss_s": 2.87,
+          "independent_goal": null,
+          "no_brake": true,
+          "observed": false,
+          "same_as_first": false,
+          "samples": 295
+        },
+        "3000": {
+          "first_loss_s": 2.87,
+          "independent_goal": null,
+          "no_brake": true,
+          "observed": false,
+          "same_as_first": false,
+          "samples": 295
+        },
+        "3050": {
+          "first_loss_s": 2.87,
+          "independent_goal": null,
+          "no_brake": true,
+          "observed": false,
+          "same_as_first": false,
+          "samples": 295
+        }
+      }
+    },
+    "273/05/P96": {
+      "loss_seen_at_all_times": false,
+      "same_prefix_bytes": true,
+      "times": {
+        "2750": {
+          "first_loss_s": 2.78,
+          "independent_goal": null,
+          "no_brake": true,
+          "observed": false,
+          "same_as_first": false,
+          "samples": 287
+        },
+        "2850": {
+          "first_loss_s": 2.78,
+          "independent_goal": null,
+          "no_brake": true,
+          "observed": false,
+          "same_as_first": false,
+          "samples": 287
+        },
+        "2900": {
+          "first_loss_s": 2.78,
+          "independent_goal": null,
+          "no_brake": true,
+          "observed": false,
+          "same_as_first": false,
+          "samples": 287
+        },
+        "3000": {
+          "first_loss_s": 2.78,
+          "independent_goal": null,
+          "no_brake": true,
+          "observed": false,
+          "same_as_first": false,
+          "samples": 287
+        },
+        "3050": {
+          "first_loss_s": 2.78,
+          "independent_goal": null,
+          "no_brake": true,
+          "observed": false,
+          "same_as_first": false,
+          "samples": 287
+        }
+      }
+    }
+  },
+  "executions": 10,
+  "physical_pass": null,
+  "scope": "Independent short captures before any brake. No change to ten-second failures or 3.4 s audit."
+}
