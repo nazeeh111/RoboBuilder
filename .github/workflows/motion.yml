@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [locate, approach-gate, approach-first, approach-retry, reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, landmark-first, landmark-retry, window-gate, window-first, window-retry, hubs, optical-films, return-views, mount-first, mount-retry, mount-reference, rise-first, rise-retry, passage-gate, preload-gate, preload-first, preload-retry, unused, prefix, early, commission-screen, commission-challenge, commission-new, preload-films, passage-films, beam-preview, beam-first, beam-retry, clock-first, clock-retry, clock-retro, slope-gate, slope-first, slope-retry, replay]
+        options: [approach-films, locate, approach-gate, approach-first, approach-retry, reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, landmark-first, landmark-retry, window-gate, window-first, window-retry, hubs, optical-films, return-views, mount-first, mount-retry, mount-reference, rise-first, rise-retry, passage-gate, preload-gate, preload-first, preload-retry, unused, prefix, early, commission-screen, commission-challenge, commission-new, preload-films, passage-films, beam-preview, beam-first, beam-retry, clock-first, clock-retry, clock-retro, slope-gate, slope-first, slope-retry, replay]
         required: true
 permissions:
   contents: read
@@ -119,6 +119,11 @@ jobs:
           MUJOCO_GL: glfw
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: xvfb-run -a python -m checks.motion.approach_test "$MODE" --job "$BLOCK"
+      - if: inputs.stage == 'approach-films'
+        env:
+          MUJOCO_GL: glfw
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: xvfb-run -a python -m checks.motion.approach_films
       - if: inputs.stage == 'approach-gate'
         env:
           FRAME: ${{ matrix.frame }}
