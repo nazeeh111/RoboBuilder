@@ -61,7 +61,8 @@ select:focus-visible {
   outline: 3px solid var(--green);
   outline-offset: 3px;
 }
-button[aria-pressed='true'] {
+.toggle button[aria-pressed='true'] {
+  box-shadow: 0 1px 2px #20343524;
   background: white;
   border-color: #b7c3c1;
   color: var(--ink);

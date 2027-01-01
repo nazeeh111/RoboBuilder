@@ -5,7 +5,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [pilot, cell, judge, browser, twins, second, refinement, rated]
+        options: [pilot, cell, judge, browser, twins, second, refinement, rated, release]
         required: true
 permissions:
   contents: read
@@ -50,3 +50,14 @@ jobs:
         run: python -m checks.joint.refinement mj study/joint/refinement
       - if: inputs.stage == 'rated'
         run: python -m checks.joint.refinement mj study/joint/tolerance --ratings
+      - if: inputs.stage == 'release'
+        run: |
+          python -m unittest checks.test_joint checks.test_joint_lab checks.test_joint_fabricate
+          python -m checks.joint.reproduce
+          python -m checks.joint.results
+          python -m checks.joint.comparison
+          python -m checks.joint.release
+          python -m forge.joint verify out/JointLab/lift
+          python -m forge.joint verify out/JointLab/press
+          python -I out/JointLab/press/Player.py >out/dry.csv
+          RB_PREVIEW=1 node checks/joint/browser.cjs out/JointLab/index.html out/screens

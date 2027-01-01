@@ -128,6 +128,14 @@ async function main() {
       mobile: false,
     });
     await pause(200);
+    await evaluate('C("press");C("trial2");C("inspectCase");true');
+    assert.ok(
+      await evaluate(
+        'E("challenge").getAttribute("aria-pressed")==="true" && E("trial1").getAttribute("aria-pressed")==="true"',
+      ),
+    );
+    await evaluate('C("reveal");C("alternate");true');
+    assert.ok(await evaluate('E("trial3").getAttribute("aria-pressed")==="true" && E("grade").hidden'));
     for (const task of ['lift', 'press', 'challenge']) {
       await evaluate('C("' + task + '");true');
       for (let trial = 0; trial < 4; trial++) {
@@ -144,7 +152,8 @@ async function main() {
           await evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'),
           'overflow ' + width,
         );
-        if (task === 'challenge' && trial === 1 && [1440,390].includes(width)) await capture('challenge'+width);
+        if (task === 'challenge' && trial === 1 && [1440, 390].includes(width))
+          await capture('challenge' + width);
         await evaluate('C("box");C("reveal");true');
       }
     }
@@ -152,6 +161,33 @@ async function main() {
   }
   await evaluate('E("time").value="0";E("time").dispatchEvent(new Event("input"));C("play");true');
   await waitFor('Number(E("time").value)>3');
+  if (fs.existsSync(path.join(path.dirname(file), 'physical.html'))) {
+    await evaluate('document.querySelector("a[href=\\"physical.html\\"]").click();true');
+    await waitFor('document.getElementById("pick")?.options.length===179');
+    await evaluate('document.fonts.ready.then(()=>true)');
+    assert.ok(await evaluate('document.getElementById("v2").textContent==="?"'));
+    await evaluate('document.getElementById("reveal").click();true');
+    assert.ok(await evaluate('document.getElementById("interpret").textContent.includes("false pass")'));
+    for (const width of [390, 1080]) {
+      await send('Emulation.setDeviceMetricsOverride', {
+        width,
+        height: 910,
+        deviceScaleFactor: 1,
+        mobile: false,
+      });
+      await pause(160);
+      assert.ok(await evaluate('document.documentElement.scrollWidth<=window.innerWidth+1'));
+      await capture('physical' + width);
+    }
+    assert.ok(
+      await evaluate(`Array.from(document.getElementById("pick").options,(o,i)=>{
+      const n=document.getElementById("pick");n.selectedIndex=i;n.dispatchEvent(new Event("change"));
+      if(document.getElementById("v2").textContent!=="?")return false;
+      document.getElementById("reveal").click();
+      return document.getElementById("v2").textContent.endsWith("°")}).every(Boolean)`),
+    );
+    console.log('Verified every recorded change');
+  }
   assert.deepEqual(errors, []);
   assert.deepEqual(external, []);
 }

@@ -17,8 +17,8 @@
   const limits = (curves) => curves[0].map((_, i) => curves.map((c) => c[i]).sort((a, b) => a - b));
   const median = (a) => (a[Math.floor((a.length - 1) / 2)] + a[Math.floor(a.length / 2)]) / 2;
   const names = { box: 'Box2D', mj: 'MuJoCo' };
-  let task = 'lift',
-    index = 3,
+  let task = 'challenge',
+    index = 1,
     revealed = false,
     judge = 'box',
     hypothesis = -1;

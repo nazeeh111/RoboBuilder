@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Recorded trials · RoboBuilder</title>
+    <style>
+      __FONTS__ * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: #172829;
+        background: #f4f7f6;
+        font:
+          16px/1.5 Plex,
+          system-ui;
+      }
+      main,
+      nav {
+        margin: auto;
+        width: min(94%, 1060px);
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 0;
+        border-bottom: 1px solid #ccd7d6;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0.35em 0 0.65em;
+      }
+      h1 {
+        font-size: clamp(1.75rem, 4vw, 2.3rem);
+        line-height: 1.18;
+        margin-top: 1em;
+      }
+      h2 {
+        font-size: 20px;
+      }
+      a {
+        color: #176655;
+      }
+      p {
+        color: #40595a;
+        max-width: 80ch;
+      }
+      main {
+        padding: 0 0 50px;
+      }
+      .case {
+        padding: clamp(12px, 3vw, 32px);
+        border: 1px solid #ccd7d6;
+        border-radius: 10px;
+        margin: 24px 0 14px;
+        background: white;
+      }
+      select,
+      button {
+        font: inherit;
+        color: inherit;
+        padding: 9px;
+        border: 1px solid #b4c3c2;
+        background: white;
+        border-radius: 6px;
+        max-width: 100%;
+      }
+      select {
+        width: 100%;
+        margin: 4px 0 14px;
+      }
+      button {
+        background: #15282a;
+        color: white;
+        padding: 10px 18px;
+        cursor: pointer;
+      }
+      label {
+        font-weight: bold;
+        font-size: 14px;
+      }
+      .tag {
+        font-size: 14px;
+        color: #794414;
+      }
+      .rows {
+        margin: 22px 0;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 160px 1fr 110px;
+        gap: 16px;
+        align-items: center;
+        margin: 16px 0;
+      }
+      .track {
+        height: 16px;
+        background: #edf1f0;
+        border-radius: 2px;
+        position: relative;
+      }
+      .line {
+        position: absolute;
+        top: -7px;
+        bottom: -7px;
+        border-left: 1px dashed #233;
+      }
+      .bar {
+        height: 100%;
+        background: #ba5224;
+      }
+      .row b {
+        font:
+          19px 'Plex Mono',
+          monospace;
+        text-align: right;
+      }
+      #forecast {
+        background: #426b88;
+      }
+      #after {
+        background: #047356;
+      }
+      .code {
+        font:
+          13px 'Plex Mono',
+          monospace;
+        overflow-wrap: anywhere;
+      }
+      #interpret {
+        color: #613911;
+        font-weight: 600;
+        margin-top: 16px;
+      }
+      #more {
+        padding-top: 1em;
+      }
+      footer {
+        margin: 28px 0;
+        font-size: 14px;
+        color: #415956;
+      }
+      @media (max-width: 600px) {
+        .row {
+          grid-template-columns: 1fr 88px;
+          gap: 4px;
+        }
+        .track {
+          grid-row: 2;
+          grid-column: 1/-1;
+        }
+        .row b {
+          font-size: 17px;
+        }
+        .row {
+          margin: 20px 0;
+        }
+        nav {
+          font-size: 14px;
+        }
+        select {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav><a href="index.html">← Simulated redesign</a><strong class="tag">Physical recordings</strong></nav>
+    <main>
+      <h1>Predict a change before seeing it</h1>
+      <p>
+        One low-gain recording and a drawing were available. The experimenters had also recorded the joint with
+        different controller settings. We filed our predictions before scoring those later settings.
+      </p>
+      <div class="case">
+        <label for="pick">Recorded change · 179 held trials across 21 setups</label>
+        <select id="pick"></select>
+        <h2 id="title"></h2>
+        <p id="settings"></p>
+        <p>
+          Mean distance from the command over six seconds, in degrees. Smaller is better. The dashed line marks
+          the 5° target.
+        </p>
+        <div class="rows">
+          <div class="row">
+            Initial recording
+            <div class="track">
+              <div class="bar" id="before"></div>
+              <i class="line"></i>
+            </div>
+            <b id="v0"></b>
+          </div>
+          <div class="row">
+            Forecast
+            <div class="track">
+              <div class="bar" id="forecast"></div>
+              <i class="line"></i>
+            </div>
+            <b id="v1"></b>
+          </div>
+          <div class="row">
+            Recorded result
+            <div class="track">
+              <div class="bar" id="after"></div>
+              <i class="line"></i>
+            </div>
+            <b id="v2"></b>
+          </div>
+        </div>
+        <button id="reveal" aria-expanded="false">Reveal recorded result</button>
+        <div id="interpret" aria-live="polite"></div>
+        <p id="notes"></p>
+        <details>
+          <summary>Recording identifiers</summary>
+          <p id="source" class="code"></p>
+        </details>
+      </div>
+      <p>
+        The opening case deliberately shows a confident mistake. It comes from the recorded servo study, with no
+        added spring. Forecasts use a fitted drive model and the residual of its first simulation. Gain numbers
+        are device-specific.
+      </p>
+      <h2 id="more">How often did a change help?</h2>
+      <p>
+        Of 62 decisions, 44 starting recordings missed the target. Our setting and the simple
+        highest-position-gain rule each recovered 28. Selecting a better gain can save an experiment only when
+        the choice changes. These results establish no physical build savings.
+      </p>
+      <footer>
+        Physical data from the original BAM acquisitions for ST3025, MD-300 and J288. Only the held MD-300 and
+        J288 changes appear here. See Recorded.md for the comparison, sources and limits. The generated kits in
+        this folder are simulation proposals only.
+      </footer>
+    </main>
+    <script>
+      const rows = __RECORDS__;
+      const get = (id) => document.getElementById(id),
+        set = (id, s) => (get(id).textContent = s);
+      const names = { sin_time_square: 'Chirp', sin_sin: 'Oscillation', up_and_down: 'Raise and lower' };
+      let opened = false;
+      rows.forEach((r, i) =>
+        get('pick').add(
+          new Option(
+            i + 1 + ' · ' + r.setup + ' · ' + (names[r.motion] || r.motion) + ' · P ' + r.kp + ' / D ' + r.kd,
+            i,
+          ),
+        ),
+      );
+      function draw() {
+        const row = rows[+get('pick').value],
+          before = +row.first_deg,
+          y = +row.forecast_deg,
+          truth = +row.real_deg,
+          max = Math.max(7, before, y, opened ? truth : 0) * 1.1;
+        set('title', row.setup + ' · ' + (names[row.motion] || row.motion));
+        set(
+          'settings',
+          'Position gain ' +
+            row.kp +
+            ' · Damping gain ' +
+            row.kd +
+            ' · Estimated probability of meeting the target ' +
+            Math.round(row.prob_5 * 100) +
+            '%',
+        );
+        [before, y, opened ? truth : 0].forEach((v, i) => {
+          get(['before', 'forecast', 'after'][i]).style.width = (v / max) * 100 + '%';
+          set('v' + i, i === 2 && !opened ? '?' : v.toFixed(2) + '°');
+        });
+        document.querySelectorAll('.line').forEach((l) => (l.style.left = 500 / max + '%'));
+        set('source', 'Input ' + row.reference + ' · Target ' + row.record);
+        set('reveal', opened ? 'Hide result' : 'Reveal recorded result');
+        get('reveal').setAttribute('aria-expanded', String(opened));
+        set(
+          'interpret',
+          opened
+            ? (truth <= 5 ? 'Passed. ' : 'Missed. ') +
+                (y <= 5 && truth > 5
+                  ? 'A false pass. '
+                  : truth <= 5 && y > 5
+                    ? 'A missed recovery. '
+                    : 'The predicted side of the target was correct. ')
+            : '',
+        );
+        set(
+          'notes',
+          opened
+            ? 'Mean absolute difference between predicted and recorded angles was ' +
+                Number(row.mae_deg).toFixed(2) +
+                '°. The forecast interval for mean tracking error was ' +
+                Number(row.lo).toFixed(2) +
+                '° to ' +
+                Number(row.hi).toFixed(2) +
+                '°.'
+            : 'Results are hidden for exploration. This is a replay of a completed comparison.',
+        );
+      }
+      get('pick').onchange = () => {
+        opened = false;
+        draw();
+      };
+      get('reveal').onclick = () => {
+        opened = !opened;
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>
