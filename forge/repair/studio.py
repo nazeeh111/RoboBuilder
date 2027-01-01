@@ -354,6 +354,8 @@ def html_file(data, *, lab=None, more=None):
         "ruler.css",
         "ruler.js",
         "hubs.js",
+        "locate.js",
+        "trace-review.js",
         "retry.js",
         "observe.js",
         "timing.js",

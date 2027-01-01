@@ -17,6 +17,18 @@
     <div class="graphHeader"><h3>Projected motion</h3><span class="legend">A–B midpoint</span></div>
     <svg viewBox="0 0 600 172" id="markGraph" aria-label="Horizontal movement in pixels and angle change in degrees over time"></svg>
     <div class="tray"><button id="markPeak">Farthest travel</button><button id="markTilt">Most tilt</button><button id="markLast">Last reading</button></div>
+    <div id="pairTools">
+     <div class="tray"><button id="pairCheck" disabled>Check this track</button><button id="pairNext" hidden>Next check</button><button id="pairClear" hidden>Clear search</button></div>
+     <p id="pairIntro" class="hint">After tracking, search from the same starting pair. Check the differences and gaps.</p>
+     <div id="pairFind" hidden>
+      <div id="pairBar" aria-hidden="true"></div>
+      <p class="hint" id="pairStats"></p>
+      <div class="graphHeader"><h3 id="pairHeading">Check both points</h3><span class="legend">Blue diamonds</span></div>
+      <canvas id="pairTiles" width="640" height="148" aria-label="Enlarged first pair and current search candidates, in order A then B"></canvas>
+      <div id="pairLabels"><span>A · start</span><span>A · search</span><span>B · start</span><span>B · search</span></div>
+      <p id="pairMessage" role="status"></p>
+     </div>
+    </div>
    </div>
   </div>
   <article class="padded markCard">
@@ -50,7 +62,7 @@
   </article>
  </div>
  <div class="supportGrid">
-  <div class="padded"><span class="eyebrow">If tracking stops</span><h3>Recover only what you can see</h3><p>Go back to the last good frame or forward to the next clear one. Choose <b>Mark again</b>, select the same points in order and resume. That starts a new segment. The previous trace stays visible until the new segment replaces its tail. Gaps stay empty.</p></div>
+  <div class="padded"><span class="eyebrow">Separate image search · 12 physical clips</span><h3>More matches, more mistakes</h3><p>From the first pair the search found 44 of 57 visible checks within five pixels. It was wrong at five. Forward tracking found 34 and was wrong once. All five search errors were on a bridge. Compare the enlarged crops. For a new segment, mark A and B on a clear frame and track forward. A new segment replaces the tail of the original trace.</p></div>
   <div class="padded"><span class="eyebrow">Unmarked physical videos · 8 clips</span><h3>Five more correct readings, three more errors</h3><p>Out of 38 visible checks, forward tracking was within five pixels at 11 and wrong at one. Combining two directions gave 16 correct and four wrong. Inspect both sets of points. The second pass is saved separately and never fills a gap in your trace.</p></div>
  </div>
 </section>

@@ -352,6 +352,33 @@ async function main() {
         return true;
       })()`);
     }
+    if ([320, 390, 1440].includes(width)) {
+      const read = await evaluate(String.raw`(async()=>{
+        await Observe.load();
+        if(!E("pairCheck").disabled)throw Error("no anchor required");
+        await Observe.run();
+        const saved=JSON.stringify(Observe.output().measurements);
+        await Observe.searchPair();
+        const d=Observe.output(),s=d.search_check;
+        if(!s||s.start!==0||s.measurements.length!==d.measurements.length||
+           saved!==JSON.stringify(d.measurements)||s.totals.close<15||
+           E("pairFind").hidden||document.documentElement.scrollWidth>innerWidth+1)
+           throw Error("bad second search "+JSON.stringify([s?.totals,E("markHelp").textContent]));
+        if(s.checks.length&&+E("markRange").value!==s.checks[0].inspect)throw Error("wrong queue");
+        await Observe.inspect(20);
+        E("pairTools").scrollIntoView({block:"center"});
+        return s.totals;
+      })()`);
+      console.log('Desk pair search', width, read);
+      if (width !== 320) await capture('search-' + width);
+      await evaluate(String.raw`(async()=>{
+        const before=JSON.stringify(Observe.output().measurements);
+        E('pairClear').click();
+        if(Observe.output().search_check||!E('pairFind').hidden||JSON.stringify(Observe.output().measurements)!==before)
+          throw Error('search changed saved track');
+        return true;
+      })()`);
+    }
     const event = await evaluate(String.raw`(async()=>{
      const ok=(v,k)=>{if(!v)throw Error(k)};
      const fits=k=>ok(document.documentElement.scrollWidth<=innerWidth+1,k+' overflow');

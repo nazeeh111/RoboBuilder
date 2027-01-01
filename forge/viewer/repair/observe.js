@@ -143,6 +143,164 @@ const Observe = (() => {
     text('markHeading', title);
     text('markHelp', reason);
   }
+  let comparison = null;
+  function tiles(current) {
+    const elc = el('pairTiles'),
+      d = elc.getContext('2d');
+    const a = comparison.rows[comparison.start].points;
+    const b = current?.points || [];
+    d.imageSmoothingEnabled = false;
+    d.clearRect(0, 0, 640, 148);
+    for (const [i, p] of [a[0], b[0], a[1], b[1]].entries()) {
+      const left = 4 + 160 * i;
+      d.fillStyle = '#27413f';
+      d.fillRect(left, 0, 152, 148);
+      if (!p) {
+        d.font = '20px Plex';
+        d.fillStyle = 'white';
+        d.textAlign = 'center';
+        d.fillText('No pair', left + 76, 80);
+        continue;
+      }
+      d.save();
+      d.beginPath();
+      d.rect(left, 0, 152, 148);
+      d.clip();
+      d.drawImage(i % 2 ? scratch : comparison.reference, p[0] - 19, p[1] - 18.5, 38, 37, left, 0, 152, 148);
+      d.translate(left + 76, 74);
+      d.beginPath();
+      for (let j = 0; j < 4; j++) {
+        d.moveTo(9, 0);
+        d.lineTo(23, 0);
+        d.rotate(Math.PI / 2);
+      }
+      d.lineWidth = 4;
+      d.strokeStyle = '#092827';
+      d.stroke();
+      d.lineWidth = 2;
+      d.strokeStyle = '#fff';
+      d.stroke();
+      d.restore();
+    }
+  }
+  const searchColors = {
+    anchor: '#153e36',
+    manual: '#153e36',
+    close: '#148064',
+    disagree: '#bf4816',
+    search: '#2165bc',
+    original: '#b37c28',
+    missing: '#cdd7d3',
+  };
+  function searchControls() {
+    const v = comparison?.review;
+    el('pairCheck').disabled = busy || !ready || showing || changed.size > 0 || !manual.some(Boolean);
+    el('pairIntro').hidden = !!v;
+    el('pairCheck').hidden = !!v;
+    el('pairFind').hidden = el('pairClear').hidden = !v;
+    el('pairClear').disabled = el('pairNext').disabled = busy || showing;
+    el('pairNext').hidden = !v?.checks.length;
+    if (!v) return;
+    const t = v.totals;
+    text(
+      'pairStats',
+      t.close +
+        ' close · ' +
+        t.disagree +
+        ' disagree · ' +
+        t.search +
+        ' search only · ' +
+        t.original +
+        ' original only · ' +
+        t.missing +
+        ' gaps',
+    );
+    const row = v.measurements[index - v.start];
+    const diff = row?.difference_px;
+    const note = diff != null && row.status !== 'anchor' ? diff.toFixed(1) + ' px apart. ' : '';
+    text(
+      'pairHeading',
+      'Frame ' +
+        index +
+        ' · ' +
+        v.checks.length +
+        ' review ' +
+        (v.checks.length === 1 ? 'section' : 'sections'),
+    );
+    text('pairMessage', row ? note + TraceReview.explain[row.status] : 'Before the initial pair.');
+    el('pairMessage').dataset.warn = !!row && !['anchor', 'close', 'manual'].includes(row.status);
+    el('pairBar').innerHTML = v.measurements
+      .map(
+        (p) =>
+          '<i style="background:' +
+          searchColors[p.status] +
+          (p.frame === index ? ';box-shadow:0 0 0 2px #203e35;z-index:1' : '') +
+          '"></i>',
+      )
+      .join('');
+    tiles(row);
+  }
+  async function searchPair() {
+    if (busy || el('pairCheck').disabled || comparison?.review) return;
+    const token = ++generation;
+    busy = true;
+    glass.hidden = true;
+    let jump = null;
+    try {
+      const start = manual.findIndex(Boolean);
+      if (start < 0 || !(await draw(start, token))) return;
+      const tracker = Locate.start(pixels(), rows[start].points);
+      const reference = document.createElement('canvas');
+      reference.width = 480;
+      reference.height = 270;
+      reference.getContext('2d').drawImage(scratch, 0, 0);
+      const trace = [];
+      trace[start] = tracker.initial;
+      comparison = { start, rows: trace, reference };
+      points = rows[start].points.map((p) => p.slice());
+      status(
+        'Second reading',
+        'Checking the original track',
+        'Blue diamonds are separate candidate positions. The first reading stays intact.',
+      );
+      update();
+      while (index + 1 < length) {
+        if (token !== generation || !(await draw(index + 1, token))) return;
+        points = rows[index]?.points?.map((p) => p.slice()) || [];
+        const current = (trace[index] = tracker.push(pixels()));
+        update();
+        if (current.reason?.startsWith('Four frames')) break;
+        await wait();
+      }
+      if (token !== generation) return;
+      trace.length = length;
+      const report = (comparison.review = TraceReview.summary(rows, trace, start, manual));
+      jump = report.checks[0]?.inspect ?? start + Math.floor((length - 1 - start) / 2);
+    } catch (e) {
+      if (token === generation) {
+        comparison = null;
+        status('No second reading', 'Check the first pair', e.message, true);
+      }
+    } finally {
+      if (token === generation) {
+        busy = false;
+        which = points.length ? -1 : 0;
+        if (jump !== null) await inspect(jump);
+        update();
+      }
+    }
+  }
+  el('pairCheck').onclick = searchPair;
+  el('pairClear').onclick = () => {
+    comparison = null;
+    update();
+  };
+  el('pairNext').onclick = () => {
+    const list = comparison?.review?.checks;
+    if (!list?.length) return;
+    const i = list.findIndex((v) => v.start <= index && index <= v.end);
+    inspect(list[(i + 1) % list.length].inspect);
+  };
   function info() {
     let start = null,
       theta = 0;
@@ -220,6 +378,7 @@ const Observe = (() => {
     el('markA').setAttribute('aria-pressed', which === 0);
     el('markB').setAttribute('aria-pressed', which === 1);
     checkControls(complete);
+    searchControls();
     paint();
     plot();
   }
@@ -372,6 +531,20 @@ const Observe = (() => {
       ctx.textAlign = 'center';
       ctx.fillText(i ? 'B' : 'A', x, v + 3.3);
     });
+    for (const [x, y] of comparison?.rows[index]?.points || []) {
+      ctx.beginPath();
+      ctx.moveTo(x, y - 14);
+      ctx.lineTo(x + 14, y);
+      ctx.lineTo(x, y + 14);
+      ctx.lineTo(x - 14, y);
+      ctx.closePath();
+      ctx.lineWidth = 3.8;
+      ctx.strokeStyle = 'white';
+      ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#115cca';
+      ctx.stroke();
+    }
     for (const [x, y] of backward?.rows[index]?.points || []) {
       ctx.strokeStyle = '#fff';
       ctx.lineWidth = 3.3;
@@ -391,6 +564,7 @@ const Observe = (() => {
   function reset() {
     abandon();
     clear(video);
+    comparison = null;
     backward = null;
     changed.clear();
     ready = false;
@@ -569,6 +743,7 @@ const Observe = (() => {
   }
   function cancel() {
     if (!busy) return;
+    if (!comparison?.review) comparison = null;
     abandon();
     changed.clear();
     points = rows[index]?.points?.map((p) => p.slice()) || [];
@@ -587,6 +762,7 @@ const Observe = (() => {
     glass.hidden = true;
     try {
       const tracker = HubPair.start(pixels(), points);
+      comparison = null;
       backward = null;
       changed.clear();
       const same = rows[index] && JSON.stringify(rows[index].points) === JSON.stringify(points);
@@ -603,7 +779,7 @@ const Observe = (() => {
         const val = tracker.push(pixels());
         rows[index] = val;
         manual[index] = false;
-        points = val.points || [];
+        points = val.points?.map((p) => p.slice()) || [];
         if (!val.points) {
           which = 0;
           status(
@@ -712,6 +888,7 @@ const Observe = (() => {
       sample_hz: 12,
       physical_pass: null,
       backward_check: reviewData(),
+      search_check: comparison?.review ?? null,
       measurements: Array.from(
         { length },
         (_, i) => readings[i] || { frame: i, points: null, reason: rows[i]?.reason || 'unmeasured' },
@@ -746,5 +923,5 @@ const Observe = (() => {
     if (f) load(f);
   };
   reset();
-  return { run, load, inspect, output, cancel, review, reviewDemo, ready: () => ready };
+  return { run, load, inspect, output, cancel, review, reviewDemo, searchPair, ready: () => ready };
 })();
