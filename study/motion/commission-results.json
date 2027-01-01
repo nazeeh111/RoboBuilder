@@ -1,0 +1,319 @@
+{
+  "assigned_drawings": 3,
+  "assigned_settings": 18,
+  "by_drawing": {
+    "224": {
+      "action": "stop",
+      "checks": {
+        "P88/camera": {
+          "crossed": 6,
+          "crossed_without_hold": 3,
+          "held": 3,
+          "screen": false,
+          "solver_failures": 0,
+          "strict": 3,
+          "tests": 6,
+          "tests_per_strict": 2.0
+        },
+        "P88/early": {
+          "crossed": 6,
+          "crossed_without_hold": 3,
+          "held": 3,
+          "screen": false,
+          "solver_failures": 0,
+          "strict": 3,
+          "tests": 6,
+          "tests_per_strict": 2.0
+        },
+        "P88/keep": {
+          "crossed": 5,
+          "crossed_without_hold": 3,
+          "held": 2,
+          "screen": false,
+          "solver_failures": 1,
+          "strict": 2,
+          "tests": 6,
+          "tests_per_strict": 3.0
+        },
+        "P96/camera": {
+          "crossed": 6,
+          "crossed_without_hold": 3,
+          "held": 3,
+          "screen": false,
+          "solver_failures": 0,
+          "strict": 3,
+          "tests": 6,
+          "tests_per_strict": 2.0
+        },
+        "P96/early": {
+          "crossed": 6,
+          "crossed_without_hold": 3,
+          "held": 3,
+          "screen": false,
+          "solver_failures": 0,
+          "strict": 3,
+          "tests": 6,
+          "tests_per_strict": 2.0
+        },
+        "P96/keep": {
+          "crossed": 5,
+          "crossed_without_hold": 3,
+          "held": 2,
+          "screen": false,
+          "solver_failures": 1,
+          "strict": 2,
+          "tests": 6,
+          "tests_per_strict": 3.0
+        }
+      },
+      "selected": null
+    },
+    "278": {
+      "action": "compare",
+      "checks": {
+        "P88/camera": {
+          "crossed": 6,
+          "crossed_without_hold": 1,
+          "held": 5,
+          "screen": true,
+          "solver_failures": 0,
+          "strict": 5,
+          "tests": 6,
+          "tests_per_strict": 1.2
+        },
+        "P88/early": {
+          "crossed": 4,
+          "crossed_without_hold": 1,
+          "held": 3,
+          "screen": true,
+          "solver_failures": 0,
+          "strict": 3,
+          "tests": 6,
+          "tests_per_strict": 2.0
+        },
+        "P88/keep": {
+          "crossed": 6,
+          "crossed_without_hold": 3,
+          "held": 3,
+          "screen": false,
+          "solver_failures": 0,
+          "strict": 3,
+          "tests": 6,
+          "tests_per_strict": 2.0
+        },
+        "P96/camera": {
+          "crossed": 6,
+          "crossed_without_hold": 1,
+          "held": 5,
+          "screen": true,
+          "solver_failures": 0,
+          "strict": 4,
+          "tests": 6,
+          "tests_per_strict": 1.5
+        },
+        "P96/early": {
+          "crossed": 4,
+          "crossed_without_hold": 1,
+          "held": 3,
+          "screen": false,
+          "solver_failures": 0,
+          "strict": 3,
+          "tests": 6,
+          "tests_per_strict": 2.0
+        },
+        "P96/keep": {
+          "crossed": 5,
+          "crossed_without_hold": 2,
+          "held": 3,
+          "screen": false,
+          "solver_failures": 1,
+          "strict": 2,
+          "tests": 6,
+          "tests_per_strict": 3.0
+        }
+      },
+      "outcomes": {
+        "crossed": 4,
+        "crossed_without_hold": 1,
+        "held": 3,
+        "solver_failures": 0,
+        "strict": 3,
+        "tests": 6,
+        "tests_per_strict": 2.0
+      },
+      "selected": "P88/early"
+    },
+    "306": {
+      "action": "compare",
+      "checks": {
+        "P88/camera": {
+          "crossed": 6,
+          "crossed_without_hold": 0,
+          "held": 6,
+          "screen": true,
+          "solver_failures": 0,
+          "strict": 5,
+          "tests": 6,
+          "tests_per_strict": 1.2
+        },
+        "P88/early": {
+          "crossed": 3,
+          "crossed_without_hold": 0,
+          "held": 3,
+          "screen": false,
+          "solver_failures": 0,
+          "strict": 3,
+          "tests": 6,
+          "tests_per_strict": 2.0
+        },
+        "P88/keep": {
+          "crossed": 6,
+          "crossed_without_hold": 2,
+          "held": 4,
+          "screen": false,
+          "solver_failures": 0,
+          "strict": 3,
+          "tests": 6,
+          "tests_per_strict": 2.0
+        },
+        "P96/camera": {
+          "crossed": 5,
+          "crossed_without_hold": 0,
+          "held": 5,
+          "screen": true,
+          "solver_failures": 0,
+          "strict": 5,
+          "tests": 6,
+          "tests_per_strict": 1.2
+        },
+        "P96/early": {
+          "crossed": 3,
+          "crossed_without_hold": 0,
+          "held": 3,
+          "screen": false,
+          "solver_failures": 0,
+          "strict": 3,
+          "tests": 6,
+          "tests_per_strict": 2.0
+        },
+        "P96/keep": {
+          "crossed": 5,
+          "crossed_without_hold": 2,
+          "held": 3,
+          "screen": false,
+          "solver_failures": 0,
+          "strict": 3,
+          "tests": 6,
+          "tests_per_strict": 2.0
+        }
+      },
+      "outcomes": {
+        "crossed": 6,
+        "crossed_without_hold": 0,
+        "held": 6,
+        "solver_failures": 0,
+        "strict": 5,
+        "tests": 6,
+        "tests_per_strict": 1.2
+      },
+      "selected": "P88/camera"
+    }
+  },
+  "challenge_sha256": "1b92ba668214d6d32e06099058f2b46ced698036e3172664dd1f67860de9dab6",
+  "choices_sha256": "ee9996881ab86504407c95da79110f6a08e4b276da422030bce0d1d4c8896eab",
+  "design_runs": 54,
+  "evaluation_runs": 108,
+  "every_passing_combination": {
+    "crossed": 27,
+    "crossed_without_hold": 3,
+    "held": 24,
+    "solver_failures": 0,
+    "strict": 22,
+    "tests": 30,
+    "tests_per_strict": 1.36364
+  },
+  "false_strict_passes_on_selected": 4,
+  "on_selected_frames": {
+    "camera": {
+      "crossed": 12,
+      "crossed_without_hold": 1,
+      "held": 11,
+      "solver_failures": 0,
+      "strict": 10,
+      "tests": 12,
+      "tests_per_strict": 1.2
+    },
+    "early": {
+      "crossed": 7,
+      "crossed_without_hold": 1,
+      "held": 6,
+      "solver_failures": 0,
+      "strict": 6,
+      "tests": 12,
+      "tests_per_strict": 2.0
+    },
+    "keep": {
+      "crossed": 12,
+      "crossed_without_hold": 5,
+      "held": 7,
+      "solver_failures": 0,
+      "strict": 6,
+      "tests": 12,
+      "tests_per_strict": 2.0
+    },
+    "selected": {
+      "crossed": 10,
+      "crossed_without_hold": 1,
+      "held": 9,
+      "solver_failures": 0,
+      "strict": 8,
+      "tests": 12,
+      "tests_per_strict": 1.5
+    }
+  },
+  "paired": [
+    {
+      "difference_pp": 16.6667,
+      "left": "selected",
+      "paired_interval_pp": [
+        -16.6667,
+        50.0
+      ],
+      "right": "keep",
+      "settings": 12,
+      "strict_gains": 4,
+      "strict_losses": 2
+    },
+    {
+      "difference_pp": 16.6667,
+      "left": "selected",
+      "paired_interval_pp": [
+        0.0,
+        33.3333
+      ],
+      "right": "early",
+      "settings": 12,
+      "strict_gains": 2,
+      "strict_losses": 0
+    },
+    {
+      "difference_pp": -16.6667,
+      "left": "selected",
+      "paired_interval_pp": [
+        -33.3333,
+        0.0
+      ],
+      "right": "camera",
+      "settings": 12,
+      "strict_gains": 0,
+      "strict_losses": 2
+    }
+  ],
+  "physical_pass": null,
+  "physical_trials": 0,
+  "scope": "New simulated settings on the same three course options. Independent of the design screens.",
+  "screen_sha256": "671aa8010cd304565197d006d9e38193362a4e601528977a9c4e9e8928a9466a",
+  "selected_strict_successes": 8,
+  "served_drawings": 2,
+  "unserved_settings": 6
+}

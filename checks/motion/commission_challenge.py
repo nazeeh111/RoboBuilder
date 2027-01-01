@@ -27,7 +27,13 @@ def audit(data, folder=FOLDER):
         path = folder / f"challenge-{angle}.json"
         entry = data[str(angle)]
         require(sha(path) == entry["sha256"], "different challenge evidence")
-        result[str(angle)] = validate(angle, FRAMES, True, entry["data"], read(path), ids)
+        # The frozen draw generator returns tuples. JSON represents them as arrays.
+        # Require the exact same serialized values before restoring container types.
+        stored = entry["data"]
+        conditions = list(map(tuple, stored["conditions"]))
+        restored = {**stored, "conditions": conditions}
+        require(encode(restored) == encode(stored), "changed simulation input")
+        result[str(angle)] = validate(angle, FRAMES, True, restored, read(path), ids)
     return result
 
 
