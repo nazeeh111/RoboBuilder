@@ -1,0 +1,202 @@
+{
+  "comparison": {
+    "actual_passes": 12,
+    "assigned": 23,
+    "correct_bounds": {
+      "probe": [
+        13,
+        13
+      ],
+      "released": [
+        11,
+        11
+      ]
+    },
+    "difference_bounds_pp": [
+      8.6957,
+      8.6957
+    ],
+    "excluded": [],
+    "gained": [
+      "bridge-l1-astra",
+      "bridge-l2-astra",
+      "bridge-l2-sonnet",
+      "seesaw-l1-sonnet",
+      "bumps-l1-astra",
+      "bumps-l2-opus",
+      "steps-l1-astra",
+      "steps-l1-opus",
+      "steps-l1-sol",
+      "steps-l2-opus",
+      "steps-l2-sol"
+    ],
+    "lost": [
+      "bridge-l1-opus",
+      "bridge-l1-sol",
+      "bridge-l2-opus",
+      "bridge-l2-sol",
+      "seesaw-l1-opus",
+      "seesaw-l2-astra",
+      "seesaw-l2-opus",
+      "bumps-l1-sol",
+      "bumps-l1-sonnet"
+    ],
+    "models": {
+      "probe": {
+        "correct": 13,
+        "coverage": 23,
+        "false_pass_fraction": 0.0,
+        "false_passes": 0,
+        "missed_crossings": 10,
+        "n": 23,
+        "predicted_passes": 2
+      },
+      "released": {
+        "correct": 11,
+        "coverage": 23,
+        "false_pass_fraction": 0.5,
+        "false_passes": 11,
+        "missed_crossings": 1,
+        "n": 23,
+        "predicted_passes": 22
+      }
+    },
+    "new_misses": [
+      "bridge-l1-opus",
+      "bridge-l1-sol",
+      "bridge-l2-opus",
+      "bridge-l2-sol",
+      "seesaw-l1-opus",
+      "seesaw-l2-astra",
+      "seesaw-l2-opus",
+      "bumps-l1-sol",
+      "bumps-l1-sonnet"
+    ],
+    "paired": 23,
+    "paired_by_obstacle": {
+      "bridge": {
+        "probe": {
+          "correct": 3,
+          "coverage": 7,
+          "false_pass_fraction": null,
+          "false_passes": 0,
+          "missed_crossings": 4,
+          "n": 7,
+          "predicted_passes": 0
+        },
+        "released": {
+          "correct": 4,
+          "coverage": 7,
+          "false_pass_fraction": 0.428571,
+          "false_passes": 3,
+          "missed_crossings": 0,
+          "n": 7,
+          "predicted_passes": 7
+        }
+      },
+      "bumps": {
+        "probe": {
+          "correct": 2,
+          "coverage": 5,
+          "false_pass_fraction": null,
+          "false_passes": 0,
+          "missed_crossings": 3,
+          "n": 5,
+          "predicted_passes": 0
+        },
+        "released": {
+          "correct": 2,
+          "coverage": 5,
+          "false_pass_fraction": 0.5,
+          "false_passes": 2,
+          "missed_crossings": 1,
+          "n": 5,
+          "predicted_passes": 4
+        }
+      },
+      "seesaw": {
+        "probe": {
+          "correct": 2,
+          "coverage": 5,
+          "false_pass_fraction": 0.0,
+          "false_passes": 0,
+          "missed_crossings": 3,
+          "n": 5,
+          "predicted_passes": 1
+        },
+        "released": {
+          "correct": 4,
+          "coverage": 5,
+          "false_pass_fraction": 0.2,
+          "false_passes": 1,
+          "missed_crossings": 0,
+          "n": 5,
+          "predicted_passes": 5
+        }
+      },
+      "steps": {
+        "probe": {
+          "correct": 6,
+          "coverage": 6,
+          "false_pass_fraction": 0.0,
+          "false_passes": 0,
+          "missed_crossings": 0,
+          "n": 6,
+          "predicted_passes": 1
+        },
+        "released": {
+          "correct": 1,
+          "coverage": 6,
+          "false_pass_fraction": 0.833333,
+          "false_passes": 5,
+          "missed_crossings": 0,
+          "n": 6,
+          "predicted_passes": 6
+        }
+      }
+    },
+    "paired_difference_pp": 8.6957,
+    "paired_interval_pp": [
+      -30.0,
+      56.5217
+    ],
+    "prevented_false_passes": [
+      "bridge-l1-astra",
+      "bridge-l2-astra",
+      "bridge-l2-sonnet",
+      "seesaw-l1-sonnet",
+      "bumps-l1-astra",
+      "bumps-l2-opus",
+      "steps-l1-astra",
+      "steps-l1-opus",
+      "steps-l1-sol",
+      "steps-l2-opus",
+      "steps-l2-sol"
+    ],
+    "resamples": 256,
+    "units": "One attempt numbered zero for each verified hardware and program file"
+  },
+  "elapsed_time_limit_s": 1500,
+  "history": {
+    "seesaw-l2-sonnet/supply60": [
+      true,
+      true
+    ]
+  },
+  "repeated": [
+    {
+      "case": "seesaw-l2-sonnet",
+      "crossed": true,
+      "design_sha256": "b486b2b710c18d6d4f6d06ca4aea70abf7bbe8d61876b45bbda0337b05c4c233",
+      "obstacle": "seesaw",
+      "probe": true,
+      "probe_reason": null,
+      "released": true,
+      "released_reason": null,
+      "try_zero_sha256": "fe0ef8e8b5a76e1335036c45f9eb51acafabfbdd70bbbc4c170dc33ed1238070"
+    }
+  ],
+  "runs": 2,
+  "scope": "Supplement only. Original comparison unchanged.",
+  "source": "b8dcf241e571702cd02582fb79067810066808a91a82daa158d5178300e04021"
+}
