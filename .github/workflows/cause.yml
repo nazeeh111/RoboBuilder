@@ -5,7 +5,7 @@ on:
       stage:
         description: Check the rope combinations or replay the committed nomination on separate hardware
         type: choice
-        options: [rope, separate, recover]
+        options: [rope, separate, recover, power60, drag-old, drag-new]
         required: true
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: ${{ inputs.stage == 'recover' && fromJSON('["drag-old","drag-new","power60","power80"]') || inputs.stage == 'rope' && fromJSON('["released","supply80","axle2","cord60","supply60","axle4","both"]') || fromJSON('["bridge","seesaw","bumps","steps"]') }}
+        model: ${{ inputs.stage == 'recover' && fromJSON('["drag-old","drag-new","power60","power80"]') || inputs.stage == 'rope' && fromJSON('["released","supply80","axle2","cord60","supply60","axle4","both"]') || inputs.stage == 'separate' && fromJSON('["bridge","seesaw","bumps","steps"]') || fromJSON(format('["{0}"]', inputs.stage)) }}
     env:
       OPENBLAS_NUM_THREADS: "1"
       PYTHONDONTWRITEBYTECODE: "1"
@@ -33,7 +33,7 @@ jobs:
       - run: python -m pip install -e '.[test]'
       - if: inputs.stage == 'rope'
         run: python -u -m checks.motion.cause_probe --model "$CASE"
-      - if: inputs.stage == 'recover'
+      - if: inputs.stage != 'rope' && inputs.stage != 'separate'
         env:
           CSIM_WALL_S: "1500"
         run: python -u -m checks.motion.cause_recover --job "$CASE"
