@@ -70,12 +70,11 @@ incorrect identification. Neither test measures robot task success.
 
 Run from the [full checkout](REPLAY.md). The first two commands exercise
 the synthetic controls and regenerate both result tables. The optional
-last two use the pinned gallery checkout from [the replay](../../docs/reproduce.md)
-to decode the physical clips locally. The source films remain with their authors.
+last command checks the physical clips against the published readings.
+Use the pinned gallery directory from [the replay](../../docs/reproduce.md). The source films remain with their authors.
 
 ```sh
 node checks/motion/locate_controls.cjs
 python -m checks.motion.locate_report --out out/Tracking
 python -m checks.motion.locate_test --gallery "$GALLERY" --out out/new-track.json
-python -c "import json; assert json.load(open('out/new-track.json')) == json.load(open('study/motion/locate-gallery.json'))"
 ```

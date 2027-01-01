@@ -10,6 +10,8 @@ python checks/pin.py
 python -m checks.motion.replay --scores-only --out out/check
 python -m checks.motion.pixel_parity
 python -m checks.motion.timing_audit --out out/TimingAudit.html
+python -m checks.motion.approach_view --out out/Approach.html
+python -m forge investigate --out out/Rope
 python -m checks.motion.distribution
 ```
 
@@ -31,6 +33,13 @@ studies deliberately reuse cases. Never pool all rows as independent.
 | [Rise measurement](RISE.md) | `564c02e` | `94b1fe5` | `f1e7ed9` | `ca55c4d` |
 | [Preloaded stop](PRELOAD.md) | `ba9cf3b` | `050fac9` | `79b9036` | `780bd94` |
 | [Drive selection](COMMISSION.md) | `3252932` | `3252932` | `4f885e0` | `82a23d6` |
+| [Forward search](LOCATE.md) | `e077d11` | `4d66df1` | `b8e0b96` | `2f9e937` |
+| [Fast approaches](APPROACH.md) | `10c129d` | `89e16b9` | `02aad70` | `73978b9` |
+
+The [additional 50 ms step](TICK_PLAN.md) was planned at `5e6509b`
+after the approach results. It was deposited at `753a99d` along with
+the eight replay clips. The [rope check](../cause/README.md) has a
+separate nomination and held-out prediction record.
 
 The original [tyre timing references](beam-annotations.json) were
 deposited at `8ec71bc` before their assisted physical readings at
@@ -40,6 +49,17 @@ new height endpoint received a fresh test only in the rise study.
 The complete timing menu, common pre-brake window and early captures
 were all additional diagnostics after the preloaded comparison.
 See [their purpose and limitations](UNUSED.md).
+
+## Replay the paired model check
+
+To check the receipts offline run `python -m checks.motion.after` from
+a full clone. It checks ancestor order, source bytes and data identities
+then re-creates the tables. The original motion archive contains 31
+follow-up tables. The later rope predictions, their keys and exclusions
+remain separate. Use `python -m forge investigate --out out/Inquiry`
+to inspect them without running MuJoCo. Select a candidate model and
+move the time slider into the gap. The camera reading disappears.
+Neither virtual swap has recorded outcomes.
 
 ## Fresh simulation
 

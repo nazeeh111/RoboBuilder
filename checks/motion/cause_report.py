@@ -353,7 +353,7 @@ def contents(out):
     return {
         **licenses(),
         "OFL.txt": (VIEWER / "fonts/OFL.txt").read_bytes(),
-        **{k: (out / k).read_bytes() for k in ("index.html", RESULTS.name, DETAIL.name)},
+        **{k: (out / k).read_bytes() for k in ("index.html", RESULTS.name, DETAIL.name, "sensitivity.json")},
         **{p.name: p.read_bytes() for p in (PROBE, MEASURE, HERE / "PLAN.md")},
     }
 
@@ -365,8 +365,11 @@ def investigation(out, site=None, bundle=None):
             not bundle.exists() and not bundle.is_symlink() and bundle.suffix == ".zip", "use a new zip file"
         )
     measurement = observe(gallery(site), out / "observed.json") if site else read(MEASURE)
+    from checks.motion import cause_limit_report
+
     data, rows = report(out)
     body = {
+        "sensitivity": cause_limit_report.report(out),
         "results": data,
         "designs": rows,
         "camera": measurement["movement"],

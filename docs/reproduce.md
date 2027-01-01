@@ -1,5 +1,26 @@
 # Reproduction from a clean checkout
 
+## Open the offline workshop
+
+For the released files, Python 3.9 or newer and its standard library
+suffice. GitHub's source ZIP works for this step. Run from the extracted
+project folder. Use a fresh destination each time.
+
+```sh
+python3 -I checks/offline.py --out out/Offline --zip out/RoboBuilder-Offline.zip
+```
+
+Open `out/Offline/index.html` in a current browser with H.264 support.
+For another computer, copy and unzip `out/RoboBuilder-Offline.zip`
+and open `RoboBuilder/index.html`. The command checks all 16 archives
+against their committed SHA-256 lists and verifies the start page's
+destinations. It does not fetch media or run the controller. All
+programs, print meshes, guides, license notices and evidence in
+those archives stay in their own folders. The browser needs no server.
+These integrity checks leave simulation and physical validation separate.
+
+![The offline workshop with the repair desk, assembly guides and evidence readers](figures/offline.jpg)
+
 ## Runtime
 
 Use the public repository's current main branch. Commands assume a POSIX shell in the checkout. Use fresh output directories. No secret, provider account or bench is needed for recorded replays.
@@ -33,10 +54,31 @@ python -m forge check-repair out/rails
 ```
 
 Use `python -m checks.motion.distribution --build out/new-release` to
-regenerate the nine downloads together, including the desk, three P88 and P96 packages, the B88 comparison and the score archive.
+regenerate all eleven downloads, including the desk, the P and V
+drives, the B88 comparison and the study archive.
 Different H.264 encoders and ZIP libraries may change file bytes.
 The archive verifier independently checks the source, decoded tracks,
 schedules, part geometry, instructions, evidence and checksums.
+
+## Review the original rope failure
+
+```sh
+python -m forge investigate --out out/Stored --zip out/Investigation.zip
+GALLERY="$PWD/out/gallery"
+python -m forge replay --gallery "$GALLERY" --out out/discrepancy.json
+python -m forge investigate --gallery "$GALLERY" --out out/Rope
+cmp out/Stored/designs.csv out/Rope/designs.csv
+cmp out/Stored/results.json out/Rope/results.json
+cmp out/Stored/sensitivity.json out/Rope/sensitivity.json
+```
+
+Open `out/Rope/index.html`. The first command needs no network.
+The second fetches the pinned public gallery if the directory is
+absent. The third needs Node 22 or newer and an FFmpeg decoder.
+It verifies the original clip, remeasures it and requires the exact
+archived coordinates. See [the limited evidence for a model
+change](../study/cause/README.md). Never reuse a physical outcome
+after changing a motor schedule.
 
 ## Choose a build and check later failures
 
@@ -108,6 +150,22 @@ report a rise only after inspecting a timeout. A count file must include
 installed pieces. The B88 verifier requires the same file hashes and
 the same decision at every tested placement. It reports decoder rounding
 differences in pixel brightness separately.
+
+## Compare the V drives
+
+[Run the two V96 recordings](../study/motion/APPROACH.md#what-a-builder-can-use)
+for a screened request and a stop. V88 uses the same command with
+`--frame V88`. To inspect the research comparisons, generate
+`Approach.html` and open it locally. The films are embedded.
+
+```sh
+python -m checks.motion.approach_view --out out/Approach.html
+python -m checks.motion.approach_report --out out/paired
+cmp out/paired/approach.csv study/motion/approach.csv
+node checks/motion/locate_controls.cjs
+python -m checks.motion.locate_report --out out/tracked
+cmp out/tracked/locate-gallery.csv study/motion/locate-gallery.csv
+```
 
 ## Recheck timing and tracking
 

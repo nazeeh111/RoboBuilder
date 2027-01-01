@@ -178,6 +178,7 @@ python -m forge replay --gallery out/gallery --out out/rope-replay.json
 python -m forge investigate --gallery out/gallery --out out/Remeasured
 cmp out/Inquiry/results.json out/Remeasured/results.json
 cmp out/Inquiry/designs.csv out/Remeasured/designs.csv
+cmp out/Inquiry/sensitivity.json out/Remeasured/sensitivity.json
 python -m unittest -v checks.test_cause
 ```
 
@@ -199,6 +200,8 @@ image sequence (`f57f54b`), then fixed the [nomination](nomination.json),
 [separate assignments](separate-inputs.json) and original grid at
 `eb8087c`. The timeout rule was committed at `dfae229`. After a mismatch,
 `ef840b8` kept the extra numerical evidence available for inspection.
-This history establishes what was committed in what order. Past exposure
+The [numerical cutoff plan](LIMITS.md) at `34b7d73` preceded
+the original comparison table (`d73cea1`). Both follow-up predictions
+are stored at `b18aeee`. This history establishes deposit order. Past exposure
 to the public outcomes and to the upstream simulator's training data
 remains possible. [Source and reuse terms](../../NOTICE.md)

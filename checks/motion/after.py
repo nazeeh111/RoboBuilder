@@ -12,6 +12,7 @@ from checks.motion import (
     approach_report,
     approach_test,
     beam_test,
+    cause_limit_report,
     cause_observe,
     cause_probe,
     cause_report,
@@ -229,7 +230,18 @@ def chronology():
     )
     # The original-only selector, two video readers and simulation inputs predate
     # the separate comparison. Pin the raw rows, not a hash of the derived plot.
-    chain = ("3c902b2", "27eb5ec", "f57f54b", "eb8087c", "dfae229", "ef840b8", "34b7d73", "d73cea1")
+    chain = (
+        "3c902b2",
+        "27eb5ec",
+        "f57f54b",
+        "eb8087c",
+        "dfae229",
+        "ef840b8",
+        "34b7d73",
+        "d73cea1",
+        "f6ac332",
+        "b18aeee",
+    )
     records["cause"] = [full(x) for x in chain]
     require(all(order[a] > order[b] for a, b in pairwise(records["cause"])), "incorrect nomination order")
     same("3c902b2", ["study/cause/PLAN.md", "forge/cause.py"])
@@ -258,6 +270,8 @@ def chronology():
         ],
         "34b7d73",
     )
+    same("f6ac332", ["checks/motion/cause_limit_report.py"], "d73cea1")
+    same("b18aeee", ["study/cause/long.json", "study/cause/sensitivity.json"], "f6ac332")
     names = sorted(checked)
     require(all((ROOT / n).is_file() and not (ROOT / n).is_symlink() for n in names), "missing evidence")
     actual = git("hash-object", "--stdin-paths", data=("\n".join(names) + "\n").encode())
@@ -295,8 +309,10 @@ def recreate(out: Path, history_check=True):
         require((out / name).read_bytes() == (HERE / name).read_bytes(), "different result · " + name)
     result["tables"] = {n: sha(out / n) for n in TABLES}
     cause_report.report(out / "cause")
+    cause_limit_report.report(out / "cause")
     result["investigation"] = {
-        p.name: sha(out / "cause" / p.name) for p in (cause_report.RESULTS, cause_report.DETAIL)
+        p.name: sha(out / "cause" / p.name)
+        for p in (cause_report.RESULTS, cause_report.DETAIL, cause_limit_report.SENSITIVITY)
     }
     print("VERIFIED REPLAYS", len(TABLES), "tables", flush=True)
     return result

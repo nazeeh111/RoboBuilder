@@ -8,6 +8,12 @@ For a new robot, [measure a ramp and pick a build](docs/commission.md) or
 
 [Download the repair desk](https://github.com/nazeeh111/RoboBuilder/raw/main/builds/repair/RepairDesk.zip) · [Builder's guide](docs/repair.md) · [Use a wheel video](docs/wheel-camera.md) · [Results](study/motion/README.md) · [Reproduce](docs/reproduce.md)
 
+**Want everything in one folder?** From a checkout run
+`python3 -I checks/offline.py` and open `out/Offline/index.html`.
+The [offline workshop](docs/reproduce.md#open-the-offline-workshop)
+checks and unpacks all 16 downloads. You can inspect the assemblies,
+retry comparisons and evidence without installing the simulator.
+
 ## Watch the same robot stop or fall
 
 Unzip the desk, open **index.html** and choose **Wheel camera → P88 →
@@ -37,6 +43,16 @@ and simulator. The audit is kept outside the controller.
 | [B88 patch](builds/repair/LandingB88.zip) | Inspect an exact before-and-after motor edit. Raise the click error to ±3 pixels in the desk to see the measurement rejected. |
 | [Wheel exchange](builds/repair/Joint-K88.zip) | Inspect the wheel paths, retained parts, revised assembly and independent stop review. |
 | [All timing alternatives](https://github.com/nazeeh111/RoboBuilder/raw/main/builds/repair/MotionStudy.zip) | Open `TimingAudit.html` for the complete table, including stuck runs and numerical failures. |
+
+**What if the camera was right and the brake was still too late?**
+Open **Approach.html** in [the study](https://github.com/nazeeh111/RoboBuilder/raw/main/builds/repair/MotionStudy.zip).
+Scrub the same restart under two schedules. Compare a timing miss,
+a loose front joint and a [one-stud move](study/motion/APPROACH.md).
+The screened camera rescued 53 of 92 simulated failures. Earlier
+commands rescued 76, including 27 on programs that failed the stock
+ramp. The [V96 player](builds/repair/V96.zip) withholds those commands.
+
+![Compare the same simulated approach under a screened and an experimental brake](docs/figures/approach.jpg)
 
 **Bench status** · All new repairs are dry comparisons. The historical
 videos below test only the recorded builds. No new robot ran and no
@@ -99,7 +115,8 @@ a reading would have to cost to change the choice.
 
 For an unmarked wheel on one of the five supported layouts, use
 [Wheel camera](docs/wheel-camera.md). For other plain footage, use
-**Measure motion**. Click two fixed points. Check a doubtful section
+**Measure motion**. Click two fixed points. Choose **Check this track**
+to [find a doubtful match](study/motion/LOCATE.md) and inspect it
 [backward from a later frame](study/motion/RETURN.md). Both traces stay
 visible. The desk leaves missing positions empty.
 
@@ -209,9 +226,26 @@ The original course engine supports all ten obstacles. The new generator special
 
 ### Watch a discrepancy
 
+[Download the offline investigation](https://github.com/nazeeh111/RoboBuilder/raw/main/study/cause/Investigation.zip)
+and open `index.html`, or run `python -m forge investigate --out out/Inquiry`
+from the checkout. Try **Cord tension × 0.60**, then **Motor
+scale × 0.80 and friction × 2**. Both match the recorded crossing
+counts. They give opposite predictions for a motor-only change.
+[See the comparison on 23 other builds](study/cause/README.md) and
+the missing measurement that prevents a diagnosis.
+
+On the 22 paired predictions, a motor scaling change prevented 11
+false passes while discarding nine actual crossings that the released
+model predicted correctly. Leave out Steps in the viewer and the gain
+reverses. The simulator keeps its original parameters.
+
+To remeasure the actual film locally, use Node 22 or newer and FFmpeg
+in addition to the smaller setup above.
+
 ```sh
 python -m forge replay --gallery out/gallery --out out/rope.json
 python -m forge report --gallery out/gallery --out out/evidence.html
+python -m forge investigate --gallery out/gallery --out out/Decoded
 ```
 
 These commands use the authors' pinned public [gallery repository](https://github.com/ghadinehme/robobuilder.github.io/tree/ce606cd11281edab7dc90966fa21b02cc3a639a4) for local viewing. Footage is not distributed here. The Sonnet rope design crossed in 5.639 simulated seconds but remained at the starting edge in the physical clip. The original design has three chains and fails today's two-loop rule. The [authors’ redesigned robot](examples/rope-retest.json) changed both drive and commands. The original failed three recorded tries and the redesign crossed three. The gallery sample is separate from the six numbered recordings. [The trial audit](study/trials/README.md) checks the exact program, video hashes and possible upstream exposure.

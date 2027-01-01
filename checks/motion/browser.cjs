@@ -784,6 +784,7 @@ async function main() {
         ok($('matrix').children[1].textContent.includes('0 / 3 sim'),'cord intervention');
         document.querySelector('[data-model=both]').click();
         const total=$('totals').textContent;
+        ok($('long').textContent.includes('11 right')&&$('long').textContent.includes('out of 23'),'longer comparison');
         ok(total.includes('10 / 22')&&total.includes('12 / 22'),'unpaired denominators');
         $('omit').value='steps';$('omit').dispatchEvent(new Event('change'));
         ok($('partial').textContent.includes('16 cases')&&$('partial').textContent.includes('9 right and the probe got 6 right'),'unpaired subset');

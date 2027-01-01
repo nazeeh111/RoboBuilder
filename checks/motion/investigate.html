@@ -445,6 +445,14 @@
         <p id="change" class="note"></p>
         <p id="bounds" class="note" hidden></p>
         <details>
+          <summary>What happened with more simulation time?</summary>
+          <p id="long"></p>
+          <p class="note">
+            The original model's first simulation still had no goal at 17.5 s. Its new run reached the goal at
+            5.799 s. These are different trajectories. The original comparison above keeps the unknown result.
+          </p>
+        </details>
+        <details>
           <summary id="casesTitle"></summary>
           <div class="scroll">
             <table>
@@ -660,8 +668,9 @@
         set(
           'missing',
           missing
-            ? missing +
-                ' of 12 runs remain unresolved for this model. Excluded attempts are absent from both counts.'
+            ? 'The unresolved simulations account for ' +
+                missing +
+                ' of 12. The fractions count completed checks only.'
             : 'All 12 runs have usable results for this model.',
         );
         chart();
@@ -748,6 +757,23 @@
           fmt(comparison.paired_interval_pp?.[1]) +
           ' points across four obstacle groups.',
       );
+      const longer = db.sensitivity.comparison;
+      set(
+        'long',
+        'Both repeats predicted the recorded crossing for ' +
+          db.sensitivity.repeated[0].case +
+          '. Using this pair and the unchanged results on other builds, the released model got ' +
+          longer.models.released.correct +
+          ' right and the probe got ' +
+          longer.models.probe.correct +
+          ' right out of ' +
+          longer.paired +
+          '. The 95% interval for the difference spans ' +
+          fmt(longer.paired_interval_pp[0]) +
+          ' to ' +
+          fmt(longer.paired_interval_pp[1]) +
+          ' percentage points.',
+      );
       set(
         'casesTitle',
         'Review all ' + comparison.assigned + ' recorded builds · ' + comparison.paired + ' paired',
@@ -763,7 +789,7 @@
           res.completed_timeouts +
           ' received a full verdict after all 84 drum samples matched exactly. An earlier failed comparison also disqualifies a result. ' +
           res.missing +
-          ' unresolved. See prefix_checks in results.json.',
+          ' unresolved case remains. See prefix_checks in results.json.',
       );
       set('recommend', res.recommendation);
       for (const message of res.reasons) {
