@@ -306,9 +306,7 @@
     font-size: 14px;
     padding: 10px 2px;
   }
-  #workModes button:last-child {
-    grid-column: 1/-1;
-  }
+
   .wheelOverline,
   .wheelBelow {
     padding-inline: 13px;

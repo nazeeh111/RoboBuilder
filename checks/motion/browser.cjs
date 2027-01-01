@@ -589,6 +589,57 @@ async function main() {
       }
     }
     await evaluate('Landing.demo("miss").then(()=>true)');
+    await evaluate('E("workModes").children[5].click();E("chooseClear").click();scrollTo(0,0);true');
+    const design = await evaluate(String.raw`(async()=>{
+      const ok=(v,n)=>{if(!v)throw Error(n)};
+      const fits=()=>ok(document.documentElement.scrollWidth<=innerWidth+1,'builder overflow '+document.documentElement.scrollWidth+' at '+innerWidth);
+      const choose=n=>document.querySelector('[data-rise="'+n+'"]').click();
+      ok(Commission.inspect()?.action==='measure'&&E('chooseKit').hidden,'premature build');
+      fits();
+      choose(179);ok(Commission.inspect().action==='stop'&&E('chooseKit').hidden,'ignored failed screen');fits();
+      choose(218);ok(Commission.inspect().selected==='P88/early'&&!E('chooseKit').hidden,'wrong fixed choice');fits();
+      choose(237);ok(Commission.inspect().selected==='P88/camera','wrong camera choice');fits();
+      E('chooseShelf').click();fits();
+      const count=E('chooseItems').querySelector('input');count.value='0';count.dispatchEvent(new Event('input'));
+      ok(Commission.inspect().action==='stop'&&E('chooseKit').hidden,'missing inventory accepted');
+      count.value='-1';count.dispatchEvent(new Event('input'));ok(!Commission.inspect()&&E('chooseSave').disabled,'bad inventory accepted');
+      E('chooseFull').click();E('chooseUse').click();
+      E('chooseCrest').value='400';E('chooseCrest').dispatchEvent(new Event('input'));
+      ok(Commission.inspect().selected==='P88/camera','wrong joint filter');
+      await Commission.match(new File(['{}'],'design.json'));ok(!Commission.inspect()&&E('chooseKit').hidden,'unknown file accepted');
+      E('chooseForget').click();choose(218);scrollTo(0,0);
+      return Commission.inspect().selected;
+    })()`);
+    assert.equal(design, 'P88/early');
+    if ([1440, 390].includes(width)) await capture('choose-' + width);
+    if (width === 1440) {
+      await download('choose', 'Commission');
+      const sha = await evaluate(
+        '(async()=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await Commission.kit().arrayBuffer())),v=>v.toString(16).padStart(2,"0")).join(""))()',
+      );
+      assert.equal(
+        sha,
+        require('node:crypto')
+          .createHash('sha256')
+          .update(fs.readFileSync('builds/repair/P88Fixed.zip'))
+          .digest('hex'),
+      );
+      const installed = await evaluate(
+        '(async()=>{const file=new File([Uint8Array.from(atob("' +
+          require('node:child_process')
+            .execFileSync('python3', [
+              '-c',
+              'import sys,zipfile; sys.stdout.buffer.write(zipfile.ZipFile("builds/repair/P96.zip").read("design.json"))',
+            ])
+            .toString('base64') +
+          '"),c=>c.charCodeAt(0))],"design.json");await Commission.match(file);return Commission.inspect().selected})()',
+      );
+      assert.equal(installed, 'P96/camera');
+      await download('installed', 'Commission');
+      await evaluate('E("chooseForget").click();E("chooseClear").click();true');
+      await capture('measure');
+      await download('measure', 'Commission');
+    }
     await evaluate('scrollTo(0,0);true');
     await evaluate('E("workModes").children[0].click();true');
   }

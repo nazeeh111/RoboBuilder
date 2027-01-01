@@ -162,6 +162,40 @@ def check(folder):
             require(saved == decoded, "different decisions on original video")
             print("Replayed browser and FFmpeg", frame, decoded["observation"]["windows"], ms)
 
+    from checks.motion.commission_screen import replay
+    from forge.repair.commission import decide, task_plan
+
+    panel = replay()
+    for case, want in (("choose", "P88/early"), ("installed", "P96/camera"), ("measure", None)):
+        with ZipFile(folder / (case + ".zip")) as z:
+            require(
+                z.testzip() is None
+                and set(z.namelist()) == {"task.json", "selection.json", "DECISION.md", "inventory.csv"},
+                "unexpected parts packet",
+            )
+            req = json.loads(z.read("task.json"))
+            state = json.loads(z.read("selection.json"))
+            plan = decide(req, task_plan(req, state["source_sha256"]), panel)
+            require(
+                plan["action"] == state["action"]
+                and plan["selected"] == state["selected"] == want
+                and state["dry_only"]
+                and state["physical_pass"] is None
+                and list(plan["matches"]) == state["fit"],
+                "browser and commission disagree",
+            )
+            stock = list(csv.DictReader(z.read("inventory.csv").decode().splitlines()))
+            require(
+                sum(int(v["used"]) for v in stock) == 31
+                and all(
+                    int(v["available"]) == req["inventory"][v["id"]]
+                    and int(v["left"]) == int(v["available"]) - int(v["used"])
+                    for v in stock
+                ),
+                "wrong stock",
+            )
+            print("Matched parts and drawing", case, plan["action"], want)
+
     from forge.repair import ruler
 
     for sample, status in (("ambiguous", "ambiguous"), ("drawing", "compare")):

@@ -1,0 +1,118 @@
+<section id="commissionDesk" class="workpage" hidden aria-labelledby="chooseName">
+  <div class="panelLead">
+    <div>
+      <span class="eyebrow">Ramp · 31 stock pieces · software checks only</span>
+      <h1 id="chooseName">Which build fits this ramp?</h1>
+      <p>
+        Use the rise and your parts to compare two chassis, two fixed timers and a camera brake. Every remaining
+        drawing must pass.
+      </p>
+    </div>
+    <button id="chooseClear">Reset measurements</button>
+  </div>
+  <div class="toolGrid">
+    <article id="choosePlot">
+      <div class="pickHead"><span class="eyebrow">Side elevation</span><span id="chooseMatched"></span></div>
+      <svg
+        id="chooseShape"
+        viewBox="0 0 720 310"
+        role="img"
+        aria-label="Three candidate ramp profiles on a common scale"
+      ></svg>
+      <div class="pickInputs">
+        <label
+          >Rise <small>mm · ±3</small
+          ><input
+            id="chooseRise"
+            type="number"
+            step="any"
+            min="0"
+            max="1000"
+            placeholder="Unknown"
+            inputmode="decimal"
+        /></label>
+        <label
+          >Distance to crest <small>mm · ±4</small
+          ><input
+            id="chooseCrest"
+            type="number"
+            min="0"
+            max="1000"
+            step="any"
+            placeholder="Optional"
+            inputmode="decimal"
+        /></label>
+      </div>
+      <div class="tray choices">
+        <span>Try a rise</span><button data-rise="179">179 mm</button><button data-rise="218">218 mm</button
+        ><button data-rise="237">237 mm</button>
+      </div>
+      <details>
+        <summary>Possible nominal angles</summary>
+        <div id="chooseAngles" class="tray"></div>
+        <p class="hint">
+          These are three discrete hinged panels with a rubber mat and 352 mm landing. Measure from the panel
+          foot to the start of the level section. Use the command line for another drawing. A match does not
+          prove physical identity.
+        </p>
+      </details>
+    </article>
+    <article class="padded chooseDecision" aria-live="polite">
+      <span id="chooseStatus" class="eyebrow"></span>
+      <h2 id="chooseTitle"></h2>
+      <p id="chooseWhy"></p>
+      <div id="chooseFacts"></div>
+      <div id="chooseButtons" class="tray">
+        <button class="strong dark" id="chooseKit" hidden>Download kit</button
+        ><button id="chooseSave">Save checks</button>
+      </div>
+      <p class="hint" id="chooseHow"></p>
+      <div class="chooseHardware">
+        <button id="chooseShelf">Check stock</button>
+        <span id="chooseParts"></span>
+      </div>
+      <details>
+        <summary>Already have a P88 or P96?</summary>
+        <p class="hint">
+          Match its original 3.05 s design.json. An intact installed frame that clears every check takes
+          priority.
+        </p>
+        <input id="chooseBefore" type="file" accept=".json,application/json" /><button id="chooseForget">
+          Clear file
+        </button>
+      </details>
+      <output id="chooseFile" role="status"></output>
+    </article>
+  </div>
+  <article class="padded shelf" id="chooseStock" hidden>
+    <div class="pickHead">
+      <h2>Count your parts</h2>
+      <button id="chooseFull">Restore upstream stock</button>
+    </div>
+    <p class="hint">
+      Count complete wheel assemblies and include installed parts. Both layouts use the same items. Only the
+      axle and motor positions differ. Counts cannot exceed the upstream bin.
+    </p>
+    <div id="chooseItems"></div>
+    <div class="tray">
+      <button id="chooseUse" class="strong dark">Review choice</button><span id="chooseStockMessage"></span>
+    </div>
+  </article>
+  <article class="padded comparePanel" id="chooseCompare">
+    <div class="pickHead">
+      <h2>Which checks passed?</h2>
+      <span id="chooseTests" class="eyebrow"></span>
+    </div>
+    <p class="hint">
+      Each cell counts five-second holds with an extra tyre radius of edge margin in the last second. The three
+      tests vary motor strength, delay, alignment and view. They screen candidates. They cannot predict a
+      physical success rate.
+    </p>
+    <div id="chooseRows"></div>
+    <p class="hint">
+      Among qualifying options, keep a matching installed chassis first. For a new build prefer a fixed timer,
+      then more clearance. Each downloadable kit includes an offline 3D manual, insertion paths and a dry
+      player. No powered operation.
+    </p>
+  </article>
+</section>

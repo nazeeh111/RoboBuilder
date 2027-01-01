@@ -17,6 +17,17 @@ def parser():
         epilog="Start with 'build --out out/Ridge96' or 'replay'. These commands do not operate hardware.",
     )
     sub = cmd.add_subparsers(required=True, dest="command")
+    p = sub.add_parser("commission", help="select a dry ramp kit and timing policy from parts and drawing options")
+    p.add_argument("task", type=Path)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--design", type=Path, help="exact installed P88 or P96 with the 3.05 s brake")
+    p.add_argument("--inventory", type=Path)
+    p.add_argument("--zip", type=Path)
+    p.add_argument("--rise-mm", type=float)
+    p.add_argument("--crest-mm", type=float)
+    p.add_argument("--simulate", action="store_true", help="run new Linux MuJoCo checks on these drawings")
+    p = sub.add_parser("check-commission", help="reproduce a ramp selection and all emitted files")
+    p.add_argument("folder", type=Path)
     p = sub.add_parser("preload", help="build a dry camera kit with an installed stop and earlier options")
     p.add_argument("--frame", choices=("P88", "P96"), required=True)
     p.add_argument("--inventory", type=Path)
@@ -167,6 +178,11 @@ def parser():
 
 
 def handle(a):
+    if a.command in ("commission", "check-commission"):
+        from .repair.commission_pack import cli
+
+        cli(a)
+        return
     if a.command in ("preload", "check-preload"):
         from .repair.preload_pack import cli
 

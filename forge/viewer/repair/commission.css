@@ -1,0 +1,299 @@
+#commissionDesk .toolGrid {
+  align-items: start;
+}
+#choosePlot {
+  padding: 20px;
+}
+.pickHead,
+.chooseHardware,
+.fitResult,
+.rackRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pickHead {
+  flex-wrap: wrap;
+}
+#chooseMatched,
+#chooseFile,
+.fitResult b,
+.pickInputs small,
+.chooseHardware span {
+  font: 500 13px var(--mono);
+}
+#chooseShape {
+  display: block;
+  margin: 15px 0;
+  width: 100%;
+  height: auto;
+  background: #f2f5ed;
+  border-radius: 10px;
+}
+#chooseShape text {
+  font:
+    16px Mono,
+    monospace;
+  fill: var(--ink);
+}
+#chooseShape .gLabel {
+  font-size: 15px;
+}
+.pickInputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.pickInputs label {
+  display: block;
+  font-weight: 550;
+}
+.pickInputs small {
+  color: var(--soft);
+}
+.pickInputs input {
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+  min-width: 0;
+  font: 500 19px var(--mono);
+}
+.choices {
+  margin-top: 16px;
+  font-size: 14px;
+}
+.choices button[aria-pressed='true'] {
+  background: var(--light);
+  border-color: var(--accent);
+}
+#commissionDesk details {
+  margin-top: 14px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+#commissionDesk summary {
+  font-weight: 600;
+  color: var(--accent);
+  padding: 0;
+}
+#commissionDesk details[open] summary {
+  margin-bottom: 10px;
+}
+#chooseAngles label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 10px 12px 0;
+}
+#chooseAngles input {
+  height: 18px;
+  width: 18px;
+  accent-color: var(--accent);
+}
+.chooseDecision h2 {
+  margin: 6px 0 12px;
+}
+.chooseDecision[data-block='true'] {
+  border-top: 4px solid var(--warm);
+}
+.chooseDecision[data-block='true'] .eyebrow {
+  color: #903b0f;
+}
+#chooseFacts {
+  margin-top: 15px;
+}
+.fitResult {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+.fitResult b {
+  text-align: right;
+}
+#chooseButtons {
+  margin: 19px 0 12px;
+}
+#chooseBefore {
+  width: 100%;
+  margin: 10px 0;
+}
+#chooseFile {
+  display: block;
+  word-break: break-word;
+}
+#chooseFile:not(:empty) {
+  margin-top: 10px;
+}
+.chooseHardware {
+  margin-top: 16px;
+}
+.chooseHardware span {
+  color: var(--mid);
+  font-size: 13px;
+  text-align: right;
+}
+#chooseStock {
+  margin-top: 18px;
+}
+#chooseStock .hint,
+#chooseCompare .hint {
+  margin-top: 9px;
+}
+#chooseItems {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 30px;
+  margin: 20px 0;
+}
+.rackRow {
+  border-bottom: 1px solid var(--border);
+  padding: 6px 0;
+  font-size: 14px;
+}
+.rackRow span {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.rackRow small {
+  font: 13px var(--mono);
+  color: var(--soft);
+}
+.rackRow input {
+  min-width: 0;
+  width: 76px;
+  font: 15px var(--mono);
+  padding: 7px;
+}
+.rackRow.shortage {
+  color: #a2380f;
+  font-weight: 600;
+}
+#chooseRows {
+  margin: 16px 0;
+}
+.chooseRow {
+  display: grid;
+  grid-template-columns: minmax(145px, 1.45fr) repeat(3, minmax(60px, 1fr));
+  gap: 8px;
+  align-items: center;
+  padding: 6px 0;
+}
+.chooseRow .opt {
+  font-weight: 500;
+}
+.chooseRow .outcome {
+  font: 500 14px var(--mono);
+  background: #eff2ee;
+  text-align: center;
+  padding: 9px 0;
+  border-radius: 6px;
+}
+.chooseRow.head {
+  font: 13px var(--mono);
+  text-align: center;
+}
+.chooseRow.head span:first-child {
+  text-align: left;
+}
+.chooseRow .na {
+  color: #657570;
+  background: #fafafa;
+}
+.chooseRow .passed {
+  color: var(--green);
+  background: #e3f4e4;
+}
+.chooseRow .lost {
+  background: #f9ebdd;
+  color: #8b3c13;
+}
+.chooseRow.best .opt {
+  font-weight: 650;
+  color: var(--accent);
+}
+.chooseRow.best .passed {
+  color: #fff;
+  background: var(--accent);
+}
+@media (max-width: 880px) {
+  #workModes {
+    gap: 12px;
+    justify-content: space-between;
+  }
+  #workModes button {
+    font-size: 14px;
+  }
+  #commissionDesk .toolGrid {
+    grid-template-columns: 1fr;
+  }
+  #chooseItems {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 720px) {
+  #workModes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 10px;
+  }
+  #workModes button {
+    padding: 10px 2px;
+  }
+  #choosePlot {
+    padding: 14px;
+  }
+  #commissionDesk .panelLead {
+    display: block;
+  }
+  #chooseClear {
+    margin-top: 12px;
+  }
+  .pickInputs {
+    gap: 9px;
+  }
+  .pickInputs label {
+    font-size: 14px;
+  }
+  .pickInputs input {
+    font-size: 16px;
+  }
+  .pickInputs small {
+    font-size: 12px;
+    display: block;
+  }
+  .chooseRow {
+    grid-template-columns: minmax(0, 1.9fr) repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    font-size: 13px;
+  }
+  .chooseRow .outcome,
+  .chooseRow.head {
+    font-size: 12px;
+  }
+  .fitResult,
+  .fitResult b {
+    font-size: 13px;
+  }
+  .chooseHardware {
+    flex-wrap: wrap;
+  }
+  .choices span {
+    width: 100%;
+  }
+  #chooseShape text {
+    font-size: 21px;
+  }
+  #chooseShape .gLabel {
+    font-size: 20px;
+  }
+  .choices button {
+    padding: 9px;
+  }
+  .pickHead {
+    gap: 6px;
+  }
+}

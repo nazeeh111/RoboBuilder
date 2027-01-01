@@ -263,6 +263,7 @@ def wheel_data(books=None, folder=None):
 def extras(retry_zip):
     """Bundle examples, aggregate comparisons and drawing screens. Keep the test ledgers out."""
     from forge.repair import restart, ruler
+    from forge.repair.commission_web import choose_data
 
     film = read(HERE / "hub-sim.json")
     reference = film["cases"][film["clip"]]
@@ -293,6 +294,9 @@ def extras(retry_zip):
         require(sha(clip) == row["sha256"], "changed demonstration")
         films[key] = {"video": encoded(clip.read_bytes()), "camera": row["camera"]}
     return {
+        "commission": choose_data(
+            retry_zip.parent / "P88Fixed.zip" if (retry_zip.parent / "P88Fixed.zip").is_file() else None
+        ),
         "passage": wheel_data(
             folder=retry_zip.parent
             if all((retry_zip.parent / (k + ".zip")).exists() for k in ("P88", "P96"))
@@ -338,6 +342,9 @@ def html_file(data, *, lab=None, more=None):
         "desk.css",
         "tools.html",
         "tools.css",
+        "commission.html",
+        "commission.css",
+        "commission.js",
         "passage.html",
         "passage.css",
         "passage-reader.js",

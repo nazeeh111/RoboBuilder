@@ -25,8 +25,9 @@ JOINT = "Joint-K88.zip"
 DATA = "MotionStudy.zip"
 RESTART = "Restart.zip"
 LANDING = "LandingB88.zip"
+FIXED = "P88Fixed.zip"
 PRELOAD = ("P88.zip", "P96.zip")
-FILES = (BRAKE, JOINT, DATA, DESK, RESTART, LANDING, *PRELOAD)
+FILES = (BRAKE, JOINT, DATA, DESK, RESTART, LANDING, FIXED, *PRELOAD)
 EXTRA = ("landmark.csv", "landmark.json", "window.csv", "window.json", *TABLES)
 SCORES = ("attempts.csv", "scores.json", "braking.json", "streaming.json")
 DEFAULT = ROOT / "builds/repair"
@@ -243,6 +244,7 @@ def check(folder=DEFAULT):
             (JOINT, unpack(folder / JOINT)),
             (RESTART, unpack(folder / RESTART)),
             (LANDING, unpack(folder / LANDING)),
+            (FIXED, unpack(folder / FIXED)),
             *((key, unpack(folder / key)) for key in PRELOAD),
         ):
             home = work / name
@@ -257,6 +259,21 @@ def check(folder=DEFAULT):
                     and meta["dry_only"]
                     and "observation.json" not in contents,
                     "unverified controller",
+                )
+            elif name == FIXED:
+                from checks.motion.commission_screen import TASK
+                from forge.repair.commission_pack import fixed
+
+                expected = work / "fixed"
+                fixed(expected, "P88", 2750, read(TASK))
+                require(
+                    contents
+                    == {
+                        str(f.relative_to(expected)): f.read_bytes()
+                        for f in expected.rglob("*")
+                        if f.is_file()
+                    },
+                    "different fixed design",
                 )
             elif name in PRELOAD:
                 require(preload_pack.audit(home)["frame"] + ".zip" == name, "wrong preloaded package")
@@ -294,6 +311,12 @@ def build(folder):
     for key in PRELOAD:
         frame = Path(key).stem
         preload_pack.build(folder / frame, frame, archive=target / key)
+    from checks.motion.commission_screen import TASK
+    from forge.repair.commission_pack import fixed
+
+    simple = folder / "P88Fixed"
+    fixed(simple, "P88", 2750, read(TASK))
+    passage_pack.export(simple, target / FIXED)
     landing = folder / "LandingB88"
     passage_pack.example(landing)
     passage_pack.export(landing, target / LANDING)
