@@ -1,0 +1,19 @@
+{
+  "bench": "ramp",
+  "level": 1,
+  "inventory": "upstream",
+  "max_parts": 31,
+  "max_mass_g": 400,
+  "budget": 18,
+  "drawing": {
+    "nominal_deg": [
+      28.4
+    ],
+    "landing_mm": 352,
+    "surface": "rubber_mat",
+    "rise_mm": 224,
+    "crest_mm": 406,
+    "rise_error_mm": 2,
+    "crest_error_mm": 2
+  }
+}

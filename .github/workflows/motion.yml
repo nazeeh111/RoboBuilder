@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, landmark-first, landmark-retry, window-gate, window-first, window-retry, hubs, optical-films, return-views, mount-first, mount-retry, mount-reference, rise-first, rise-retry, passage-gate, preload-gate, preload-first, preload-retry, unused, prefix, early, commission-screen, commission-challenge, preload-films, passage-films, beam-preview, beam-first, beam-retry, clock-first, clock-retry, clock-retro, slope-gate, slope-first, slope-retry, replay]
+        options: [reference, deck, ridge-edits, first, forecasts, new-edits, regular, ridge-stress, new-stress, wheel-gate, contact, wheel-camera, wheel-grade, parts-camera, parts-grade, gentle-gate, compact-gate, compact-first, compact-grade, browser, full-hold, camera-gate, camera-first, camera-grade, brake-acquire, brake-full, brake-reduced, visual-pilot, visual-grade, landmark-gate, landmark-first, landmark-retry, window-gate, window-first, window-retry, hubs, optical-films, return-views, mount-first, mount-retry, mount-reference, rise-first, rise-retry, passage-gate, preload-gate, preload-first, preload-retry, unused, prefix, early, commission-screen, commission-challenge, commission-new, preload-films, passage-films, beam-preview, beam-first, beam-retry, clock-first, clock-retry, clock-retro, slope-gate, slope-first, slope-retry, replay]
         required: true
 permissions:
   contents: read
@@ -112,6 +112,18 @@ jobs:
           MUJOCO_GL: glfw
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: xvfb-run -a python -m checks.motion.commission_bank "$STAGE" --angle "$ANGLE"
+      - if: inputs.stage == 'commission-new'
+        env:
+          MUJOCO_GL: glfw
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          xvfb-run -a python -m forge commission examples/landing-new.json --simulate --out out/FreshRamp --zip out/FreshRamp.zip
+          python -m forge check-commission out/FreshRamp
+          python -c 'from forge.io import read; d=read("out/FreshRamp/decision.json"); assert d["checks_needed"]==18 and len(d["checks"])==6 and d["physical_pass"] is None; print("NEW COURSE", d["matches"], d["selected"], d["action"])'
+          if test -e out/FreshRamp/kit/control.py; then
+            python out/FreshRamp/kit/control.py --dry-run
+            node checks/render.cjs out/FreshRamp/kit/viewer.html out/guidecheck
+          fi
       - if: inputs.stage == 'early'
         run: python -m checks.motion.early --acquire
       - if: inputs.stage == 'prefix'
