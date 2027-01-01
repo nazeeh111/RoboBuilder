@@ -13,6 +13,8 @@
   <nav class="tray wheelCases" aria-label="Wheel camera examples">
     <button id="wheelPace" aria-pressed="true">B88 · slower restart</button>
     <button id="wheelMiss" aria-pressed="false">D112 · missed line</button>
+    <button id="wheelP88" aria-pressed="false">P88 · steep ramp</button>
+    <button id="wheelP96" aria-pressed="false">P96 · slow approach</button>
     <span id="wheelOrigin" class="eyebrow">Simulation · no hardware</span>
   </nav>
   <article id="wheelInputs" class="padded" hidden>
@@ -33,9 +35,9 @@
       <span class="hint" id="wheelFound"></span>
     </div>
     <p class="hint">
-      Use the exact B88, D112 or SF104 source. Keep the landing clear at GO. Record a bright, static, square
-      16∶9 view with 4 seconds after GO and at most 60 seconds total. An independent check of the mount comes
-      before a smaller-wheel comparison. For custom inventory, use the command line.
+      Use the exact B88, D112, SF104, P88 or P96 source. Keep the landing clear at GO. Record a bright, static,
+      square 16∶9 view with 4 seconds after GO and at most 60 seconds total. An independent check of the mount
+      comes before a smaller-wheel comparison. For custom inventory, use the command line.
     </p>
   </article>
   <div class="toolGrid">
@@ -140,7 +142,9 @@
       <div class="tray wheelActions">
         <button id="wheelContinue" class="strong dark" hidden>Read the restart</button>
         <button id="wheelPacket" disabled>Save decision ZIP</button>
+        <button id="wheelKit" hidden>Download kit</button>
       </div>
+      <p id="wheelProof" class="hint" hidden></p>
       <output id="wheelNotice" role="status" aria-live="polite"></output>
       <p class="hint">
         The check uses upstream stock. It never sends a motor command. Wheel passage alone cannot certify a
@@ -150,19 +154,16 @@
   </div>
   <article id="wheelCompare" class="padded" hidden>
     <span class="eyebrow">After the decision · matched simulation</span>
-    <h2>What if we copied the first time?</h2>
-    <p>
-      The restart starts slower. Scrub both films together to see why one command stops short. The outcome comes
-      from the independent simulator trace.
-    </p>
+    <h2 id="wheelCompareTitle">What if we copied the first time?</h2>
+    <p>Compare two recordings from the same simulated restart. The camera decision comes before scoring.</p>
     <div class="wheelDuo">
       <figure>
         <video id="wheelStale" muted playsinline preload="auto" aria-label="Copied timer stops short"></video>
-        <figcaption>Copy 2.25 s <strong>Short of the landing</strong></figcaption>
+        <figcaption><span id="wheelLeftTime"></span><strong id="wheelLeftResult"></strong></figcaption>
       </figure>
       <figure>
         <video id="wheelLive" muted playsinline preload="auto" aria-label="New measurement holds"></video>
-        <figcaption>Read again at 2.75 s <strong>Held for 5 s</strong></figcaption>
+        <figcaption><span id="wheelRightTime"></span><strong id="wheelRightResult"></strong></figcaption>
       </figure>
     </div>
     <div class="wheelSync">
@@ -172,7 +173,7 @@
         type="range"
         id="wheelPair"
         min="0"
-        max="31"
+        max="79"
         step="1"
         value="30"
       />
@@ -190,6 +191,11 @@
       The green marks below the timing table count tested placements that keep the same action. We shift A and B
       horizontally and both together vertically by zero or the selected error. This grid checks sensitivity. It
       is not a probability or a guarantee between grid points.
+    </p>
+    <p>
+      On the P88 and P96 a 3.05 s brake stays installed. All covered placements, including the possible changes
+      of strip spacing, must see arrival in time to advance it. The fraction shows the share of detector
+      positions that have observed passage. A single unconfirmed position leaves the original brake installed.
     </p>
     <p>
       On the M drives a timeout can mean joint damage. Inspect first. Only compare four smaller wheels if there

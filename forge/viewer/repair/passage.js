@@ -2,7 +2,7 @@
 // The browser hands only 320 × 180 images, the selected drawing and the clock menu to WheelReader.
 const Landing = (() => {
   const { el, assets, seek, eventOnce, clear, checkVideo } = Room;
-  const { films, books, reasons, times } = assets.passage;
+  const { films, books, reasons, times, preloaded } = assets.passage;
   const q = (id) => el('wheel' + id),
     show = (id, v) => {
       q(id).hidden = !v;
@@ -53,6 +53,9 @@ const Landing = (() => {
     prepared = null;
     result = null;
     q('Packet').disabled = true;
+    txt('Packet', 'Save decision ZIP');
+    show('Kit', false);
+    show('Proof', false);
     q('Second').disabled = true;
     for (const name of ['Timeline', 'Robust', 'Continue', 'Compare', 'Inspect']) show(name, false);
     txt('Label', 'Dry decision');
@@ -66,6 +69,7 @@ const Landing = (() => {
   function unlock() {
     for (const k of [...controls, 'Go', 'Seek', 'Error', 'Place', 'Read', 'Scrub']) q(k).disabled = !ready();
     q('Jump').disabled = !ready() || !tracks[editing];
+    q('Error').parentElement.hidden = bounded();
     for (const [name, key] of [
       ['ViewStart', 'first'],
       ['ViewNext', 'retry'],
@@ -97,6 +101,7 @@ const Landing = (() => {
     txt('Origin', next === 'local' ? 'Local film · unverified' : 'Simulation · no hardware');
     q('Pace').setAttribute('aria-pressed', next === 'pace');
     q('Miss').setAttribute('aria-pressed', next === 'miss');
+    for (const k of ['P88', 'P96']) q(k).setAttribute('aria-pressed', next === 'bounded' && frame === k);
     show('Inputs', next === 'local');
     notice('');
     txt(
@@ -235,11 +240,113 @@ const Landing = (() => {
       'Mark the points again. Keep the true click uncertainty.'
     );
   }
+  const bounded = () => !!preloaded[frame];
+  function boundedDecision() {
+    const e = tracks.retry?.event,
+      initial = tracks.first.event,
+      c = tracks[editing].event;
+    const d = (result = {
+      frame,
+      initial: 'watch',
+      action: !e ? 'watch' : e.advanced ? 'patch' : 'retain',
+      ms: e?.ms ?? null,
+      physical_pass: null,
+      dry_only: true,
+    });
+    txt('Label', frame + ' · preloaded brake · dry only');
+    txt(
+      'Title',
+      !e ? 'Keep 3.05 s ready' : e.advanced ? 'Advance to ' + seconds(e.ms) : 'Keep the original brake',
+    );
+    let reason;
+    if (!e)
+      reason = initial.crossed
+        ? 'The first film alone suggests ' +
+          seconds(initial.ms) +
+          '. A slower restart could stop short. Keep all 31 parts and check the new recording.'
+        : 'No confirmed crossing in time. Inspect the mounts and wheel paths. Stop if blocked or damaged. The original program stays installed in the simulation.';
+    else
+      reason = e.advanced
+        ? 'Keep all 31 parts, the 25 mm gap and level 6 on channel 1A. For this simulated restart, replace 3.05 s with ' +
+          seconds(e.ms) +
+          '. See programs/' +
+          e.ms +
+          '/ in the kit.'
+        : 'The camera could not confirm passage early enough across the whole range. Keep the 3.05 s brake in the simulation. Check the marks, lighting and wheel path. A retained brake can still fail.';
+    txt('Why', reason);
+    txt('TimeFirst', initial.crossed ? 'F' + initial.frame + ' → ' + seconds(initial.ms) : 'No trigger');
+    txt('TimeNext', !e ? 'Waiting' : e.advanced ? 'F' + e.frame + ' → ' + seconds(e.ms) : '3.05 s retained');
+    txt('TimeDiff', e?.advanced ? e.ms - 3050 + ' ms · 0 parts' : 'No patch');
+    show('Timeline', true);
+    show('Robust', true);
+    txt('Stable', c.events + ' / ' + c.windows + ' saw passage');
+    const n = 27,
+      count = Math.floor((n * c.events) / c.windows);
+    q('Strip').replaceChildren(
+      ...Array.from({ length: n }, (_, i) => {
+        const el = document.createElement('i');
+        if (i >= count) el.className = 'diff';
+        return el;
+      }),
+    );
+    txt(
+      'Find',
+      editing === 'first'
+        ? 'One nominal view to diagnose the start. The retry tests a two-pixel error range for both marks.'
+        : 'The reader checked all covered strip placements within ±2 px. ' +
+            (c.events ? 'First detection at F' + c.earliest + ' and last at F' + c.latest + '. ' : '') +
+            (c.crossed
+              ? 'Every placement confirmed the approach in time.'
+              : 'Without full agreement the brake cannot move earlier.'),
+    );
+    show('Continue', !e && mode === 'bounded');
+    q('Packet').disabled = false;
+    txt('Packet', 'Save reading');
+    show('Kit', true);
+    txt('Kit', 'Download ' + frame + ' kit');
+    show('Proof', true);
+    txt(
+      'Proof',
+      'Unzip the kit and run python3 control.py --dry-run --record reading.json to check this result.',
+    );
+    unlock();
+    if (e && mode === 'bounded') {
+      const expected = preloaded[frame].example;
+      if (
+        e.ms === expected.ms &&
+        initial.ms === expected.first &&
+        ['first', 'retry'].every((k) =>
+          sameCalibration(
+            tracks[k].settings,
+            films[frame.toLowerCase() + (k === 'first' ? '-start' : '-guard')].settings,
+          ),
+        )
+      ) {
+        show('Compare', true);
+      }
+    }
+  }
+  function sameCalibration(s, r) {
+    return s.go_frame === r.go_frame && [...s.a, ...s.b].every((v, i) => v === [...r.a, ...r.b][i]);
+  }
+  function reading() {
+    if (!bounded() || !result || loading) throw Error('Check the active decision.');
+    return PreloadReader.record(frame, preloaded[frame].sha256, tracks);
+  }
+  async function boundedDemo(name) {
+    const k = name.toLowerCase() + '-start';
+    reset('bounded', name);
+    await load('first', blobOf(k), structuredClone(films[k].settings));
+  }
   function showDecision() {
     invalidate();
     unlock();
     notice('');
     if (!tracks.first || !tracks[editing]) return;
+    if (bounded()) {
+      boundedDecision();
+      return;
+    }
     const intact = q('Intact').checked,
       rise = intact && q('Rise').value !== '' ? Number(q('Rise').value) : null;
     show('Inspect', tracks.first.status === 'inspect' && editing === 'first');
@@ -329,19 +436,35 @@ const Landing = (() => {
     show('Continue', !tracks.retry && d.action === 'watch' && mode === 'pace');
     q('Packet').disabled = false;
     unlock();
-    if (tracks.retry && mode === 'pace' && d.action === 'patch' && d.ms === 2750 && tracks.first.ms === 2250)
+    if (
+      tracks.retry &&
+      mode === 'pace' &&
+      d.action === 'patch' &&
+      d.ms === 2750 &&
+      tracks.first.ms === 2250 &&
+      sameCalibration(tracks.first.settings, films.launch.settings) &&
+      sameCalibration(tracks.retry.settings, films.watch.settings)
+    )
       show('Compare', true);
   }
   function sample() {
     const src = active();
     if (!src?.images || loading) return;
-    const row = WheelReader.analyze(
-      src.images.map((x) => x.data),
-      src.settings,
-      frame,
-      src.small,
-      times[src.small ? 'small' : 'large'],
-    );
+    const row = bounded()
+      ? PreloadReader.check(
+          src.images.map((x) => x.data),
+          src.settings,
+          frame,
+          preloaded[frame].times,
+          editing === 'first' ? 'first' : 'guard',
+        )
+      : WheelReader.analyze(
+          src.images.map((x) => x.data),
+          src.settings,
+          frame,
+          src.small,
+          times[src.small ? 'small' : 'large'],
+        );
     tracks[editing] = { ...row, sha256: src.digest };
     view(editing);
     showDecision();
@@ -399,7 +522,7 @@ const Landing = (() => {
       view(key);
       if (settings.a.length && settings.b.length) {
         sample();
-        if (key === 'retry' && mode === 'pace') await compare();
+        if (key === 'retry' && (mode === 'pace' || mode === 'bounded')) await compare();
       } else {
         notice('Check GO. Then click A and B on the level landing.');
         place();
@@ -460,6 +583,7 @@ const Landing = (() => {
       error(Error('This GO leaves less than four seconds.'));
       return;
     }
+    if (editing === 'retry' && !result && bounded()) result = { initial: 'watch' };
     if (editing === 'retry' && !result) {
       // A new recording must use the same wheel branch as its first observation.
       result = WheelReader.decision(
@@ -483,8 +607,9 @@ const Landing = (() => {
       if (!f || f.size > 1000000) throw Error('Use the original small JSON file.');
       const hash = await sha(await f.arrayBuffer());
       if (token !== run) return;
-      frame = Object.keys(books).find((k) => books[k].sha256 === hash);
-      if (!frame) throw Error('Unknown design. Choose the exact B88, D112 or SF104 3.05 s file.');
+      const designs = { ...books, ...preloaded };
+      frame = Object.keys(designs).find((k) => designs[k].sha256 === hash);
+      if (!frame) throw Error('Unknown design. Choose the exact B88, D112, SF104, P88 or P96 3.05 s file.');
       txt('Found', frame + ' · exact design');
       txt('Title', frame + ' matched');
       txt('Why', 'Confirm the failed start and upload its film.');
@@ -515,11 +640,47 @@ const Landing = (() => {
   async function compare() {
     if (q('Compare').hidden) return;
     const token = ++sync;
+    const pair = frame.toLowerCase();
+    q('Pair').value = 32;
+    const [left, right] = bounded() ? [pair + '-direct', pair + '-guard'] : ['stale', 'watch'];
+    txt(
+      'CompareTitle',
+      bounded() ? 'What if the first film chose the brake?' : 'What if we copied the first time?',
+    );
+    const detail = {
+      P88: [
+        'Direct 3.05 s',
+        'Lost support at 3.10 s',
+        'Advance to 2.75 s',
+        'The original 3.05 s timer lost wheel support after crossing. Advancing the brake retained all 31 pieces and held.',
+      ],
+      P96: [
+        'Direct 2.75 s',
+        'Stopped short',
+        'Retain 3.05 s',
+        'The retry slowed down. Keeping 3.05 s held. An unchanged repeat held here too.',
+      ],
+      B88: [
+        'Copy 2.25 s',
+        'Stopped short',
+        'Read again at 2.75 s',
+        'The robot moves slower on the retry. Copying the first estimate stops it short. Here the original 3.05 s timer and direct 2.75 s correction also held.',
+      ],
+    };
+    const [x, y, z, message] = detail[frame];
+    txt('LeftTime', x);
+    txt('LeftResult', y);
+    txt('RightTime', z);
+    txt('RightResult', 'Held for 5 s');
+    q('Stale').setAttribute('aria-label', x + ' · ' + y);
+    q('Live').setAttribute('aria-label', z + ' · held');
+    q('Compare').querySelector('p').textContent =
+      message + ' Both films use the same restart. The simulator recorded support for five seconds.';
     try {
       await Promise.all(
         [
-          ['Stale', 'stale'],
-          ['Live', 'watch'],
+          ['Stale', left],
+          ['Live', right],
         ].map(async ([id, k]) => {
           const v = q(id);
           if (v.readyState >= 2 && v.src) return;
@@ -599,6 +760,7 @@ const Landing = (() => {
   }
   async function packet() {
     if (!result || loading) throw Error('No current decision.');
+    if (bounded()) return { 'reading.json': JSON.stringify(reading(), null, 2) + '\n' };
     if (prepared) return prepared;
     const id = stamp,
       d = result,
@@ -624,6 +786,7 @@ const Landing = (() => {
   }
   q('Packet').onclick = async () => {
     try {
+      if (bounded()) return Room.jsonFile('reading.json', reading());
       const files = await packet();
       FieldKit.download(FieldKit.zip(files), 'Landing-' + frame + '-' + result.action + '.zip');
     } catch (e) {
@@ -633,7 +796,16 @@ const Landing = (() => {
   q('Mine').onclick = local;
   q('Pace').onclick = () => demo();
   q('Miss').onclick = () => demo('miss');
-  q('Continue').onclick = () => demo('watch');
+  q('Continue').onclick = () => {
+    if (mode !== 'bounded') return demo('watch');
+    const k = frame.toLowerCase() + '-guard';
+    return load('retry', blobOf(k), structuredClone(films[k].settings));
+  };
+  for (const name of ['P88', 'P96']) q(name).onclick = () => boundedDemo(name);
+  q('Kit').onclick = () => {
+    if (result && bounded())
+      FieldKit.download(new Blob([bytes(preloaded[frame].zip)], { type: 'application/zip' }), frame + '.zip');
+  };
   q('Design').onchange = (e) => identify(e.target.files[0]);
   q('Confirmed').onchange = () => {
     if (!q('Confirmed').checked) {
@@ -734,5 +906,7 @@ const Landing = (() => {
     packet,
     inspect: () => result,
     trace: () => tracks,
+    reading,
+    boundedDemo,
   };
 })();

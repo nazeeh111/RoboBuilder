@@ -13,6 +13,10 @@ from checks.motion import (
     mount_test,
     passage_gate,
     passage_report,
+    preload_films,
+    preload_gate,
+    preload_report,
+    preload_test,
     return_report,
     return_test,
     rise_report,
@@ -23,7 +27,7 @@ from checks.motion import (
 from forge.io import ROOT, read, require, sha
 from forge.repair.chassis import HERE
 
-PAIRS = ("clock-retro", "clock-retry", "return-sim", "return-gallery", "beam", "mount", "rise")
+PAIRS = ("clock-retro", "clock-retry", "return-sim", "return-gallery", "beam", "mount", "rise", "preload")
 TABLES = (
     "slope.csv",
     "slope.json",
@@ -79,7 +83,7 @@ def chronology():
         else:
             deposit(first, policy, name + "-first.json")
             deposit(last, first, name + "-retry.json")
-        if name in ("beam", "mount", "rise"):
+        if name in ("beam", "mount", "rise", "preload"):
             poses = "wheel-centres" if name == "beam" else name + "-centres"
             for prefix, rev, previous in [("first", first, policy), ("retry", last, first)]:
                 paths = [n for n in files(rev) if n.startswith("study/motion/" + poses + "/" + prefix + "-")]
@@ -120,6 +124,8 @@ def chronology():
     )
     deposit("6b2a420", "a819dad", "passage-gate.json")
     same("a819dad", ["checks/motion/passage_gate.py"])
+    sequence("preload", "ba9cf3b", "050fac9", "79b9036", "780bd94", preload_test.FILES)
+    deposit("050fac9", "ba9cf3b", "preload-gate.json")
     names = sorted(checked)
     require(all((ROOT / n).is_file() and not (ROOT / n).is_symlink() for n in names), "missing evidence")
     actual = git("hash-object", "--stdin-paths", data=("\n".join(names) + "\n").encode())
@@ -141,6 +147,9 @@ def recreate(out: Path, history_check=True):
         passage_report.run(out, study)
     rise_report.report(out)
     passage_gate.verify(read(passage_gate.GATE))
+    preload_gate.verify(read(preload_gate.GATE))
+    preload_report.report(out)
+    preload_films.check()
     for name in TABLES:
         require((out / name).read_bytes() == (HERE / name).read_bytes(), "different result · " + name)
     result["tables"] = {n: sha(out / n) for n in TABLES}

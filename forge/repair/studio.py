@@ -207,7 +207,41 @@ def brake_data():
         }
 
 
-def wheel_data(books=None):
+def preload_data(films, folder=None):
+    from zipfile import ZipFile
+
+    from checks.motion.preload_films import FILMS
+    from forge.repair import preload_pack
+
+    for name, r in read(FILMS).items():
+        p = HERE / (name + "-SIM.mp4")
+        require(sha(p) == r["sha256"], "changed preloaded film")
+        films[name] = {
+            "settings": {"a": r["a"], "b": r["b"], "go_frame": 0, "error_px": 2},
+            "video": encoded(p.read_bytes()),
+        }
+    result = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        for frame in ("P88", "P96"):
+            path = (folder or Path(tmp)) / (frame + ".zip")
+            if folder is None:
+                preload_pack.build(Path(tmp) / frame, frame, archive=path)
+            with ZipFile(path) as z:
+                m = json.loads(z.read("manifest.json"))
+            require(m["frame"] == frame and m["dry_only"] and not m["physical_pass"], "wrong optical kit")
+            result[frame] = {
+                "sha256": m["design_sha256"],
+                "times": m["eligible_ms"],
+                "zip": encoded(path.read_bytes()),
+                "example": {
+                    "ms": read(FILMS)[frame.lower() + "-guard"]["ms"],
+                    "first": read(FILMS)[frame.lower() + "-start"]["ms"],
+                },
+            }
+    return result
+
+
+def wheel_data(books=None, folder=None):
     from forge.repair import passage_pack as pp
 
     if books is None:
@@ -220,6 +254,7 @@ def wheel_data(books=None):
     return {
         "films": films,
         "books": books,
+        "preloaded": preload_data(films, folder),
         "reasons": pp.REASONS,
         "times": {"large": list(pp.TIMES), "small": list(pp.SMALL)},
     }
@@ -258,7 +293,11 @@ def extras(retry_zip):
         require(sha(clip) == row["sha256"], "changed demonstration")
         films[key] = {"video": encoded(clip.read_bytes()), "camera": row["camera"]}
     return {
-        "passage": wheel_data(),
+        "passage": wheel_data(
+            folder=retry_zip.parent
+            if all((retry_zip.parent / (k + ".zip")).exists() for k in ("P88", "P96"))
+            else None
+        ),
         "ruler": ruler.catalogue(packets=("G104", "J96")),
         "unmarked": {
             "anchors": reference["initial_only"],
@@ -302,6 +341,7 @@ def html_file(data, *, lab=None, more=None):
         "passage.html",
         "passage.css",
         "passage-reader.js",
+        "preload-reader.js",
         "passage.js",
         "ruler.html",
         "ruler.css",

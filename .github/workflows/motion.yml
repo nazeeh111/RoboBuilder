@@ -169,6 +169,7 @@ jobs:
           python -c 'from zipfile import ZipFile; ZipFile("builds/repair/RepairDesk.zip").extract("index.html","out/Repair")'
           RB_PREVIEW=1 node checks/motion/browser.cjs out/Repair/index.html out/webcheck
           python -m checks.motion.downloads out/webcheck
+          python -m checks.motion.pixel_parity
           python -m checks.motion.parity
       - if: inputs.stage == 'replay'
         run: |

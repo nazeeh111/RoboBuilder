@@ -137,6 +137,31 @@ def check(folder):
             else:
                 require(not (base / "program.json").exists(), "premature program")
             print("Replayed wheel decision", name, action)
+    import subprocess
+    import sys
+
+    from checks.motion.distribution import DEFAULT, unpack
+
+    for frame, ms in (("P88", 2750), ("P96", 3050)):
+        with ZipFile(folder / (frame + ".zip")) as z, tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            require(z.namelist() == ["reading.json"] and z.testzip() is None, "different browser record")
+            for key, raw in unpack(DEFAULT / (frame + ".zip")).items():
+                path = base / key
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(raw)
+            (base / "reading.json").write_bytes(z.read("reading.json"))
+            cmd = [sys.executable, "-B", "control.py", "--dry-run", "--record", "reading.json", "--json"]
+            saved = json.loads(subprocess.check_output(cmd, cwd=base))
+            require(saved["program_ms"] == ms and saved["physical_pass"] is None, "different browser program")
+            from forge.repair.chassis import HERE
+
+            for flag, tag in [("--verify-first", "start"), ("--verify-retry", "guard")]:
+                cmd.extend([flag, str(HERE / (frame.lower() + "-" + tag + "-SIM.mp4"))])
+            decoded = json.loads(subprocess.check_output(cmd, cwd=base))
+            require(saved == decoded, "different decisions on original video")
+            print("Replayed browser and FFmpeg", frame, decoded["observation"]["windows"], ms)
+
     from forge.repair import ruler
 
     for sample, status in (("ambiguous", "ambiguous"), ("drawing", "compare")):

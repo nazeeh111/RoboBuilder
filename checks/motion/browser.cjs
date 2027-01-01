@@ -548,6 +548,47 @@ async function main() {
       })()`);
       assert.equal(local, 2750);
     } else await evaluate('Landing.demo("miss").then(()=>true)');
+    if (width === 1440 || width === 390) {
+      for (const [name, action, ms] of [
+        ['P88', 'patch', 2750],
+        ['P96', 'retain', 3050],
+      ]) {
+        const first = await evaluate("Landing.boundedDemo('" + name + "').then(()=>Landing.inspect())");
+        assert.equal(first.action, 'watch');
+        await evaluate('E("wheelContinue").click();true');
+        await waitFor(
+          'Landing.inspect()?.ms!==null&&Landing.inspect()?.ms!==undefined&&!E("wheelCompare").hidden&&E("wheelLive").readyState>=2',
+        );
+        await pause(260);
+        const decision = await evaluate('Landing.inspect()');
+        assert.equal(decision.action, action);
+        assert.equal(decision.ms, ms);
+        assert.equal(decision.physical_pass, null);
+        assert.equal(
+          await evaluate(
+            '!E("wheelKit").hidden&&!E("wheelPacket").disabled&&!E("wheelNotice").textContent&&document.documentElement.scrollWidth<=innerWidth+1',
+          ),
+          true,
+        );
+        await evaluate('scrollTo(0,0);true');
+        await capture(name.toLowerCase() + '-' + width);
+        if (width === 1440) {
+          await download(name, 'Landing');
+          await evaluate(
+            'E("wheelCompare").scrollIntoView({block:"center"});E("wheelPair").value="38";E("wheelPair").dispatchEvent(new Event("input"));true',
+          );
+          await waitFor(
+            'E("wheelStale").currentTime===E("wheelLive").currentTime&&E("wheelPairTime").textContent.includes("4.750")',
+          );
+          await capture(name.toLowerCase() + '-pair');
+          const changed = await evaluate(
+            'E("wheelViewStart").click();E("wheelPlace").click();!Landing.inspect()&&!Landing.trace().retry&&E("wheelKit").hidden&&E("wheelPacket").disabled',
+          );
+          assert.equal(changed, true);
+        }
+      }
+    }
+    await evaluate('Landing.demo("miss").then(()=>true)');
     await evaluate('scrollTo(0,0);true');
     await evaluate('E("workModes").children[0].click();true');
   }

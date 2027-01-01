@@ -12,8 +12,9 @@ from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from checks.motion.after import TABLES
 from forge.io import ROOT, digest, read, require, sha
-from forge.repair import event, handoff, restart, studio
+from forge.repair import event, handoff, passage_pack, preload_pack, restart, studio
 from forge.repair.chassis import HERE
 from forge.repair.video import decode
 
@@ -22,14 +23,18 @@ BRAKE = "CameraBrake.zip"
 JOINT = "Joint-K88.zip"
 DATA = "MotionStudy.zip"
 RESTART = "Restart.zip"
-FILES = (BRAKE, JOINT, DATA, DESK, RESTART)
-EXTRA = ("landmark.csv", "landmark.json", "window.csv", "window.json")
+LANDING = "LandingB88.zip"
+PRELOAD = ("P88.zip", "P96.zip")
+FILES = (BRAKE, JOINT, DATA, DESK, RESTART, LANDING, *PRELOAD)
+EXTRA = ("landmark.csv", "landmark.json", "window.csv", "window.json", *TABLES)
 SCORES = ("attempts.csv", "scores.json", "braking.json", "streaming.json")
 DEFAULT = ROOT / "builds/repair"
-INTRO = """# Motion study · simulated evidence only
+INTRO = """# Motion study · separate simulation and historical image checks
 
 This archive contains measured outcomes for evaluation. Keep it outside
-the controller. No physical observation or new physical result is included.
+the controller. No new physical trial or original physical recording is included.
+The two return-gallery files describe measurement coverage and errors on
+historical imagery only. Keep them separate from simulated results.
 For experiment plans, source code and interpretation see
 https://github.com/nazeeh111/RoboBuilder/tree/main/study/motion
 
@@ -54,6 +59,22 @@ Their 128 and 144 first starts have their own controls. Never pool them
 with attempts.csv. Window compares a repeated timer, a timer inferred
 from the first film, two versions of a camera brake and a rule that
 selects whether to measure again. See study/motion/WINDOW.md for costs.
+
+- slope and clock compare measured drawings, fixed times and camera
+  decisions. clock-retro revisits the slope starts. clock-retry uses new
+  draws. Timers that win on another ramp can fail the original screen.
+- return-sim and return-gallery compare tracking with one or two
+  manually placed anchors. The physical measurements are image positions.
+- beam compares arrival from a tyre silhouette, a dot, and fixed times.
+- mount scores the wheel exchange on both original and secondary endpoints.
+- rise uses the new endpoint on new settings. It includes the cost of a
+  ruler and every lost rescue, including decisions to withhold a trial.
+- preload gives the camera an installed brake and permits only earlier
+  stock-screened times. The extra margin is a separate diagnostic.
+
+These are different experiments. In each, use the plan, the corresponding
+JSON summary and the per-method CSV together. See the linked repository for
+source files, run receipts, sample definitions and limitations.
 """
 
 
@@ -87,7 +108,7 @@ def unpack(path):
             "unsafe or duplicate member",
         )
         require(
-            all(i.external_attr >> 16 == 0o100644 and i.file_size < 16000000 for i in z.infolist())
+            all(i.external_attr >> 16 == 0o100644 and i.file_size < 18000000 for i in z.infolist())
             and sum(i.file_size for i in z.infolist()) < 32000000,
             "non-file or oversized archive",
         )
@@ -211,6 +232,8 @@ def check(folder=DEFAULT):
             (BRAKE, brakes),
             (JOINT, unpack(folder / JOINT)),
             (RESTART, unpack(folder / RESTART)),
+            (LANDING, unpack(folder / LANDING)),
+            *((key, unpack(folder / key)) for key in PRELOAD),
         ):
             home = work / name
             for k, v in contents.items():
@@ -224,6 +247,15 @@ def check(folder=DEFAULT):
                     and meta["dry_only"]
                     and "observation.json" not in contents,
                     "unverified controller",
+                )
+            elif name in PRELOAD:
+                require(preload_pack.audit(home)["frame"] + ".zip" == name, "wrong preloaded package")
+            elif name == LANDING:
+                launch = passage_pack.demo_inputs("launch")[0]
+                watch = passage_pack.demo_inputs("watch")[0]
+                d = passage_pack.audit(home, launch, watch)
+                require(
+                    d["action"] == "patch" and d["ms"] == 2750 and d["stock_holds"] == 3, "wrong wheel change"
                 )
             elif name == RESTART:
                 require(restart.test(home)["dry_only"], "unverified timing package")
@@ -249,6 +281,12 @@ def build(folder):
     target.mkdir(parents=True)
     event.build(folder / "CameraBrake", target / BRAKE)
     restart.build(folder / "Restart", target / RESTART)
+    for key in PRELOAD:
+        frame = Path(key).stem
+        preload_pack.build(folder / frame, frame, archive=target / key)
+    landing = folder / "LandingB88"
+    passage_pack.example(landing)
+    passage_pack.export(landing, target / LANDING)
     robot = folder / "Joint-K88"
     handoff.run(robot, case="joint/00/283/K88")
     archive(target / JOINT, {k: (robot / k).read_bytes() for k in [*handoff.members(robot), "receipt.json"]})

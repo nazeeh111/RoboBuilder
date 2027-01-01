@@ -17,6 +17,13 @@ def parser():
         epilog="Start with 'build --out out/Ridge96' or 'replay'. These commands do not operate hardware.",
     )
     sub = cmd.add_subparsers(required=True, dest="command")
+    p = sub.add_parser("preload", help="build a dry camera kit with an installed stop and earlier options")
+    p.add_argument("--frame", choices=("P88", "P96"), required=True)
+    p.add_argument("--inventory", type=Path)
+    p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--zip", type=Path)
+    p = sub.add_parser("check-preload", help="rebuild a preloaded kit and check every program and its player")
+    p.add_argument("folder", type=Path)
     p = sub.add_parser("passage", help="check an unmarked wheel video and export a dry change or stop")
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("--example", choices=("pace", "ask", "joint"), help="simulated camera example")
@@ -160,6 +167,11 @@ def parser():
 
 
 def handle(a):
+    if a.command in ("preload", "check-preload"):
+        from .repair.preload_pack import cli
+
+        cli(a)
+        return
     if a.command in ("passage", "check-passage"):
         from .repair.passage_pack import command
 

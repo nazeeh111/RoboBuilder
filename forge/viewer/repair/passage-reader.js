@@ -1,7 +1,7 @@
 'use strict';
 // This module gets drawing dimensions and pixels only. There are no simulation records.
 const WheelReader = (() => {
-  const spans = { B88: 88, D112: 112, SF104: 104 };
+  const spans = { B88: 88, D112: 112, SF104: 104, P88: 88, P96: 96 };
   function window(cal, frame, small = false) {
     const { a, b } = cal,
       span = spans[frame];

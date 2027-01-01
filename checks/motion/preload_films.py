@@ -91,6 +91,36 @@ def inspect(folder):
     return results
 
 
+def admit(path):
+    """Store films only after an exact rerun, including all events, timing and pose hashes."""
+    from checks.motion.beam_record import deposit, unpack
+    from forge.io import save
+
+    entries = read(path)
+    require(entries.keys() == {n for n, _, _ in tasks()}, "missing or extra film")
+    with tempfile.TemporaryDirectory() as tmp:
+        base = Path(tmp)
+        for name, key, arm in tasks():
+            record = source(key, arm)
+            data = entries[name]
+            require(
+                data["render_record"] == {k: v for k, v in record.items() if k != "actions"},
+                "different simulation " + name,
+            )
+            if record.get("poses"):
+                unpack(data["witness"], record["poses"])
+            else:
+                require(data["witness"] is None, "unexpected support path")
+            file = base / (name + "-SIM.mp4")
+            file.write_bytes(base64.b64decode(data["video"], validate=True))
+            require(sha(file) == data["sha256"], "different video bytes")
+        ref = inspect(base)
+        save(base / FILMS.name, ref)
+        for f in base.iterdir():
+            deposit(HERE / f.name, f.read_bytes())
+    check()
+
+
 def check():
     require(inspect(HERE) == read(FILMS), "changed timing demonstration")
 

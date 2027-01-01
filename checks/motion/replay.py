@@ -289,6 +289,9 @@ def run(folder, *, history_check=True, all_films=False, node=False, fast=False):
                 compare(g) for g in ("ridge", "new", "parts", "wheel", "compact", "field")
             )
             summary["browser_events"] = parity()
+            from checks.motion.pixel_parity import compare as check_pixels
+
+            summary["browser_wheel_events"] = check_pixels()
         summary["camera"] = check_camera()
         # Only now do the stored outcomes enter scoring.
         result = report.run(folder)
