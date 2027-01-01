@@ -1,0 +1,1504 @@
+{
+  "comparison": {
+    "actual_passes": 12,
+    "assigned": 23,
+    "correct_bounds": {
+      "probe": [
+        13,
+        13
+      ],
+      "released": [
+        10,
+        11
+      ]
+    },
+    "difference_bounds_pp": [
+      8.6957,
+      13.0435
+    ],
+    "excluded": [
+      "seesaw-l2-sonnet"
+    ],
+    "gained": [
+      "bridge-l1-astra",
+      "bridge-l2-astra",
+      "bridge-l2-sonnet",
+      "seesaw-l1-sonnet",
+      "bumps-l1-astra",
+      "bumps-l2-opus",
+      "steps-l1-astra",
+      "steps-l1-opus",
+      "steps-l1-sol",
+      "steps-l2-opus",
+      "steps-l2-sol"
+    ],
+    "lost": [
+      "bridge-l1-opus",
+      "bridge-l1-sol",
+      "bridge-l2-opus",
+      "bridge-l2-sol",
+      "seesaw-l1-opus",
+      "seesaw-l2-astra",
+      "seesaw-l2-opus",
+      "bumps-l1-sol",
+      "bumps-l1-sonnet"
+    ],
+    "models": {
+      "probe": {
+        "correct": 13,
+        "coverage": 23,
+        "false_pass_fraction": 0.0,
+        "false_passes": 0,
+        "missed_crossings": 10,
+        "n": 23,
+        "predicted_passes": 2
+      },
+      "released": {
+        "correct": 10,
+        "coverage": 22,
+        "false_pass_fraction": 0.52381,
+        "false_passes": 11,
+        "missed_crossings": 1,
+        "n": 23,
+        "predicted_passes": 21
+      }
+    },
+    "new_misses": [
+      "bridge-l1-opus",
+      "bridge-l1-sol",
+      "bridge-l2-opus",
+      "bridge-l2-sol",
+      "seesaw-l1-opus",
+      "seesaw-l2-astra",
+      "seesaw-l2-opus",
+      "bumps-l1-sol",
+      "bumps-l1-sonnet"
+    ],
+    "paired": 22,
+    "paired_by_obstacle": {
+      "bridge": {
+        "probe": {
+          "correct": 3,
+          "coverage": 7,
+          "false_pass_fraction": null,
+          "false_passes": 0,
+          "missed_crossings": 4,
+          "n": 7,
+          "predicted_passes": 0
+        },
+        "released": {
+          "correct": 4,
+          "coverage": 7,
+          "false_pass_fraction": 0.428571,
+          "false_passes": 3,
+          "missed_crossings": 0,
+          "n": 7,
+          "predicted_passes": 7
+        }
+      },
+      "bumps": {
+        "probe": {
+          "correct": 2,
+          "coverage": 5,
+          "false_pass_fraction": null,
+          "false_passes": 0,
+          "missed_crossings": 3,
+          "n": 5,
+          "predicted_passes": 0
+        },
+        "released": {
+          "correct": 2,
+          "coverage": 5,
+          "false_pass_fraction": 0.5,
+          "false_passes": 2,
+          "missed_crossings": 1,
+          "n": 5,
+          "predicted_passes": 4
+        }
+      },
+      "seesaw": {
+        "probe": {
+          "correct": 1,
+          "coverage": 4,
+          "false_pass_fraction": null,
+          "false_passes": 0,
+          "missed_crossings": 3,
+          "n": 4,
+          "predicted_passes": 0
+        },
+        "released": {
+          "correct": 3,
+          "coverage": 4,
+          "false_pass_fraction": 0.25,
+          "false_passes": 1,
+          "missed_crossings": 0,
+          "n": 4,
+          "predicted_passes": 4
+        }
+      },
+      "steps": {
+        "probe": {
+          "correct": 6,
+          "coverage": 6,
+          "false_pass_fraction": 0.0,
+          "false_passes": 0,
+          "missed_crossings": 0,
+          "n": 6,
+          "predicted_passes": 1
+        },
+        "released": {
+          "correct": 1,
+          "coverage": 6,
+          "false_pass_fraction": 0.833333,
+          "false_passes": 5,
+          "missed_crossings": 0,
+          "n": 6,
+          "predicted_passes": 6
+        }
+      }
+    },
+    "paired_difference_pp": 9.0909,
+    "paired_interval_pp": [
+      -35.2941,
+      59.0909
+    ],
+    "prevented_false_passes": [
+      "bridge-l1-astra",
+      "bridge-l2-astra",
+      "bridge-l2-sonnet",
+      "seesaw-l1-sonnet",
+      "bumps-l1-astra",
+      "bumps-l2-opus",
+      "steps-l1-astra",
+      "steps-l1-opus",
+      "steps-l1-sol",
+      "steps-l2-opus",
+      "steps-l2-sol"
+    ],
+    "resamples": 256,
+    "units": "One attempt numbered zero for each verified hardware and program file"
+  },
+  "completed_timeouts": 9,
+  "earlier_aborts": 1,
+  "hardware": {
+    "original": {
+      "file_sha256": "b23d76e59e92bebc479e35e8889555bc789e5936ba5fec80103ad18bf350b5c4",
+      "loops": 3,
+      "mass_g": 460.11,
+      "pieces": 180,
+      "sim_id": "sonnet-5.5/cross/rope_L1/019",
+      "trials": [
+        false,
+        false,
+        false
+      ]
+    },
+    "redesign": {
+      "file_sha256": "51f9dc50310ff09c44211eb7206c0e66af91afdfaaf0f3d045b683b97532b525",
+      "loops": 2,
+      "mass_g": 539.12,
+      "pieces": 176,
+      "sim_id": "sonnet-5.5/loop_redesign/rope_L1/008",
+      "trials": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "installed": false,
+  "matches_both_counts": [
+    "supply80",
+    "cord60",
+    "both"
+  ],
+  "missing": 1,
+  "motor_and_body": {
+    "axle2": {
+      "original/original": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": 0,
+        "plain_cross_s": 6.179,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ],
+          [
+            7.335,
+            "m_f: brake"
+          ]
+        ]
+      },
+      "original/redesign": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": null,
+        "plain_cross_s": 5.169,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      },
+      "redesign/original": {
+        "conditions": [
+          true,
+          false,
+          true
+        ],
+        "missing": 0,
+        "passed": 2,
+        "physical_crossings": null,
+        "plain_cross_s": 6.389,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ],
+          [
+            7.335,
+            "m_f: brake"
+          ]
+        ]
+      },
+      "redesign/redesign": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": 3,
+        "plain_cross_s": 5.439,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      }
+    },
+    "axle4": {
+      "original/original": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": 0,
+        "plain_cross_s": 6.629,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ],
+          [
+            7.335,
+            "m_f: brake"
+          ]
+        ]
+      },
+      "original/redesign": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": null,
+        "plain_cross_s": 6.639,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      },
+      "redesign/original": {
+        "conditions": [
+          false,
+          false,
+          false
+        ],
+        "missing": 0,
+        "passed": 0,
+        "physical_crossings": null,
+        "plain_cross_s": null,
+        "plain_stop": "stuck",
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ],
+          [
+            7.335,
+            "m_f: brake"
+          ]
+        ]
+      },
+      "redesign/redesign": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": 3,
+        "plain_cross_s": 6.219,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      }
+    },
+    "both": {
+      "original/original": {
+        "conditions": [
+          false,
+          false,
+          false
+        ],
+        "missing": 0,
+        "passed": 0,
+        "physical_crossings": 0,
+        "plain_cross_s": null,
+        "plain_stop": "stuck",
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ],
+          [
+            7.335,
+            "m_f: brake"
+          ]
+        ]
+      },
+      "original/redesign": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": null,
+        "plain_cross_s": 6.509,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      },
+      "redesign/original": {
+        "conditions": [
+          false,
+          false,
+          false
+        ],
+        "missing": 0,
+        "passed": 0,
+        "physical_crossings": null,
+        "plain_cross_s": null,
+        "plain_stop": "stuck",
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ],
+          [
+            7.335,
+            "m_f: brake"
+          ]
+        ]
+      },
+      "redesign/redesign": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": 3,
+        "plain_cross_s": 8.049,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      }
+    },
+    "cord60": {
+      "original/original": {
+        "conditions": [
+          false,
+          false,
+          false
+        ],
+        "missing": 0,
+        "passed": 0,
+        "physical_crossings": 0,
+        "plain_cross_s": null,
+        "plain_stop": "stuck",
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ],
+          [
+            7.335,
+            "m_f: brake"
+          ]
+        ]
+      },
+      "original/redesign": {
+        "conditions": [
+          false,
+          false,
+          false
+        ],
+        "missing": 0,
+        "passed": 0,
+        "physical_crossings": null,
+        "plain_cross_s": null,
+        "plain_stop": "stuck",
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      },
+      "redesign/original": {
+        "conditions": [
+          false,
+          true,
+          false
+        ],
+        "missing": 0,
+        "passed": 1,
+        "physical_crossings": null,
+        "plain_cross_s": null,
+        "plain_stop": "broke (stud joint released: bridge/wL9)",
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ]
+        ]
+      },
+      "redesign/redesign": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": 3,
+        "plain_cross_s": 5.619,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      }
+    },
+    "released": {
+      "original/original": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": 0,
+        "plain_cross_s": 5.639,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ],
+          [
+            7.335,
+            "m_f: brake"
+          ]
+        ]
+      },
+      "original/redesign": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": null,
+        "plain_cross_s": 4.909,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      },
+      "redesign/original": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": null,
+        "plain_cross_s": 5.899,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ],
+          [
+            7.335,
+            "m_f: brake"
+          ]
+        ]
+      },
+      "redesign/redesign": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": 3,
+        "plain_cross_s": 5.099,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      }
+    },
+    "supply60": {
+      "original/original": {
+        "conditions": [
+          false,
+          false,
+          false
+        ],
+        "missing": 0,
+        "passed": 0,
+        "physical_crossings": 0,
+        "plain_cross_s": null,
+        "plain_stop": "stuck",
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ],
+          [
+            7.335,
+            "m_f: brake"
+          ]
+        ]
+      },
+      "original/redesign": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": null,
+        "plain_cross_s": 9.59,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      },
+      "redesign/original": {
+        "conditions": [
+          false,
+          false,
+          false
+        ],
+        "missing": 0,
+        "passed": 0,
+        "physical_crossings": null,
+        "plain_cross_s": null,
+        "plain_stop": "stuck",
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ],
+          [
+            7.335,
+            "m_f: brake"
+          ]
+        ]
+      },
+      "redesign/redesign": {
+        "conditions": [
+          null,
+          true,
+          true
+        ],
+        "missing": 1,
+        "passed": 2,
+        "physical_crossings": 3,
+        "plain_cross_s": null,
+        "plain_stop": "wall-clock limit",
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      }
+    },
+    "supply80": {
+      "original/original": {
+        "conditions": [
+          false,
+          false,
+          false
+        ],
+        "missing": 0,
+        "passed": 0,
+        "physical_crossings": 0,
+        "plain_cross_s": null,
+        "plain_stop": "stuck",
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ],
+          [
+            7.335,
+            "m_f: brake"
+          ]
+        ]
+      },
+      "original/redesign": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": null,
+        "plain_cross_s": 5.999,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      },
+      "redesign/original": {
+        "conditions": [
+          false,
+          false,
+          false
+        ],
+        "missing": 0,
+        "passed": 0,
+        "physical_crossings": null,
+        "plain_cross_s": null,
+        "plain_stop": "stuck",
+        "program_log": [
+          [
+            0.035,
+            "m_f: 6"
+          ],
+          [
+            7.335,
+            "m_f: brake"
+          ]
+        ]
+      },
+      "redesign/redesign": {
+        "conditions": [
+          true,
+          true,
+          true
+        ],
+        "missing": 0,
+        "passed": 3,
+        "physical_crossings": 3,
+        "plain_cross_s": 7.139,
+        "plain_stop": null,
+        "program_log": [
+          [
+            0.035,
+            "m_f: 7"
+          ]
+        ]
+      }
+    }
+  },
+  "physical_trials_performed": 0,
+  "plain_travel": {
+    "axle2": [
+      0.0,
+      0.01548,
+      0.08922,
+      0.18266,
+      0.28368,
+      0.39239,
+      0.50556,
+      0.61938,
+      0.73322,
+      0.84851,
+      0.96025,
+      1.07558,
+      1.18809,
+      1.29905,
+      1.41431,
+      1.52932,
+      1.64953,
+      1.76793,
+      1.89253,
+      2.01767,
+      2.14763,
+      2.27834,
+      2.4116,
+      2.54553,
+      2.68067,
+      2.81444,
+      2.94942,
+      3.07988,
+      3.21244,
+      3.34194,
+      3.47049,
+      3.59727,
+      3.72504,
+      3.85,
+      3.97662,
+      4.1015,
+      4.22606,
+      4.35047,
+      4.47416,
+      4.59721,
+      4.71889,
+      4.84138,
+      4.9598,
+      5.07896,
+      5.19532,
+      5.30914,
+      5.42226,
+      5.53122,
+      5.6407,
+      5.74361,
+      5.84858,
+      5.94536,
+      6.04037,
+      6.1369,
+      6.20853,
+      6.21466,
+      6.20923,
+      6.20996,
+      6.20987,
+      6.20967,
+      6.24663,
+      6.30825,
+      6.36766,
+      6.41123,
+      6.50157,
+      6.58794,
+      6.67868,
+      6.77571,
+      6.87354,
+      6.97526,
+      7.0877,
+      7.20609,
+      7.32366,
+      7.43819,
+      7.54993,
+      7.6552,
+      7.75904,
+      7.86316,
+      7.96711,
+      8.07046,
+      8.17445,
+      8.27846,
+      8.38182,
+      8.48564
+    ],
+    "axle4": [
+      0.0,
+      0.01473,
+      0.08053,
+      0.15794,
+      0.23807,
+      0.32378,
+      0.41355,
+      0.50558,
+      0.59913,
+      0.69046,
+      0.78269,
+      0.87548,
+      0.96626,
+      1.0588,
+      1.14973,
+      1.23706,
+      1.33513,
+      1.42429,
+      1.5231,
+      1.62327,
+      1.72093,
+      1.82118,
+      1.92465,
+      2.0267,
+      2.13266,
+      2.24082,
+      2.35195,
+      2.46511,
+      2.57913,
+      2.69622,
+      2.81136,
+      2.92848,
+      3.04456,
+      3.16063,
+      3.27711,
+      3.39379,
+      3.50943,
+      3.62444,
+      3.73861,
+      3.84988,
+      3.96136,
+      4.07242,
+      4.18121,
+      4.29109,
+      4.40087,
+      4.50887,
+      4.61736,
+      4.72285,
+      4.8276,
+      4.92876,
+      5.02784,
+      5.12787,
+      5.22422,
+      5.32179,
+      5.41688,
+      5.50711,
+      5.60024,
+      5.68538,
+      5.76788,
+      5.85484,
+      5.93475,
+      6.01334,
+      6.0958,
+      6.17325,
+      6.24001,
+      6.30256,
+      6.36764,
+      6.41282,
+      6.49919,
+      6.58041,
+      6.66482,
+      6.75351,
+      6.84258,
+      6.93159,
+      7.03157,
+      7.13234,
+      7.2379,
+      7.33589,
+      7.43588,
+      7.52791,
+      7.61196,
+      7.6943,
+      7.77566,
+      7.85741
+    ],
+    "both": [
+      0.0,
+      0.01349,
+      0.07014,
+      0.13998,
+      0.21333,
+      0.29061,
+      0.37188,
+      0.45562,
+      0.54259,
+      0.62714,
+      0.7121,
+      0.79866,
+      0.88356,
+      0.9675,
+      1.05349,
+      1.1382,
+      1.21913,
+      1.30715,
+      1.39167,
+      1.47799,
+      1.56613,
+      1.65863,
+      1.74945,
+      1.84412,
+      1.94125,
+      2.03959,
+      2.14213,
+      2.24367,
+      2.34858,
+      2.45505,
+      2.55949,
+      2.66631,
+      2.77059,
+      2.87429,
+      2.97764,
+      3.07948,
+      3.17999,
+      3.27935,
+      3.37785,
+      3.47502,
+      3.57205,
+      3.66871,
+      3.76474,
+      3.86151,
+      3.95851,
+      4.05535,
+      4.15143,
+      4.24709,
+      4.34275,
+      4.43633,
+      4.53004,
+      4.62337,
+      4.71567,
+      4.80915,
+      4.90126,
+      4.99037,
+      5.08213,
+      5.16971,
+      5.25412,
+      5.3423,
+      5.42511,
+      5.50482,
+      5.58858,
+      5.66781,
+      5.74192,
+      5.81866,
+      5.89321,
+      5.95953,
+      6.02725,
+      6.09646,
+      6.16184,
+      6.22214,
+      6.27285,
+      6.31986,
+      6.36576,
+      6.39759,
+      6.46415,
+      6.52985,
+      6.59936,
+      6.6661,
+      6.74012,
+      6.81268,
+      6.88841,
+      6.96501
+    ],
+    "cord60": [
+      0.0,
+      0.01601,
+      0.09665,
+      0.20218,
+      0.31864,
+      0.44447,
+      0.57578,
+      0.70331,
+      0.83691,
+      0.96459,
+      1.0965,
+      1.22139,
+      1.35112,
+      1.47519,
+      1.61714,
+      1.76132,
+      1.90596,
+      2.04943,
+      2.19094,
+      2.32886,
+      2.46813,
+      2.60476,
+      2.74168,
+      2.87659,
+      3.01195,
+      3.14484,
+      3.27875,
+      3.40724,
+      3.53931,
+      3.66682,
+      3.79777,
+      3.92542,
+      4.05705,
+      4.1839,
+      4.31467,
+      4.44099,
+      4.56937,
+      4.69395,
+      4.82032,
+      4.94234,
+      5.06475,
+      5.18469,
+      5.30096,
+      5.41592,
+      5.52477,
+      5.63185,
+      5.73013,
+      5.82419,
+      5.91665,
+      5.9993,
+      6.0861,
+      6.16812,
+      6.19989,
+      6.21092,
+      6.20944,
+      6.20851,
+      6.20797,
+      6.20792,
+      6.20707,
+      6.20878,
+      6.20849,
+      6.20742,
+      6.20889,
+      6.20785,
+      6.20683,
+      6.20772,
+      6.2087,
+      6.20749,
+      6.20772,
+      6.20852,
+      6.20853,
+      6.2089,
+      6.20923,
+      6.20728,
+      6.20887,
+      6.21066,
+      6.20891,
+      6.20913,
+      6.21091,
+      6.21153,
+      6.21015,
+      6.20743,
+      6.20888,
+      6.20963
+    ],
+    "released": [
+      0.0,
+      0.01601,
+      0.09665,
+      0.20218,
+      0.318,
+      0.4421,
+      0.57096,
+      0.69657,
+      0.82653,
+      0.95287,
+      1.08163,
+      1.2078,
+      1.33585,
+      1.4603,
+      1.59094,
+      1.72545,
+      1.86095,
+      2.00108,
+      2.14304,
+      2.28535,
+      2.42938,
+      2.56967,
+      2.70978,
+      2.84587,
+      2.98225,
+      3.11561,
+      3.25018,
+      3.38138,
+      3.51501,
+      3.64585,
+      3.77735,
+      3.90777,
+      4.03987,
+      4.16905,
+      4.30061,
+      4.43023,
+      4.56045,
+      4.68968,
+      4.81926,
+      4.94636,
+      5.07361,
+      5.19877,
+      5.32155,
+      5.44284,
+      5.56122,
+      5.6773,
+      5.78927,
+      5.90142,
+      6.00514,
+      6.11213,
+      6.2,
+      6.21685,
+      6.20899,
+      6.2089,
+      6.23423,
+      6.29493,
+      6.36111,
+      6.40964,
+      6.50107,
+      6.59061,
+      6.68358,
+      6.78534,
+      6.88828,
+      6.99831,
+      7.11806,
+      7.24882,
+      7.36849,
+      7.49322,
+      7.61152,
+      7.73041,
+      7.84863,
+      7.96755,
+      8.0864,
+      8.20458,
+      8.3235,
+      8.4424,
+      8.56049,
+      8.67922,
+      8.7979,
+      8.91582,
+      9.03451,
+      9.15327,
+      9.27138,
+      9.3903
+    ],
+    "supply60": [
+      0.0,
+      0.0104,
+      0.05467,
+      0.11099,
+      0.17112,
+      0.23316,
+      0.29808,
+      0.36516,
+      0.43473,
+      0.50606,
+      0.57819,
+      0.64766,
+      0.71813,
+      0.78977,
+      0.86059,
+      0.92988,
+      1.0001,
+      1.07189,
+      1.14109,
+      1.20801,
+      1.2786,
+      1.3529,
+      1.41867,
+      1.49133,
+      1.56308,
+      1.64051,
+      1.7153,
+      1.7919,
+      1.87471,
+      1.95528,
+      2.03783,
+      2.12467,
+      2.20934,
+      2.29438,
+      2.38065,
+      2.46291,
+      2.54429,
+      2.6258,
+      2.7044,
+      2.78279,
+      2.86077,
+      2.93825,
+      3.01418,
+      3.08994,
+      3.16647,
+      3.23966,
+      3.31368,
+      3.38706,
+      3.45904,
+      3.53287,
+      3.60566,
+      3.67843,
+      3.75078,
+      3.82415,
+      3.89584,
+      3.96685,
+      4.03993,
+      4.11156,
+      4.18311,
+      4.25527,
+      4.32935,
+      4.39975,
+      4.47042,
+      4.54299,
+      4.61385,
+      4.68361,
+      4.75392,
+      4.82616,
+      4.89593,
+      4.96377,
+      5.03329,
+      5.10446,
+      5.1702,
+      5.23435,
+      5.30144,
+      5.36995,
+      5.43144,
+      5.49275,
+      5.55581,
+      5.62043,
+      5.67677,
+      5.73129,
+      5.78692,
+      5.84517
+    ],
+    "supply80": [
+      0.0,
+      0.01394,
+      0.07624,
+      0.15717,
+      0.24428,
+      0.33738,
+      0.43445,
+      0.534,
+      0.63286,
+      0.73265,
+      0.83277,
+      0.93059,
+      1.03034,
+      1.12934,
+      1.2252,
+      1.32769,
+      1.42299,
+      1.52453,
+      1.63033,
+      1.73358,
+      1.84178,
+      1.95429,
+      2.06562,
+      2.18122,
+      2.29399,
+      2.40904,
+      2.52052,
+      2.63073,
+      2.73917,
+      2.84585,
+      2.95183,
+      3.05612,
+      3.16115,
+      3.26452,
+      3.36827,
+      3.47201,
+      3.57394,
+      3.67596,
+      3.77762,
+      3.87769,
+      3.97896,
+      4.08145,
+      4.18208,
+      4.28428,
+      4.38622,
+      4.48679,
+      4.58924,
+      4.68779,
+      4.78656,
+      4.88572,
+      4.98279,
+      5.08184,
+      5.17817,
+      5.27283,
+      5.37001,
+      5.45958,
+      5.54992,
+      5.64011,
+      5.72322,
+      5.80784,
+      5.89235,
+      5.96888,
+      6.04649,
+      6.12539,
+      6.19175,
+      6.21442,
+      6.2065,
+      6.20657,
+      6.2073,
+      6.20699,
+      6.20698,
+      6.20704,
+      6.20702,
+      6.20696,
+      6.20695,
+      6.20694,
+      6.2073,
+      6.24032,
+      6.28909,
+      6.33165,
+      6.37442,
+      6.41478,
+      6.48736,
+      6.55487
+    ]
+  },
+  "prefix_checks": {
+    "drag-new/late": {
+      "audit_crossed": true,
+      "audit_time_s": 6.219,
+      "first_different_sample": null,
+      "max_abs_mm": 0.0,
+      "prior_mismatch": null,
+      "used": true
+    },
+    "drag-new/offset": {
+      "audit_crossed": true,
+      "audit_time_s": 6.999,
+      "first_different_sample": null,
+      "max_abs_mm": 0.0,
+      "prior_mismatch": null,
+      "used": true
+    },
+    "drag-new/plain": {
+      "audit_crossed": true,
+      "audit_time_s": 6.219,
+      "first_different_sample": null,
+      "max_abs_mm": 0.0,
+      "prior_mismatch": null,
+      "used": true
+    },
+    "drag-old/late": {
+      "audit_crossed": false,
+      "audit_time_s": 11.36,
+      "first_different_sample": null,
+      "max_abs_mm": 0.0,
+      "prior_mismatch": null,
+      "used": true
+    },
+    "drag-old/offset": {
+      "audit_crossed": false,
+      "audit_time_s": 11.34,
+      "first_different_sample": null,
+      "max_abs_mm": 0.0,
+      "prior_mismatch": null,
+      "used": true
+    },
+    "drag-old/plain": {
+      "audit_crossed": false,
+      "audit_time_s": 11.36,
+      "first_different_sample": null,
+      "max_abs_mm": 0.0,
+      "prior_mismatch": null,
+      "used": true
+    },
+    "power60/late": {
+      "audit_crossed": true,
+      "audit_time_s": 14.55,
+      "first_different_sample": null,
+      "max_abs_mm": 0.0,
+      "prior_mismatch": null,
+      "used": true
+    },
+    "power60/offset": {
+      "audit_crossed": true,
+      "audit_time_s": 14.89,
+      "first_different_sample": null,
+      "max_abs_mm": 0.0,
+      "prior_mismatch": null,
+      "used": true
+    },
+    "power60/plain": {
+      "audit_crossed": true,
+      "audit_time_s": 14.55,
+      "first_different_sample": null,
+      "max_abs_mm": 0.0,
+      "prior_mismatch": {
+        "crossed": true,
+        "job_id": 164624438127,
+        "time_s": 14.61
+      },
+      "used": false
+    },
+    "power80/offset": {
+      "audit_crossed": true,
+      "audit_time_s": 8.679,
+      "first_different_sample": null,
+      "max_abs_mm": 0.0,
+      "prior_mismatch": null,
+      "used": true
+    }
+  },
+  "probe": "supply60",
+  "reasons": [
+    "No tested model matched the original travel and failure criteria.",
+    "The two image tracks did not cover all seven seconds together.",
+    "The redesign lacks a complete set of matching trajectories under this probe.",
+    "Some comparison files lack a paired solver result.",
+    "The probe missed additional observed crossings."
+  ],
+  "recommendation": "Keep the simulator. Request a measurement.",
+  "reruns": 10,
+  "status": "stress only",
+  "total_simulations": 84,
+  "unbuilt": "Both motor-swap combinations are simulated only. No historical label applies.",
+  "unbuilt_predictions_given_matches": {
+    "original/redesign": {
+      "both": 3,
+      "cord60": 0,
+      "supply80": 3
+    },
+    "redesign/original": {
+      "both": 0,
+      "cord60": 1,
+      "supply80": 0
+    }
+  }
+}
