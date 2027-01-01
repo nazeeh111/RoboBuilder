@@ -1,0 +1,122 @@
+{
+  "link": {
+    "arm_mm": 155,
+    "arm_g": 55,
+    "load_radius_mm": 165,
+    "load_g": 390,
+    "load_inertia_kg_m2": 0.00011
+  },
+  "servo": {
+    "nominal": {
+      "rotor_kg_m2": 0.0011,
+      "gain": 1,
+      "damping_gain": 1,
+      "drive_limit_Nm": 0.46,
+      "viscous": 0.035,
+      "breakaway_Nm": 0.024,
+      "delay_s": 0.012,
+      "velocity_filter_s": 0.006,
+      "deadband_rad": 0.002,
+      "load_drag": 0.055,
+      "bias_Nm": 0,
+      "zero_rad": 0,
+      "back_emf": 0.018
+    },
+    "initial_gains": [
+      3.8,
+      0.23
+    ],
+    "kp": [
+      3,
+      10
+    ],
+    "kd": [
+      0.1,
+      0.56
+    ],
+    "travel_deg": [
+      -30,
+      130
+    ],
+    "command_deg": [
+      -25,
+      145
+    ],
+    "slew_deg_s": 360
+  },
+  "fixture": {
+    "width_mm": 240,
+    "height_mm": 240,
+    "pitch_mm": 2,
+    "pickup_mm": [
+      28,
+      114
+    ],
+    "kits": 2,
+    "available_depth_mm": 40,
+    "kit_cost": 3,
+    "budget": 27
+  },
+  "parts": [
+    {
+      "code": "E40",
+      "N_per_m": 115,
+      "free_mm": 40,
+      "travel_mm": 110,
+      "max_N": 14,
+      "count": 2,
+      "cost": 4
+    },
+    {
+      "code": "E60",
+      "N_per_m": 90,
+      "free_mm": 60,
+      "travel_mm": 112,
+      "max_N": 12,
+      "count": 2,
+      "cost": 5
+    },
+    {
+      "code": "E72",
+      "N_per_m": 145,
+      "free_mm": 72,
+      "travel_mm": 105,
+      "max_N": 16,
+      "count": 1,
+      "cost": 7
+    },
+    {
+      "code": "E50",
+      "N_per_m": 185,
+      "free_mm": 50,
+      "travel_mm": 90,
+      "max_N": 18,
+      "count": 1,
+      "cost": 9
+    }
+  ],
+  "goal": {
+    "mean_deg": 5,
+    "peak_deg": 12,
+    "hold_deg": 3,
+    "hold_speed_deg_s": 15
+  },
+  "motion_s_deg": [
+    [
+      0,
+      0
+    ],
+    [
+      0.15,
+      0
+    ],
+    [
+      1.18,
+      81
+    ],
+    [
+      1.85,
+      81
+    ]
+  ]
+}
