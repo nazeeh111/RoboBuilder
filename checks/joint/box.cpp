@@ -4,6 +4,7 @@
 #include <cmath>
 #include <algorithm>
 #include <cstdint>
+#include <vector>
 
 using std::clamp;
 namespace {
@@ -41,7 +42,8 @@ struct Events : public b2ContactListener {
 }
 
 extern "C" int check_box(const double *geometry,const double *plant,const double *eyes,
-                         int count,int steps,const double *control,double *samples) {
+                         int count,int steps,const double *feed,const double* goal,
+                         const double* law,double *samples) {
     // All body dimensions are supplied by the evaluator.
     if(count<2||steps<1||steps>50)return 1;
     const double *g=geometry,*p=plant;
@@ -62,7 +64,12 @@ extern "C" int check_box(const double *geometry,const double *plant,const double
     if(kind!=1)inertia+=g[8];
     for(int j=0;j<2;++j){
         const double *s=eyes+6*j;
-        if(s[4]>0) {mass+=.0025f;ycom-=s[3]*.0025;inertia+=s[3]*s[3]*.0025;}
+        if(s[4]>0) {
+            const float moving=g[16+j];
+            mass+=moving;
+            ycom-=s[3]*moving;
+            inertia+=s[3]*s[3]*moving;
+        }
     }
     b2Body* link=body(world,start,{0,0},mass,{M*attached*shift/mass,-M*ycom/mass},inertia*M*M);
     auto* joint=pin(world,base,link,{0,0});
@@ -94,10 +101,21 @@ extern "C" int check_box(const double *geometry,const double *plant,const double
         world.CreateJoint(&c);
     }
     double sensed=double(start), filtered=0, drive=0,heating=0;
+    std::vector<double> control(feed,feed+count);
     const int last=(count-1)*steps;
     for(int i=0;i<=last;++i) {
         const double q=link->GetAngle(),v=link->GetAngularVelocity();
         if(!std::isfinite(q)||!std::isfinite(v)||std::abs(q)>20 || std::abs(v)>1000) return 2;
+        const int tick=i/steps;
+        if(law[0] && i%steps==0 && tick+1<count){
+            double measured=q+law[4];
+            if(law[5]>0)measured=std::nearbyint(measured/law[5])*law[5];
+            const double previous=control[tick];
+            const double integral=(previous-feed[tick])*.9968+.01*law[0]*(goal[tick]-measured);
+            const double shift=clamp(integral,-.2617993877991494,.2617993877991494);
+            const double proposed=clamp(feed[tick+1]+shift,law[1],law[2]);
+            control[tick+1]=clamp(proposed,previous-.01*law[3],previous+.01*law[3]);
+        }
         const double at=clamp((i*dt-p[6])*100.,0.,double(count-1));
         const int a=std::min(int(at),count-2);
         const double ref=control[a]+(at-a)*(control[a+1]-control[a]);
@@ -118,7 +136,8 @@ extern "C" int check_box(const double *geometry,const double *plant,const double
             tip->ApplyTorque(-couple*M*M,true);
         }
         if(gate)gate->ApplyTorque((-g[14]*(gate->GetAngle()-g[9])-g[15]*gate->GetAngularVelocity())*M*M,true);
-        double *row=samples+9*i;
+        double *row=samples+10*i;
+        row[9]=control[tick];
         row[0]=q; row[1]=v;row[2]=drive;
         row[3]=tip?tip->GetAngle():q;
         row[4]=gate?sign*(gate->GetAngle()-g[9]):0.;

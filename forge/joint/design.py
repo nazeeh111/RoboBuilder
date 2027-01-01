@@ -12,7 +12,8 @@ from forge.io import require
 from .dynamics import Engine, moments
 from .hardware import inspect, pairs, search_space
 from .limits import conflict, holding_floor
-from .task import EYE_KG, RAD, STEP, Eye, Rig, metric
+from .response import SIZE, demand, response
+from .task import RAD, STEP, Eye, Rig, metric
 
 
 @dataclass
@@ -20,6 +21,7 @@ class Program:
     eyes: tuple[Eye, ...]
     gains: tuple[float, float]
     command: np.ndarray
+    integral: float = 0.0
 
     def record(self):
         return {
@@ -27,16 +29,35 @@ class Program:
             "kp": float(self.gains[0]),
             "kd": float(self.gains[1]),
             "step_s": STEP,
+            **({"trim_per_s": self.integral} if self.integral else {}),
             "setpoint_rad": self.command.tolist(),
         }
 
     @classmethod
     def restore(cls, d):
         require(
-            set(d) == {"eyes", "kp", "kd", "step_s", "setpoint_rad"} and d["step_s"] == STEP,
+            type(d) is dict
+            and set(d) - {"trim_per_s"} == {"eyes", "kp", "kd", "step_s", "setpoint_rad"}
+            and d["step_s"] == STEP
+            and type(d["eyes"]) is list
+            and len(d["eyes"]) <= 2
+            and all(
+                type(x) is dict
+                and set(x) - {"raised"} == {"x", "y", "code", "radius"}
+                and type(x.get("raised", False)) is bool
+                and type(x["code"]) is str
+                for x in d["eyes"]
+            )
+            and type(d["setpoint_rad"]) is list
+            and all(type(x) in (float, int) for x in d["setpoint_rad"]),
             "unknown program",
         )
-        return cls(tuple(Eye(**v) for v in d["eyes"]), (d["kp"], d["kd"]), np.array(d["setpoint_rad"], float))
+        return cls(
+            tuple(Eye(**v) for v in d["eyes"]),
+            (d["kp"], d["kd"]),
+            np.array(d["setpoint_rad"], float),
+            d.get("trim_per_s", 0.0),
+        )
 
     def verify(self, rig):
         require(
@@ -50,6 +71,12 @@ class Program:
                 for x, (lo, hi) in zip(self.gains, [rig.p_range, rig.d_range], strict=True)
             ),
             "gain outside allowed range",
+        )
+        require(
+            type(self.integral) in (int, float)
+            and 0 <= self.integral <= 16
+            and (not self.integral or rig.readback),
+            "trim requires bounded 100 Hz shaft feedback",
         )
         u = self.command
         require(
@@ -96,17 +123,13 @@ def grid_guards(rig, rod_sets, models, sample_n=57):
         tau, _, _ = moments(rods[:, None, :], q[None, :])
         r = -rods[:, 3:4]
         assist[ids] += tau
-        masses[ids] += EYE_KG * (r**2 * acc + 9.81 * r * np.sin(q))
+        masses[ids] += np.array([rig.eye_kg(e) for _, e in pick])[:, None] * (
+            r**2 * acc + 9.81 * r * np.sin(q)
+        )
     worst = np.zeros(len(rod_sets))
     for p in models:
-        wanted = (
-            (rig.link.I + p[0]) * acc
-            + rig.link.G * np.sin(q)
-            + (p[4] + p[12]) * v
-            + p[5] * np.tanh(12 * v)
-            - p[10]
-        )
-        applied = wanted + masses - assist
+        wanted = demand(p, rig.link.I, rig.link.G, q, v, acc) + p[5] * np.tanh(12 * v)
+        applied = wanted + (1 + p[19] if len(p) == SIZE else 1) * masses - assist
         ratio = np.abs(applied / (1.0 - p[9] * np.sign(applied) * np.tanh(12 * v))) / p[3]
         effort = (
             ratio.max(axis=1)
@@ -176,7 +199,7 @@ def layouts(rig, models, rng, policy):
     return selected, info
 
 
-def generate(rig, params, mounts, seeds, rng):
+def generate(rig, params, mounts, seeds, rng, feedback):
     """Invert the measured drive model for many different spring layouts and control waveforms."""
     picks = [mounts[j % len(mounts)] for j in range(1, seeds)]
     groups = np.arange(seeds - 1) // len(mounts)
@@ -200,15 +223,8 @@ def generate(rig, params, mounts, seeds, rng):
         direction = np.tanh(10 * v)
         curves = []
         for par in params:
-            demand = (
-                (I + par[0]) * acc
-                + G * np.sin(q)
-                + (par[4] + par[12]) * v
-                + par[5] * direction
-                - spring
-                - par[10]
-            )
-            effort = demand / (1 - par[9] * direction * np.tanh(demand / 0.02))
+            need = demand(par, I, G, q, v, acc) + par[5] * direction - spring
+            effort = need / (1 - par[9] * direction * np.tanh(need / 0.02))
             drive = (effort + d[use, None] * par[2] * v) / (p[use, None] * par[1])
             desired = q + scale[use, None] * (drive + par[8] * np.tanh(effort / 0.02)) + par[11]
             curves.append(shift(desired, (lead[use] + par[6]) / STEP))
@@ -217,8 +233,26 @@ def generate(rig, params, mounts, seeds, rng):
             if len(params) == 1
             else 0.5 * np.median(curves, axis=0) + 0.25 * (np.max(curves, axis=0) + np.min(curves, axis=0))
         )
+        # A measuring policy also needs specialist actions. Use both extremes
+        # of the load envelope, without ever reading an actual response.
+        if rig.contact is not None and len(curves) > 1:
+            group = groups[use]
+            u = np.where((group % 4 == 1)[:, None], curves[0], u)
+            u = np.where((group % 4 == 2)[:, None], curves[-1], u)
         cmds.extend(saturate(rig, u))
-    return [Program(eyes, (float(p[i]), float(d[i])), cmds[i]) for i, eyes in enumerate(picks)]
+    # Interleave open and closed loop at each geometry. Do not require readback when a fixed command works.
+    trims = (
+        np.where(
+            groups == 0,
+            5.5,
+            np.where(groups == 1, 0.0, rng.choice([0.0, 2.5, 4.0, 7.0, 10.0], size=len(groups))),
+        )
+        if feedback
+        else np.zeros(len(groups))
+    )
+    return [
+        Program(eyes, (float(p[i]), float(d[i])), cmds[i], float(trims[i])) for i, eyes in enumerate(picks)
+    ]
 
 
 def shift(array, advance):
@@ -238,17 +272,15 @@ def evaluate(engine, rig, params, programs, *, start=None, refine=1):
     bodies = np.array([(*rig.installed(p.eyes), *p.gains, q0, 0.0) for p in programs])
     rods = np.stack([rig.rods(p.eyes) for p in programs])
     command = np.stack([p.command for p in programs])
-    y, ext = engine.simulate(
-        np.tile(params, (m, 1)),
-        np.repeat(bodies, n, axis=0),
-        np.repeat(command, n, axis=0),
-        STEP,
-        np.repeat(rods, n, axis=0),
-        details=True,
-        refine=refine,
-    )
+    models = np.tile(params, (m, 1))
+    inputs = [np.repeat(x, n, axis=0) for x in (bodies, command, rods)]
+    rates = np.repeat([p.integral for p in programs], n)
+    if models.shape[1] == SIZE or rates.any():
+        y, ext = response(engine, rig, models, *inputs, rates, details=True, refine=refine)
+    else:
+        y, ext = engine.simulate(models, inputs[0], inputs[1], STEP, inputs[2], details=True, refine=refine)
     y = y.reshape(m, n, -1)
-    ext = ext.reshape(m, n, -1, 4)
+    ext = ext.reshape(m, n, -1, ext.shape[-1])
     r = metric(rig, y, ext[..., 0])
     saturation = (np.abs(ext[..., 3]) >= np.array(params)[:, 3][None, :, None]).mean(axis=-1)
     drive = np.mean(np.square(ext[..., 1] / np.array(params)[:, 3][None, :, None]), axis=-1)
@@ -292,7 +324,9 @@ def improve(rig, parents, curves, rng):
     request += np.where(
         (i % 8)[:, None] >= 4, delta[:, left] + (index - left) * (delta[:, left + 1] - delta[:, left]), 0.0
     )
-    return [Program(p.eyes, p.gains, u) for p, u in zip(parents, saturate(rig, request), strict=True)]
+    return [
+        Program(p.eyes, p.gains, u, p.integral) for p, u in zip(parents, saturate(rig, request), strict=True)
+    ]
 
 
 @dataclass
@@ -302,19 +336,25 @@ class Proposal:
     selected: int
     losses: np.ndarray
     report: dict
+    programs: list[Program]
+    ratios: np.ndarray
+    objectives: np.ndarray
 
 
-POLICIES = ("joint", "point", "nominal", "motor", "random", "balance", "average", "one", "hardware")
+POLICIES = ("joint", "point", "nominal", "motor", "random", "balance", "average", "one", "hardware", "fixed")
 
 
-def solve(rig: Rig, models, *, policy="joint", worlds=8, budget=768, seed=171, engine=None):
+def solve(rig: Rig, models, *, policy="joint", worlds=8, budget=768, seed=171, engine=None, installed=None):
     """Fix one common drive file. No test outcomes can enter the search."""
     require(policy in POLICIES and 1 <= worlds <= 24 and 96 <= budget <= 4096, "invalid search")
     rng = np.random.default_rng(seed)
     engine = engine or Engine()
     before = engine.runs
     bank = np.array(models, float)
-    require(bank.ndim == 2 and bank.shape[1] == 13 and np.isfinite(bank).all(), "invalid models")
+    require(
+        bank.ndim == 2 and len(bank) and bank.shape[1] in (13, SIZE) and np.isfinite(bank).all(),
+        "invalid models",
+    )
     params = bank[:worlds]
     if policy == "point":
         params = bank[:1]
@@ -324,14 +364,16 @@ def solve(rig: Rig, models, *, policy="joint", worlds=8, budget=768, seed=171, e
     n = budget // m
     require(n >= 12, "allow at least 12 candidates per world")
     mounts, layout_info = layouts(rig, params, rng, policy)
-    programs = [initial(rig)]
+    programs = [initial(rig) if installed is None else installed]
+    programs[0].verify(rig)
+    require(not programs[0].eyes and not programs[0].integral, "start with an unassisted observation")
     seeds = 2 * n // 3
     if policy == "hardware":
         programs.extend(Program(eyes, rig.gains, programs[0].command) for eyes in mounts[1:n])
         n = len(programs)
     else:
         mounts = mounts[: max(2, seeds // 2)]
-        programs.extend(generate(rig, params, mounts, seeds, rng))
+        programs.extend(generate(rig, params, mounts, seeds, rng, rig.readback and policy != "fixed"))
 
     cost = []
     curves = []
@@ -377,6 +419,7 @@ def solve(rig: Rig, models, *, policy="joint", worlds=8, budget=768, seed=171, e
             break
         if all(
             programs[i].eyes != programs[j].eyes
+            or programs[i].integral != programs[j].integral
             or np.max(abs(programs[i].command - programs[j].command)) >= 0.08
             for i in short
         ):
@@ -386,7 +429,7 @@ def solve(rig: Rig, models, *, policy="joint", worlds=8, budget=768, seed=171, e
         **layout_info,
         "simulations": engine.runs - before,
         "programs": len(programs),
-        "distinct": len({(p.eyes, p.gains, p.command.tobytes()) for p in programs}),
+        "distinct": len({(p.eyes, p.gains, p.integral, p.command.tobytes()) for p in programs}),
         "retained": len(params),
         "passes": int(worlds_ok.sum()),
         "worst": float(limits[best].max()),
@@ -399,4 +442,13 @@ def solve(rig: Rig, models, *, policy="joint", worlds=8, budget=768, seed=171, e
         "price": rig.price(p.eyes),
         "limits": {"hold": holding_floor(rig, params), "common": conflict(rig, params)},
     }
-    return Proposal(p, [programs[i] for i in short], best, limits[short].T, report)
+    return Proposal(
+        p,
+        [programs[i] for i in short],
+        best,
+        limits[short].T,
+        report,
+        programs,
+        np.array(ratios),
+        np.array(cost),
+    )

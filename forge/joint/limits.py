@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
+from .response import SIZE, demand, disturbance, extend
 from .task import RAD
 
 
@@ -31,7 +32,17 @@ def holding_floor(rig, models):
     omega = rig.speed_deg * RAD
     dt = rig.duration - rig.last
     p = np.asarray(models)
-    inertia = rig.link.I + p[:, 0]
+    inertia = rig.link.I * (1.0 + p[:, 19] if p.shape[1] == SIZE else 1.0) + p[:, 0]
+    required = []
+    for model in extend(p):
+        lo, hi = end - rig.hold_deg * RAD, end + rig.hold_deg * RAD
+        # Bound the eccentric gravity term by its Lipschitz constant.
+        # The unilateral load is monotone in angle and speed for either side.
+        mass = rig.link.G * (1.0 + model[19])
+        d = abs(model[13]) * (hi - lo)
+        lower = mass * s0 + disturbance(model, lo, -omega) - d
+        upper = mass * s1 + disturbance(model, hi, omega) + d
+        required.append(float(direction * (lower if direction > 0 else upper)))
     available = (
         p[:, 3] * (1 + p[:, 9])
         + p[:, 5]
@@ -41,11 +52,12 @@ def holding_floor(rig, models):
     )
     # Models with loading friction proportional to motor torque can only
     # attain this favourable bound in the limit. Do not infer feasibility.
-    delta = need - available
+    delta = np.asarray(required) - available
     return {
         "direction": direction,
         "min_gravity_Nm": float(need),
         "duration_s": dt,
+        "minimum_opposition_Nm": required,
         "opposing_capacity_upper_Nm": available.tolist(),
         "shortfall_Nm": np.maximum(delta, 0.0).tolist(),
         "excluded": int(np.sum(delta > 1e-8)),
@@ -63,12 +75,7 @@ def conflict(rig, models):
     """
     q, v, acc = rig.profile()
     m = np.asarray(models)
-    ideal = (
-        (rig.link.I + m[:, 0, None]) * acc
-        + rig.link.G * np.sin(q)
-        + (m[:, 4] + m[:, 12])[:, None] * v
-        - m[:, 10, None]
-    )
+    ideal = np.array([demand(p, rig.link.I, rig.link.G, q, v, acc) for p in m])
     radius = (m[:, 3] * (1 + m[:, 9]) + m[:, 5])[:, None]
     lower, upper = ideal - radius, ideal + radius
     times = rig.time

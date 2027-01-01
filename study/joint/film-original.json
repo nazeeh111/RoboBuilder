@@ -1,0 +1,36 @@
+{
+  "livre": {
+    "admitted": true,
+    "angle_mae_deg": 0.1445,
+    "angle_max_deg": 0.4201,
+    "bad_pivot_rejected": true,
+    "constant_mae_deg": 9.1484,
+    "frames": 401,
+    "future_mae_deg": 0.875,
+    "future_n": 201,
+    "matched": 401,
+    "reference": 401,
+    "seen": 401
+  },
+  "trena": {
+    "admitted": false,
+    "angle_mae_deg": 0.0903,
+    "angle_max_deg": 0.3849,
+    "constant_mae_deg": 16.6958,
+    "frames": 401,
+    "future_mae_deg": 0.7215,
+    "future_n": 201,
+    "matched": 254,
+    "reference": 401,
+    "seen": 254
+  },
+  "trena_vertical": {
+    "admitted": false,
+    "angle_mae_deg": 0.081,
+    "angle_max_deg": 0.4912,
+    "frames": 401,
+    "matched": 211,
+    "reference": 401,
+    "seen": 211
+  }
+}

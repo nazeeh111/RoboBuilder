@@ -107,6 +107,7 @@ class Track:
     confidence: np.ndarray
     distance: float
     hz: int = HZ
+    edge_fraction: float = 0.0
 
     def report(self):
         valid = np.isfinite(self.angle)
@@ -115,12 +116,16 @@ class Track:
             "visible": int(valid.sum()),
             "total": len(valid),
             "radius_px": round(self.distance, 2),
+            "radial_boundary_fraction": round(float(self.edge_fraction), 4),
             "angle_deg": [round(x, 4) if ok else None for x, ok in zip(self.angle, valid, strict=True)],
             "confidence": [round(float(x), 4) for x in self.confidence],
         }
 
     def positions(self, time):
         # Resample between adjacent detections only. Never hallucinate a hidden stall.
+        require(
+            self.edge_fraction < 0.28, "apparent radius changed too much. Check the pivot and camera angle"
+        )
         valid = np.flatnonzero(np.isfinite(self.angle))
         require(
             valid.size and valid[0] == 0 and valid.size >= len(self.angle) * 0.72,
@@ -162,12 +167,19 @@ def track(images, camera, limits, *, hz=HZ):
         + np.arange(int(np.ceil((a - camera.initial) / step)), int(np.floor((b - camera.initial) / step)) + 1)
         * step
     )
-    phi = theta + camera.direction * RAD * (angles - camera.initial)
+    # Perspective and an imperfect pivot move the endpoint slightly in radius.
+    # Search an annulus, penalize radial excursions and report persistent drift.
+    offsets = np.array([0.0, -0.013, 0.013, -0.026, 0.026]) * radius
+    rings = len(offsets)
+    angles = np.tile(angles, (rings, 1))
+    phi = (theta + camera.direction * RAD * (angles - camera.initial)).ravel()
+    along = np.broadcast_to((radius + offsets)[:, None], angles.shape).reshape(-1, 1)
+    angles = angles.ravel()
     sn, cs = np.sin(phi)[:, None], np.cos(phi)[:, None]
-    coords = np.linspace(-half, half, 13)
+    coords = np.linspace(-half, half, 11)
     dx, dy = [x.ravel() for x in np.meshgrid(coords, coords)]
-    x = np.rint(center[0] + sn * (radius + dy) + cs * dx).astype(int)
-    y = np.rint(center[1] + cs * (radius + dy) - sn * dx).astype(int)
+    x = np.rint(center[0] + sn * (along + dy) + cs * dx).astype(int)
+    y = np.rint(center[1] + cs * (along + dy) - sn * dx).astype(int)
     visible = (x >= 0) & (y >= 0) & (x < w) & (y < h)
     pixels = (np.clip(y, 0, h - 1) * w + np.clip(x, 0, w - 1)).astype(np.int32)
     first = np.argmin(abs(angles - camera.initial))
@@ -179,6 +191,8 @@ def track(images, camera, limits, *, hz=HZ):
     use = visible[:, mask].mean(axis=1) >= 0.86
     pattern = pixels[:, mask]
     weights = visible[:, mask].astype(np.float32)
+    penalties = np.repeat(np.array([0, 0.012, 0.012, 0.032, 0.032]), len(angles) // rings)
+    boundaries = np.zeros(n, dtype=bool)
     values = np.full(n, np.nan)
     confidences = np.zeros(n)
     values[0], confidences[0] = camera.initial, 1
@@ -186,6 +200,7 @@ def track(images, camera, limits, *, hz=HZ):
     for i in range(1, n):
         if np.array_equal(images[i], images[i - 1]):
             values[i], confidences[i] = values[i - 1], confidences[i - 1]
+            boundaries[i] = boundaries[i - 1]
             if np.isfinite(values[i]):
                 last = i
             continue
@@ -195,8 +210,11 @@ def track(images, camera, limits, *, hz=HZ):
             continue
         patches = images[i].reshape(-1, 3)[pattern[ids]].astype(np.float32)
         # Bound the influence of glare and compare in the object's frame.
-        difference = np.minimum(abs(patches - template), 100).mean(axis=2)
-        costs = np.sum(difference * weights[ids], axis=1) / (weights[ids].sum(axis=1) * (contrast + 4))
+        difference = np.minimum(abs(patches - template), 100)
+        costs = (
+            np.einsum("abc,ab->a", difference, weights[ids]) / (3 * weights[ids].sum(axis=1) * (contrast + 4))
+            + penalties[ids]
+        )
         j = int(costs.argmin())
         best = angles[ids[j]]
         distant = abs(angles[ids] - best) > max(4, half * 0.75 / radius / RAD)
@@ -208,12 +226,17 @@ def track(images, camera, limits, *, hz=HZ):
         if confidence < 0.18:
             continue
         # Quadratic subpixel estimate, clipped to the winning pixel.
-        if 0 < j < len(costs) - 1 and ids[j + 1] - ids[j - 1] == 2:
+        if (
+            0 < j < len(costs) - 1
+            and ids[j + 1] - ids[j - 1] == 2
+            and abs(angles[ids[j + 1]] - angles[ids[j - 1]]) <= 2.1 * step
+        ):
             c, d, e = costs[j - 1 : j + 2]
             best += step * np.clip(0.5 * (c - e) / max(c + e - 2 * d, 1e-6), -0.5, 0.5)
         values[i] = best
+        boundaries[i] = penalties[ids[j]] > 0.02
         last = i
-    return Track(values, confidences, radius, hz)
+    return Track(values, confidences, radius, hz, float(boundaries.sum() / np.isfinite(values).sum()))
 
 
 def recover(path, meta, rig):

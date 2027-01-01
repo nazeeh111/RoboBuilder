@@ -1,0 +1,138 @@
+{
+  "fixture": {
+    "available_depth_mm": 40,
+    "bridge": {
+      "axle_end_mm": 20,
+      "cost": 2,
+      "moving_extra_g": 1.5
+    },
+    "budget": 27,
+    "height_mm": 240,
+    "kit_cost": 3,
+    "kits": 2,
+    "pickup_mm": [
+      28,
+      114
+    ],
+    "pitch_mm": 2,
+    "width_mm": 240
+  },
+  "goal": {
+    "hold_deg": 3,
+    "hold_speed_deg_s": 15,
+    "mean_deg": 5,
+    "peak_deg": 12
+  },
+  "link": {
+    "arm_g": 55,
+    "arm_mm": 155,
+    "load_g": 390,
+    "load_inertia_kg_m2": 0.00011,
+    "load_radius_mm": 165
+  },
+  "motion_s_deg": [
+    [
+      0,
+      0
+    ],
+    [
+      0.15,
+      0
+    ],
+    [
+      1.18,
+      81
+    ],
+    [
+      1.85,
+      81
+    ]
+  ],
+  "parts": [
+    {
+      "N_per_m": 115,
+      "code": "E40",
+      "cost": 4,
+      "count": 2,
+      "free_mm": 40,
+      "max_N": 14,
+      "travel_mm": 110
+    },
+    {
+      "N_per_m": 90,
+      "code": "E60",
+      "cost": 5,
+      "count": 2,
+      "free_mm": 60,
+      "max_N": 12,
+      "travel_mm": 112
+    },
+    {
+      "N_per_m": 145,
+      "code": "E72",
+      "cost": 7,
+      "count": 1,
+      "free_mm": 72,
+      "max_N": 16,
+      "travel_mm": 105
+    },
+    {
+      "N_per_m": 185,
+      "code": "E50",
+      "cost": 9,
+      "count": 1,
+      "free_mm": 50,
+      "max_N": 18,
+      "travel_mm": 90
+    }
+  ],
+  "servo": {
+    "command_deg": [
+      -25,
+      145
+    ],
+    "initial_gains": [
+      3.8,
+      0.23
+    ],
+    "kd": [
+      0.1,
+      0.56
+    ],
+    "kp": [
+      3,
+      10
+    ],
+    "nominal": {
+      "back_emf": 0.018,
+      "bias_Nm": 0,
+      "breakaway_Nm": 0.024,
+      "damping_gain": 1,
+      "deadband_rad": 0.002,
+      "delay_s": 0.012,
+      "drive_limit_Nm": 0.46,
+      "gain": 1,
+      "load_drag": 0.055,
+      "rotor_kg_m2": 0.0011,
+      "velocity_filter_s": 0.006,
+      "viscous": 0.035,
+      "zero_rad": 0
+    },
+    "readback_100hz": true,
+    "slew_deg_s": 360,
+    "travel_deg": [
+      -30,
+      130
+    ]
+  },
+  "workpiece": {
+    "full_read_cost": 2,
+    "gauge_error_Nm": 0.006,
+    "max_Nm": 0.2,
+    "miss_cost": 40,
+    "onset_deg": [
+      49,
+      59
+    ]
+  }
+}

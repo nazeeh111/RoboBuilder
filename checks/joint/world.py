@@ -33,6 +33,8 @@ class World:
     stiffness: float = 1.0
     tolerance: tuple = (0.0, 0.0, 0.0, 0.0)
     initial: float = 0.0
+    reader_bias: float = 0.0
+    reader_quantum: float = 0.0
 
     def record(self):
         return asdict(self)
@@ -61,6 +63,8 @@ def conditions(rig, program, w):
         w.wrist_d,
         w.gate_k,
         w.gate_d,
+        *[rig.eye_kg(e) for e in program.eyes],
+        *([0.0] * (2 - len(program.eyes))),
     ]
     rods = rig.rods(program.eyes).reshape(2, 6)
     for i, s in enumerate(rods):
@@ -85,7 +89,8 @@ def run(rig, program, w, engine, steps=10):
     else:
         raise ValueError("unknown engine")
     program.verify(rig)
-    return simulate(*conditions(rig, program, w), steps=steps)
+    law = np.array([program.integral, *rig.stroke, rig.slew * RAD, w.reader_bias, w.reader_quantum])
+    return simulate(*conditions(rig, program, w), rig.profile()[0], law, steps=steps)
 
 
 def score(rig, program, w, y):
@@ -113,6 +118,15 @@ def score(rig, program, w, y):
     ]
     if min(y[:, 0]) < rig.limits[0] or max(y[:, 0]) > rig.limits[1]:
         fail.append("travel")
+    # The servo interpolates linearly between sent points. Audit the *issued* series.
+    stride = round(0.01 / dt)
+    issued = y[::stride, 9]
+    if (
+        issued.min() < rig.stroke[0] - 1e-8
+        or issued.max() > rig.stroke[1] + 1e-8
+        or np.max(abs(np.diff(issued))) > rig.slew * RAD * 0.01 + 1e-8
+    ):
+        fail.append("drive constraints")
     if y[:, 8].any():
         fail.append("slack")
     if w.kind == 2 and (not y[:, 5].any() or max(y[:, 4]) < 0.14):

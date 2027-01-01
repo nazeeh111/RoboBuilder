@@ -53,6 +53,7 @@ def margins(rig, x, y, r, k, free, travel, force):
         "tension_mm": shortest - free - TOLERANCE,
         "extension_margin_mm": free + travel - longest - TOLERANCE,
         "force_margin_N": force - peak,
+        "post_hub_mm": a - HUB - EYE_CLEAR / 2 - TOLERANCE,
         "hub_margin_mm": gap - HUB - SPRING_RADIUS - TOLERANCE,
         "post_margin_mm": fixed - 13.0 - TOLERANCE,
         "payload_margin_mm": end - TOLERANCE,
@@ -90,6 +91,12 @@ def paired_gap(first, second, lo, hi):
 def inspect(rig, eyes):
     """Return a checkable bill for the proposed change, or reject the proposal."""
     require(len(eyes) <= rig.kits and len(eyes) <= 2, "not enough mounting kits")
+    require(
+        all(type(e.raised) is bool for e in eyes)
+        and sum(e.raised for e in eyes) <= 1
+        and (len(eyes) < 2 or not eyes[0].raised),
+        "only one bridge on the outside",
+    )
     require(rig.price(eyes) <= rig.max_cost + 1e-9, "over hardware budget")
     if not eyes:
         return []
@@ -101,6 +108,12 @@ def inspect(rig, eyes):
         require(all(type(a) is int and a % rig.grid == 0 for a in (e.x, e.y, e.radius)), "off drilling grid")
         s = rig.stock[e.code]
         d = margins(rig, e.x, e.y, e.radius, s.k, s.free, s.travel, s.rated)
+        if e.raised:
+            require(
+                rig.cap_height is not None and rig.depth_mm >= BASE_OFFSET + PITCH_Z + 7,
+                "bridge not supplied or no headroom",
+            )
+            d["hub_margin_mm"] = BASE_OFFSET + PITCH_Z - rig.cap_height - SPRING_RADIUS - TOLERANCE
         if j:
             d["other_spring_mm"] = paired_gap(eyes[0], e, *rig.envelope)
         require(min(d.values()) >= -1e-8, "layout fails " + min(d, key=d.get))
@@ -108,7 +121,8 @@ def inspect(rig, eyes):
             {
                 "placement": e._asdict(),
                 "spring": asdict(s),
-                "plane_mm": BASE_OFFSET + PITCH_Z * j,
+                "plane_mm": BASE_OFFSET + PITCH_Z * max(j, int(e.raised)),
+                "moving_mass_g": rig.eye_kg(e) * 1000,
                 "margins": {k: float(v) for k, v in d.items() if np.isfinite(v)},
             }
         )
@@ -131,8 +145,21 @@ def search_space(rig, rng, n=8192):
     r = rng.integers(i, j + 1, n) * g
     which = rng.integers(0, len(live), n)
     k, f, t, u = np.array([[s.k, s.free, s.travel, s.rated] for s in live])[which].T
-    valid = np.minimum.reduce(list(margins(rig, x, y, r, k, f, t, u).values())) >= 0.0
-    rods = [Eye(live[which[i]].code, int(x[i]), int(y[i]), int(r[i])) for i in np.flatnonzero(valid)]
+    relax = (
+        rig.cap_height is not None
+        and rig.depth_mm >= BASE_OFFSET + PITCH_Z + 7
+        and BASE_OFFSET + PITCH_Z - rig.cap_height >= SPRING_RADIUS + TOLERANCE
+    )
+    checks = margins(rig, x, y, r, k, f, t, u)
+    up = checks["hub_margin_mm"] < 0.0
+    if relax:
+        del checks["hub_margin_mm"]
+    valid = np.minimum.reduce(list(checks.values())) >= 0.0
+    rods = [
+        Eye(live[which[i]].code, int(x[i]), int(y[i]), int(r[i]), bool(up[i]))
+        for i in np.flatnonzero(valid)
+        if not up[i] or live[which[i]].cost + rig.extra_cost + rig.mount_cost <= rig.max_cost
+    ]
     return list(dict.fromkeys(rods))
 
 
@@ -142,6 +169,10 @@ def pairs(rig, bank, rng, *, budget=384):
     keep = []
     for i, j in rng.integers(0, len(bank), (budget, 2)):
         a, b = bank[i], bank[j]
+        if a.raised and b.raised:
+            continue
+        if a.raised:
+            a, b = b, a
         if a == b or rig.price((a, b)) > rig.max_cost or a.code == b.code and rig.stock[a.code].count < 2:
             continue
         keep.append((a, b))

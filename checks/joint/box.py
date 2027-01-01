@@ -64,26 +64,41 @@ def compiled():
         temp.replace(dest)
     run = ctypes.CDLL(str(dest)).check_box
     run.restype = ctypes.c_int
-    run.argtypes = [ctypes.c_void_p] * 3 + [ctypes.c_int] * 2 + [ctypes.c_void_p] * 2
+    run.argtypes = [ctypes.c_void_p] * 3 + [ctypes.c_int] * 2 + [ctypes.c_void_p] * 4
     return run
 
 
-def simulate(geometry, parameters, rods, command, steps=10):
-    g, p, s, u = (np.ascontiguousarray(x, dtype=np.float64) for x in (geometry, parameters, rods, command))
+def simulate(geometry, parameters, rods, command, goal, law, steps=10):
+    g, p, s, u, t, l = (
+        np.ascontiguousarray(x, dtype=np.float64) for x in (geometry, parameters, rods, command, goal, law)
+    )
     require(
-        g.shape == (16,)
+        g.shape == (18,)
         and p.shape == (18,)
         and s.shape == (12,)
+        and t.shape == u.shape
+        and l.shape == (6,)
+        and l[1] <= l[2]
+        and l[3] >= 0
+        and l[5] >= 0
         and u.ndim == 1
         and 2 <= len(u) <= 10001
         and type(steps) is int
         and 1 <= steps <= 50
-        and all(np.isfinite(a).all() for a in (g, p, s, u)),
+        and all(np.isfinite(a).all() for a in (g, p, s, u, t, l)),
         "invalid trial",
     )
-    out = np.zeros(((len(u) - 1) * steps + 1, 9))
+    out = np.zeros(((len(u) - 1) * steps + 1, 10))
     code = compiled()(
-        g.ctypes.data, p.ctypes.data, s.ctypes.data, len(u), steps, u.ctypes.data, out.ctypes.data
+        g.ctypes.data,
+        p.ctypes.data,
+        s.ctypes.data,
+        len(u),
+        steps,
+        u.ctypes.data,
+        t.ctypes.data,
+        l.ctypes.data,
+        out.ctypes.data,
     )
     require(code == 0 and np.isfinite(out).all(), "Box2D trajectory failed")
     return out

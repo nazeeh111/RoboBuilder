@@ -10,18 +10,18 @@ from forge.io import require
 
 
 def scene(g, p, s, dt):
-    _start, _, bar, length, payload, mb, kind, shift, ip, gate, mu, rebound, k, d, k_gate, d_gate = g
+    _start, _, bar, length, payload, mb, kind, shift, ip, gate, mu, rebound, k, d, k_gate, d_gate = g[:16]
     if kind != 3:
         shift = 0.0
     mass = mb + (0.0 if kind == 1 else payload)
     ycom = mb * bar / 2 + (0.0 if kind == 1 else payload * length)
     xcom = shift * payload
     iz = mb * bar**2 / 3 + (0.0 if kind == 1 else ip + payload * (length**2 + shift**2))
-    for eye in s.reshape(-1, 6):
+    for eye, moving in zip(s.reshape(-1, 6), g[16:], strict=True):
         if eye[4] > 0:
-            mass += 0.0025
-            ycom -= eye[3] * 0.0025
-            iz += eye[3] ** 2 * 0.0025
+            mass += moving
+            ycom -= eye[3] * moving
+            iz += eye[3] ** 2 * moving
     iz -= (ycom**2 + xcom**2) / mass
     require(iz > 0, "impossible link inertia")
     at = length * 0.62
@@ -67,7 +67,7 @@ def scene(g, p, s, dt):
     </mujoco>"""
 
 
-def simulate(geometry, parameters, rods, command, steps=10):
+def simulate(geometry, parameters, rods, command, goal, law, steps=10):
     import mujoco as mj
 
     require(mj.__version__ == "3.12.0", "different MuJoCo build")
@@ -82,13 +82,26 @@ def simulate(geometry, parameters, rods, command, steps=10):
     sensed = data.qpos[0]
     speed = current = heat = impulse = 0.0
     event = False
-    out = np.zeros(((len(u) - 1) * steps + 1, 9))
-    target = np.interp(np.arange(len(out)) * dt - p[6], np.arange(len(u)) * 0.01, u)
+    out = np.zeros(((len(u) - 1) * steps + 1, 10))
+    times = np.clip((np.arange(len(out)) * dt - p[6]) * 100, 0, len(u) - 1)
+    ki, lo, hi, rate, bias, quantum = law
+    correction = 0.0
     torque = p[3]
     rest = s.reshape(-1, 6)
     free = rest[rest[:, 4] > 0, 5]
-    for i, ref in enumerate(target):
+    for i, stamp in enumerate(times):
         q = data.qpos[0]
+        j, i_sub = divmod(i, steps)
+        if ki and i_sub == 0 and j < len(u) - 1:
+            measurement = q + bias
+            if quantum:
+                measurement = round(measurement / quantum) * quantum
+            correction += 0.01 * (ki * (goal[j] - measurement) - 0.32 * correction)
+            requested = command[j + 1] + np.clip(correction, -np.pi / 12, np.pi / 12)
+            u[j + 1] = min(hi, u[j] + rate * 0.01, max(lo, u[j] - rate * 0.01, requested))
+            correction = u[j + 1] - command[j + 1]
+        left = min(len(u) - 2, int(stamp))
+        ref = (left + 1 - stamp) * u[left] + (stamp - left) * u[left + 1]
         v = data.qvel[0]
         sensed = min(max(sensed, q - p[13]), q + p[13])
         speed += (v - speed) * (1 - exp(-dt / max(1e-9, p[7])))
@@ -117,6 +130,7 @@ def simulate(geometry, parameters, rods, command, steps=10):
             impulse,
             limit,
             bool(len(free) and np.any(data.ten_length < free)),
+            u[j],
         )
         if i < len(out) - 1:
             mj.mj_step(m, data)

@@ -66,10 +66,42 @@ class Eye(NamedTuple):
     x: int
     y: int
     radius: int
+    raised: bool = False
 
     def rod(self, stock):
         s = stock[self.code]
         return (self.x / 1000, self.y / 1000, 0.0, -self.radius / 1000, s.k, s.free / 1000)
+
+
+@dataclass(frozen=True)
+class Contact:
+    """Optional passive workpiece outside the stalled joint's observed range."""
+
+    onset: tuple[float, float]
+    rated: float
+    precision: float
+    price: float
+    miss: float
+
+    @classmethod
+    def parse(cls, c, goal):
+        exact(c, ("onset_deg", "max_Nm", "gauge_error_Nm", "full_read_cost", "miss_cost"))
+        onset = c["onset_deg"]
+        require(
+            type(onset) is list
+            and len(onset) == 2
+            and all(type(x) in (int, float) and 0 < abs(x) < abs(goal) and x * goal > 0 for x in onset)
+            and abs(onset[0]) <= abs(onset[1]) <= abs(goal) - 3,
+            "order possible contact angles in direction of final hold",
+        )
+        top = number(c, "max_Nm", 0.005, 12)
+        return cls(
+            tuple(onset),
+            top,
+            number(c, "gauge_error_Nm", 0.00001, top),
+            number(c, "full_read_cost", 0, 2000),
+            number(c, "miss_cost", 0.01, 10000),
+        )
 
 
 @dataclass(frozen=True)
@@ -96,6 +128,11 @@ class Rig:
     mount_cost: float
     max_cost: float
     relative_motion: tuple[tuple[float, float], ...]
+    readback: bool = False
+    contact: Contact | None = None
+    cap_height: float | None = None
+    extra_mass: float = 0.0
+    extra_cost: float = 0.0
 
     @property
     def envelope(self):
@@ -139,21 +176,27 @@ class Rig:
             acc[..., m] = (y - x) * (dds * rate**2 - ds * 2 * phase / (b - a) ** 2) * RAD
         return q, v, acc
 
+    def eye_kg(self, e):
+        return EYE_KG + (self.extra_mass if e.raised else 0.0)
+
     def installed(self, eyes):
         """Mounted eyes add concentrated inertia and a gravity moment."""
-        inertia = self.link.I + sum(EYE_KG * (e.radius / 1000) ** 2 for e in eyes)
-        gravity = self.link.G + sum(9.81 * EYE_KG * e.radius / 1000 for e in eyes)
+        inertia = self.link.I + sum(self.eye_kg(e) * (e.radius / 1000) ** 2 for e in eyes)
+        gravity = self.link.G + sum(9.81 * self.eye_kg(e) * e.radius / 1000 for e in eyes)
         return float(inertia), float(gravity)
 
     def rods(self, eyes):
         return np.array([x for e in eyes for x in e.rod(self.stock)] + [0.0] * (12 - len(eyes) * 6), float)
 
     def price(self, eyes):
-        return sum(self.stock[e.code].cost for e in eyes) + len(eyes) * self.mount_cost
+        return (
+            sum(self.stock[e.code].cost + self.extra_cost * e.raised for e in eyes)
+            + len(eyes) * self.mount_cost
+        )
 
     @classmethod
     def parse(cls, d):
-        exact(d, ("link", "servo", "fixture", "parts", "goal", "motion_s_deg"))
+        exact(d, ("link", "servo", "fixture", "parts", "goal", "motion_s_deg"), ("workpiece",))
         l = d["link"]
         m = d["servo"]
         f = d["fixture"]
@@ -178,7 +221,12 @@ class Rig:
             )
             return tuple(vals)
 
-        exact(m, ("nominal", "initial_gains", "kp", "kd", "travel_deg", "command_deg", "slew_deg_s"))
+        exact(
+            m,
+            ("nominal", "initial_gains", "kp", "kd", "travel_deg", "command_deg", "slew_deg_s"),
+            ("readback_100hz",),
+        )
+        require(type(m.get("readback_100hz", False)) is bool, "readback_100hz must be boolean")
         exact(m["nominal"], PARAMETERS)
         limits = tuple(
             zip(
@@ -213,7 +261,16 @@ class Rig:
                 "kit_cost",
                 "budget",
             ),
+            ("bridge",),
         )
+        cap = None
+        weight = fee = 0.0
+        if "bridge" in f:
+            opt = f["bridge"]
+            exact(opt, ("axle_end_mm", "moving_extra_g", "cost"))
+            cap = number(opt, "axle_end_mm", 0, 100)
+            weight = number(opt, "moving_extra_g", 0, 40) / 1000.0
+            fee = number(opt, "cost", 0, 1000)
 
         def integer(k, lo, hi):
             require(type(f[k]) is int, k + " must be an integer")
@@ -280,6 +337,11 @@ class Rig:
             number(f, "kit_cost", 0, 1000),
             number(f, "budget", 0, 2000),
             tuple(map(tuple, moves)),
+            m.get("readback_100hz", False),
+            Contact.parse(d["workpiece"], moves[-1][1]) if "workpiece" in d else None,
+            cap,
+            weight,
+            fee,
         )
         require(
             0.0 < rig.angle_deg <= rig.peak_deg

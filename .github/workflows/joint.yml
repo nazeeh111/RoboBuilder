@@ -5,7 +5,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [pilot]
+        options: [pilot, cell]
         required: true
 permissions:
   contents: read
@@ -30,3 +30,7 @@ jobs:
         run: |
           python -m checks.joint.pilot mj study/joint/pilot.json --out out/pilot-mj.json
           python -c "from checks.motion.records import emit; from forge.io import read; emit('mjpilot', read('out/pilot-mj.json'))"
+      - if: inputs.stage == 'cell'
+        run: |
+          python -m checks.joint.cell mj --out out/cell-mj.json
+          python -c "from checks.motion.records import emit; from forge.io import read; emit('cell', read('out/cell-mj.json'))"
