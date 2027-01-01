@@ -640,9 +640,9 @@ const Landing = (() => {
   async function compare() {
     if (q('Compare').hidden) return;
     const token = ++sync;
-    const pair = frame.toLowerCase();
+    const tag = frame.toLowerCase();
     q('Pair').value = 32;
-    const [left, right] = bounded() ? [pair + '-direct', pair + '-guard'] : ['stale', 'watch'];
+    const [left, right] = bounded() ? [tag + '-direct', tag + '-guard'] : ['stale', 'watch'];
     txt(
       'CompareTitle',
       bounded() ? 'What if the first film chose the brake?' : 'What if we copied the first time?',
