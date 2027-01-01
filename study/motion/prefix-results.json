@@ -1,0 +1,120 @@
+{
+  "cases": {
+    "203/00/P88": {
+      "earliest_brake_s": 2.907,
+      "largest_delta_mm": 0.0,
+      "lead_ms": 317,
+      "loss_s": [
+        2.59,
+        2.59,
+        2.59,
+        2.59,
+        2.59
+      ],
+      "same_prefix_bytes": true,
+      "verified": true
+    },
+    "203/00/P96": {
+      "earliest_brake_s": 2.907,
+      "largest_delta_mm": 0.0,
+      "lead_ms": 317,
+      "loss_s": [
+        2.59,
+        2.59,
+        2.59,
+        2.59,
+        2.59
+      ],
+      "same_prefix_bytes": true,
+      "verified": true
+    },
+    "248/00/P88": {
+      "earliest_brake_s": 2.945,
+      "largest_delta_mm": 0.0,
+      "lead_ms": 95,
+      "loss_s": [
+        2.85,
+        2.85,
+        2.85,
+        2.85,
+        2.85
+      ],
+      "same_prefix_bytes": true,
+      "verified": true
+    },
+    "248/00/P96": {
+      "earliest_brake_s": 2.945,
+      "largest_delta_mm": null,
+      "lead_ms": 75,
+      "loss_s": [
+        2.87,
+        2.87,
+        2.87,
+        2.87,
+        null
+      ],
+      "same_prefix_bytes": false,
+      "verified": false
+    },
+    "248/01/P88": {
+      "earliest_brake_s": 2.906,
+      "largest_delta_mm": 0.0,
+      "lead_ms": 266,
+      "loss_s": [
+        2.64,
+        2.64,
+        2.64,
+        2.64,
+        2.64
+      ],
+      "same_prefix_bytes": true,
+      "verified": true
+    },
+    "248/01/P96": {
+      "earliest_brake_s": 2.906,
+      "largest_delta_mm": 0.0,
+      "lead_ms": 246,
+      "loss_s": [
+        2.66,
+        2.66,
+        2.66,
+        2.66,
+        2.66
+      ],
+      "same_prefix_bytes": true,
+      "verified": true
+    },
+    "273/05/P88": {
+      "earliest_brake_s": 2.868,
+      "largest_delta_mm": 0.0,
+      "lead_ms": 98,
+      "loss_s": [
+        2.77,
+        2.77,
+        2.77,
+        2.77,
+        2.77
+      ],
+      "same_prefix_bytes": true,
+      "verified": true
+    },
+    "273/05/P96": {
+      "earliest_brake_s": 2.868,
+      "largest_delta_mm": null,
+      "lead_ms": 88,
+      "loss_s": [
+        2.78,
+        null,
+        null,
+        null,
+        null
+      ],
+      "same_prefix_bytes": false,
+      "verified": false
+    }
+  },
+  "executions": 40,
+  "physical_pass": null,
+  "scope": "Separate 3.4 s reruns only. No repair or new grade.",
+  "verified": 6
+}
