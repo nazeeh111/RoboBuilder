@@ -5,7 +5,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: [pilot, cell, judge, browser, twins, second]
+        options: [pilot, cell, judge, browser, twins, second, refinement]
         required: true
 permissions:
   contents: read
@@ -46,3 +46,5 @@ jobs:
         run: python -m checks.joint.twins mj
       - if: inputs.stage == 'second'
         run: python -m checks.joint.unseen mj study/joint
+      - if: inputs.stage == 'refinement'
+        run: python -m checks.joint.refinement mj study/joint/refinement

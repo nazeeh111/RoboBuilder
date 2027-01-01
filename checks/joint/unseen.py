@@ -125,7 +125,7 @@ def submit(path):
     return path.stem, {"input": item, "replies": replies, "results": plans}
 
 
-def execute(folder, threads):
+def execute(folder, threads, planner=submit):
     paths = sorted((folder / "inputs").glob("*.json"))
     require(len(paths) == 24, "missing drawings")
     with ProcessPoolExecutor(threads) as ex:
@@ -149,7 +149,7 @@ def execute(folder, threads):
         replies[key] = {"fixed": [{"angle_deg": t["angle"], "Nm": round(t["gauge"], 8)}], "choice": values}
     save(folder / "replies.json", replies)
     with ProcessPoolExecutor(threads) as ex:
-        plans = dict(ex.map(submit, paths))
+        plans = dict(ex.map(planner, paths))
     with ZipFile(folder / "Branches.zip", "x") as z:
         for k, row in sorted(plans.items()):
             z.writestr(ZipInfo(k + ".json"), encode(row), compress_type=ZIP_DEFLATED, compresslevel=9)
