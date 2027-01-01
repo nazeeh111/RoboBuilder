@@ -77,6 +77,20 @@ const Commission = (() => {
       const h = xy(0, t.rise_mm)[1];
       marks = '<path d="M26 ' + h + ' H563" stroke="#b44d18" stroke-width="2" stroke-dasharray="6 5"/>';
     }
+    const crest = fit.length === 1 ? db.hypotheses[fit[0]].crest_mm : null;
+    const end = crest === null ? null : xy(crest, 0)[0];
+    const dimension =
+      end === null
+        ? '<text x="42" y="284">Measure horizontally from the foot to the crest</text>'
+        : '<path d="M42 251 v20 M42 261 H' +
+          end +
+          ' M' +
+          end +
+          ' 251 v20" stroke="#49655e" stroke-width="1.5"/><text x="' +
+          (42 + end) / 2 +
+          '" y="287" text-anchor="middle">' +
+          number(crest) +
+          ' mm to crest</text>';
     $('Shape').innerHTML =
       '<defs><pattern id="paperGrid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 34 V0 H34" stroke="#d5ddd1" stroke-width="1" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#paperGrid)"/>' +
       '<path d="M15 240 H705" stroke="#92a49a" stroke-width="2"/>' +
@@ -84,7 +98,7 @@ const Commission = (() => {
       marks +
       dots +
       words +
-      '<path d="M42 251 v20 M42 261 H324 M324 251 v20" stroke="#49655e" stroke-width="1.5"/><text x="180" y="287" text-anchor="middle">Foot to crest</text>' +
+      dimension +
       '<text x="430" y="192" text-anchor="middle">352 mm landing</text><text x="44" y="36">Rise from floor</text>';
   }
   function options(fit, choice) {
@@ -184,6 +198,7 @@ const Commission = (() => {
     }
     $('Kit').hidden = !selected;
     $('Save').disabled = !!problem;
+    text('Save', selected ? 'Save ' + selected.split('/')[0] + ' + checks' : 'Save checks');
     $('Compare').hidden = !!problem || !!missing || !fit.length;
     text('Tests', fit.length * 18 + ' design simulations');
     state = problem
@@ -216,13 +231,14 @@ const Commission = (() => {
       text('Title', f + ' · ' + (p === 'early' ? 'fixed brake' : 'camera brake'));
       why = db.policy[p] + ' Keep the 25 mm start gap and level 6 on 1A.';
       const minimum = Math.min(...fit.map((n) => db.panel[selected][n].min_margin_mm));
-      row('Motor and axle layout', f === 'P88' ? 'P88 · +40 / −48 mm' : 'P96 · +56 / −40 mm');
+      row('Axle centres · X', f === 'P88' ? 'P88 · +40 / −48 mm' : 'P96 · +56 / −40 mm');
       row('Holds with extra margin', fit.length * 3 + ' / ' + fit.length * 3);
       row('Smallest final-second margin', number(minimum) + ' mm');
-      text('Kit', 'Download ' + f + ' kit');
+      const alternative = p === 'early' && fit.every((n) => db.panel[f + '/camera'][n].strict === 3);
       text(
         'How',
-        'Open viewer.html for the 3D assembly. The kit lists upstream allowances. Save checks for your own counts and drawing. New settings can still fail.',
+        'Extract kit.zip and open viewer.html. Your counts and drawing stay beside the kit. New settings can still fail.' +
+          (alternative ? ' The camera also cleared these checks. Try ' + f + ' in Wheel camera.' : ''),
       );
     } else {
       text(
@@ -273,7 +289,10 @@ const Commission = (() => {
       '',
       $('How').textContent,
       '',
-      'The stock kit lists upstream allowances. Your counts including installed parts are in inventory.csv.',
+      ...(state.selected
+        ? ['The kit uses upstream allowances. Review TEST.md before assembly.']
+        : ['No kit issued.']),
+      'Your counts including installed parts are in inventory.csv.',
       'Run python -m forge commission task.json --out out/choice from the project with the path to this task.' +
         (state.source_sha256 ? ' Add --design followed by the matched starting file.' : ''),
       '',
@@ -283,6 +302,7 @@ const Commission = (() => {
       'task.json': json(state.request),
       'selection.json': json(state),
       'inventory.csv': csv,
+      ...(state.selected ? { 'kit.zip': kitBytes() } : {}),
     };
   }
   async function match(file) {
@@ -316,11 +336,14 @@ const Commission = (() => {
     }
     update();
   }
-  function kit() {
+  function kitBytes() {
     if (!state?.selected) throw Error('Resolve the drawing and parts first.');
     const [frame, p] = state.selected.split('/');
     const buf = p === 'early' ? db.fixed : assets.passage.preloaded[frame].zip;
-    return new Blob([Uint8Array.from(atob(buf), (x) => x.charCodeAt(0))], { type: 'application/zip' });
+    return Uint8Array.from(atob(buf), (x) => x.charCodeAt(0));
+  }
+  function kit() {
+    return new Blob([kitBytes()], { type: 'application/zip' });
   }
   for (const k of names) {
     const v = (angles[k] = document.createElement('input')),
@@ -361,7 +384,11 @@ const Commission = (() => {
     $('Before').value = '';
     match(null);
   };
-  $('Save').onclick = () => FieldKit.download(FieldKit.zip(packet()), 'RampChecks.zip');
+  $('Save').onclick = () =>
+    FieldKit.download(
+      FieldKit.zip(packet()),
+      state.selected ? state.selected.replace('/', '-') + '-checks.zip' : 'RampChecks.zip',
+    );
   $('Kit').onclick = () => FieldKit.download(kit(), state.selected.replace('/', '-') + '.zip');
   $('Clear').onclick = () => {
     $('Rise').value = $('Crest').value = '';

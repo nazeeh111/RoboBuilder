@@ -28,7 +28,7 @@ const FieldKit = (() => {
     let p = 0;
     for (const [fname, raw] of Object.entries(files)) {
       const name = encode.encode(fname),
-        data = encode.encode(raw);
+        data = raw instanceof Uint8Array ? raw : encode.encode(raw);
       const common = [
         [2, 20],
         [2, 0x0800],

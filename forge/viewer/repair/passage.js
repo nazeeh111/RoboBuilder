@@ -49,6 +49,7 @@ const Landing = (() => {
   const active = () => sources[editing];
   const ready = () => !!active()?.images && !loading;
   function invalidate() {
+    ++sync;
     stamp++;
     prepared = null;
     result = null;
@@ -554,7 +555,7 @@ const Landing = (() => {
     txt('How', 'Click A where the slope becomes level, in the plane of the near wheels.');
     notice('Point A · start of the level landing');
   }
-  function read() {
+  async function read() {
     if (!ready()) return;
     try {
       const ps = controls.map((k) => q(k).valueAsNumber);
@@ -571,6 +572,7 @@ const Landing = (() => {
         'How',
         'A starts the level section. B ends it 352 mm along travel. Check both in the near-wheel plane.',
       );
+      if (editing === 'retry' && !q('Compare').hidden) await compare();
     } catch (e) {
       error(e);
     }

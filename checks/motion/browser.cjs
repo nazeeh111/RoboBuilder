@@ -581,6 +581,17 @@ async function main() {
             'E("wheelStale").currentTime===E("wheelLive").currentTime&&E("wheelPairTime").textContent.includes("4.750")',
           );
           await capture(name.toLowerCase() + '-pair');
+          // A corrected calibration must not leave the old comparison clock on screen.
+          await evaluate(String.raw`(async()=>{
+            const x=E('wheelAx'), original=x.value;
+            x.value=''; x.dispatchEvent(new Event('input'));
+            if(!E('wheelCompare').hidden || Landing.inspect()) throw Error('stale pair');
+            x.value=original; x.dispatchEvent(new Event('input'));
+            await Landing.read();
+            if(E('wheelCompare').hidden || E('wheelPair').value!=='32' ||
+               !E('wheelPairTime').textContent.includes('4.000') || !Landing.inspect()) throw Error('comparison not restored');
+            return true;
+          })()`);
           const changed = await evaluate(
             'E("wheelViewStart").click();E("wheelPlace").click();!Landing.inspect()&&!Landing.trace().retry&&E("wheelKit").hidden&&E("wheelPacket").disabled',
           );
@@ -598,10 +609,13 @@ async function main() {
       fits();
       choose(179);ok(Commission.inspect().action==='stop'&&E('chooseKit').hidden,'ignored failed screen');fits();
       choose(218);ok(Commission.inspect().selected==='P88/early'&&!E('chooseKit').hidden,'wrong fixed choice');fits();
+      ok(E('chooseShape').textContent.includes('414.3 mm to crest'),'incorrect horizontal datum');
       choose(237);ok(Commission.inspect().selected==='P88/camera','wrong camera choice');fits();
+      ok(E('chooseShape').textContent.includes('398.1 mm to crest'),'stale crest');
+      ok(Commission.packet()['kit.zip'] instanceof Uint8Array,'missing camera archive');
       E('chooseShelf').click();fits();
       const count=E('chooseItems').querySelector('input');count.value='0';count.dispatchEvent(new Event('input'));
-      ok(Commission.inspect().action==='stop'&&E('chooseKit').hidden,'missing inventory accepted');
+      ok(Commission.inspect().action==='stop'&&E('chooseKit').hidden&&!Commission.packet()['kit.zip'],'missing inventory accepted');
       count.value='-1';count.dispatchEvent(new Event('input'));ok(!Commission.inspect()&&E('chooseSave').disabled,'bad inventory accepted');
       E('chooseFull').click();E('chooseUse').click();
       E('chooseCrest').value='400';E('chooseCrest').dispatchEvent(new Event('input'));

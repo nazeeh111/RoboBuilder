@@ -168,9 +168,13 @@ def check(folder):
     panel = replay()
     for case, want in (("choose", "P88/early"), ("installed", "P96/camera"), ("measure", None)):
         with ZipFile(folder / (case + ".zip")) as z:
+            names = {"task.json", "selection.json", "DECISION.md", "inventory.csv"}
+            if want:
+                names.add("kit.zip")
+                key = "P88Fixed.zip" if want == "P88/early" else "P96.zip"
+                require(z.read("kit.zip") == (DEFAULT / key).read_bytes(), "different kit in browser ZIP")
             require(
-                z.testzip() is None
-                and set(z.namelist()) == {"task.json", "selection.json", "DECISION.md", "inventory.csv"},
+                z.testzip() is None and set(z.namelist()) == names and len(z.namelist()) == len(names),
                 "unexpected parts packet",
             )
             req = json.loads(z.read("task.json"))
