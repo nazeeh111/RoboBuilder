@@ -1,0 +1,545 @@
+{
+  "additional": 103,
+  "cases": {
+    "203/00/P88": {
+      "earliest_fired_s": 2.907,
+      "first_loss_s": 2.59,
+      "held_ms": [],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 2750,
+      "status": "support lost before every brake"
+    },
+    "203/00/P96": {
+      "earliest_fired_s": 2.907,
+      "first_loss_s": 2.59,
+      "held_ms": [],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 2750,
+      "status": "support lost before every brake"
+    },
+    "203/02/P88": {
+      "earliest_fired_s": 2.973,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850,
+        2900,
+        3000
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2750,
+        2850,
+        2900
+      ],
+      "selected_ms": 2750,
+      "status": "held"
+    },
+    "203/02/P96": {
+      "earliest_fired_s": 2.973,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850,
+        2900,
+        3000
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2750,
+        2850,
+        2900
+      ],
+      "selected_ms": 2750,
+      "status": "held"
+    },
+    "203/04/P88": {
+      "earliest_fired_s": 2.806,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "selected_ms": 3000,
+      "status": "held"
+    },
+    "203/04/P96": {
+      "earliest_fired_s": 2.806,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "selected_ms": 3000,
+      "status": "held"
+    },
+    "203/05/P88": {
+      "earliest_fired_s": 2.947,
+      "first_loss_s": null,
+      "held_ms": [
+        2750
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 2750,
+      "status": "held"
+    },
+    "203/05/P96": {
+      "earliest_fired_s": 2.947,
+      "first_loss_s": null,
+      "held_ms": [
+        2750
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 2750,
+      "status": "held"
+    },
+    "248/00/P88": {
+      "earliest_fired_s": 2.945,
+      "first_loss_s": 2.85,
+      "held_ms": [],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 2750,
+      "status": "support lost before every brake"
+    },
+    "248/00/P96": {
+      "earliest_fired_s": 2.945,
+      "first_loss_s": 2.87,
+      "held_ms": [],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 2750,
+      "status": "no admitted time held"
+    },
+    "248/01/P88": {
+      "earliest_fired_s": 2.906,
+      "first_loss_s": 2.64,
+      "held_ms": [],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 2750,
+      "status": "support lost before every brake"
+    },
+    "248/01/P96": {
+      "earliest_fired_s": 2.906,
+      "first_loss_s": 2.66,
+      "held_ms": [],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 2750,
+      "status": "support lost before every brake"
+    },
+    "248/02/P88": {
+      "earliest_fired_s": 2.861,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "selected_ms": 2900,
+      "status": "held"
+    },
+    "248/02/P96": {
+      "earliest_fired_s": 2.861,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "selected_ms": 3000,
+      "status": "held"
+    },
+    "248/04/P88": {
+      "earliest_fired_s": 2.826,
+      "first_loss_s": null,
+      "held_ms": [
+        2900,
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        3000,
+        3050
+      ],
+      "selected_ms": 3050,
+      "status": "held"
+    },
+    "248/04/P96": {
+      "earliest_fired_s": 2.826,
+      "first_loss_s": null,
+      "held_ms": [
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        3050
+      ],
+      "selected_ms": 3050,
+      "status": "held"
+    },
+    "273/02/P88": {
+      "earliest_fired_s": 2.943,
+      "first_loss_s": null,
+      "held_ms": [
+        2750
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 2750,
+      "status": "held"
+    },
+    "273/02/P96": {
+      "earliest_fired_s": 2.943,
+      "first_loss_s": null,
+      "held_ms": [
+        2750
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2750
+      ],
+      "selected_ms": 2750,
+      "status": "held"
+    },
+    "273/04/P88": {
+      "earliest_fired_s": 2.813,
+      "first_loss_s": null,
+      "held_ms": [
+        2750
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 2750,
+      "status": "held"
+    },
+    "273/04/P96": {
+      "earliest_fired_s": 2.813,
+      "first_loss_s": null,
+      "held_ms": [
+        2750
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 2750,
+      "status": "held"
+    },
+    "273/05/P88": {
+      "earliest_fired_s": 2.868,
+      "first_loss_s": 2.77,
+      "held_ms": [],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 2750,
+      "status": "support lost before every brake"
+    },
+    "273/05/P96": {
+      "earliest_fired_s": 2.868,
+      "first_loss_s": 2.78,
+      "held_ms": [],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 2750,
+      "status": "no admitted time held"
+    },
+    "297/01/P88": {
+      "earliest_fired_s": 2.901,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "selected_ms": 3050,
+      "status": "held"
+    },
+    "297/01/P96": {
+      "earliest_fired_s": 2.901,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "selected_ms": 3050,
+      "status": "held"
+    },
+    "297/03/P88": {
+      "earliest_fired_s": 2.977,
+      "first_loss_s": null,
+      "held_ms": [],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 3050,
+      "status": "stuck at every admitted time"
+    },
+    "297/03/P96": {
+      "earliest_fired_s": 2.977,
+      "first_loss_s": null,
+      "held_ms": [],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 3050,
+      "status": "stuck at every admitted time"
+    },
+    "314/00/P88": {
+      "earliest_fired_s": 2.93,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2750
+      ],
+      "selected_ms": 2750,
+      "status": "held"
+    },
+    "314/00/P96": {
+      "earliest_fired_s": 2.93,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2750
+      ],
+      "selected_ms": 2750,
+      "status": "held"
+    },
+    "314/03/P88": {
+      "earliest_fired_s": 2.791,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "selected_ms": 3000,
+      "status": "held"
+    },
+    "314/03/P96": {
+      "earliest_fired_s": 2.791,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "selected_ms": 3000,
+      "status": "held"
+    },
+    "314/04/P88": {
+      "earliest_fired_s": 2.959,
+      "first_loss_s": null,
+      "held_ms": [
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 3050,
+      "status": "held"
+    },
+    "314/04/P96": {
+      "earliest_fired_s": 2.959,
+      "first_loss_s": null,
+      "held_ms": [
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 3050,
+      "status": "held"
+    },
+    "314/05/P88": {
+      "earliest_fired_s": 2.87,
+      "first_loss_s": null,
+      "held_ms": [],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 3050,
+      "status": "stuck at every admitted time"
+    },
+    "314/05/P96": {
+      "earliest_fired_s": 2.87,
+      "first_loss_s": null,
+      "held_ms": [],
+      "latest_requested_ms": 3050,
+      "margin_ms": [],
+      "selected_ms": 3050,
+      "status": "stuck at every admitted time"
+    },
+    "336/01/P88": {
+      "earliest_fired_s": 2.921,
+      "first_loss_s": null,
+      "held_ms": [
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        3000,
+        3050
+      ],
+      "selected_ms": 3050,
+      "status": "held"
+    },
+    "336/01/P96": {
+      "earliest_fired_s": 2.921,
+      "first_loss_s": null,
+      "held_ms": [
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        3000,
+        3050
+      ],
+      "selected_ms": 3050,
+      "status": "held"
+    },
+    "336/04/P88": {
+      "earliest_fired_s": 2.915,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2750,
+        2850,
+        2900,
+        3000
+      ],
+      "selected_ms": 2900,
+      "status": "held"
+    },
+    "336/04/P96": {
+      "earliest_fired_s": 2.915,
+      "first_loss_s": null,
+      "held_ms": [
+        2750,
+        2850,
+        2900,
+        3000,
+        3050
+      ],
+      "latest_requested_ms": 3050,
+      "margin_ms": [
+        2750,
+        2850,
+        2900,
+        3000
+      ],
+      "selected_ms": 2900,
+      "status": "held"
+    }
+  },
+  "firsts": 72,
+  "physical_pass": null,
+  "physical_trials": 0,
+  "retries": 38,
+  "schedules": 190,
+  "scope": "Post-score timing audit only. No physical trial or new controller.",
+  "status": {
+    "held": 26,
+    "no admitted time held": 2,
+    "stuck at every admitted time": 4,
+    "support lost before every brake": 6
+  },
+  "with_any_hold": 26,
+  "with_extra_margin": 19
+}
