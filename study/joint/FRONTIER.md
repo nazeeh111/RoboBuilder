@@ -20,8 +20,9 @@ The software cannot infer either from an unexcited shaft.
 In the [development example](../../examples/joint), the same recording
 supports two decisions. With a bound of 0.20 N·m, one raised spring spans
 the four tested loads. With a bound of 0.32 N·m the planner requests a
-workpiece reading at 65°. It selects one spring at the three lower readings
-and two at the highest. Compare the [filed plans](cell.json) against
+workpiece reading at 65°. The original search selected one spring at the three lower readings
+and two at the highest. The [later review](REVIEW.md) overturned the
+third choice after a gauge counterexample. Compare the [filed plans](cell.json) against
 [Box2D](cell-box.json) and [MuJoCo](cell-mj.json). The initial angles are
 identical across the four loads **within each engine**. These are disclosed
 simulations. The engines share the task, controller specification and many
