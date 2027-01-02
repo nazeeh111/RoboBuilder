@@ -19,11 +19,11 @@ Simulation only. Two workpieces per machine, 24 new parameter draws. The two jud
 
 Change from each comparator to atlas. Rescues and waste in percentage points per assignment, costs in task units. Brackets show 95% paired intervals from 4,096 resamples of whole machines. The suite deliberately stresses near-ambiguous contacts. No independent robot, hardware trial or new task family is included.
 
-* Box2D had 38 paid readings per method and 1 initial trials with paddle contact. The planner received the free stroke in every case.
+* Box2D had 38 paid readings per method and paddle contact in 1 of the opening trials. The planner received the free stroke in every case.
 * Box2D vs original · rescue +22.9 [+10.4, +35.4], waste -4.2 [-18.8, +10.4], cost -5.1 [-9.2, -1.2].
 * Box2D vs review · rescue +20.8 [+8.3, +33.3], waste +8.3 [+0.0, +18.8], cost -3.3 [-6.7, +0.0].
 * Box2D vs repeat · rescue +14.6 [+4.2, +27.1], waste +4.2 [-4.2, +12.5], cost -2.3 [-5.4, +0.4].
-* MuJoCo had 38 paid readings per method and 1 initial trials with paddle contact. The planner received the free stroke in every case.
+* MuJoCo had 38 paid readings per method and paddle contact in 1 of the opening trials. The planner received the free stroke in every case.
 * MuJoCo vs original · rescue +22.9 [+10.4, +35.4], waste -4.2 [-18.8, +10.4], cost -5.1 [-9.2, -1.2].
 * MuJoCo vs review · rescue +20.8 [+8.3, +33.3], waste +8.3 [+0.0, +18.8], cost -3.3 [-6.7, +0.0].
 * MuJoCo vs repeat · rescue +14.6 [+4.2, +27.1], waste +4.2 [-4.2, +12.5], cost -2.3 [-5.4, +0.4].

@@ -87,7 +87,7 @@ def report(summary):
                     f"| {engine} | {method} | {good:.0f} | {stop:.0f} | {waste:.0f} / {built:.0f} | {cost / 48:.2f} | {search / 48:.0f} + {verify / 48:.0f} |"
                 )
         notes.append(
-            f"{engine} had {probes:.0f} paid readings per method and {touched:.0f} initial trials with paddle contact. The planner received the free stroke in every case."
+            f"{engine} had {probes:.0f} paid readings per method and paddle contact in {touched:.0f} of the opening trials. The planner received the free stroke in every case."
         )
         for method in METHODS[:-1]:
             delta = data["atlas"][:, :3] - data[method][:, :3]

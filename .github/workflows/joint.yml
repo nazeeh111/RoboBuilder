@@ -56,6 +56,11 @@ jobs:
           python -m checks.joint.reproduce
           python -m checks.joint.results
           python -m checks.joint.comparison
+          python -m checks.joint.tolerance
+          python -m checks.joint.bench
+          python -m pip install imageio-ffmpeg==0.6.0
+          python -m forge.joint design examples/joint/lift.json --video examples/joint/lift.mp4 --camera examples/joint/camera.json --out out/Optical
+          python -m forge.joint verify out/Optical
           python -m checks.joint.release
           python -m forge.joint verify out/JointLab/lift
           python -m forge.joint verify out/JointLab/press

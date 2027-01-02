@@ -164,6 +164,21 @@ class EngineeringReview(unittest.TestCase):
         with self.assertRaises(ValueError):
             Track(y, np.ones_like(y), 120.0).positions(self.rig.time)
 
+    def test_no_bridge_if_rate_not_covered(self):
+        from dataclasses import replace
+
+        from forge.joint.rating import protect
+
+        # Use the reviewed press program on the same unloaded hardware.
+        # Without a workpiece there is no loaded resynthesis in this rule.
+        bare = replace(self.s, rig=replace(self.rig, contact=None))
+        held = protect(bare, self.c, 50.0)
+        self.assertIsNone(held.decision.chosen)
+        self.assertTrue(held.report["overload"])
+        self.assertEqual(protect(self.s, self.c, 7.0).decision.chosen, self.c.decision.chosen)
+        with self.assertRaises(ValueError):
+            protect(self.s, self.c, -1.0)
+
     def test_no_motor_solution_for_example(self):
         self.assertGreater(holding_floor(self.rig, self.c.models)["least_shortfall_Nm"], 0.0)
         with self.assertRaises(ValueError):

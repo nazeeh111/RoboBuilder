@@ -79,7 +79,7 @@ def measured(first, second):
         any_motion = sum(v["delta_rad"] > 1e-5 for k, v in rows.items() if k.endswith("/choice/review"))
         touches = sum(v["touched"] for k, v in rows.items() if k.endswith("/choice/review"))
         notes.append(
-            f"* {e} · {any_motion} late opening traces differed from their early partner by more than 0.00001 rad. {touches} of the 48 opening motions touched the paddle."
+            f"* {e} · The late and early opening traces of {any_motion} pair(s) differed by more than 0.00001 rad. {touches} of the 48 opening motions touched the paddle."
         )
     return "\n".join(
         detail

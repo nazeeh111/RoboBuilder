@@ -129,7 +129,7 @@ Extra simulations are the mean additional stress rollouts per decision including
 
 * Box2D choice · rescue -4.2 [-10.4, +0.0], waste +0.0 [+0.0, +0.0], cost +1.1 [+0.2, +2.3].
 * Box2D fixed · rescue +0.0 [+0.0, +0.0], waste +0.0 [+0.0, +0.0], cost +0.0 [+0.0, +0.0].
-* Box2D · 1 late opening traces differed from their early partner by more than 0.00001 rad. 1 of the 48 opening motions touched the paddle.
+* Box2D · The late and early opening traces of 1 pair(s) differed by more than 0.00001 rad. 1 of the 48 opening motions touched the paddle.
 * MuJoCo choice · rescue -4.2 [-10.4, +0.0], waste +0.0 [+0.0, +0.0], cost +1.1 [+0.2, +2.3].
 * MuJoCo fixed · rescue +0.0 [+0.0, +0.0], waste +0.0 [+0.0, +0.0], cost +0.0 [+0.0, +0.0].
-* MuJoCo · 1 late opening traces differed from their early partner by more than 0.00001 rad. 1 of the 48 opening motions touched the paddle.
+* MuJoCo · The late and early opening traces of 1 pair(s) differed by more than 0.00001 rad. 1 of the 48 opening motions touched the paddle.

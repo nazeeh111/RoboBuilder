@@ -47,6 +47,7 @@ def kit(name, destination):
         "resolution_deg": 0.23,
         "kind": "provided CSV",
         "query": True,
+        "rate_tolerance_pct": 7.0,
         "gauge": None if name == "lift" else {"angle_deg": 65.0, "Nm": 0.085714},
     }
     payload = {
@@ -83,6 +84,7 @@ def release(folder, archive):
     (folder / "Recorded.md").write_bytes((HERE / "RECORDED.md").read_bytes())
     (folder / "Simulated.md").write_bytes((HERE / "RESULTS.md").read_bytes())
     (folder / "Redesign.md").write_bytes((HERE / "FINAL.md").read_bytes())
+    (folder / "Release.md").write_bytes((HERE / "RELEASE.md").read_bytes())
     (folder / "OFL.txt").write_bytes((FONTS / "OFL.txt").read_bytes())
     (folder / "LICENCE.txt").write_bytes((ROOT / "LICENSE").read_bytes())
     (folder / "Stall.mp4").write_bytes((DIR / "lift.mp4").read_bytes())
@@ -96,7 +98,7 @@ The first two tabs replay the original search. The last tests the revision.
 
 Open physical.html for 179 historical servo changes. Source researchers ran
 these experiments. No generated mechanism or command was tested on hardware.
-Recorded.md and Simulated.md are offline copies of the repository reports.
+Recorded.md, Release.md, Redesign.md and Simulated.md are report copies.
 Their cross-references resolve in the source repository.
 
 lift/Start.md covers the single-spring lift. press/Start.md covers the

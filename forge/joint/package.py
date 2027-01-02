@@ -122,9 +122,13 @@ def render(files):
         text.append(
             f"The nominal choice exceeded a force limit with a {tolerance:g}% stiffer spring. The designer withheld that build and checked alternatives against the adjusted force limit."
         )
+    if d.action == "measure" and d.inquiry and d.inquiry["kind"] == "workpiece":
+        text.append(
+            "The first stroke did not reach the possible contact zone. Repeating the same view cannot reveal the resisting torque there. This estimate of measurement value uses the initial set of designs, before the more expensive release checks."
+        )
     if d.refusal:
         text.append(d.refusal)
-    if reviewed.report:
+    if "count" in reviewed.report:
         audit = reviewed.report
         text.append(
             f"Release check tested {audit['fits']} free-stroke fits across {audit['count']} combinations including gauge and contact boundaries. Between those samples behavior remains unknown."
