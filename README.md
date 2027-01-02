@@ -71,6 +71,6 @@ python -m forge replay
 
 ## Lineage
 
-[Upstream RoboBuilder](https://github.com/ghadinehme/RoboBuilder) by Ghadi Nehme, Dahyun Nam, Akshay Govind Srinivasan and Faez Ahmed supplies the robot kit, coding-agent workflow, simulator and historical evidence. [Paper](https://arxiv.org/abs/2611.23855) · [Reproduction guide](docs/reproduce.md) · [Licenses and credit](NOTICE.md)
+[Upstream RoboBuilder](https://github.com/ghadinehme/RoboBuilder) by Ghadi Nehme, Dahyun Nam, Akshay Govind Srinivasan and Faez Ahmed supplies the robot kit, coding-agent workflow, simulator and historical evidence. [Paper](https://arxiv.org/abs/2611.23855) · [Reproduction guide](docs/reproduce.md) · [Upstream licenses](NOTICE.md) · [Joint study credits](study/joint/CREDIT.md)
 
 This extension adds the failure-driven design tools under `forge/`, native search and independent evaluations. The joint planner is scoped to one vertical hinge with a known drawing. The upstream package remains pinned. Run `python checks/pin.py` to check it.
